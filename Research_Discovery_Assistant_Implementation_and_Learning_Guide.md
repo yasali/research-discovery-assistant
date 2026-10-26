@@ -9,6 +9,8 @@ This is the next project after the Software Documentation Assistant and Document
 
 **Revision: explicit LangChain and LangGraph practice added on 26 October 2026.** Complete the exercises below in this project; there is no need to restart earlier projects.
 
+**CLI naming decision (26 October 2026):** the public command is `research-discovery-assistant`, per the user's request. Command examples below use that name; the Python package remains `research_assistant`.
+
 **Your learning method:** understand → predict → execute → inspect → explain. The agent writes code and drafts documents; you execute important commands, inspect evidence, make decisions and explain the results. You do not need to handwrite code. Do not give an agent this guide as an instruction to build everything autonomously.
 
 All architecture choices, sample sizes, budgets and pass criteria below are proposed learning constraints. Tool references were checked during preparation, but you must record the installed versions and actual results. The guide does not assume that previously planned components exist in your repositories.
@@ -618,24 +620,24 @@ Before the agent helps diagnose, you state: symptom, expected rule, first hypoth
 
 ## 15. CLI and repository contract
 
-These commands are **interfaces the agent must implement**; they are not available just because this document names them. Define `research-assistant` in `pyproject.toml`, provide `--help` and validate arguments. Replace symbolic IDs with real IDs returned by your app.
+These commands are **interfaces the agent must implement**; they are not available just because this document names them. Define `research-discovery-assistant` in `pyproject.toml`, provide `--help` and validate arguments. Replace symbolic IDs with real IDs returned by your app.
 
 | Command after implementation | What you inspect |
 | --- | --- |
-| `uv run research-assistant doctor` | Tools/model versions, local store and redacted connectivity status |
-| `uv run research-assistant collect --config configs/topic.json --limit 50` | Metadata pilot, checkpoint and manifest; no hidden paid usage |
-| `uv run research-assistant import-text --manifest data/fulltext-manifest.json` | Verified sources, parser coverage and unavailable files |
-| `uv run research-assistant build-index --corpus CORPUS_ID` | Deterministic passage/index identities |
-| `uv run research-assistant search --query 'evaluation reproducibility' --corpus CORPUS_ID` | Candidate relevance and source access levels |
-| `uv run research-assistant run --mode fixed --task TASK_ID` | Fixed baseline report and trace |
-| `uv run research-assistant run --mode single --task TASK_ID` | Adaptive actions and root budget |
-| `uv run research-assistant run --mode coordinated --task TASK_ID` | Assignments, worker packets and shared ledger |
-| `uv run research-assistant cancel --run RUN_ID` | Terminal status and no new dispatch |
-| `uv run research-assistant resume --run RUN_ID` | Only resumable states; spent budget preserved |
-| `uv run research-assistant eval --split dev --config configs/comparison.json` | Per-mode/per-task results and actual resources |
-| `uv run research-assistant compare --runs RUN_A RUN_B RUN_C` | Paired differences and cases, not a universal quality score |
-| `uv run research-assistant mcp` | Read-only protocol server |
-| `uv run research-assistant export --run RUN_ID --format markdown` | Evidence-linked report with limitations and corpus date |
+| `uv run research-discovery-assistant doctor` | Tools/model versions, local store and redacted connectivity status |
+| `uv run research-discovery-assistant collect --config configs/topic.json --limit 50` | Metadata pilot, checkpoint and manifest; no hidden paid usage |
+| `uv run research-discovery-assistant import-text --manifest data/fulltext-manifest.json` | Verified sources, parser coverage and unavailable files |
+| `uv run research-discovery-assistant build-index --corpus CORPUS_ID` | Deterministic passage/index identities |
+| `uv run research-discovery-assistant search --query 'evaluation reproducibility' --corpus CORPUS_ID` | Candidate relevance and source access levels |
+| `uv run research-discovery-assistant run --mode fixed --task TASK_ID` | Fixed baseline report and trace |
+| `uv run research-discovery-assistant run --mode single --task TASK_ID` | Adaptive actions and root budget |
+| `uv run research-discovery-assistant run --mode coordinated --task TASK_ID` | Assignments, worker packets and shared ledger |
+| `uv run research-discovery-assistant cancel --run RUN_ID` | Terminal status and no new dispatch |
+| `uv run research-discovery-assistant resume --run RUN_ID` | Only resumable states; spent budget preserved |
+| `uv run research-discovery-assistant eval --split dev --config configs/comparison.json` | Per-mode/per-task results and actual resources |
+| `uv run research-discovery-assistant compare --runs RUN_A RUN_B RUN_C` | Paired differences and cases, not a universal quality score |
+| `uv run research-discovery-assistant mcp` | Read-only protocol server |
+| `uv run research-discovery-assistant export --run RUN_ID --format markdown` | Evidence-linked report with limitations and corpus date |
 
 Cancelled tasks are not silently resumed. A user may explicitly create a new task with a new recorded budget; it is not continuation under the previous allowance. For crash recovery, define whether the original absolute deadline has expired. Resume cannot reset time invisibly: finish partial or record an explicitly approved new attempt/budget.
 

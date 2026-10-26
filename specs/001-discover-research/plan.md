@@ -2,7 +2,9 @@
 
 **Branch**: No project branch created; proposed `codex/discover-research`.
 **Date**: 2026-10-26 | **Spec**: [spec.md](spec.md)
-**Status**: Design draft for review; no application implementation or dependency resolution yet.
+**Status**: User authorized continuation on 26 October 2026. T001 package/environment/diagnostics
+are implemented and verified; remaining research functionality follows the design below. Reviewer
+checklist markers and formal constitution adoption remain pending, with permission to proceed.
 
 ## Summary
 
@@ -17,8 +19,8 @@ modes can be compared under the same conditions. Requirements DSC-001–015 gove
 **Language/Version**: Existing CPython 3.12.14; application constraint `>=3.12,<3.13`.
 **Primary Dependencies**: uv; FastAPI/Pydantic/HTTPX/Jinja2; SQLAlchemy/Alembic; defusedxml.
 Reuse the existing Ollama model/tokenizer boundary after qualification; reuse PDF parsing only if
-the selected permitted texts require it. Exact compatible versions will be resolved and locked by
-DSC-T001, rather than inventing pins in a design document.
+the selected permitted texts require it. T001 resolved compatible versions in `uv.lock`; current
+package verification is recorded in `docs/evidence/discover/foundation.md`.
 **Storage**: Local SQLite task/evidence/index records; content-addressed source files and manifests.
 **Testing**: Ruff, strict mypy and pytest; separate actual-model marker and explicit smoke command.
 **Target Platform**: Local macOS first; Linux container reproduction after feature implementation.
@@ -40,9 +42,9 @@ measurements before evaluation freeze. No production throughput claim.
 | Distinct data lifecycles | Task state only in Discover; preferences and feedback specified in later features | Aligned in design; no hidden durable memory |
 | Specs and measured decisions | Requirements, story tasks, review checklist, actual-model distinction and protected evaluation | Aligned in design; user adoption/design review pending |
 
-No technical principle exception is proposed. This is a draft constitution; adoption, the custom
-design checklist and approval of the first task remain explicit entry gates. Design alignment
-does not claim those reviews have happened. Recheck these principles after implementation.
+No technical principle exception is proposed. The user authorized implementation with individual
+checklist items pending. Formal constitution adoption and checklist review remain separately
+recorded, without fabricated review outcomes. Recheck these principles after implementation.
 
 ## Project Structure
 
@@ -73,6 +75,7 @@ src/research_assistant/
 ├── evidence.py
 ├── budgets.py
 ├── storage.py
+├── migrations/               # packaged explicit Alembic revisions
 ├── workflow.py
 ├── evaluation.py
 ├── tracing.py
@@ -80,7 +83,7 @@ src/research_assistant/
 ├── api.py
 ├── templates/
 └── static/
-migrations/
+migrations/                  # migration documentation
 tests/{unit,contracts,integration,recovery,real}/
 configs/
 data/                        # manifests/scope; raw large data ignored
@@ -153,8 +156,8 @@ Write contract/integrity/budget tests before corresponding implementation. Check
 IDs, source changes, missing methods text, injected instructions, failed calls, duplicate versions,
 one-allowance races, cancellation and crash/resume. Test actual source adapters on the permitted
 pilot and actual Ollama output separately. Use locked dependencies and the existing Ruff/mypy/
-pytest workflow. Retain command results and explicitly list skipped checks. No application test has
-run at this design checkpoint.
+pytest workflow. Retain command results and explicitly list skipped checks. T001 package/diagnostic
+checks have passed; research acceptance and actual-model/source checks remain pending.
 
 ## Complexity Tracking
 

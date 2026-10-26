@@ -1,8 +1,8 @@
 # Discover validation quickstart
 
-**Current status**: specification/design only. Spec Kit commands below are available; application
-and quality commands are proposed until their corresponding tasks are implemented. No dependency
-installation, corpus collection or model run has happened here.
+**Current status**: T001–T006 foundation services are implemented. Spec Kit, CLI help/version/doctor
+and quality commands below are available. Research, acquisition and HTTP interfaces remain proposed until their
+tasks are implemented. No corpus collection or model run has happened here.
 
 ## Available now
 
@@ -17,14 +17,14 @@ specify integration status --json
 Expected: CLI/integration 1.1.3 and the active feature path `specs/001-discover-research`.
 The helper's `BRANCH` field is a feature identifier; it does not prove a Git branch exists.
 
-## After foundation implementation
+## Foundation commands available now
 
-Use the existing CPython 3.12 interpreter, a resolved committed lockfile and isolated project
-environment. Exact setup commands will accompany DSC-T001 after scope review. Then:
+The project selects existing CPython 3.12.14 and has a resolved lockfile. Synchronize its environment:
 
 ```bash
-uv run research-assistant --help
-uv run research-assistant doctor
+uv sync --locked
+uv run research-discovery-assistant --help
+uv run research-discovery-assistant doctor
 ```
 
 Expected: help and truthful readiness/version reporting, with missing store/corpus/model readiness
@@ -35,10 +35,10 @@ explicit. `doctor` must not download assets, create a corpus, migrate storage or
 Run the approved acquisition/import/index commands with actual generated IDs, then search:
 
 ```text
-research-assistant collect --config configs/topic.json --limit 50
-research-assistant import-text --manifest data/fulltext-manifest.json
-research-assistant build-index --corpus ACTUAL_CORPUS_ID
-research-assistant search --query 'evaluation reproducibility' --corpus ACTUAL_CORPUS_ID
+research-discovery-assistant collect --config configs/topic.json --limit 50
+research-discovery-assistant import-text --manifest data/fulltext-manifest.json
+research-discovery-assistant build-index --corpus ACTUAL_CORPUS_ID
+research-discovery-assistant search --query 'evaluation reproducibility' --corpus ACTUAL_CORPUS_ID
 ```
 
 These examples require future implementation and real approved configuration. Inspect actual
@@ -53,7 +53,7 @@ provenance. Repeat with a controlled missing-methods fixture: the report must ex
 Cancel a deliberately delayed run and recover a separate crashed active run without resetting
 its ledger/deadline. See [contracts](contracts/interfaces.md) for outcomes and state rules.
 
-## Required checks after implementation
+## Software checks available now
 
 ```bash
 uv run ruff check .

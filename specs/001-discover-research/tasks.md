@@ -2,26 +2,29 @@
 
 **Input**: [spec.md](spec.md), [plan.md](plan.md), [research.md](research.md),
 [data-model.md](data-model.md) and [contracts](contracts/interfaces.md).
-**Status**: Proposed implementation tasks; none executed. Constitution/design/first-task review pending.
+**Status**: User authorized continuation on 26 October 2026; T001–T006 are implemented and verified within their stated scopes.
+See `docs/evidence/discover/records-and-control.md` for current results.
+The design checklist remains reviewer-owned and pending; continuation is not a claim that each
+review item or scientific acceptance criterion was personally assessed.
 **Tests**: Required by DSC-015. Write boundary/contract tests before the corresponding implementation.
 **Format**: `Tnnn [USn] description`, with mapped requirements. Paths below are planned files.
 
 ## Phase 1: Setup
 
-- [ ] T001 Scaffold Python 3.12 package, locked dependencies, ignore rules, quality configuration and read-only CLI help/doctor in `pyproject.toml`, `.python-version`, `.gitignore`, `src/research_assistant/{__init__,cli,config}.py`, `tests/unit/test_foundation.py`, `README.md` and `AGENTS.md`. Establish safe project-local Git handling before Git mutations. [DSC-013, DSC-015]
+- [X] T001 Scaffold Python 3.12 package, locked dependencies, ignore rules, quality configuration and read-only CLI help/doctor in `pyproject.toml`, `.python-version`, `.gitignore`, `src/research_assistant/{__init__,cli,config}.py`, `tests/unit/test_foundation.py`, `README.md` and `AGENTS.md`. Establish safe project-local Git handling before Git mutations. [DSC-013, DSC-015; evidence: ../../docs/evidence/discover/foundation.md]
 
 ## Phase 2: Foundational contracts and durable control
 
-- [ ] T002 Write contract rejection cases in `tests/contracts/test_records.py`, then strict source/request/report/result schemas in `src/research_assistant/contracts.py`. [DSC-003, DSC-005, DSC-007, DSC-010]
-- [ ] T003 Write integrity/migration tests in `tests/integration/test_storage.py`, then explicit Alembic migrations and verified source/task journal services in `migrations/` and `src/research_assistant/storage.py`. [DSC-002, DSC-003, DSC-010, DSC-012]
-- [ ] T004 Write denied-dispatch, last-unit race, unknown-usage, crash/deadline and cancellation tests in `tests/unit/test_budgets.py` and `tests/recovery/test_ledger.py`. [DSC-009, DSC-010, DSC-015]
-- [ ] T005 Implement atomic reserve/reconcile and trusted root identity in `src/research_assistant/budgets.py`, with no implicit retry or usage reset. [DSC-009, DSC-010]
+- [X] T002 Write contract rejection cases in `tests/contracts/test_records.py`, then strict source/request/report/result schemas in `src/research_assistant/contracts.py`. [DSC-003, DSC-005, DSC-007, DSC-010]
+- [X] T003 Write integrity/migration tests in `tests/integration/test_storage.py`, then explicit Alembic migrations and verified source/task journal services in `migrations/` and `src/research_assistant/storage.py`. [DSC-002, DSC-003, DSC-010, DSC-012]
+- [X] T004 Write denied-dispatch, last-unit race, unknown-usage, crash/deadline and cancellation tests in `tests/unit/test_budgets.py` and `tests/recovery/test_ledger.py`. [DSC-009, DSC-010, DSC-015]
+- [X] T005 Implement atomic reserve/reconcile and trusted root identity in `src/research_assistant/budgets.py`, with no implicit retry or usage reset. [DSC-009, DSC-010]
 
 ## Phase 3: User Story 1 — Search and source inspection (P1)
 
 **Independent outcome**: Search a controlled frozen corpus and inspect exact source access without a model.
 
-- [ ] T006 [US1] Record topic/cutoff/inclusion criteria and pilot review fields in `data/topic-scope.md`, `configs/topic.json` and `docs/source-review.md`. [DSC-001, DSC-014]
+- [X] T006 [US1] Record topic/cutoff/inclusion criteria and pilot review fields in `data/topic-scope.md`, `configs/topic.json` and `docs/source-review.md`. [DSC-001, DSC-014]
 - [ ] T007 [US1] Write malformed metadata, permission, redirect/private-host, size, unsafe XML and frozen-no-network cases in `tests/contracts/test_sources.py`. [DSC-002, DSC-003, DSC-008, DSC-015]
 - [ ] T008 [US1] Implement bounded OpenAlex normalization/raw snapshots/cursor collection in `src/research_assistant/adapters/openalex.py`; inspect five records, then collect toward the pilot under current verified access policy. [DSC-001–003, DSC-008]
 - [ ] T009 [US1] Implement one verified permitted structured-text acquisition/import route and registered-source policy in `src/research_assistant/adapters/fulltext.py`; audit five full texts with licence and parser/section evidence. Add reused PDF parsing only if those sources require it. [DSC-001–003, DSC-005, DSC-008]
@@ -81,13 +84,13 @@ release gates. Never stage or commit against the home repository. Do not fetch p
 models, invoke inference or add adaptive research in this task.
 
 **Deliver**: Python 3.12 package imports as `research_assistant`; installed entry point
-`research-assistant --help`; read-only `doctor` with truthful version/readiness/missing capability
+`research-discovery-assistant --help`; read-only `doctor` with truthful version/readiness/missing capability
 reporting; compatible resolved lockfile and Ruff/mypy/pytest configuration.
 
-**Validation after implementation**: `uv run research-assistant --help`,
-`uv run research-assistant doctor`, `uv run pytest tests/unit/test_foundation.py -q`, then the scoped
-lint/type checks. These commands are not runnable yet. Important learning-command execution and
-inspection follow the guide's agreed learning loop; record who actually ran each check.
+**Validation completed**: `uv run research-discovery-assistant --help`,
+`uv run research-discovery-assistant doctor`, `uv run pytest tests/unit/test_foundation.py -q`, then the scoped
+lint/type checks. See the linked evidence for actual commands, cache settings and results. The agent
+executed software checks; human learning/semantic/source inspection is not inferred from them.
 
 **Explain after editing**: Interpreter versus tool interpreter; lockfile versus installed readiness;
 CLI/package names; why doctor performs no acquisition/inference; current repository root.

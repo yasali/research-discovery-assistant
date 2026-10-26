@@ -219,3 +219,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Research source/model bytes and generated run records stay local.
+data/raw/
+data/fulltext/
+data/models/
+data/corpora/
+data/*.sqlite3*
+experiments/

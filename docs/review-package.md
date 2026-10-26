@@ -4,6 +4,10 @@ Spec Kit 1.1.3 is initialized and verified in this project. The whole applicatio
 Discover is the first feature. The guide's Section 7 requires specification and bounded-task review
 before application implementation. This page makes that first decision concrete.
 
+**Implementation update**: The user authorized continuation on 26 October 2026. T001 is now
+implemented with [verification evidence](evidence/discover/foundation.md). Formal constitution
+adoption and individual design-checklist review remain separately recorded as pending.
+
 ## Proposed scope
 
 - Local research assistant for reproducibility/evaluation of machine-learning studies.
@@ -30,10 +34,10 @@ before application implementation. This page makes that first decision concrete.
 
 Create the Python 3.12 package, compatible locked environment, quality configuration, CLI help and
 read-only `doctor` status. The package is `research_assistant`; the executable is
-`research-assistant`. `doctor` must report missing capabilities truthfully and perform no acquisition,
+`research-discovery-assistant`. `doctor` must report missing capabilities truthfully and perform no acquisition,
 migration or inference. The task includes focused verification and a record of actual results.
 
-The current 15/15 author specification checks and requirement/task coverage are documentation
-evidence. No application code, installed project environment, corpus or model-quality result is
-claimed. Implementation's installed checklist gate remains pending reviewer approval or an explicit
-instruction to proceed despite pending review.
+The 15/15 author specification checks and requirement/task coverage are documentation evidence.
+The installed package, environment and read-only diagnostic commands now have software verification;
+no corpus or model-quality result is claimed. The user's instruction permits implementation with
+individual checklist items still pending reviewer action.

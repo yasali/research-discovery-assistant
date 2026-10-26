@@ -20,9 +20,11 @@ about Spec Kit. This record distinguishes actual source inspection from historic
 
 ## Current project state
 
-Spec Kit is initialized and Discover is the active specification. Constitution/specification/design
-review is pending. No application scaffold, dependency installation, corpus collection, model call,
-evaluation or release has been performed in this project.
+Spec Kit is initialized and Discover is the active specification. The user authorized continuation
+on 26 October 2026. T001–T006 now supply an installed Python 3.12 package, renamed CLI, strict
+records, explicit schema migrations, evidence/task journal and shared budget service with 65 passing
+checks. Pilot topic/review fields are recorded. Formal constitution/design review remains separate.
+No corpus collection, model call, scientific evaluation or release has occurred.
 
 Git initially discovered `/Users/Yasir.Ali` as an ancestor repository. The user subsequently supplied
 a project-local repository and moved the documents into it on 26 October 2026. Its root is now
@@ -33,7 +35,7 @@ integrity and documentation links passed. Spec Kit resolves the active feature i
 
 ## Next bounded task
 
-Review the [Discover package](../specs/001-discover-research/plan.md) and its
-[first task contract](../specs/001-discover-research/tasks.md#first-task-contract-dsc-t001).
-The first application change is package/environment scaffolding with explicit Python 3.12 and
-version reporting. It does not start acquisition, download models or silently add an agent mode.
+Inspect the [current verification evidence](evidence/discover/records-and-control.md). Next are T007's
+source-boundary cases and T008–T009's permitted acquisition/import adapters. Verify current official
+source access rules before live acquisition; the [pilot review](source-review.md) has zero collected
+records and zero audited full texts. Search, comparison and inference remain unimplemented.

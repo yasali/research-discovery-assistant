@@ -1,6 +1,6 @@
 # Research Discovery Assistant — architecture reading guide
 
-**Status: proposed design, not an implemented or tested system.** On 26 October 2026, this project folder contained only the [implementation and learning guide](../Research_Discovery_Assistant_Implementation_and_Learning_Guide.md). The diagrams below explain that guide; they do not establish that its dependencies, services, corpus or commands exist.
+**Status: proposed research flow; foundation services are implemented.** The initial inspection on 26 October 2026 found only the [implementation and learning guide](../Research_Discovery_Assistant_Implementation_and_Learning_Guide.md). The package, strict records, journal and budget ledger now have [verification evidence](evidence/discover/records-and-control.md). The diagrams describe the intended research pipeline; acquisition, retrieval, model comparison, UI and agents remain later work.
 
 The intended product is a local research assistant: ask a question about a bounded collection of papers, receive a ranked reading list and an evidence-backed comparison, and inspect the passages behind each claim. Its central constraint is that **metadata, abstracts, stored full text and passages actually read are different evidence levels**.
 
@@ -47,7 +47,7 @@ The guide uses LangChain for model/tool/agent integration and LangGraph for expl
 
 ## 4. Map back to the guide
 
-There are no implementation files to map yet. These references identify the design authority; the paths in the guide's Section 15 are proposed destinations.
+The implemented foundation is in [contracts.py](../src/research_assistant/contracts.py), [storage.py](../src/research_assistant/storage.py) and [budgets.py](../src/research_assistant/budgets.py). Other responsibilities below remain planned. The guide references identify the design authority.
 
 | Diagram responsibility | Planned technology / contract | Guide sections |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ There are no implementation files to map yet. These references identify the desi
 
 ## 5. Recommended starting point
 
-Begin with the guide's handover inventory: inspect the earlier Documentation Assistant and Document Extraction Workbench repositories and mark reusable assets as available, adaptable or missing. Those repositories have not been inspected for this explanation. Then confirm the narrow topic and pilot **50 metadata records plus five permission-cleared full texts**, before expanding toward 300 records and 30 full texts.
+The [handover inventory](handover.md) now records inspected earlier code and the reusable patterns. The [pilot scope](../data/topic-scope.md) and [source review fields](source-review.md) are ready. Next, verify current permitted source access and implement acquisition boundaries, then collect **50 metadata records plus five permission-cleared full texts** before expanding toward 300 records and 30 full texts.
 
 The first engineering objective is one inspectable fixed comparison with a truthful missing-source result. After reviewing the specification and first bounded task, implement it in the guide's understand → predict → execute → inspect → explain learning cycle. LangChain and multi-worker coordination come after that baseline.
 

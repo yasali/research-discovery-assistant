@@ -46,3 +46,46 @@ missing/modified managed files, and the active feature/document links resolve co
 Keep `.specify/feature.json` as ignored per-checkout state, as the installed CLI's `.gitignore`
 requires. Commit the reusable skills, shared infrastructure, constitution and feature documents.
 This repository move and commit request do not imply approval of the pending design checklist.
+
+## T001 — package foundation
+
+The user said “alright continue” after the implementation/review package and repository commit.
+Recorded this as authorization to proceed; reviewer-owned checklist markers and formal constitution
+adoption remain pending rather than being silently marked passed.
+
+Created `.venv` with existing CPython 3.12.14 using uv 0.12.5. `uv.lock` now records the resolved
+environment. Key runtime versions are FastAPI 0.162.0, Pydantic 2.14.1, HTTPX 0.28.1, Jinja2 3.1.6,
+SQLAlchemy 2.1.6, Alembic 1.20.1, defusedxml 0.7.1 and Uvicorn 0.54.0. Development versions include
+pytest 9.1.1, pytest-asyncio 1.4.1, Ruff 0.17.2 and mypy 2.4.0. The package build tool is pinned to
+setuptools 84.2.0. Sibling environments and Spec Kit were not upgraded.
+
+The agent executed package/CLI/diagnostic tests and quality checks. uv synchronization used the
+authorized cache-access escalation; subsequent `uv run --locked --no-sync` checks used
+`UV_CACHE_DIR=/tmp/research-assistant-uv-check-cache` to avoid protected global-cache writes in the
+sandbox. This is a tool-runner setting; it is not a special application runtime requirement.
+No model/source acquisition, inference, database migration or corpus creation was executed.
+
+## Naming and T002–T006 continuation
+
+The user requested the full public CLI name. Changed the entry point, parser/help and active guide/
+specification examples to `research-discovery-assistant`; the Python package stays `research_assistant`.
+Reinstalled from the unchanged dependency lock: the new executable exists and the old executable is
+removed. Original T001 command evidence is retained as history rather than rewritten.
+
+Implemented strict records and owner-scoped SQLite services with packaged immutable Alembic
+revisions `0001_records` and `0002_reservations`. Migration is explicit; constructor/read/doctor
+paths do not provision storage. Packaged revisions work independently of the caller's directory.
+The raw-source reader is host-supplied and checks registered original bytes; download/parse adapters
+and their source permission enforcement arrive later.
+
+The ledger uses `BEGIN IMMEDIATE` for atomic reserve/reconcile transactions. Each actual attempt
+needs a fresh operation ID; eligible retries consume a second reservation and cannot fork. Known
+usage replaces the corresponding reserve, while unknown counters remain conservatively charged.
+Absolute task deadlines survive restart; monotonic elapsed time protects within-process expiry.
+Observed overruns are persisted before an error and stop further active work. Token reservations
+do not constitute a measured tokenizer/backend parity claim.
+
+The agent ran 65 passing deterministic tests, including an eight-caller race and a real child process
+exiting after reservation. Ruff, formatting and strict mypy passed. Migration/source publication
+ran only against temporary synthetic test databases. Pilot scope/configuration/review fields are
+ready; real collection, licence audit and model inference remain unperformed.

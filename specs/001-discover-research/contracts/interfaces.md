@@ -1,11 +1,12 @@
 # Discover interface contracts
 
-**Status**: Design only. The application commands and routes below are not available yet.
+**Status**: CLI help/version and read-only `doctor` are implemented in T001. Other commands and all
+HTTP routes below remain interface designs; they are not available yet.
 
 ## CLI
 
 Package/distribution: `research-discovery-assistant`; import package: `research_assistant`;
-entry point: `research-assistant`. Every command provides help, validates input and returns typed
+entry point: `research-discovery-assistant`. Every command provides help, validates input and returns typed
 JSON on request. Exit 0 means the requested operation completed as reported, 2 means invalid
 arguments/configuration, 1 means operation failure. Partial/empty run outcomes include explicit
 status in JSON; they are not silently reported as a successful complete comparison.

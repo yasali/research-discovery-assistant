@@ -1,6 +1,8 @@
 # Discover data model
 
-**Status**: Proposed contracts; no schema or migration is implemented yet.
+**Status**: T002 strict record contracts and T003–T005 journal/reservation migrations are implemented
+and verified with synthetic fixtures. Run manifests and the complete research/report pipeline remain
+later tasks; schema validity does not establish scientific support.
 
 ## Immutable source and evidence records
 
@@ -20,6 +22,10 @@
 application-supplied owner, task ID and resource-limit configuration. User/model inputs cannot
 choose another task's ledger or grant tools. Initial question limit is 2,000 characters and JSON
 request-body limit 64 KiB, adapted from the earlier application; enforce before expensive work.
+
+The implemented public `ResearchRequest` contains question/corpus/mode/filters only. Trusted owner,
+task ID, root limits and restart-safe timestamps are supplied separately in the host's `TaskRecord`.
+The question bound is enforced now; HTTP request-body enforcement arrives with the HTTP API.
 
 `ToolResult`: status `ok`, `empty`, `unavailable`, `retryable_error`, `fatal_error` or
 `budget_exhausted`; typed payload, error code, operation identity and provenance. Source unavailable
@@ -43,6 +49,11 @@ evidence references, ledger identity, checkpoint/workflow schema version and las
 `Reservation`: operation ID, call kind, reserved input/output/attempt capacity, timestamps and
 actual/estimated usage. Atomic transactions prevent two dispatches spending the same last unit.
 Crashes leave conservative unresolved capacity charged until reconciliation; unknown is not zero.
+
+Current reservations are keyed by root task and operation IDs and include reserved/actual counters,
+state, outcome and eligible retry ancestry. Tasks own absolute timestamps; full per-operation trace
+timestamps arrive with T020. Reusing an operation ID cannot authorize another dispatch. Reconciliation
+after cancellation can record actual spend but does not publish late findings or resume the task.
 
 `RunManifest`: code/working-tree identity, lock hash, source/corpus/index/parser/model/settings/
 prompt/tool/schema/workflow identities, task/split hash, usage/errors/timing and outcome/trace links.
