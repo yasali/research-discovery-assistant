@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="1400" viewBox="0 0 1020 1400" role="img" aria-labelledby="title desc">
+<title id="title">Discover: from sources to an inspectable report</title>
+<desc id="desc">Planned data preparation feeds a frozen local corpus into a fixed request workflow. Selected source text is packed for the local model; application checks references and evidence labels before a report. Citation validity is not proof of claim support.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#255a8a"/></marker></defs>
+<rect width="1020" height="1400" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="40" y="48" font-size="28" font-weight="700" fill="#193149" text-anchor="start">Discover: from sources to an inspectable report</text>
+<text x="40" y="80" font-size="16" font-weight="400" fill="#52677b" text-anchor="start">PROPOSED DESIGN  ·  Guide only; no runnable application in this folder</text>
+<text x="60" y="135" font-size="16" font-weight="700" fill="#52677b" text-anchor="start">PREPARE A CORPUS</text>
+<text x="560" y="135" font-size="16" font-weight="700" fill="#52677b" text-anchor="start">RUN A FIXED COMPARISON</text>
+<rect x="60" y="170" width="340" height="110" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="230.0" y="200" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Research sources</text>
+<text x="230.0" y="228" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">OpenAlex metadata / abstracts</text>
+<text x="230.0" y="253" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Permission-cleared full texts</text>
+<rect x="60" y="340" width="340" height="120" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="230.0" y="370" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Python / HTTPX ingestion</text>
+<text x="230.0" y="398" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Preserve IDs, licences and hashes</text>
+<text x="230.0" y="423" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Structured text; PDF fallback</text>
+<rect x="60" y="520" width="340" height="120" rx="10" fill="#eef7f2" stroke="#8cb8a0" stroke-width="1.5"/>
+<text x="230.0" y="550" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Versioned local corpus</text>
+<text x="230.0" y="578" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">SQLite records + source files</text>
+<text x="230.0" y="603" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Passages, locators + lexical index</text>
+<polyline points="230,280 230,340" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="245" y="316" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">raw records / texts</text>
+<polyline points="230,460 230,520" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="245" y="497" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">normalized evidence</text>
+<rect x="560" y="170" width="400" height="95" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="760.0" y="200" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Jinja2 UI + small JavaScript</text>
+<text x="760.0" y="228" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Question, filters, corpus + mode</text>
+<rect x="560" y="340" width="400" height="95" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="760.0" y="370" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">FastAPI + Pydantic</text>
+<text x="760.0" y="398" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Validate question, scope + corpus</text>
+<rect x="560" y="520" width="400" height="120" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="760.0" y="550" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Python fixed retrieval</text>
+<text x="760.0" y="578" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Rank papers, then rank passages</text>
+<text x="760.0" y="603" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Predetermined, bounded search</text>
+<rect x="560" y="720" width="400" height="95" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="760.0" y="750" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Evidence packing</text>
+<text x="760.0" y="778" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Selected text + IDs / source locators</text>
+<rect x="560" y="890" width="400" height="95" rx="10" fill="#edf3fb" stroke="#92aecf" stroke-width="1.5"/>
+<text x="760.0" y="920" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Selected local model</text>
+<text x="760.0" y="948" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Generate a structured comparison</text>
+<rect x="560" y="1060" width="400" height="120" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="760.0" y="1090" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Application reference checks</text>
+<text x="760.0" y="1118" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Corpus/version + supplied evidence</text>
+<text x="760.0" y="1143" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">References and evidence-level labels</text>
+<rect x="560" y="1255" width="400" height="105" rx="10" fill="#eef7f2" stroke="#8cb8a0" stroke-width="1.5"/>
+<text x="760.0" y="1285" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">UI + report export</text>
+<text x="760.0" y="1313" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Reading list, comparison + citations</text>
+<text x="760.0" y="1338" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Gaps, status + provenance</text>
+<polyline points="760,265 760,340" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="760,435 760,520" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="775" y="481" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">validated request</text>
+<polyline points="400,580 560,580" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="480" y="558" font-size="15" font-weight="400" fill="#255a8a" text-anchor="middle">records + text</text>
+<polyline points="760,640 760,720" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="775" y="688" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">bounded passages</text>
+<polyline points="760,815 760,890" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="775" y="860" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">evidence under input limit</text>
+<polyline points="760,985 760,1060" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="775" y="1030" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">comparison + references</text>
+<polyline points="760,1180 760,1255" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="775" y="1225" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">checked output / failure status</text>
+<text x="60" y="750" font-size="18" font-weight="700" fill="#193149" text-anchor="start">Source access stays distinct</text>
+<text x="60" y="778" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Metadata records</text>
+<text x="60" y="803" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Abstracts</text>
+<text x="60" y="828" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Stored full text</text>
+<text x="60" y="853" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Passages actually read</text>
+<text x="60" y="878" font-size="17" font-weight="400" fill="#52677b" text-anchor="start"></text>
+<text x="60" y="903" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Only selected text reaches the model.</text>
+<text x="60" y="1005" font-size="18" font-weight="700" fill="#193149" text-anchor="start">Frozen evaluation mode</text>
+<text x="60" y="1033" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Missing text stays unavailable.</text>
+<text x="60" y="1058" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">No live download during evaluation.</text>
+<text x="60" y="1083" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">No model-memory substitute for text.</text>
+<text x="60" y="1185" font-size="18" font-weight="700" fill="#193149" text-anchor="start">Fixed does not mean no AI</text>
+<text x="60" y="1213" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">The control path is predetermined.</text>
+<text x="60" y="1238" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Claim support needs a separate audit.</text>
+<text x="60" y="1263" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">See the mode diagram for budgets</text>
+<text x="60" y="1288" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">and the partial-report bypass.</text>
+</g>
+</svg>

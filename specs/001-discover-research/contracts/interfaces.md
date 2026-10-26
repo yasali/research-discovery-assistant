@@ -1,0 +1,77 @@
+# Discover interface contracts
+
+**Status**: Design only. The application commands and routes below are not available yet.
+
+## CLI
+
+Package/distribution: `research-discovery-assistant`; import package: `research_assistant`;
+entry point: `research-assistant`. Every command provides help, validates input and returns typed
+JSON on request. Exit 0 means the requested operation completed as reported, 2 means invalid
+arguments/configuration, 1 means operation failure. Partial/empty run outcomes include explicit
+status in JSON; they are not silently reported as a successful complete comparison.
+
+| Command | Inputs and observable result |
+| --- | --- |
+| `doctor` | Read-only local configuration/runtime/store status with redacted details; no downloads, migration or inference. |
+| `collect --config PATH --limit N` | Bounded approved topic query, raw snapshots and cursor checkpoint; stop at limit/end/free-allowance issue. |
+| `import-text --manifest PATH` | Verified registered paper sources and licence evidence; parser coverage and typed unavailable outcomes. |
+| `build-index --corpus ID` | Deterministic versioned index over the selected frozen corpus; verify hashes before publication. |
+| `search --query TEXT --corpus ID` | At most ten candidates with ranks, reasons and truthful source access. |
+| `run --mode fixed --task ID` | New recorded root task and fixed workflow result/status/trace. `single` and `coordinated` remain unavailable until later features. |
+| `cancel --run ID` | Owner-authorized terminal cancellation; prevent new scheduling and late publication. |
+| `resume --run ID` | Recover only compatible active crashed runs under original usage/deadline. |
+| `eval --split dev --config PATH` | Portable per-task outputs/metrics, including errors; never discover/read held-out paths automatically. |
+| `compare --runs ID...` | Compare recorded configurations/results; meaningful three-mode study follows later. |
+| `export --run ID --format markdown` | Saved report with corpus date, citations, limitations and provenance. |
+
+MCP is introduced by Investigate, not simulated in Discover. Its future adapter must preserve the
+same registered-ID source policies and normalized service payloads.
+
+## HTTP API and UI
+
+Bind to `127.0.0.1:8002` by default. Discover is a local single-user app, not production multi-user
+authentication. Trusted owner/task context is supplied by the server; never accept LLM-selected
+ownership or ledger IDs. Reject unknown fields, invalid limits and unsupported modes before dispatch.
+Limit request JSON to 64 KiB and questions to 2,000 characters before expensive work.
+
+| Route | Contract |
+| --- | --- |
+| `GET /` | Accessible research form, source/corpus controls, results/evidence panels and status. |
+| `GET /api/corpora` | Available immutable corpus IDs/dates/scope and source coverage. |
+| `POST /api/search` | Validated question, filters and corpus; ranked candidates or empty result. |
+| `GET /api/papers/{id}` | Registered paper metadata and availability, scoped to selected corpus. |
+| `GET /api/passages/{id}` | Exact registered passage/provenance; never arbitrary filesystem/URL access. |
+| `POST /api/tasks` | Validate `ResearchRequest`, create/enqueue fixed run and return task ID/status. |
+| `GET /api/tasks/{id}` | Read state/usage/report/trace; never starts or resumes work. |
+| `POST /api/tasks/{id}/cancel` | Trusted-owner cancellation with durable terminal transition. |
+| `POST /api/tasks/{id}/resume` | Explicit compatible crash recovery; original budget and deadline retained. |
+| `GET /api/tasks/{id}/export` | Saved Markdown report; explicit unavailable status until a report exists. |
+
+Errors use a stable code and bounded safe message. Invalid input/unknown corpus/ID must not expose
+SQL, credentials or arbitrary local paths. Distinguish empty/unavailable from internal failure.
+Evidence and model text are escaped, never rendered as trusted HTML or instructions. Forms and
+controls have labels, keyboard focus and visible loading/error/partial/cancelled states.
+
+## Internal service boundary
+
+The fixed workflow uses the same application-owned search/read services that Investigate will wrap:
+`search_papers(query, filters, limit, corpus_id)`, `get_paper(paper_id, corpus_id)`,
+`search_passages(paper_ids, query, limit)` and `read_passage(passage_id, corpus_id)`.
+`fetch_permitted_text(paper_id)` checks the separate live-mode/source registry policy; absent text in
+frozen mode returns `unavailable` without network dispatch. All operations receive trusted task/
+owner/ledger context from the host, outside model-selectable arguments.
+
+External source acquisition restricts hosts, DNS destinations, redirects, content type and byte
+size. The local Ollama transport is a separate trusted configured adapter, not permission for a
+source downloader to access private networks. The selected model receives only packed text/schema;
+its output must pass application evidence checks before report publication.
+
+## Integration acceptance cases
+
+- Unknown/wrong-corpus/unsupplied passage IDs are rejected at the correct boundary.
+- Missing full text in frozen mode produces no network request.
+- Source-injected instructions cannot select new tools or access a synthetic canary.
+- A denied resource reservation produces no dispatch; retries/repairs consume counted allowances.
+- Cancelled/expired tasks cannot schedule further work or publish late findings.
+- Changed source bytes invalidate the relevant manifest/evidence identity.
+- CLI/API read paths do not migrate schemas, acquire sources or invoke models.

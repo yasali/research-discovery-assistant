@@ -1,0 +1,96 @@
+# Tasks: Discover research with inspectable evidence
+
+**Input**: [spec.md](spec.md), [plan.md](plan.md), [research.md](research.md),
+[data-model.md](data-model.md) and [contracts](contracts/interfaces.md).
+**Status**: Proposed implementation tasks; none executed. Constitution/design/first-task review pending.
+**Tests**: Required by DSC-015. Write boundary/contract tests before the corresponding implementation.
+**Format**: `Tnnn [USn] description`, with mapped requirements. Paths below are planned files.
+
+## Phase 1: Setup
+
+- [ ] T001 Scaffold Python 3.12 package, locked dependencies, ignore rules, quality configuration and read-only CLI help/doctor in `pyproject.toml`, `.python-version`, `.gitignore`, `src/research_assistant/{__init__,cli,config}.py`, `tests/unit/test_foundation.py`, `README.md` and `AGENTS.md`. Establish safe project-local Git handling before Git mutations. [DSC-013, DSC-015]
+
+## Phase 2: Foundational contracts and durable control
+
+- [ ] T002 Write contract rejection cases in `tests/contracts/test_records.py`, then strict source/request/report/result schemas in `src/research_assistant/contracts.py`. [DSC-003, DSC-005, DSC-007, DSC-010]
+- [ ] T003 Write integrity/migration tests in `tests/integration/test_storage.py`, then explicit Alembic migrations and verified source/task journal services in `migrations/` and `src/research_assistant/storage.py`. [DSC-002, DSC-003, DSC-010, DSC-012]
+- [ ] T004 Write denied-dispatch, last-unit race, unknown-usage, crash/deadline and cancellation tests in `tests/unit/test_budgets.py` and `tests/recovery/test_ledger.py`. [DSC-009, DSC-010, DSC-015]
+- [ ] T005 Implement atomic reserve/reconcile and trusted root identity in `src/research_assistant/budgets.py`, with no implicit retry or usage reset. [DSC-009, DSC-010]
+
+## Phase 3: User Story 1 — Search and source inspection (P1)
+
+**Independent outcome**: Search a controlled frozen corpus and inspect exact source access without a model.
+
+- [ ] T006 [US1] Record topic/cutoff/inclusion criteria and pilot review fields in `data/topic-scope.md`, `configs/topic.json` and `docs/source-review.md`. [DSC-001, DSC-014]
+- [ ] T007 [US1] Write malformed metadata, permission, redirect/private-host, size, unsafe XML and frozen-no-network cases in `tests/contracts/test_sources.py`. [DSC-002, DSC-003, DSC-008, DSC-015]
+- [ ] T008 [US1] Implement bounded OpenAlex normalization/raw snapshots/cursor collection in `src/research_assistant/adapters/openalex.py`; inspect five records, then collect toward the pilot under current verified access policy. [DSC-001–003, DSC-008]
+- [ ] T009 [US1] Implement one verified permitted structured-text acquisition/import route and registered-source policy in `src/research_assistant/adapters/fulltext.py`; audit five full texts with licence and parser/section evidence. Add reused PDF parsing only if those sources require it. [DSC-001–003, DSC-005, DSC-008]
+- [ ] T010 [US1] Implement immutable corpus/passages/manifests and version-aware deduplication in `src/research_assistant/corpus.py`; record actual pilot counts/shortages in `docs/source-review.md`. [DSC-001–003, DSC-005]
+- [ ] T011 [US1] Write deterministic paper/passage ranking and source-change cases in `tests/unit/test_retrieval.py`, then bounded literal FTS retrieval in `src/research_assistant/retrieval.py`. [DSC-003–005]
+- [ ] T012 [US1] Implement search/source-access UI, escaped evidence, corpus/filter controls and CLI/API search/read routes in `src/research_assistant/{api,cli}.py`, `templates/index.html` and `static/`; verify via `tests/integration/test_search_api.py`. [DSC-004, DSC-005, DSC-008, DSC-011, DSC-013]
+
+## Phase 4: User Story 2 — Fixed cited comparison (P1)
+
+**Independent outcome**: Produce an inspectable comparison and an honest missing-methods result.
+
+- [ ] T013 [US2] Define reviewed development/smoke tasks, graded relevance pool and claim rubric in `evals/{dev,smoke}.jsonl`, `evals/rubric.md` and `docs/evaluation-plan.md` before model tuning. Record held-out protection policy without reading or creating final gold labels in normal agent context. [DSC-014]
+- [ ] T014 [US2] Write supplied/wrong-version/fabricated citation, incomplete-context and missing-methods cases in `tests/contracts/test_evidence.py`. [DSC-005–007, DSC-015]
+- [ ] T015 [US2] Implement bounded complete-prompt packing, per-producing-call membership and trusted locator construction in `src/research_assistant/evidence.py`. [DSC-005–007, DSC-009]
+- [ ] T016 [US2] Adapt bounded Ollama transport/schema/token accounting into `src/research_assistant/adapters/model.py`; provide transport fixtures in `tests/integration/test_model_transport.py` and an explicit readiness smoke in `tests/real/test_model.py`. Requalify current model identity/research schema separately. [DSC-006, DSC-007, DSC-009, DSC-015]
+- [ ] T017 [US2] Implement fixed validate/search/retrieve/pack/generate/check/report stages and deterministic partial fallback in `src/research_assistant/workflow.py`; test controlled outcomes in `tests/integration/test_fixed_workflow.py`. [DSC-006, DSC-007, DSC-009, DSC-010]
+- [ ] T018 [US2] Implement comparison/evidence/status UI and Markdown report generation in `src/research_assistant/templates/`, `static/` and `export.py`; preserve dimension units, uncertainty and incomparable results. [DSC-005, DSC-007, DSC-011–013]
+
+## Phase 5: User Story 3 — Reproduce and inspect runs (P2)
+
+**Independent outcome**: Inspect/export outcomes and recover or cancel work under its original ledger.
+
+- [ ] T019 [US3] Write late-response, crash-after-dispatch, expired-deadline and incompatible-schema cases in `tests/recovery/test_tasks.py`; implement legal state transitions, cancel/resume services and CLI/API routes in `src/research_assistant/{storage,workflow,api,cli}.py`. [DSC-009–011, DSC-013, DSC-015]
+- [ ] T020 [US3] Implement safe observable trace/run manifests and portable artifact persistence in `src/research_assistant/tracing.py`; verify hashes, error recording and absent credentials/private reasoning in `tests/integration/test_manifests.py`. [DSC-012, DSC-015]
+- [ ] T021 [US3] Implement development JSONL evaluator/scorers and recorded-run comparison in `src/research_assistant/evaluation.py`; include failures, undefined empty-claim precision and explicit audited denominators. Verify with `tests/unit/test_evaluation.py`. [DSC-013–015]
+
+## Phase 6: Integration and Discover gate
+
+- [ ] T022 Run the missing-methods, injection, duplicate-version, unavailable-source, cancellation and recovery drills; record actual results in `docs/evidence/discover/fault-drills.md`. Do not alter protected labels or gates to pass. [DSC-003, DSC-007–010, DSC-015]
+- [ ] T023 Run actual-adapter/model smoke and reviewed development claims; record scope, source counts, numerator/denominator, failures and skipped checks in `docs/evidence/discover/acceptance.md`. Expand corpus only after pilot review. [DSC-001, DSC-014, DSC-015]
+- [ ] T024 Run Ruff/format/mypy/pytest and clean runbook reproduction; add deterministic CI/container configuration in `.github/workflows/quality.yml`, `Dockerfile` and `.dockerignore`. Update `README.md` and `docs/runbook.md`. [DSC-011–013, DSC-015]
+- [ ] T025 Perform Spec Kit convergence and source/requirement review, append remaining work without weakening criteria, and record the Discover gate in `docs/feature-register.md` before the separate Investigate specification. [DSC-001–015]
+
+## Dependencies and Execution Order
+
+T001 → T002 → T003 → T004 → T005 establish the foundation. T006 precedes acquisition;
+source tests T007 precede T008–T010; T010 precedes retrieval T011 and UI T012. Development labels
+T013 precede any tuning or real-model evaluation. T014 precedes evidence implementation T015;
+T016 requires source/contracts/ledger readiness; T017 requires T011/T015/T016; T018 follows T017.
+T019–T021 complete operational inspection/evaluation before T022–T025. Tests are written and
+observed failing at their boundary before implementation. Work on shared files remains sequential.
+
+No parallel coding-agent exercise is launched by this task list. The limited read-only design
+research requested by the installed planning skill is separate from runtime worker implementation.
+
+## First task contract: DSC-T001
+
+**Task**: T001, package/environment foundation and truthful readiness reporting.
+
+**Read**: Approved constitution, Discover specification/design and setup/reuse notes.
+
+**Write**: Only T001's listed package/configuration/help/readme/instruction files and focused
+foundation check. Add `.venv`/cache directories only as ignored local environment artifacts.
+
+**Protected**: Original guide, source/model assets, sibling repositories, held-out data/labels and
+release gates. Never stage or commit against the home repository. Do not fetch papers, download
+models, invoke inference or add adaptive research in this task.
+
+**Deliver**: Python 3.12 package imports as `research_assistant`; installed entry point
+`research-assistant --help`; read-only `doctor` with truthful version/readiness/missing capability
+reporting; compatible resolved lockfile and Ruff/mypy/pytest configuration.
+
+**Validation after implementation**: `uv run research-assistant --help`,
+`uv run research-assistant doctor`, `uv run pytest tests/unit/test_foundation.py -q`, then the scoped
+lint/type checks. These commands are not runnable yet. Important learning-command execution and
+inspection follow the guide's agreed learning loop; record who actually ran each check.
+
+**Explain after editing**: Interpreter versus tool interpreter; lockfile versus installed readiness;
+CLI/package names; why doctor performs no acquisition/inference; current repository root.
+
+**Stop condition**: Deliver this bounded task and its verification evidence before the next task's
+review. Do not represent author-generated code as learner understanding or overall project completion.

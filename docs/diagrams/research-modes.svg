@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="1470" viewBox="0 0 1220 1470" role="img" aria-labelledby="title desc">
+<title id="title">Three research modes, one set of controls</title>
+<desc id="desc">A validated request selects fixed Python, a LangChain agent, or a LangGraph parent with up to three LangChain workers. All share corpus, model, policy and budget. A synthesis-capacity decision bypasses the model when insufficient, producing a deterministic partial evidence report. Application reference validation leads to a report or explicit failure status.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#255a8a"/></marker></defs>
+<rect width="1220" height="1470" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="40" y="48" font-size="28" font-weight="700" fill="#193149" text-anchor="start">Three research modes, one set of controls</text>
+<text x="40" y="80" font-size="16" font-weight="400" fill="#52677b" text-anchor="start">PROPOSED DESIGN  ·  Guide only; no runnable application in this folder</text>
+<rect x="410" y="130" width="400" height="100" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="610.0" y="160" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Validated ResearchRequest</text>
+<text x="610.0" y="188" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Question + scope + corpus + mode</text>
+<polygon points="610,275 790,340 610,405 430,340" fill="#fff7e7" stroke="#b18a3c" stroke-width="1.5"/>
+<text x="610" y="334" font-size="18" font-weight="700" fill="#193149" text-anchor="middle">Selected mode?</text>
+<text x="610" y="358" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">One route per request</text>
+<polyline points="610,230 610,275" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="430,340 220,340 220,480" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="610,405 610,480" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="790,340 1000,340 1000,480" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="237" y="450" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">FIXED</text>
+<text x="627" y="450" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">SINGLE</text>
+<text x="1017" y="450" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">COORDINATED</text>
+<rect x="50" y="480" width="340" height="140" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="220.0" y="510" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Python fixed plan</text>
+<text x="220.0" y="538" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Predetermined search + retrieve</text>
+<text x="220.0" y="563" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Pack bounded passages</text>
+<rect x="440" y="480" width="340" height="140" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="610.0" y="510" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">LangChain create_agent</text>
+<text x="610.0" y="538" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Choose approved search/read tools</text>
+<text x="610.0" y="563" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Collect evidence; decide to finish</text>
+<rect x="830" y="480" width="340" height="140" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="1000.0" y="510" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">LangGraph + LangChain</text>
+<text x="1000.0" y="538" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Plan → one to three workers</text>
+<text x="1000.0" y="563" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Validate + merge evidence packets</text>
+<polyline points="220,620 220,670 610,670" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter"/>
+<polyline points="1000,620 1000,670 610,670" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter"/>
+<polyline points="610,620 610,735" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="790" y="704" font-size="15" font-weight="400" fill="#255a8a" text-anchor="middle">selected evidence + gaps</text>
+<polygon points="610,735 800,810 610,885 420,810" fill="#fff7e7" stroke="#b18a3c" stroke-width="1.5"/>
+<text x="610" y="804" font-size="18" font-weight="700" fill="#193149" text-anchor="middle">Enough synthesis budget?</text>
+<text x="610" y="828" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Per task: reserved capacity</text>
+<polyline points="610,885 610,940" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="630" y="920" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">YES</text>
+<polyline points="800,810 1010,810 1010,940" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="905" y="792" font-size="15" font-weight="400" fill="#255a8a" text-anchor="middle">NO — bypass model</text>
+<rect x="440" y="940" width="340" height="110" rx="10" fill="#edf3fb" stroke="#92aecf" stroke-width="1.5"/>
+<text x="610.0" y="970" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Selected model</text>
+<text x="610.0" y="998" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Structured comparison</text>
+<text x="610.0" y="1023" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Supplied text / evidence packets</text>
+<rect x="840" y="940" width="340" height="110" rx="10" fill="#fff7e7" stroke="#b18a3c" stroke-width="1.5"/>
+<text x="1010.0" y="970" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Deterministic partial report</text>
+<text x="1010.0" y="998" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Retain collected evidence + gaps</text>
+<text x="1010.0" y="1023" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">No additional model call</text>
+<polyline points="610,1050 610,1130" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="1010,1050 1010,1090 610,1090" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter"/>
+<rect x="410" y="1130" width="400" height="120" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="610.0" y="1160" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Application validation</text>
+<text x="610.0" y="1188" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">References, provenance + access labels</text>
+<text x="610.0" y="1213" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Reject invalid evidence / output</text>
+<polyline points="610,1250 610,1310" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="410" y="1310" width="400" height="100" rx="10" fill="#eef7f2" stroke="#8cb8a0" stroke-width="1.5"/>
+<text x="610.0" y="1340" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">UI + export / run status</text>
+<text x="610.0" y="1368" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Findings, evidence gaps or failure</text>
+<rect x="50" y="750" width="330" height="350" rx="10" fill="#f8fafc" stroke="#e0e7ee" stroke-width="1.5"/>
+<text x="72" y="784" font-size="18" font-weight="700" fill="#193149" text-anchor="start">Shared by all three modes</text>
+<text x="72" y="812" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Same corpus, tools and model</text>
+<text x="72" y="837" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">One host-owned durable ledger</text>
+<text x="72" y="862" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Reserve before every dispatch</text>
+<text x="72" y="887" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Retries + repairs count</text>
+<text x="72" y="912" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Workers divide the root budget</text>
+<text x="72" y="937" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Resume preserves spent resources</text>
+<text x="72" y="962" font-size="17" font-weight="400" fill="#52677b" text-anchor="start"></text>
+<text x="72" y="987" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">MCP exposes the same services;</text>
+<text x="72" y="1012" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">it does not authorize actions.</text>
+<text x="40" y="1445" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Logical stages inside the selected mode. Cancellation stops new work; missing evidence and worker failures remain visible.</text>
+</g>
+</svg>
