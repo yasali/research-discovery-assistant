@@ -1,7 +1,9 @@
 """Truthful local diagnostics. Later research commands are added with their feature tasks."""
 
 import argparse
+import asyncio
 import json
+import os
 import platform
 import sqlite3
 import sys
@@ -69,6 +71,8 @@ def doctor(settings: Settings) -> dict[str, Any]:
             "record_validation": "implemented",
             "storage_services": "implemented",
             "budget_ledger": "implemented",
+            "metadata_collection": "implemented",
+            "bioc_parser": "implemented",
             "search": "not_implemented",
             "fixed_comparison": "not_implemented",
             "single_agent": "not_implemented",
@@ -82,7 +86,7 @@ def parser() -> argparse.ArgumentParser:
     result = argparse.ArgumentParser(
         prog="research-discovery-assistant",
         description="Local research discovery and passage-backed comparisons.",
-        epilog="Implemented: read-only diagnostics. Research workflows are under development.",
+        epilog="Implemented: diagnostics and metadata collection. Comparisons are in development.",
     )
     result.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     commands = result.add_subparsers(dest="command", required=True)
@@ -91,11 +95,25 @@ def parser() -> argparse.ArgumentParser:
     diagnostic.add_argument(
         "--json", action="store_true", help="Print machine-readable observations"
     )
+    collect = commands.add_parser("collect", help="Collect/cache bounded OpenAlex metadata")
+    collect.add_argument("--config", required=True, type=Path, help="Topic JSON configuration")
+    collect.add_argument("--settings", type=Path, help="Optional application TOML settings")
+    collect.add_argument(
+        "--limit", type=int, default=50, help="Maximum candidate records to inspect"
+    )
+    collect.add_argument("--json", action="store_true", help="Print JSON (also the default)")
+    collect.add_argument(
+        "--retry-uncertain",
+        action="store_true",
+        help="Explicitly retry one crash-uncertain attempt",
+    )
     return result
 
 
 def main(argv: list[str] | None = None) -> int:
     arguments = parser().parse_args(argv)
+    if arguments.command == "collect":
+        return _collect_command(arguments)
     try:
         settings = load_settings(arguments.config)
     except ConfigurationError:
@@ -118,3 +136,51 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Model: not checked ({settings.model_tag})")
         print("Research workflows: not implemented")
     return 0
+
+
+def _collect_command(arguments: argparse.Namespace) -> int:
+    from research_assistant.acquisition import collect_metadata, collection_directory, load_topic
+    from research_assistant.adapters.sources import SourceError
+
+    try:
+        settings = load_settings(arguments.settings)
+        topic = load_topic(arguments.config)
+        root = settings.data_dir / "raw"
+        state = asyncio.run(
+            collect_metadata(
+                topic,
+                root,
+                limit=arguments.limit,
+                api_key=os.environ.get("OPENALEX_API_KEY"),
+                retry_uncertain=arguments.retry_uncertain,
+            )
+        )
+        print(
+            json.dumps(
+                {
+                    "collection_id": state.collection_id,
+                    "status": state.status,
+                    "records": len(state.records),
+                    "raw_records_seen": state.raw_records_seen,
+                    "request_attempts": state.request_attempts,
+                    "issues": len(state.issues),
+                    "error": state.last_error,
+                    "checkpoint": str(
+                        collection_directory(topic, arguments.limit, root) / "collection.json"
+                    ),
+                },
+                sort_keys=True,
+            )
+        )
+        return 1 if state.status == "blocked" else 0
+    except ConfigurationError:
+        code = "invalid_configuration"
+    except SourceError as error:
+        code = error.code
+    print(json.dumps({"error": code}), file=sys.stderr)
+    return (
+        2
+        if code
+        in {"invalid_configuration", "invalid_topic_configuration", "invalid_collection_limit"}
+        else 1
+    )

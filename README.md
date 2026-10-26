@@ -14,6 +14,7 @@ uv run research-discovery-assistant --help
 uv run research-discovery-assistant --version
 uv run research-discovery-assistant doctor
 uv run research-discovery-assistant doctor --json
+uv run research-discovery-assistant collect --config configs/topic.json --limit 5 --json
 ```
 
 The project selects existing CPython 3.12.14 through `.python-version`; compatible runtime and
@@ -65,7 +66,7 @@ uv run mypy src/research_assistant
 uv run pytest -q
 ```
 
-The current checkpoint has **65 passing checks**, including read-only diagnostics, evidence/record
+The current checkpoint has **94 passing checks**, including read-only diagnostics, evidence/record
 integrity, ownership, migrations, reservation races, retries, cancellation and actual child-process
 exit recovery. See [current verification evidence](docs/evidence/discover/records-and-control.md)
 and the [original foundation checkpoint](docs/evidence/discover/foundation.md).
@@ -84,4 +85,8 @@ Use the installed Spec Kit 1.1.3 Codex skills. The local active feature is
 
 The user authorized continuation on 26 October 2026 with the design checklist pending. Checklist
 items remain reviewer-owned; software verification does not establish scientific claim quality or
-learner mastery. Next tasks: source-boundary tests and the permitted acquisition adapters (T007–T009).
+learner mastery. Source adapters now support bounded OpenAlex collection/cursor recovery and
+permission-recorded BioC parsing. Raw responses and normalized checkpoints stay under ignored
+`data/raw/`; repeated completed collections read verified cached bytes without a network call.
+`OPENALEX_API_KEY`, if supplied for cursor pagination, is sent in a header and never written to the
+checkpoint. The first five-record check used no key. Full-text audits remain pending.

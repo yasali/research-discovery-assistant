@@ -3,9 +3,28 @@
 **Status**: Review structure ready; collection and human source decisions pending.
 **Scope**: [topic boundaries](../data/topic-scope.md), [configuration](../configs/topic.json).
 
-Current counts: **0 collected metadata records; 0 permission-audited full texts**. Synthetic test
-fixtures are excluded from these counts. The collection command/source adapters are not implemented
-yet; current external API access and permitted full-text routes must be verified before acquisition.
+Current counts: **5 collected metadata records; 0 permission-audited full texts**. Synthetic test
+fixtures are excluded. The bounded collection command and source parsers are implemented. This is
+the initial inspection sample, before the 50-record/five-full-text pilot is complete.
+
+## Initial live metadata sample
+
+One anonymous request returned five records, with no normalization issues. Raw response SHA-256:
+`3f02911bc65f3417e444d302af841125e93eb73601b381f0db354cf3fc8b5519`.
+Local checkpoint: `data/raw/collection-bf407630f98303bfeffed1b1/collection.json` (ignored raw data).
+
+| OpenAlex ID | Title | Access observed |
+| --- | --- | --- |
+| W3108226083 | ReproducedPapers.org: Openly Teaching and Structuring Machine Learning Reproducibility | Metadata; no abstract returned. |
+| W4320151392 | Strengthening Machine Learning Reproducibility for Image Classification | Metadata and abstract. |
+| W7161706840 | MLReplicate: Benchmarking Autonomous Research Systems for Machine Learning Reproducibility | Metadata and abstract. |
+| W7214453335 | Mammography Radiomics and Machine Learning Reproducibility Dataset | Metadata; no abstract returned. |
+| W7170632957 | Machine-Learning Reproducibility Package for the Cultural Stations Survey | Metadata and abstract. |
+
+The agent inspected identifiers, dates, DOI normalization, title and access fields. This is not
+full-paper reading or human scientific review. Dataset/package candidates require a relevance
+decision before inclusion in the final evaluation corpus; keyword matching alone is insufficient.
+No candidate is labelled as stored/read full text, and no licence audit is inferred from a DOI.
 
 ## Source documentation check — 26 October 2026
 
