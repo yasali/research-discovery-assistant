@@ -36,7 +36,7 @@ def test_doctor_is_read_only(
     assert output["storage"]["state"] == "missing"
     assert output["corpus"]["state"] == "missing"
     assert output["model"]["state"] == "not_checked"
-    assert output["capabilities"]["fixed_comparison"] == "not_implemented"
+    assert output["capabilities"]["fixed_comparison"] == "implemented"
     assert list(tmp_path.iterdir()) == []
 
 

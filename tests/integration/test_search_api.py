@@ -63,7 +63,7 @@ async def test_collect_freeze_index_search_and_inspect(tmp_path: Path) -> None:
     assert any(item.source_type == "abstract" for item in passages)
     async with httpx.AsyncClient(
         transport=httpx.ASGITransport(app=create_app(Settings(data_dir=data))),
-        base_url="http://test",
+        base_url="http://127.0.0.1:8002",
     ) as client:
         assert (await client.get("/")).status_code == 200
         assert len((await client.get("/api/corpora")).json()["corpora"]) == 1
@@ -111,7 +111,7 @@ async def test_empty_ui_does_not_create_storage(tmp_path: Path) -> None:
     data = tmp_path / "missing"
     async with httpx.AsyncClient(
         transport=httpx.ASGITransport(app=create_app(Settings(data_dir=data))),
-        base_url="http://test",
+        base_url="http://127.0.0.1:8002",
     ) as client:
         assert (await client.get("/")).status_code == 200
         assert (await client.get("/api/corpora")).json() == {"corpora": []}

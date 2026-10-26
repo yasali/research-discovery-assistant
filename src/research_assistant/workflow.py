@@ -296,8 +296,9 @@ class FixedWorkflow:
             counter = self.counter or QwenCounter(self.settings.data_dir, self.profile)
             model = self.model or ModelAdapter(self.settings, counter=counter)
             reader = source_reader(self.settings.data_dir, manifest)
-            with _stage(events, "pack"):
-                packet = pack_evidence(
+
+            def pack() -> PackedEvidence:
+                return pack_evidence(
                     task.request,
                     manifest,
                     producer_id=f"{task_id}:synthesis",
@@ -311,6 +312,15 @@ class FixedWorkflow:
                     output_limit=min(4000, task.limits.max_output_tokens - usage.output_tokens),
                     counter=counter,
                 )
+
+            with _stage(events, "pack"):
+                try:
+                    packet = await asyncio.wait_for(
+                        asyncio.to_thread(pack),
+                        timeout=self.ledger.remaining_seconds(task_id, owner_id),
+                    )
+                except TimeoutError:
+                    raise BudgetError("deadline_exhausted") from None
             self.store.transition_task(task_id, owner_id, "synthesizing")
             with _stage(events, "generate"):
                 generated = await model.generate(packet, self.ledger, task_id, owner_id)

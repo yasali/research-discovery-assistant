@@ -2,7 +2,8 @@
 
 **Status**: CLI help/version, `doctor`, `collect`, `freeze`, `build-index`, `search`, `serve`, `import-text`, `inspect-rights`, `curate-pilot`, `model-check` and `model-smoke`
 are implemented. HTTP home, static assets, corpus/search/paper/passage reads are available.
-Comparison/task/control/evaluation/export commands and routes remain designs.
+HTTP task creation/status/cancel and saved Markdown export are implemented. Task control CLI,
+explicit crash resume and evaluation commands remain designs.
 
 ## CLI
 

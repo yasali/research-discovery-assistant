@@ -1,7 +1,9 @@
 """Fixed pipeline checks use controlled responses, never scientific-quality labels."""
 
+import asyncio
 import hashlib
 import json
+import threading
 from datetime import date, timedelta
 
 import httpx
@@ -11,11 +13,13 @@ import pytest_asyncio
 from research_assistant.acquisition import TopicConfig, collect_metadata
 from research_assistant.adapters.model import ModelAdapter
 from research_assistant.adapters.sources import SafeFetcher
+from research_assistant.api import create_app
 from research_assistant.budgets import BudgetError
 from research_assistant.config import Settings
 from research_assistant.contracts import ResearchRequest, RootLimits
 from research_assistant.corpus import freeze_collection
 from research_assistant.evidence import ByteCounter
+from research_assistant.export import markdown_report
 from research_assistant.retrieval import build_index
 from research_assistant.storage import StorageError
 from research_assistant.workflow import FixedWorkflow
@@ -190,3 +194,139 @@ async def test_fixed_pipeline_returns_honest_report_and_owned_hashes(prepared, o
                 service.read_report(task.task_id, "owner:1")
             path.write_bytes(original)
         assert service.read_report(task.task_id, "owner:1") == report
+
+
+@pytest.mark.asyncio
+async def test_task_api_creates_once_and_reads_saved_export(prepared):
+    data, corpus = prepared
+    settings = Settings(data_dir=data)
+    service = FixedWorkflow(settings)
+    # Host limits deliberately remove inference; the request cannot change them.
+    original_create = service.create_task
+
+    def create(request, owner_id):
+        return original_create(request, owner_id, limits=RootLimits(max_model_calls=0))
+
+    service.create_task = create
+    app = create_app(settings, workflow=service)
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=app), base_url="http://127.0.0.1:8002"
+    ) as client:
+        payload = {"question": "evaluation methods", "corpus_id": corpus.corpus_id}
+        bad = await client.post("/api/tasks", json=payload | {"owner_id": "chosen-by-client"})
+        assert bad.status_code == 422
+        for headers in (
+            {"Origin": "https://elsewhere.invalid"},
+            {"Host": "elsewhere.invalid"},
+            {"Sec-Fetch-Site": "cross-site"},
+        ):
+            denied = await client.post("/api/tasks", json=payload, headers=headers)
+            assert denied.status_code == 403
+        assert (await client.post("/api/tasks", content="{}")).status_code == 415
+        response = await client.post("/api/tasks", json=payload)
+        assert response.status_code == 202
+        task_id = response.json()["task_id"]
+        await app.state.jobs[task_id]
+        for _ in range(2):
+            status = (await client.get(f"/api/tasks/{task_id}")).json()
+            assert status["status"] == "partial" and status["report"] is not None
+            assert status["usage"]["model_calls"] == 0
+        exported = await client.get(f"/api/tasks/{task_id}/export")
+        assert exported.status_code == 200
+        assert exported.headers["content-type"].startswith("text/markdown")
+        assert "Synthesis unavailable" in exported.text
+        assert status["report"]["run_manifest_hash"] in exported.text
+        assert (await client.get("/api/tasks/unknown")).status_code == 404
+
+
+@pytest.mark.asyncio
+async def test_markdown_preserves_dimensions_and_escapes_untrusted_text(prepared):
+    from research_assistant.contracts import ComparisonRow, EvidenceItem, ResearchReport
+
+    data, corpus = prepared
+    service = FixedWorkflow(Settings(data_dir=data))
+    task = service.create_task(
+        ResearchRequest(
+            question="evaluation <script>alert(1)</script> [link](https://evil.invalid)",
+            corpus_id=corpus.corpus_id,
+        ),
+        "owner:1",
+        limits=RootLimits(max_model_calls=0),
+    )
+    report = await service.execute(task.task_id, "owner:1")
+    citation = report.citations[0]
+    claim = EvidenceItem(
+        claim="Illustrative fixture only",
+        evidence_ids=(citation.passage_id,),
+        level="inference",
+        qualifiers=("Not comparable",),
+        uncertainty="Interval not supplied",
+    )
+    illustrated = ResearchReport.model_validate(
+        report.model_dump()
+        | {
+            "comparison_rows": (
+                ComparisonRow(
+                    paper_id=citation.paper_id,
+                    version_id=citation.version_id,
+                    reported_result=claim,
+                    units="percentage points",
+                    denominator="12 synthetic items",
+                    limitations=(claim,),
+                ),
+            ),
+            "disagreements": (claim,),
+        }
+    )
+    output = markdown_report(illustrated, task, service.ledger.usage(task.task_id, "owner:1"))
+    for expected in (
+        "percentage points",
+        "12 synthetic items",
+        "Not comparable",
+        "inference",
+        "Interval not supplied",
+        citation.text_hash,
+        "unreviewed",
+    ):
+        assert expected in output
+    assert "<script>" not in output and "[link](" not in output
+
+
+@pytest.mark.asyncio
+async def test_cancel_remains_responsive_while_prompt_is_packed(prepared):
+    data, corpus = prepared
+    entered, release = threading.Event(), threading.Event()
+
+    class SlowCounter(Counter):
+        def count(self, wire):
+            entered.set()
+            assert release.wait(3)
+            return super().count(wire)
+
+    settings = Settings(data_dir=data, model_tag="fixture-model", expected_model_digest="0" * 64)
+    counter = SlowCounter()
+    service = FixedWorkflow(settings, counter=counter)
+    app = create_app(settings, workflow=service)
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=app), base_url="http://127.0.0.1:8002"
+    ) as client:
+        response = await client.post(
+            "/api/tasks", json={"question": "evaluation methods", "corpus_id": corpus.corpus_id}
+        )
+        key = response.json()["task_id"]
+        job = app.state.jobs[key]
+        try:
+            assert await asyncio.to_thread(entered.wait, 2)
+            # Packing is read-only worker-thread work; it cannot block host cancellation.
+            cancelled = await asyncio.wait_for(
+                client.post(f"/api/tasks/{key}/cancel", json={}), timeout=1
+            )
+            assert cancelled.status_code == 200 and cancelled.json()["status"] == "cancelled"
+        finally:
+            release.set()
+        with pytest.raises(asyncio.CancelledError):
+            await job
+        status = (await client.get(f"/api/tasks/{key}")).json()
+        assert status["status"] == "cancelled" and status["report"] is None
+        assert status["usage"]["model_calls"] == 0
+        assert (await client.get(f"/api/tasks/{key}/export")).status_code == 404

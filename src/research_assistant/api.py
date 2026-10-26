@@ -1,21 +1,76 @@
 """Local search/evidence API. Read paths never provision storage or contact sources/models."""
 
+import asyncio
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from jinja2 import Environment, PackageLoader, select_autoescape
 from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
+from starlette.datastructures import Headers
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from research_assistant.adapters.sources import SourceError
+from research_assistant.budgets import BudgetError
 from research_assistant.config import Settings
 from research_assistant.contracts import ResearchRequest
 from research_assistant.corpus import source_reader
+from research_assistant.export import markdown_report
 from research_assistant.retrieval import Retriever
-from research_assistant.storage import StorageError, Store
+from research_assistant.storage import ACTIVE, StorageError, Store
+from research_assistant.workflow import FixedWorkflow
+
+LOCAL_OWNER = "local-user"
+
+
+class LocalRequests:
+    """Reject DNS rebinding and cross-site browser writes before task admission."""
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        headers = Headers(scope=scope)
+        host = headers.get("host", "")
+        allowed = False
+        try:
+            parsed = urlsplit("http://" + host)
+            allowed = (
+                len(headers.getlist("host")) == 1
+                and parsed.hostname in {"127.0.0.1", "::1", "localhost"}
+                and parsed.username is None
+                and parsed.password is None
+                and not (parsed.path or parsed.query or parsed.fragment)
+                and (parsed.port is None or 1 <= parsed.port <= 65535)
+            )
+        except ValueError:
+            pass
+        error = None if allowed else "local_request_required"
+        status = 403
+        if scope["method"] == "POST" and error is None:
+            origin = headers.get("origin")
+            if (
+                len(headers.getlist("origin")) > 1
+                or (origin is not None and origin != f"{scope['scheme']}://{host}")
+                or headers.get("sec-fetch-site") == "cross-site"
+            ):
+                error = "same_origin_required"
+            elif headers.get("content-type", "").split(";", 1)[0].strip().lower() != (
+                "application/json"
+            ):
+                error, status = "json_required", 415
+        if error is not None:
+            await JSONResponse({"error": error}, status_code=status)(scope, receive, send)
+            return
+        await self.app(scope, receive, send)
 
 
 class BodyLimit:
@@ -51,9 +106,35 @@ class BodyLimit:
         await self.app(scope, replay, send)
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None, *, workflow: FixedWorkflow | None = None
+) -> FastAPI:
     settings = settings or Settings()
-    application = FastAPI(title="Research Discovery Assistant", docs_url=None, redoc_url=None)
+    workflow = workflow or FixedWorkflow(settings)
+    if workflow.settings != settings:
+        raise ValueError("workflow_settings_mismatch")
+    runner = workflow
+    jobs: dict[str, asyncio.Task[None]] = {}
+
+    @asynccontextmanager
+    async def lifespan(application: FastAPI) -> AsyncIterator[None]:
+        yield
+        pending = list(jobs.items())
+        for task_id, job in pending:
+            try:
+                task = runner.store.get_task(task_id, LOCAL_OWNER)
+                if task.status in ACTIVE:
+                    runner.store.transition_task(task_id, LOCAL_OWNER, "cancelled")
+            except StorageError:
+                pass
+            job.cancel()
+        await asyncio.gather(*(job for _, job in pending), return_exceptions=True)
+
+    application = FastAPI(
+        title="Research Discovery Assistant", docs_url=None, redoc_url=None, lifespan=lifespan
+    )
+    application.state.jobs = jobs
+    application.add_middleware(LocalRequests)
     application.add_middleware(BodyLimit)
     templates = Environment(
         loader=PackageLoader("research_assistant", "templates"),
@@ -65,14 +146,97 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     store = Store(settings.data_dir / "state.sqlite3")
     retriever = Retriever(settings.data_dir)
 
+    async def execute(task_id: str) -> None:
+        try:
+            await runner.execute(task_id, LOCAL_OWNER)
+        except asyncio.CancelledError:
+            raise
+        except Exception as failure:
+            code = (
+                failure.code
+                if isinstance(failure, (SourceError, StorageError, BudgetError))
+                else "workflow_failed"
+            )
+            try:
+                task = runner.store.get_task(task_id, LOCAL_OWNER)
+                if task.status in ACTIVE:
+                    runner.store.transition_task(task_id, LOCAL_OWNER, "failed", code=code)
+            except StorageError:
+                pass
+
+    @application.exception_handler(BudgetError)
+    async def budget_failure(request: Request, error: BudgetError) -> JSONResponse:
+        return JSONResponse({"error": error.code}, status_code=409)
+
     @application.exception_handler(SourceError)
     async def source_failure(request: Request, error: SourceError) -> JSONResponse:
         return JSONResponse({"error": error.code}, status_code=409)
 
     @application.exception_handler(StorageError)
     async def storage_failure(request: Request, error: StorageError) -> JSONResponse:
-        status = 404 if error.code.endswith("unavailable") else 503
+        status = (
+            404
+            if error.code.endswith("unavailable")
+            else (
+                409
+                if error.code in {"task_inactive", "invalid_transition", "task_already_started"}
+                else 503
+            )
+        )
         return JSONResponse({"error": error.code}, status_code=status)
+
+    @application.post("/api/tasks", status_code=202)
+    async def start_task(request: Request) -> JSONResponse:
+        try:
+            query = ResearchRequest.model_validate_json(await request.body())
+        except ValidationError:
+            return JSONResponse({"error": "invalid_request"}, status_code=422)
+        if jobs:
+            return JSONResponse({"error": "workspace_busy"}, status_code=409)
+        # No await between admission and schedule: one in-process local run at a time.
+        task = runner.create_task(query, LOCAL_OWNER)
+        job = asyncio.create_task(execute(task.task_id), name=task.task_id)
+        jobs[task.task_id] = job
+        job.add_done_callback(lambda done: jobs.pop(task.task_id, None))
+        return JSONResponse({"task_id": task.task_id, "status": task.status}, status_code=202)
+
+    @application.get("/api/tasks/{task_id}")
+    def task_status(task_id: str) -> dict[str, object]:
+        task = runner.store.get_task(task_id, LOCAL_OWNER)
+        report = runner.read_report(task_id, LOCAL_OWNER) if task.report_hash else None
+        return {
+            "task_id": task.task_id,
+            "status": task.status,
+            "request": task.request.model_dump(mode="json"),
+            "created_at": task.created_at.isoformat(),
+            "deadline_at": task.deadline_at.isoformat(),
+            "usage": runner.ledger.usage(task_id, LOCAL_OWNER).model_dump(mode="json"),
+            "limits": task.limits.model_dump(mode="json"),
+            "error": task.last_error_code,
+            "execution_active": task_id in jobs,
+            "report": report.model_dump(mode="json") if report else None,
+        }
+
+    @application.post("/api/tasks/{task_id}/cancel")
+    async def cancel_task(task_id: str) -> dict[str, str]:
+        task = runner.store.get_task(task_id, LOCAL_OWNER)
+        if task.status != "cancelled":
+            task = runner.store.transition_task(task_id, LOCAL_OWNER, "cancelled")
+        job = jobs.get(task_id)
+        if job is not None:
+            job.cancel()
+        return {"task_id": task_id, "status": task.status}
+
+    @application.get("/api/tasks/{task_id}/export")
+    def export_task(task_id: str) -> Response:
+        task = runner.store.get_task(task_id, LOCAL_OWNER)
+        report = runner.read_report(task_id, LOCAL_OWNER)
+        body = markdown_report(report, task, runner.ledger.usage(task_id, LOCAL_OWNER))
+        return Response(
+            body,
+            media_type="text/markdown",
+            headers={"Content-Disposition": 'attachment; filename="research-report.md"'},
+        )
 
     @application.get("/", response_class=HTMLResponse)
     def home() -> HTMLResponse:

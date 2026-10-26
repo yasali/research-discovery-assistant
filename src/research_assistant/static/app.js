@@ -10,6 +10,10 @@ const fullTextCount = (count) => `${count} ${count === 1 ? "full text" : "full t
 let collections = [];
 let viewGeneration = 0;
 let evidenceGeneration = 0;
+let activeTaskId = null;
+let runGeneration = 0;
+let runBusy = false;
+let pollTimer;
 async function jsonRequest(url, options) {
   const response = await fetch(url, options);
   const data = await response.json();
@@ -22,6 +26,7 @@ function describeCollection() {
     ? `${selected.papers} papers · ${selected.abstracts} abstracts · ${fullTextCount(selected.full_texts)} · ${selected.date}. Unreviewed development snapshot.`
     : "No local collection is ready yet.";
   byId("search-button").disabled = !selected;
+  byId("compare-button").disabled = !selected || runBusy;
 }
 async function loadCollections() {
   try {
@@ -43,9 +48,10 @@ async function loadCollections() {
   } catch (error) {
     byId("status").textContent = `Cannot load collections: ${error.message}`;
     byId("search-button").disabled = true;
+    byId("compare-button").disabled = true;
   }
 }
-function showPaper(hit) {
+function showPaper(hit, corpusId = byId("corpus").value) {
   const paper = hit.paper;
   const card = element("article", undefined, "card");
   card.append(element("div", `${paper.publication_date || "Date unknown"} · ${paper.article_type || "Type unknown"}`, "meta"));
@@ -59,7 +65,7 @@ function showPaper(hit) {
   card.append(badges, element("p", hit.reason, "reason"));
   const button = element("button", "Inspect evidence", "secondary");
   button.type = "button";
-  button.addEventListener("click", () => showEvidence(paper));
+  button.addEventListener("click", () => showEvidence(paper, corpusId));
   card.append(button);
   return card;
 }
@@ -87,7 +93,7 @@ byId("search-form").addEventListener("submit", async (event) => {
       body: JSON.stringify({ question, corpus_id, filters })
     });
     if (generation !== viewGeneration) return;
-    byId("papers").replaceChildren(...data.papers.map(showPaper));
+    byId("papers").replaceChildren(...data.papers.map((hit) => showPaper(hit, corpus_id)));
     byId("result-count").textContent = `${data.papers.length} ${data.papers.length === 1 ? "result" : "results"}`;
     byId("status").textContent = data.papers.length
       ? "Ranked by keyword relevance. Inspect the available evidence before drawing conclusions."
@@ -98,9 +104,8 @@ byId("search-form").addEventListener("submit", async (event) => {
     if (generation === viewGeneration) describeCollection();
   }
 });
-async function showEvidence(paper) {
+async function showEvidence(paper, corpusId = byId("corpus").value) {
   const generation = ++evidenceGeneration;
-  const corpusId = byId("corpus").value;
   byId("evidence").hidden = false;
   byId("evidence-title").textContent = paper.title;
   byId("passages").replaceChildren();
@@ -161,4 +166,184 @@ byId("close-evidence").addEventListener("click", () => {
   byId("evidence").hidden = true;
 });
 byId("search-button").disabled = true;
+byId("compare-button").disabled = true;
 loadCollections();
+
+function currentRequest() {
+  if (!byId("search-form").reportValidity()) return null;
+  const filters = { full_text_only: byId("full-text").checked };
+  if (byId("year-from").value) filters.year_from = Number(byId("year-from").value);
+  if (byId("year-to").value) filters.year_to = Number(byId("year-to").value);
+  return { question: byId("question").value.trim(), corpus_id: byId("corpus").value, filters };
+}
+function locationText(locator) {
+  if (locator.kind === "paragraph") return `${locator.section} · paragraph ${locator.paragraph_id}`;
+  if (locator.kind === "metadata") return `Metadata field: ${locator.field}`;
+  return `Page ${locator.page} · span ${locator.start}–${locator.end}`;
+}
+function renderReport(report) {
+  const container = byId("run-report");
+  container.replaceChildren();
+  const verification = report.citations.length ? "Cited passage and source integrity checked." : "No cited claims were produced.";
+  container.append(element("p", `${verification} Scientific support is unreviewed. Different populations, splits, metrics and denominators may make results incomparable.`, "review-note"));
+  const labels = new Map(report.citations.map((item, index) => [item.passage_id, index + 1]));
+  function claim(item) {
+    const block = element("div", undefined, "claim");
+    if (!item) {
+      block.append(element("span", "Not supplied", "missing"));
+      return block;
+    }
+    block.append(element("p", item.claim), element("span", item.level.replace("_", " "), `badge ${item.level}`));
+    for (const key of item.evidence_ids) {
+      const number = labels.get(key);
+      const button = element("button", `E${number}`, "citation-ref");
+      button.type = "button";
+      button.setAttribute("aria-label", `Inspect evidence ${number}`);
+      button.addEventListener("click", () => {
+        const target = byId(`run-citation-${number}`);
+        if (target) { target.open = true; target.scrollIntoView({ behavior: "smooth", block: "center" }); }
+      });
+      block.append(button);
+    }
+    for (const text of item.qualifiers) block.append(element("p", text, "qualifier"));
+    if (item.uncertainty) block.append(element("p", `Uncertainty: ${item.uncertainty}`, "qualifier"));
+    return block;
+  }
+  if (report.comparison_rows.length) {
+    container.append(element("h3", "Comparison dimensions"));
+    const scroll = element("div", undefined, "table-scroll");
+    scroll.tabIndex = 0;
+    scroll.setAttribute("aria-label", "Comparison dimensions; scroll horizontally for all columns");
+    const table = element("table");
+    const header = element("tr");
+    for (const text of ["Paper / version", "Method", "Dataset / population", "Evaluation split", "Metric", "Reported result", "Uncertainty", "Limitations", "Units", "Denominator"]) {
+      const cell = element("th", text); cell.scope = "col"; header.append(cell);
+    }
+    const head = element("thead"); head.append(header); table.append(head);
+    const body = element("tbody");
+    for (const row of report.comparison_rows) {
+      const tr = element("tr");
+      const paper = report.papers.find((selected) => selected.paper.paper_id === row.paper_id)?.paper;
+      const title = element("th", `${paper?.title || row.paper_id} · ${row.version_id}`); title.scope = "row"; tr.append(title);
+      for (const key of ["method", "dataset_population", "evaluation_split", "metric", "reported_result", "uncertainty"]) {
+        const cell = element("td"); cell.append(claim(row[key])); tr.append(cell);
+      }
+      const limitations = element("td");
+      for (const item of row.limitations) limitations.append(claim(item));
+      if (!row.limitations.length) limitations.append(element("span", "Not supplied", "missing"));
+      tr.append(limitations, element("td", row.units || "Not supplied"), element("td", row.denominator || "Not supplied"));
+      body.append(tr);
+    }
+    table.append(body); scroll.append(table); container.append(scroll);
+  } else container.append(element("p", "No comparison rows were established from the supplied evidence.", "missing"));
+  for (const [title, items] of [["Findings", report.findings], ["Disagreements", report.disagreements]]) {
+    if (!items.length) continue;
+    container.append(element("h3", title));
+    for (const item of items) container.append(claim(item));
+  }
+  container.append(element("h3", "Gaps and limitations"));
+  const gaps = element("ul", undefined, "gaps");
+  for (const text of report.gaps) gaps.append(element("li", text));
+  if (!report.gaps.length) gaps.append(element("li", "No additional gaps recorded."));
+  container.append(gaps);
+  const selected = element("details", undefined, "run-details");
+  selected.append(element("summary", `${report.papers.length} retrieved papers · inspect source access`));
+  selected.append(element("p", "At most five candidates supply comparison context. Source access does not mean every paper or passage was supplied to the model.", "hint"));
+  for (const paper of report.papers) selected.append(showPaper(paper, report.corpus_id));
+  container.append(selected, element("h3", `Exact cited evidence · ${report.citations.length} passages`));
+  for (const [index, citation] of report.citations.entries()) {
+    const block = element("details", undefined, "cited-passage");
+    block.id = `run-citation-${index + 1}`;
+    block.append(element("summary", `E${index + 1} · ${citation.source_type.replace("_", " ")} · ${locationText(citation.locator)}`));
+    block.append(element("pre", citation.excerpt), element("p", `Paper ${citation.paper_id} · version ${citation.version_id} · SHA-256 ${citation.text_hash}`, "provenance"));
+    const button = element("button", "Inspect source provenance", "secondary"); button.type = "button";
+    const sourceInfo = element("p", "", "provenance");
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      try {
+        const source = await jsonRequest(`/api/sources/${encodeURIComponent(citation.source_id)}?corpus_id=${encodeURIComponent(report.corpus_id)}`);
+        sourceInfo.textContent = `Source ${source.source_id} · licence ${source.licence || "Not recorded"} · ${source.permission_evidence || "No reuse permission recorded"} · parser ${source.parser_version} · acquired ${source.acquired_at}`;
+        if (source.origin_url && /^https?:\/\//.test(source.origin_url)) {
+          const link = element("a", "Open original source"); link.href = source.origin_url;
+          link.target = "_blank"; link.rel = "noopener noreferrer";
+          sourceInfo.append(element("br"), link);
+        }
+      } catch (error) { sourceInfo.textContent = `Source could not be verified: ${error.message}`; }
+      finally { button.disabled = false; }
+    });
+    block.append(button, sourceInfo); container.append(block);
+  }
+  const provenance = element("details", undefined, "run-details");
+  provenance.append(element("summary", "Run provenance"), element("p", `Corpus date ${report.corpus_date} · task ${report.task_id} · trace ${report.trace_id} · manifest SHA-256 ${report.run_manifest_hash} · semantic review ${report.semantic_review}`, "provenance"));
+  container.append(provenance);
+}
+async function refreshRun(taskId = activeTaskId, generation = runGeneration) {
+  if (!taskId) return;
+  clearTimeout(pollTimer);
+  try {
+    const data = await jsonRequest(`/api/tasks/${encodeURIComponent(taskId)}`);
+    if (generation !== runGeneration) return;
+    byId("comparison").hidden = false;
+    byId("run-question").textContent = data.request.question;
+    byId("run-badge").textContent = data.status.replaceAll("_", " ");
+    const terminal = ["completed", "partial", "failed", "cancelled"].includes(data.status);
+    runBusy = data.execution_active;
+    byId("cancel-run").hidden = terminal;
+    byId("cancel-run").disabled = false;
+    byId("run-usage").textContent = `${data.usage.tool_attempts}/${data.limits.max_tool_attempts} tool attempts · ${data.usage.model_calls}/${data.limits.max_model_calls} model calls · ${data.usage.input_tokens}/${data.limits.max_input_tokens} input tokens · ${data.usage.output_tokens}/${data.limits.max_output_tokens} output tokens · ${data.usage.unresolved} unresolved reservations`;
+    const statusMessages = { queued: "Waiting to start…", running: "Retrieving evidence from the frozen collection…", waiting_for_tool: "Searching archived papers and passages…", synthesizing: "Your local model is comparing the supplied evidence…", completed: "Comparison ready. Inspect the evidence before drawing conclusions.", partial: "Partial result: the available evidence or capacity did not support a complete comparison.", failed: "This run failed. Verified diagnostics are shown when available.", cancelled: "Cancelled. Late model findings will not be published. Usage remains recorded." };
+    byId("run-status").textContent = !terminal && !data.execution_active
+      ? "Execution was interrupted. The original task and usage are retained; refreshing does not restart it."
+      : (statusMessages[data.status] || data.status);
+    if (data.error) byId("run-status").textContent += ` (${data.error})`;
+    byId("export-run").hidden = !data.report;
+    if (data.report) {
+      byId("export-run").href = `/api/tasks/${encodeURIComponent(taskId)}/export`;
+      renderReport(data.report);
+    }
+    describeCollection();
+    if (data.execution_active) pollTimer = setTimeout(() => refreshRun(taskId, generation), 1000);
+  } catch (error) {
+    if (generation !== runGeneration) return;
+    byId("run-status").textContent = `Cannot read this run: ${error.message}. Use Refresh status to retry the read.`;
+    byId("run-report").replaceChildren();
+    byId("export-run").hidden = true;
+  }
+}
+byId("compare-button").addEventListener("click", async () => {
+  const request = currentRequest();
+  if (!request) return;
+  clearTimeout(pollTimer);
+  const generation = ++runGeneration;
+  activeTaskId = null;
+  runBusy = true; describeCollection();
+  byId("comparison").hidden = false;
+  byId("run-question").textContent = request.question;
+  byId("run-badge").textContent = "starting";
+  byId("run-status").textContent = "Creating a recorded fixed comparison…";
+  byId("run-report").replaceChildren(); byId("run-usage").textContent = "";
+  byId("export-run").hidden = true; byId("cancel-run").hidden = true;
+  try {
+    const data = await jsonRequest("/api/tasks", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(request) });
+    if (generation !== runGeneration) return;
+    activeTaskId = data.task_id;
+    const url = new URL(window.location.href); url.searchParams.set("run", activeTaskId);
+    history.replaceState(null, "", url);
+    await refreshRun(activeTaskId, generation);
+  } catch (error) {
+    if (generation !== runGeneration) return;
+    runBusy = false; describeCollection();
+    byId("run-status").textContent = `Comparison could not start: ${error.message}`;
+  }
+});
+byId("cancel-run").addEventListener("click", async () => {
+  if (!activeTaskId) return;
+  byId("cancel-run").disabled = true;
+  try {
+    await jsonRequest(`/api/tasks/${encodeURIComponent(activeTaskId)}/cancel`, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+    await refreshRun();
+  } catch (error) { byId("run-status").textContent = `Cancellation could not complete: ${error.message}`; byId("cancel-run").disabled = false; }
+});
+byId("refresh-run").addEventListener("click", () => refreshRun());
+const savedRun = new URL(window.location.href).searchParams.get("run");
+if (savedRun && savedRun.length <= 256) { activeTaskId = savedRun; refreshRun(); }

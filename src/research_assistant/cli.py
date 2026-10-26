@@ -77,7 +77,7 @@ def doctor(settings: Settings) -> dict[str, Any]:
             "evidence_packing": "implemented",
             "citation_validation": "implemented",
             "search": "implemented",
-            "fixed_comparison": "not_implemented",
+            "fixed_comparison": "implemented",
             "single_agent": "not_implemented",
             "coordinated": "not_implemented",
             "preferences": "not_implemented",
@@ -89,7 +89,7 @@ def parser() -> argparse.ArgumentParser:
     result = argparse.ArgumentParser(
         prog="research-discovery-assistant",
         description="Local research discovery and passage-backed comparisons.",
-        epilog="Frozen search is available. Comparisons are in development.",
+        epilog="Frozen search and fixed comparisons are available in the local interface.",
     )
     result.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     commands = result.add_subparsers(dest="command", required=True)
@@ -200,7 +200,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Storage: {report['storage']['state']}; schema not checked")
         print(f"Corpus: {report['corpus']['state']}")
         print(f"Model: not checked ({settings.model_tag})")
-        print("Research workflows: not implemented")
+        print("Fixed comparisons implemented; runtime readiness not checked")
     return 0
 
 

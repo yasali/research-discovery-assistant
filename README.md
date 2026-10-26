@@ -6,8 +6,8 @@ and [Discover specification](specs/001-discover-research/spec.md).
 
 ## Current implementation
 
-The package, evidence/control services, bounded metadata collector and frozen search interface
-are implemented. Available commands:
+The package, evidence/control services, bounded source adapters, frozen search and fixed cited
+comparison interface are implemented. Available commands:
 
 ```bash
 uv sync --locked
@@ -36,7 +36,7 @@ the executable is `research-discovery-assistant`.
 `doctor` reports installed versions, data-path presence and configured model identity. It performs
 no network request, inference, subprocess provisioning, database open/migration or data-directory
 creation. Exit 0 means the diagnostic completed. Its `status: not_ready` accurately reflects the
-current state: comparison workflows and model compatibility are not ready. Source and corpus
+current state: full feature acceptance is pending and runtime readiness is not checked. Source and corpus
 presence depend on explicit collection, freeze and index commands. A present file/directory is labelled `present_unverified`; database
 schema compatibility is not checked by this diagnostic.
 
@@ -45,13 +45,16 @@ migrations, immutable corpus publication, verified passage reads, owned task tra
 durable shared-budget ledger. Reservations are atomic, retries count, unknown usage stays charged
 and crash recovery preserves the original deadline. These services are verified with synthetic
 fixtures. Source adapters support bounded live collection and permission-recorded BioC parsing;
-model dispatch is still ahead.
+the fixed workflow uses the qualified local model with bounded transport and citation validation.
 
 The local [search interface](http://127.0.0.1:8002) runs with `serve`. Search and evidence reads use
 only the frozen local collection and verify original source hashes. The current development
 snapshot has 50 records, 42 abstracts, 713 passages and five permission-checked full texts. It remains
 unreviewed for scientific relevance. `freeze` explicitly provisions/migrates storage; `doctor`,
-API reads and Python imports do not. Comparisons, agent modes and preferences remain upcoming.
+API reads and Python imports do not. Fixed comparisons are available through **Compare papers with
+citations**. The interface displays status/usage, cancellation, exact citations and a Markdown download.
+Reloading a saved `?run=TASK_ID` URL reads its result without starting work. Task control CLI and
+explicit crash resume remain upcoming, alongside later agent modes and preferences.
 The [architecture diagrams](docs/architecture.md) describe those intended research flows.
 
 ## Explicit configuration
@@ -83,7 +86,7 @@ uv run mypy src/research_assistant
 uv run pytest -q
 ```
 
-The current checkpoint has **135 passing checks**, including read-only diagnostics, evidence/record
+The current checkpoint has **148 passing checks**, including read-only diagnostics, evidence/record
 integrity, ownership, migrations, reservation races, retries, cancellation and actual child-process
 exit recovery. See [model transport verification](docs/evidence/discover/model-transport.md)
 and the [original foundation checkpoint](docs/evidence/discover/foundation.md).
@@ -114,7 +117,8 @@ The offline evidence service packs whole passages into a bounded complete reques
 producer-scoped citations against the immutable corpus. Its default token count is explicitly an
 estimate; backend/tokenizer qualification is separate. Fifteen development proposals and the
 [rubric](evals/rubric.md) are prepared; human source/label review is still pending. These services
-have not yet been connected to a live comparison workflow.
+are connected to the fixed comparison workflow. Reports remain labelled semantically unreviewed;
+human task/label review precedes tuning and research-quality evaluation.
 
 Explicit local-model commands are now available:
 
@@ -128,4 +132,5 @@ budget; it does not run research-quality evaluation. Existing pinned tokenizer a
 under the configured data directory, with hashes in `configs/model-profile.json`; no command
 implicitly downloads them or model weights. The default pytest run excludes actual-model tests.
 The local model passed these two protocol probes; token counting remains a qualified conservative
-method rather than a universal exact-parity claim. Fixed comparisons are the next implementation.
+method rather than a universal exact-parity claim. The [comparison interface evidence](docs/evidence/discover/comparison-interface.md)
+separates controlled software checks and browser checks from actual-model scientific evaluation.
