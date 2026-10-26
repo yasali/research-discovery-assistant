@@ -149,6 +149,25 @@ def parser() -> argparse.ArgumentParser:
     )
     for command in (model_check, model_smoke):
         command.add_argument("--profile", type=Path, default=Path("configs/model-profile.json"))
+    run = commands.add_parser("run", help="Run one recorded fixed comparison")
+    run.add_argument("--query", required=True)
+    run.add_argument("--corpus", required=True)
+    run.add_argument("--mode", choices=("fixed",), default="fixed")
+    run.add_argument("--full-text-only", action="store_true")
+    run.add_argument("--year-from", type=int)
+    run.add_argument("--year-to", type=int)
+    task_commands = []
+    for name, description in (
+        ("status", "Read recorded task status without starting work"),
+        ("cancel", "Cancel an owned task without resetting usage"),
+        ("resume", "Explicitly recover a compatible interrupted task"),
+        ("export", "Print a verified saved report as Markdown"),
+    ):
+        command = commands.add_parser(name, help=description)
+        command.add_argument("--run", required=True)
+        task_commands.append(command)
+        if name == "export":
+            command.add_argument("--format", choices=("markdown",), default="markdown")
     for command in (
         freeze,
         index,
@@ -159,6 +178,8 @@ def parser() -> argparse.ArgumentParser:
         curate,
         model_check,
         model_smoke,
+        run,
+        *task_commands,
     ):
         command.add_argument("--settings", type=Path, help="Optional application TOML settings")
     return result
@@ -178,6 +199,11 @@ def main(argv: list[str] | None = None) -> int:
         "curate-pilot",
         "model-check",
         "model-smoke",
+        "run",
+        "status",
+        "cancel",
+        "resume",
+        "export",
     }:
         return _library_command(arguments)
     try:
@@ -261,6 +287,8 @@ def _library_command(arguments: argparse.Namespace) -> int:
 
     try:
         settings = load_settings(arguments.settings)
+        if arguments.command in {"run", "status", "cancel", "resume", "export"}:
+            return _task_command(arguments, settings)
         if arguments.command in {"model-check", "model-smoke"}:
             from research_assistant.model_readiness import check_model, smoke_model
 
@@ -368,3 +396,61 @@ def _library_command(arguments: argparse.Namespace) -> int:
         code = error.code
     print(json.dumps({"error": code}), file=sys.stderr)
     return 1
+
+
+def _task_command(arguments: argparse.Namespace, settings: Settings) -> int:
+    from pydantic import ValidationError
+
+    from research_assistant.adapters.model import ModelError
+    from research_assistant.adapters.sources import SourceError
+    from research_assistant.budgets import BudgetError
+    from research_assistant.contracts import ResearchFilters, ResearchRequest
+    from research_assistant.evidence import EvidenceError
+    from research_assistant.export import markdown_report
+    from research_assistant.storage import StorageError
+    from research_assistant.workflow import FixedWorkflow
+
+    owner = "local-user"
+    runner = FixedWorkflow(settings)
+    task_id = None
+    try:
+        if arguments.command == "run":
+            request = ResearchRequest(
+                question=arguments.query,
+                corpus_id=arguments.corpus,
+                mode=arguments.mode,
+                filters=ResearchFilters(
+                    year_from=arguments.year_from,
+                    year_to=arguments.year_to,
+                    full_text_only=arguments.full_text_only,
+                ),
+            )
+            task = runner.create_task(request, owner)
+            task_id = task.task_id
+            report = asyncio.run(runner.execute(task_id, owner))
+            print(report.model_dump_json())
+            return 1 if report.status == "failed" else 0
+        task_id = arguments.run
+        if arguments.command == "resume":
+            report = asyncio.run(runner.resume(task_id, owner))
+            print(report.model_dump_json())
+            return 1 if report.status == "failed" else 0
+        if arguments.command == "cancel":
+            task = runner.cancel(task_id, owner)
+            print(json.dumps({"task_id": task.task_id, "status": task.status}))
+            return 0
+        if arguments.command == "export":
+            task = runner.store.get_task(task_id, owner)
+            report = runner.read_report(task_id, owner)
+            print(markdown_report(report, task, runner.ledger.usage(task_id, owner)), end="")
+            return 0
+        print(json.dumps(runner.inspect(task_id, owner), sort_keys=True))
+        return 0
+    except ValidationError:
+        code = "invalid_request"
+    except (SourceError, StorageError, BudgetError, ModelError, EvidenceError) as error:
+        code = error.code
+    except KeyboardInterrupt:
+        code = "cancelled"
+    print(json.dumps({"error": code, "task_id": task_id}), file=sys.stderr)
+    return 2 if code == "invalid_request" else 1

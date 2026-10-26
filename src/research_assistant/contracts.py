@@ -344,6 +344,7 @@ class TaskRecord(Record):
     last_error_code: Identifier | None = None
     report_hash: Sha256 | None = None
     manifest_hash: Sha256 | None = None
+    checkpoint_hash: Sha256 | None = None
 
     @field_validator("created_at", "deadline_at")
     @classmethod

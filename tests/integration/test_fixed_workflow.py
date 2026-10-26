@@ -4,7 +4,7 @@ import asyncio
 import hashlib
 import json
 import threading
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 
 import httpx
 import pytest
@@ -80,9 +80,12 @@ async def prepared(tmp_path):
         "overrun",
         "deadline",
         "unknown_usage",
+        "publication_deadline",
     ],
 )
-async def test_fixed_pipeline_returns_honest_report_and_owned_hashes(prepared, outcome):
+async def test_fixed_pipeline_returns_honest_report_and_owned_hashes(
+    prepared, outcome, monkeypatch
+):
     data, corpus = prepared
     settings = Settings(data_dir=data, model_tag="fixture-model", expected_model_digest="0" * 64)
     chats = []
@@ -122,6 +125,14 @@ async def test_fixed_pipeline_returns_honest_report_and_owned_hashes(prepared, o
                 raw.write_bytes(b"changed")
             if outcome == "deadline":
                 service.ledger.clock = lambda: task.deadline_at + timedelta(seconds=1)
+            if outcome == "publication_deadline":
+
+                class PublicationTime(datetime):
+                    @classmethod
+                    def now(cls, tz=None):
+                        return task.deadline_at + timedelta(seconds=1)
+
+                monkeypatch.setattr("research_assistant.storage.datetime", PublicationTime)
             body = {
                 "model": "fixture-model",
                 "done": True,
@@ -172,7 +183,7 @@ async def test_fixed_pipeline_returns_honest_report_and_owned_hashes(prepared, o
         assert not report.findings and report.error_code == "unsupplied_citation"
     if outcome == "no_capacity":
         assert not report.findings and report.error_code == "budget_exhausted"
-    if outcome == "deadline":
+    if outcome in {"deadline", "publication_deadline"}:
         assert not report.findings and report.error_code == "deadline_exhausted"
     if outcome == "unknown_usage":
         assert not report.findings and report.error_code == "model_usage_unavailable"
@@ -187,7 +198,9 @@ async def test_fixed_pipeline_returns_honest_report_and_owned_hashes(prepared, o
     assert root.report_hash and root.manifest_hash
     assert service.ledger.usage(task.task_id, "owner:1").model_calls == len(chats)
     if outcome == "partial":
-        for path in (service.directory(task.task_id) / "objects").glob("*.json"):
+        provenance = json.loads(service._object(task.task_id, root.manifest_hash).read_bytes())
+        for digest in (root.report_hash, root.manifest_hash, provenance["packet_object_hash"]):
+            path = service._object(task.task_id, digest)
             original = path.read_bytes()
             path.write_bytes(original + b" ")
             with pytest.raises(StorageError, match="artifact_integrity"):

@@ -137,6 +137,7 @@ def _root(task: TaskRecord) -> str:
                 "last_error_code": None,
                 "report_hash": None,
                 "manifest_hash": None,
+                "checkpoint_hash": None,
             }
         )
     )
@@ -368,6 +369,38 @@ class Store:
             self._event(connection, task_id, "running")
             return changed
 
+    def save_checkpoint(
+        self, task_id: str, owner_id: str, digest: str, publish: Callable[[], None]
+    ) -> TaskRecord:
+        with self.transaction(write=True) as connection:
+            task = self._task(connection, task_id, owner_id)
+            if task.status not in ACTIVE:
+                raise StorageError("task_inactive")
+            changed = TaskRecord.model_validate(
+                task.model_dump() | {"checkpoint_hash": digest, "step": task.step + 1}
+            )
+            publish()
+            self._save_task(connection, changed)
+            self._event(connection, task_id, "checkpoint_saved")
+            return changed
+
+    def recover_task(self, task_id: str, owner_id: str) -> TaskRecord:
+        """Called under the exclusive execution lock after checkpoint compatibility checks."""
+        with self.transaction(write=True) as connection:
+            task = self._task(connection, task_id, owner_id)
+            if task.status not in ACTIVE or task.status == "queued":
+                raise StorageError("task_inactive")
+            if task.workflow_version != "fixed-v1":
+                raise StorageError("checkpoint_incompatible")
+            if datetime.now(UTC) >= task.deadline_at:
+                raise StorageError("deadline_exhausted")
+            changed = TaskRecord.model_validate(
+                task.model_dump() | {"status": "running", "step": task.step + 1}
+            )
+            self._save_task(connection, changed)
+            self._event(connection, task_id, "explicit_resume")
+            return changed
+
     def publish_task_result(
         self,
         task_id: str,
@@ -379,6 +412,7 @@ class Store:
         evidence_ids: tuple[str, ...],
         publish: Callable[[], None],
         code: str | None = None,
+        requires_active_deadline: bool = False,
     ) -> TaskRecord:
         """Serialize publication with cancellation; unreferenced CAS objects are never reports."""
         with self.transaction(write=True) as connection:
@@ -388,7 +422,9 @@ class Store:
                 status not in TRANSITIONS.get(task.status, set()) and not diagnostic
             ):
                 raise StorageError("task_inactive")
-            if status == "completed" and datetime.now(UTC) >= task.deadline_at:
+            if (status == "completed" or requires_active_deadline) and (
+                datetime.now(UTC) >= task.deadline_at
+            ):
                 raise StorageError("deadline_exhausted")
             changed = TaskRecord.model_validate(
                 task.model_dump()
@@ -402,7 +438,9 @@ class Store:
                 }
             )
             publish()
-            if status == "completed" and datetime.now(UTC) >= task.deadline_at:
+            if (status == "completed" or requires_active_deadline) and (
+                datetime.now(UTC) >= task.deadline_at
+            ):
                 raise StorageError("deadline_exhausted")
             self._save_task(connection, changed)
             self._event(connection, task_id, "report_published")

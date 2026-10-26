@@ -146,23 +146,18 @@ def create_app(
     store = Store(settings.data_dir / "state.sqlite3")
     retriever = Retriever(settings.data_dir)
 
-    async def execute(task_id: str) -> None:
+    async def execute(task_id: str, *, recover: bool = False) -> None:
         try:
-            await runner.execute(task_id, LOCAL_OWNER)
+            if recover:
+                await runner.resume(task_id, LOCAL_OWNER)
+            else:
+                await runner.execute(task_id, LOCAL_OWNER)
         except asyncio.CancelledError:
             raise
-        except Exception as failure:
-            code = (
-                failure.code
-                if isinstance(failure, (SourceError, StorageError, BudgetError))
-                else "workflow_failed"
-            )
-            try:
-                task = runner.store.get_task(task_id, LOCAL_OWNER)
-                if task.status in ACTIVE:
-                    runner.store.transition_task(task_id, LOCAL_OWNER, "failed", code=code)
-            except StorageError:
-                pass
+        except Exception:
+            # The workflow records failures while it owns the execution lock. An admission
+            # race (another process acquired it first) must never fail that process's root.
+            pass
 
     @application.exception_handler(BudgetError)
     async def budget_failure(request: Request, error: BudgetError) -> JSONResponse:
@@ -179,7 +174,15 @@ def create_app(
             if error.code.endswith("unavailable")
             else (
                 409
-                if error.code in {"task_inactive", "invalid_transition", "task_already_started"}
+                if error.code
+                in {
+                    "task_inactive",
+                    "invalid_transition",
+                    "task_already_started",
+                    "task_busy",
+                    "checkpoint_incompatible",
+                    "deadline_exhausted",
+                }
                 else 503
             )
         )
@@ -202,26 +205,23 @@ def create_app(
 
     @application.get("/api/tasks/{task_id}")
     def task_status(task_id: str) -> dict[str, object]:
-        task = runner.store.get_task(task_id, LOCAL_OWNER)
-        report = runner.read_report(task_id, LOCAL_OWNER) if task.report_hash else None
-        return {
-            "task_id": task.task_id,
-            "status": task.status,
-            "request": task.request.model_dump(mode="json"),
-            "created_at": task.created_at.isoformat(),
-            "deadline_at": task.deadline_at.isoformat(),
-            "usage": runner.ledger.usage(task_id, LOCAL_OWNER).model_dump(mode="json"),
-            "limits": task.limits.model_dump(mode="json"),
-            "error": task.last_error_code,
-            "execution_active": task_id in jobs,
-            "report": report.model_dump(mode="json") if report else None,
-        }
+        view = runner.inspect(task_id, LOCAL_OWNER)
+        view["execution_active"] = bool(view["execution_active"] or task_id in jobs)
+        return view
+
+    @application.post("/api/tasks/{task_id}/resume", status_code=202)
+    async def resume_task(task_id: str) -> JSONResponse:
+        if jobs:
+            return JSONResponse({"error": "workspace_busy"}, status_code=409)
+        runner.validate_resume(task_id, LOCAL_OWNER)
+        job = asyncio.create_task(execute(task_id, recover=True), name=task_id)
+        jobs[task_id] = job
+        job.add_done_callback(lambda done: jobs.pop(task_id, None))
+        return JSONResponse({"task_id": task_id, "status": "resuming"}, status_code=202)
 
     @application.post("/api/tasks/{task_id}/cancel")
     async def cancel_task(task_id: str) -> dict[str, str]:
-        task = runner.store.get_task(task_id, LOCAL_OWNER)
-        if task.status != "cancelled":
-            task = runner.store.transition_task(task_id, LOCAL_OWNER, "cancelled")
+        task = runner.cancel(task_id, LOCAL_OWNER)
         job = jobs.get(task_id)
         if job is not None:
             job.cancel()

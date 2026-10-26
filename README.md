@@ -53,8 +53,8 @@ snapshot has 50 records, 42 abstracts, 713 passages and five permission-checked 
 unreviewed for scientific relevance. `freeze` explicitly provisions/migrates storage; `doctor`,
 API reads and Python imports do not. Fixed comparisons are available through **Compare papers with
 citations**. The interface displays status/usage, cancellation, exact citations and a Markdown download.
-Reloading a saved `?run=TASK_ID` URL reads its result without starting work. Task control CLI and
-explicit crash resume remain upcoming, alongside later agent modes and preferences.
+Reloading a saved `?run=TASK_ID` URL reads its result without starting work. Explicit compatible crash
+resume is available in the interface and CLI; later agent modes and preferences remain upcoming.
 The [architecture diagrams](docs/architecture.md) describe those intended research flows.
 
 ## Explicit configuration
@@ -86,7 +86,7 @@ uv run mypy src/research_assistant
 uv run pytest -q
 ```
 
-The current checkpoint has **148 passing checks**, including read-only diagnostics, evidence/record
+The current checkpoint has **166 passing checks**, including read-only diagnostics, evidence/record
 integrity, ownership, migrations, reservation races, retries, cancellation and actual child-process
 exit recovery. See [model transport verification](docs/evidence/discover/model-transport.md)
 and the [original foundation checkpoint](docs/evidence/discover/foundation.md).
@@ -134,3 +134,17 @@ implicitly downloads them or model weights. The default pytest run excludes actu
 The local model passed these two protocol probes; token counting remains a qualified conservative
 method rather than a universal exact-parity claim. The [comparison interface evidence](docs/evidence/discover/comparison-interface.md)
 separates controlled software checks and browser checks from actual-model scientific evaluation.
+
+Recorded task controls are available without the server:
+
+```bash
+uv run research-discovery-assistant run --corpus ACTUAL_CORPUS_ID --query evaluation --mode fixed
+uv run research-discovery-assistant status --run ACTUAL_TASK_ID
+uv run research-discovery-assistant cancel --run ACTUAL_TASK_ID
+uv run research-discovery-assistant resume --run ACTUAL_TASK_ID
+uv run research-discovery-assistant export --run ACTUAL_TASK_ID --format markdown
+```
+
+Resume requires a compatible, unexpired interrupted checkpoint and preserves all original usage and
+the original deadline. An uncertain dispatch is not resent: it produces an evidence-only partial
+report. Terminal tasks cannot resume. See [task recovery verification](docs/evidence/discover/task-recovery.md).

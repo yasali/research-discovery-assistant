@@ -289,6 +289,8 @@ async function refreshRun(taskId = activeTaskId, generation = runGeneration) {
     const terminal = ["completed", "partial", "failed", "cancelled"].includes(data.status);
     runBusy = data.execution_active;
     byId("cancel-run").hidden = terminal;
+    byId("resume-run").hidden = terminal || data.execution_active || !data.checkpoint_available;
+    byId("resume-run").disabled = false;
     byId("cancel-run").disabled = false;
     byId("run-usage").textContent = `${data.usage.tool_attempts}/${data.limits.max_tool_attempts} tool attempts · ${data.usage.model_calls}/${data.limits.max_model_calls} model calls · ${data.usage.input_tokens}/${data.limits.max_input_tokens} input tokens · ${data.usage.output_tokens}/${data.limits.max_output_tokens} output tokens · ${data.usage.unresolved} unresolved reservations`;
     const statusMessages = { queued: "Waiting to start…", running: "Retrieving evidence from the frozen collection…", waiting_for_tool: "Searching archived papers and passages…", synthesizing: "Your local model is comparing the supplied evidence…", completed: "Comparison ready. Inspect the evidence before drawing conclusions.", partial: "Partial result: the available evidence or capacity did not support a complete comparison.", failed: "This run failed. Verified diagnostics are shown when available.", cancelled: "Cancelled. Late model findings will not be published. Usage remains recorded." };
@@ -323,6 +325,7 @@ byId("compare-button").addEventListener("click", async () => {
   byId("run-status").textContent = "Creating a recorded fixed comparison…";
   byId("run-report").replaceChildren(); byId("run-usage").textContent = "";
   byId("export-run").hidden = true; byId("cancel-run").hidden = true;
+  byId("resume-run").hidden = true;
   try {
     const data = await jsonRequest("/api/tasks", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(request) });
     if (generation !== runGeneration) return;
@@ -345,5 +348,16 @@ byId("cancel-run").addEventListener("click", async () => {
   } catch (error) { byId("run-status").textContent = `Cancellation could not complete: ${error.message}`; byId("cancel-run").disabled = false; }
 });
 byId("refresh-run").addEventListener("click", () => refreshRun());
+byId("resume-run").addEventListener("click", async () => {
+  if (!activeTaskId) return;
+  byId("resume-run").disabled = true;
+  try {
+    await jsonRequest(`/api/tasks/${encodeURIComponent(activeTaskId)}/resume`, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+    await refreshRun();
+  } catch (error) {
+    byId("run-status").textContent = `Recovery could not start: ${error.message}. The original usage and deadline are retained.`;
+    byId("resume-run").disabled = false;
+  }
+});
 const savedRun = new URL(window.location.href).searchParams.get("run");
 if (savedRun && savedRun.length <= 256) { activeTaskId = savedRun; refreshRun(); }

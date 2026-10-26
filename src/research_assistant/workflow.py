@@ -1,7 +1,10 @@
 """Fixed frozen-source comparison with one host-owned ledger and hash-anchored publication."""
 
 import asyncio
+import fcntl
 import hashlib
+import os
+import stat
 import subprocess
 import time
 from collections.abc import Callable, Iterator
@@ -85,6 +88,45 @@ class RunProvenance(Record):
     events: tuple[StageEvent, ...] = Field(max_length=100)
     errors: tuple[Identifier, ...] = Field(max_length=100)
     semantic_review: Literal["unreviewed"] = "unreviewed"
+
+
+class RunCheckpoint(Record):
+    schema_version: Literal["fixed-checkpoint-v1"] = "fixed-checkpoint-v1"
+    task_id: Identifier
+    request_hash: Sha256
+    configuration_hash: Sha256
+    code_hash: Sha256
+    lock_hash: Sha256 | None
+    corpus_hash: Sha256
+    next_stage: Literal["search", "retrieve", "pack", "generate", "check", "report"]
+    hits: tuple[PaperHit, ...] = Field(default=(), max_length=10)
+    retained: tuple[Passage, ...] = Field(default=(), max_length=20)
+    next_paper: int = Field(default=0, ge=0, le=5)
+    packet: PackedEvidence | None = None
+    generated: ModelCallResult | None = None
+    events: tuple[StageEvent, ...] = Field(default=(), max_length=100)
+    error: Identifier | None = None
+    fatal: bool = False
+
+
+@contextmanager
+def _exclusive_task(path: Path) -> Iterator[None]:
+    descriptor = None
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        descriptor = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
+        if not stat.S_ISREG(os.fstat(descriptor).st_mode):
+            raise StorageError("task_lock_unavailable")
+        try:
+            fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise StorageError("task_busy") from None
+        yield
+    except OSError:
+        raise StorageError("task_lock_unavailable") from None
+    finally:
+        if descriptor is not None:
+            os.close(descriptor)
 
 
 @contextmanager
@@ -205,6 +247,138 @@ class FixedWorkflow:
             raise StorageError("artifact_integrity")
         return body
 
+    def _save_checkpoint(self, checkpoint: RunCheckpoint, owner_id: str) -> None:
+        body = canonical_json(checkpoint).encode()
+        digest = hashlib.sha256(body).hexdigest()
+        self.store.save_checkpoint(
+            checkpoint.task_id,
+            owner_id,
+            digest,
+            lambda: _write_atomic(self._object(checkpoint.task_id, digest), body, immutable=True),
+        )
+
+    def _load_checkpoint(self, task: TaskRecord) -> RunCheckpoint:
+        if task.checkpoint_hash is None:
+            raise StorageError("checkpoint_unavailable")
+        body = self._read_object(task.task_id, task.checkpoint_hash, 8 * 1024 * 1024)
+        try:
+            checkpoint = RunCheckpoint.model_validate_json(body)
+        except ValueError:
+            raise StorageError("checkpoint_incompatible") from None
+        code_hash, _, lock_hash = _software()
+        configuration = text_sha256(self.settings.model_dump_json() + canonical_json(task.limits))
+        if (
+            checkpoint.task_id != task.task_id
+            or checkpoint.request_hash != text_sha256(canonical_json(task.request))
+            or checkpoint.configuration_hash != task.configuration_hash
+            or checkpoint.configuration_hash != configuration
+            or checkpoint.code_hash != code_hash
+            or checkpoint.lock_hash != lock_hash
+        ):
+            raise StorageError("checkpoint_incompatible")
+        return checkpoint
+
+    def _resume_context(self, task_id: str, owner_id: str) -> tuple[TaskRecord, RunCheckpoint]:
+        task = self.store.get_task(task_id, owner_id)
+        if task.status not in ACTIVE or task.status == "queued":
+            raise StorageError("task_inactive")
+        if task.workflow_version != "fixed-v1":
+            raise StorageError("checkpoint_incompatible")
+        self.ledger.remaining_seconds(task_id, owner_id)
+        return task, self._load_checkpoint(task)
+
+    def validate_resume(self, task_id: str, owner_id: str) -> None:
+        self.store.get_task(task_id, owner_id)  # No foreign-owner lock/directory side effect.
+        with _exclusive_task(self.directory(task_id) / "execution.lock"):
+            self._resume_context(task_id, owner_id)
+
+    def cancel(self, task_id: str, owner_id: str) -> TaskRecord:
+        return self.store.transition_task(task_id, owner_id, "cancelled")
+
+    def execution_active(self, task_id: str, owner_id: str) -> bool:
+        self.store.get_task(task_id, owner_id)
+        descriptor = None
+        try:
+            descriptor = os.open(
+                self.directory(task_id) / "execution.lock",
+                os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
+            )
+            if not stat.S_ISREG(os.fstat(descriptor).st_mode):
+                raise StorageError("task_lock_unavailable")
+            try:
+                fcntl.flock(descriptor, fcntl.LOCK_SH | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return True
+            return False
+        except FileNotFoundError:
+            return False
+        except OSError:
+            raise StorageError("task_lock_unavailable") from None
+        finally:
+            if descriptor is not None:
+                os.close(descriptor)
+
+    def inspect(self, task_id: str, owner_id: str) -> dict[str, object]:
+        task = self.store.get_task(task_id, owner_id)
+        report = self.read_report(task_id, owner_id) if task.report_hash else None
+        return {
+            "task_id": task.task_id,
+            "status": task.status,
+            "request": task.request.model_dump(mode="json"),
+            "created_at": task.created_at.isoformat(),
+            "deadline_at": task.deadline_at.isoformat(),
+            "usage": self.ledger.usage(task_id, owner_id).model_dump(mode="json"),
+            "limits": task.limits.model_dump(mode="json"),
+            "error": task.last_error_code,
+            "execution_active": self.execution_active(task_id, owner_id),
+            "checkpoint_available": task.checkpoint_hash is not None,
+            "report": report.model_dump(mode="json") if report else None,
+        }
+
+    def _fail_active(self, task_id: str, owner_id: str, code: str) -> None:
+        try:
+            if self.store.get_task(task_id, owner_id).status in ACTIVE:
+                self.store.transition_task(task_id, owner_id, "failed", code=code)
+        except StorageError:
+            pass
+
+    async def execute(self, task_id: str, owner_id: str) -> ResearchReport:
+        self.store.get_task(task_id, owner_id)
+        with _exclusive_task(self.directory(task_id) / "execution.lock"):
+            task = self.store.claim_task(task_id, owner_id)
+            return await self._guarded_execute(task, None)
+
+    async def resume(self, task_id: str, owner_id: str) -> ResearchReport:
+        self.store.get_task(task_id, owner_id)
+        with _exclusive_task(self.directory(task_id) / "execution.lock"):
+            task, checkpoint = self._resume_context(task_id, owner_id)
+            task = self.store.recover_task(task_id, owner_id)
+            return await self._guarded_execute(task, checkpoint)
+
+    async def _guarded_execute(
+        self, task: TaskRecord, checkpoint: RunCheckpoint | None
+    ) -> ResearchReport:
+        try:
+            return await self._execute(task, checkpoint)
+        except asyncio.CancelledError:
+            if self.store.get_task(task.task_id, task.owner_id).status in ACTIVE:
+                self.cancel(task.task_id, task.owner_id)
+            raise
+        except Exception as error:
+            code = (
+                error.code
+                if isinstance(
+                    error, (SourceError, StorageError, ModelError, EvidenceError, BudgetError)
+                )
+                else "workflow_failed"
+            )
+            self._fail_active(task.task_id, task.owner_id, code)
+            if isinstance(
+                error, (SourceError, StorageError, ModelError, EvidenceError, BudgetError)
+            ):
+                raise
+            raise StorageError(code) from None
+
     async def _tool[T](
         self,
         task: TaskRecord,
@@ -250,83 +424,169 @@ class FixedWorkflow:
             if current.status == "waiting_for_tool":
                 self.store.transition_task(task.task_id, task.owner_id, "running")
 
-    async def execute(self, task_id: str, owner_id: str) -> ResearchReport:
-        task = self.store.claim_task(task_id, owner_id)
+    async def _execute(self, task: TaskRecord, checkpoint: RunCheckpoint | None) -> ResearchReport:
+        task_id, owner_id = task.task_id, task.owner_id
         manifest = self.store.get_manifest(task.request.corpus_id)
-        events: list[StageEvent] = []
-        hits: tuple[PaperHit, ...] = ()
-        retained: tuple[Passage, ...] = ()
-        packet = None
-        generated = None
+        code_hash, _, lock_hash = _software()
+        events = list(checkpoint.events) if checkpoint else []
+        hits = checkpoint.hits if checkpoint else ()
+        retained = checkpoint.retained if checkpoint else ()
+        packet = checkpoint.packet if checkpoint else None
+        generated = checkpoint.generated if checkpoint else None
         checked = None
-        error = None
-        fatal = False
-        try:
-            hits = await self._tool(
-                task,
-                "paper-search",
-                lambda: self.retriever.search_papers(
-                    manifest.corpus_id, task.request.question, filters=task.request.filters
+        error = checkpoint.error if checkpoint else None
+        fatal = checkpoint.fatal if checkpoint else False
+        stage = checkpoint.next_stage if checkpoint else "search"
+        next_paper = checkpoint.next_paper if checkpoint else 0
+
+        def save(
+            next_stage: Literal["search", "retrieve", "pack", "generate", "check", "report"],
+            paper_index: int = next_paper,
+        ) -> None:
+            self._save_checkpoint(
+                RunCheckpoint(
+                    task_id=task_id,
+                    request_hash=text_sha256(canonical_json(task.request)),
+                    configuration_hash=task.configuration_hash,
+                    code_hash=code_hash,
+                    lock_hash=lock_hash,
+                    corpus_hash=text_sha256(canonical_json(manifest)),
+                    next_stage=next_stage,
+                    hits=hits,
+                    retained=retained,
+                    next_paper=paper_index,
+                    packet=packet,
+                    generated=generated,
+                    events=tuple(events),
+                    error=error,
+                    fatal=fatal,
                 ),
-                events,
+                owner_id,
             )
+
+        def no_repeat(operation: str) -> None:
+            with self.store.transaction() as connection:
+                if any(
+                    item.operation_id == operation
+                    for item in self.ledger._reservations(connection, task_id)
+                ):
+                    raise EvidenceError("interrupted_operation")
+
+        if checkpoint is None:
+            save("search")
+        try:
+            if error is not None:
+                raise EvidenceError(error)
+            if checkpoint is not None:
+                if checkpoint.corpus_hash != text_sha256(canonical_json(manifest)):
+                    raise StorageError("checkpoint_integrity")
+                reader = source_reader(self.settings.data_dir, manifest)
+                for passage in retained:
+                    if (
+                        self.store.get_passage(manifest.corpus_id, passage.passage_id, reader)
+                        != passage
+                    ):
+                        raise StorageError("checkpoint_integrity")
+                if packet is not None and (
+                    packet.request != task.request
+                    or packet.corpus_hash != checkpoint.corpus_hash
+                    or packet.producer_id != f"{task_id}:synthesis"
+                ):
+                    raise StorageError("checkpoint_integrity")
+            if stage == "search":
+                no_repeat(f"{task_id}:paper-search")
+                hits = await self._tool(
+                    task,
+                    "paper-search",
+                    lambda: self.retriever.search_papers(
+                        manifest.corpus_id, task.request.question, filters=task.request.filters
+                    ),
+                    events,
+                )
+                save("retrieve", 0)
+                stage = "retrieve"
             if not hits:
                 raise EvidenceError("no_matching_papers")
             selected = tuple(hit.paper.paper_id for hit in hits[:5])
-            collected: list[Passage] = []
-            for index, paper_id in enumerate(selected):
+            collected = list(retained)
+            if stage == "retrieve":
+                for index, paper_id in enumerate(selected):
+                    if index < next_paper:
+                        continue
 
-                def retrieve(key: str = paper_id) -> tuple[Passage, ...]:
-                    return self.retriever.search_passages(
-                        manifest.corpus_id, (key,), task.request.question, limit=4
+                    def retrieve(key: str = paper_id) -> tuple[Passage, ...]:
+                        return self.retriever.search_passages(
+                            manifest.corpus_id, (key,), task.request.question, limit=4
+                        )
+
+                    no_repeat(f"{task_id}:passage-search-{index}")
+                    collected.extend(
+                        await self._tool(task, f"passage-search-{index}", retrieve, events)
                     )
-
-                collected.extend(
-                    await self._tool(task, f"passage-search-{index}", retrieve, events)
-                )
-                retained = tuple(collected)
+                    retained = tuple(collected)
+                    save("retrieve", index + 1)
+                save("pack", len(selected))
+                stage = "pack"
             if not retained:
                 raise EvidenceError("no_matching_passages")
-            usage = self.ledger.usage(task_id, owner_id)
-            if usage.model_calls >= task.limits.max_model_calls or (
-                usage.input_tokens >= task.limits.max_input_tokens
-                or usage.output_tokens >= task.limits.max_output_tokens
-            ):
-                raise BudgetError("budget_exhausted")
-            counter = self.counter or QwenCounter(self.settings.data_dir, self.profile)
-            model = self.model or ModelAdapter(self.settings, counter=counter)
-            reader = source_reader(self.settings.data_dir, manifest)
+            if stage == "pack":
+                usage = self.ledger.usage(task_id, owner_id)
+                if usage.model_calls >= task.limits.max_model_calls or (
+                    usage.input_tokens >= task.limits.max_input_tokens
+                    or usage.output_tokens >= task.limits.max_output_tokens
+                ):
+                    raise BudgetError("budget_exhausted")
+                counter = self.counter or QwenCounter(self.settings.data_dir, self.profile)
+                reader = source_reader(self.settings.data_dir, manifest)
 
-            def pack() -> PackedEvidence:
-                return pack_evidence(
-                    task.request,
-                    manifest,
-                    producer_id=f"{task_id}:synthesis",
-                    paper_ids=selected,
-                    candidate_ids=tuple(p.passage_id for p in retained),
-                    read_passage=lambda key: self.store.get_passage(
-                        manifest.corpus_id, key, reader
-                    ),
-                    model_tag=self.settings.model_tag,
-                    input_limit=min(20000, task.limits.max_input_tokens - usage.input_tokens),
-                    output_limit=min(4000, task.limits.max_output_tokens - usage.output_tokens),
-                    counter=counter,
-                )
-
-            with _stage(events, "pack"):
-                try:
-                    packet = await asyncio.wait_for(
-                        asyncio.to_thread(pack),
-                        timeout=self.ledger.remaining_seconds(task_id, owner_id),
+                def pack() -> PackedEvidence:
+                    return pack_evidence(
+                        task.request,
+                        manifest,
+                        producer_id=f"{task_id}:synthesis",
+                        paper_ids=selected,
+                        candidate_ids=tuple(p.passage_id for p in retained),
+                        read_passage=lambda key: self.store.get_passage(
+                            manifest.corpus_id, key, reader
+                        ),
+                        model_tag=self.settings.model_tag,
+                        input_limit=min(20000, task.limits.max_input_tokens - usage.input_tokens),
+                        output_limit=min(4000, task.limits.max_output_tokens - usage.output_tokens),
+                        counter=counter,
                     )
-                except TimeoutError:
-                    raise BudgetError("deadline_exhausted") from None
-            self.store.transition_task(task_id, owner_id, "synthesizing")
-            with _stage(events, "generate"):
-                generated = await model.generate(packet, self.ledger, task_id, owner_id)
-            with _stage(events, "check"):
-                checked = validate_comparison(generated.comparison, packet, manifest)
-            self.ledger.remaining_seconds(task_id, owner_id)
+
+                with _stage(events, "pack"):
+                    try:
+                        packet = await asyncio.wait_for(
+                            asyncio.to_thread(pack),
+                            timeout=self.ledger.remaining_seconds(task_id, owner_id),
+                        )
+                    except TimeoutError:
+                        raise BudgetError("deadline_exhausted") from None
+                save("generate", len(selected))
+                stage = "generate"
+            if stage == "generate":
+                no_repeat(f"{task_id}:synthesis")
+                if packet is None:
+                    raise StorageError("checkpoint_integrity")
+                counter = self.counter or QwenCounter(self.settings.data_dir, self.profile)
+                model = self.model or ModelAdapter(self.settings, counter=counter)
+                self.store.transition_task(task_id, owner_id, "synthesizing")
+                with _stage(events, "generate"):
+                    generated = await model.generate(packet, self.ledger, task_id, owner_id)
+                save("check", len(selected))
+                stage = "check"
+            if stage in {"check", "report"} and error is None:
+                if (
+                    packet is None
+                    or generated is None
+                    or generated.prompt_hash != packet.prompt_hash
+                ):
+                    raise StorageError("checkpoint_integrity")
+                self.store.transition_task(task_id, owner_id, "synthesizing")
+                with _stage(events, "check"):
+                    checked = validate_comparison(generated.comparison, packet, manifest)
+                self.ledger.remaining_seconds(task_id, owner_id)
         except asyncio.CancelledError:
             if self.store.get_task(task_id, owner_id).status in ACTIVE:
                 self.store.transition_task(task_id, owner_id, "cancelled")
@@ -334,7 +594,7 @@ class FixedWorkflow:
         except (SourceError, StorageError, ModelError, EvidenceError, BudgetError) as failure:
             checked = None
             error = failure.code
-            fatal = (
+            fatal = fatal or (
                 isinstance(failure, StorageError)
                 or (isinstance(failure, SourceError) and error != "tool_timeout")
                 or error == "usage_overrun"
@@ -345,6 +605,8 @@ class FixedWorkflow:
         if checked is not None and current.status == "failed":
             checked = None
             fatal = True
+        if current.status in ACTIVE:
+            save("report", len(hits[:5]))
         try:
             return self._publish(
                 task, manifest, hits, retained, packet, generated, checked, events, error, fatal
@@ -542,6 +804,7 @@ class FixedWorkflow:
             evidence_ids=tuple(c.passage_id for c in citations),
             publish=publish,
             code=error,
+            requires_active_deadline=checked is not None,
         )
         return report
 

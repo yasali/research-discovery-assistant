@@ -1,9 +1,9 @@
 # Discover interface contracts
 
 **Status**: CLI help/version, `doctor`, `collect`, `freeze`, `build-index`, `search`, `serve`, `import-text`, `inspect-rights`, `curate-pilot`, `model-check` and `model-smoke`
-are implemented. HTTP home, static assets, corpus/search/paper/passage reads are available.
-HTTP task creation/status/cancel and saved Markdown export are implemented. Task control CLI,
-explicit crash resume and evaluation commands remain designs.
+are implemented, together with `run`, `status`, `cancel`, `resume` and `export`. HTTP home, static
+assets, corpus/search/paper/passage reads and task creation/status/cancel/resume/export are available.
+Evaluation/recorded-run comparison commands remain designs.
 
 ## CLI
 
@@ -26,7 +26,8 @@ status in JSON; they are not silently reported as a successful complete comparis
 | `search --query TEXT --corpus ID` | At most ten candidates with ranks, reasons and truthful source access. |
 | `model-check` | Explicit read-only provider/asset identity and protocol-qualification status; zero inference. |
 | `model-smoke [--qualify]` | Two public synthetic protocol probes under one isolated root ledger; optional local qualification stamp; no scientific-quality result. |
-| `run --mode fixed --task ID` | New recorded root task and fixed workflow result/status/trace. `single` and `coordinated` remain unavailable until later features. |
+| `run --mode fixed --query TEXT --corpus ID` | New recorded root task and fixed workflow result/status/trace. Optional `--full-text-only`, `--year-from` and `--year-to` filters. `single` and `coordinated` remain unavailable until later features. |
+| `status --run ID` | Read owned task/request/usage/checkpoint/report state without scheduling, migration, acquisition or inference. |
 | `cancel --run ID` | Owner-authorized terminal cancellation; prevent new scheduling and late publication. |
 | `resume --run ID` | Recover only compatible active crashed runs under original usage/deadline. |
 | `eval --split dev --config PATH` | Portable per-task outputs/metrics, including errors; never discover/read held-out paths automatically. |
