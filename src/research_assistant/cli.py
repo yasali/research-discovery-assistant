@@ -21,6 +21,7 @@ DEPENDENCIES = (
     "httpx",
     "jinja2",
     "pydantic",
+    "tokenizers",
     "sqlalchemy",
     "uvicorn",
 )
@@ -137,7 +138,28 @@ def parser() -> argparse.ArgumentParser:
     rights.add_argument("--live", action="store_true")
     curate = commands.add_parser("curate-pilot", help="Select at most fifty cached pilot records")
     curate.add_argument("--manifest", required=True, type=Path)
-    for command in (freeze, index, search, serve, text_import, rights, curate):
+    model_check = commands.add_parser(
+        "model-check", help="Read local model identity without inference"
+    )
+    model_smoke = commands.add_parser(
+        "model-smoke", help="Run two bounded public local-model probes"
+    )
+    model_smoke.add_argument(
+        "--qualify", action="store_true", help="Save protocol qualification if both probes pass"
+    )
+    for command in (model_check, model_smoke):
+        command.add_argument("--profile", type=Path, default=Path("configs/model-profile.json"))
+    for command in (
+        freeze,
+        index,
+        search,
+        serve,
+        text_import,
+        rights,
+        curate,
+        model_check,
+        model_smoke,
+    ):
         command.add_argument("--settings", type=Path, help="Optional application TOML settings")
     return result
 
@@ -154,6 +176,8 @@ def main(argv: list[str] | None = None) -> int:
         "import-text",
         "inspect-rights",
         "curate-pilot",
+        "model-check",
+        "model-smoke",
     }:
         return _library_command(arguments)
     try:
@@ -229,6 +253,7 @@ def _collect_command(arguments: argparse.Namespace) -> int:
 
 
 def _library_command(arguments: argparse.Namespace) -> int:
+    from research_assistant.adapters.model import ModelError
     from research_assistant.adapters.sources import SourceError
     from research_assistant.corpus import freeze_collection
     from research_assistant.retrieval import Retriever, build_index
@@ -236,6 +261,18 @@ def _library_command(arguments: argparse.Namespace) -> int:
 
     try:
         settings = load_settings(arguments.settings)
+        if arguments.command in {"model-check", "model-smoke"}:
+            from research_assistant.model_readiness import check_model, smoke_model
+
+            result = (
+                asyncio.run(check_model(settings, arguments.profile))
+                if arguments.command == "model-check"
+                else asyncio.run(
+                    smoke_model(settings, arguments.profile, qualify=arguments.qualify)
+                )
+            )
+            print(json.dumps(result, sort_keys=True))
+            return 1 if result.get("status") == "failed" else 0
         if arguments.command == "curate-pilot":
             from research_assistant.curation import curate_collections, load_curation
 
@@ -327,7 +364,7 @@ def _library_command(arguments: argparse.Namespace) -> int:
         return 0
     except ConfigurationError:
         code = "invalid_configuration"
-    except (SourceError, StorageError) as error:
+    except (SourceError, StorageError, ModelError) as error:
         code = error.code
     print(json.dumps({"error": code}), file=sys.stderr)
     return 1

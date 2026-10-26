@@ -1,6 +1,6 @@
 # Discover interface contracts
 
-**Status**: CLI help/version, `doctor`, `collect`, `freeze`, `build-index`, `search`, `serve`, `import-text`, `inspect-rights` and `curate-pilot`
+**Status**: CLI help/version, `doctor`, `collect`, `freeze`, `build-index`, `search`, `serve`, `import-text`, `inspect-rights`, `curate-pilot`, `model-check` and `model-smoke`
 are implemented. HTTP home, static assets, corpus/search/paper/passage reads are available.
 Comparison/task/control/evaluation/export commands and routes remain designs.
 
@@ -23,6 +23,8 @@ status in JSON; they are not silently reported as a successful complete comparis
 | `curate-pilot --manifest PATH` | Offline explicit selection of at most fifty cached records, immutable lineage/exclusions; human review remains separate. |
 | `build-index --corpus ID` | Deterministic versioned index over the selected frozen corpus; verify hashes before publication. |
 | `search --query TEXT --corpus ID` | At most ten candidates with ranks, reasons and truthful source access. |
+| `model-check` | Explicit read-only provider/asset identity and protocol-qualification status; zero inference. |
+| `model-smoke [--qualify]` | Two public synthetic protocol probes under one isolated root ledger; optional local qualification stamp; no scientific-quality result. |
 | `run --mode fixed --task ID` | New recorded root task and fixed workflow result/status/trace. `single` and `coordinated` remain unavailable until later features. |
 | `cancel --run ID` | Owner-authorized terminal cancellation; prevent new scheduling and late publication. |
 | `resume --run ID` | Recover only compatible active crashed runs under original usage/deadline. |

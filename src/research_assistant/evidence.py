@@ -114,12 +114,15 @@ def _wire(
     body = {
         "model": model_tag,
         "stream": False,
+        "think": False,
         "format": ModelComparison.model_json_schema(),
         "messages": [
             {"role": "system", "content": SYSTEM_INSTRUCTION},
             {
                 "role": "user",
-                "content": json.dumps(content, ensure_ascii=False, sort_keys=True),
+                "content": json.dumps(content, ensure_ascii=False, sort_keys=True)
+                .replace("<", "\\u003c")
+                .replace(">", "\\u003e"),
             },
         ],
         "options": {
@@ -135,7 +138,7 @@ def _wire(
 
 
 class PackedEvidence(Record):
-    packing_version: Literal["evidence-v1"] = "evidence-v1"
+    packing_version: Literal["evidence-v2"] = "evidence-v2"
     request: ResearchRequest
     corpus_hash: Sha256
     producer_id: Identifier

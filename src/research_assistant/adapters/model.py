@@ -1,0 +1,317 @@
+"""Bounded local Ollama calls share the host ledger; transport success is not research quality."""
+
+import asyncio
+import hashlib
+import json
+import time
+from typing import Any, Protocol
+
+import httpx
+from pydantic import AwareDatetime, Field, ValidationError
+
+from research_assistant.acquisition import _json_object, _reject_constant, read_regular
+from research_assistant.budgets import BudgetLedger, Outcome
+from research_assistant.config import Settings
+from research_assistant.contracts import NonBlank, Record, Sha256, text_sha256
+from research_assistant.evidence import (
+    SYSTEM_INSTRUCTION,
+    ModelComparison,
+    PackedEvidence,
+    TokenCounter,
+)
+
+
+class ModelError(RuntimeError):
+    def __init__(self, code: str, *, retryable: bool = False):
+        self.code = code
+        self.retryable = retryable
+        super().__init__(code)
+
+
+class ModelCounter(TokenCounter, Protocol):
+    model_tag: str
+    expected_digest: str
+    profile_hash: str
+    runtime_version: str
+    template_hash: str
+
+    def validate_assets(self) -> None: ...
+
+
+class ModelIdentity(Record):
+    model_tag: NonBlank
+    digest: Sha256
+    runtime_version: NonBlank
+    template_hash: Sha256
+    template_source: NonBlank
+    context_tokens: int = Field(ge=24000)
+    tokenizer_model: NonBlank
+
+
+class Qualification(Record):
+    checked_at: AwareDatetime
+    identity: ModelIdentity
+    counter_profile_hash: Sha256
+    packing_version: NonBlank
+    schema_hash: Sha256
+    system_hash: Sha256
+    probe_count: int = Field(ge=1, le=10)
+    passed: bool
+    purpose: str = "protocol_and_accounting_only_not_research_quality"
+
+
+class ModelCallResult(Record):
+    comparison: ModelComparison
+    identity: ModelIdentity
+    prompt_hash: Sha256
+    response_hash: Sha256
+    actual_input: int = Field(ge=0)
+    actual_output: int = Field(ge=0)
+    duration_seconds: float = Field(ge=0)
+
+
+def schema_hash() -> str:
+    return text_sha256(json.dumps(ModelComparison.model_json_schema(), sort_keys=True))
+
+
+def _count(value: object) -> int | None:
+    if value is None:
+        return None
+    if type(value) is not int or value < 0:
+        raise ModelError("invalid_model_usage")
+    return value
+
+
+class ModelAdapter:
+    def __init__(
+        self,
+        settings: Settings,
+        *,
+        counter: ModelCounter,
+        transport: httpx.AsyncBaseTransport | None = None,
+        qualification_mode: bool = False,
+    ) -> None:
+        # Revalidate copied settings too; a transport never accepts arbitrary URLs or credentials.
+        self.settings = Settings.model_validate(settings.model_dump())
+        if (counter.model_tag, counter.expected_digest) != (
+            self.settings.model_tag,
+            self.settings.expected_model_digest,
+        ):
+            raise ModelError("model_profile_mismatch")
+        self.counter = counter
+        self.transport = transport
+        self.qualification_mode = qualification_mode
+        self.qualification_path = settings.data_dir / "models" / "research-qualification.json"
+
+    def _qualification(self, packet: PackedEvidence) -> Qualification | None:
+        if self.qualification_mode:
+            return None  # Explicit host-only bootstrap for bounded public protocol probes.
+        try:
+            record = Qualification.model_validate_json(
+                read_regular(self.qualification_path, 65_536)
+            )
+        except (ValueError, RuntimeError):
+            raise ModelError("model_not_qualified") from None
+        if (
+            not record.passed
+            or record.counter_profile_hash != self.counter.profile_hash
+            or record.packing_version != packet.packing_version
+            or record.schema_hash != schema_hash()
+            or record.system_hash != text_sha256(SYSTEM_INSTRUCTION)
+        ):
+            raise ModelError("model_not_qualified")
+        return record
+
+    async def _json(
+        self,
+        client: httpx.AsyncClient,
+        method: str,
+        path: str,
+        *,
+        body: dict[str, Any] | None = None,
+        wire: str | None = None,
+    ) -> dict[str, Any]:
+        if (method, path) not in {
+            ("GET", "/api/version"),
+            ("GET", "/api/tags"),
+            ("POST", "/api/show"),
+            ("POST", "/api/chat"),
+        }:
+            raise ModelError("unsupported_model_route")
+        try:
+            kwargs: dict[str, Any] = (
+                {"content": wire.encode()} if wire is not None else {"json": body}
+            )
+            async with client.stream(method, path, **kwargs) as response:
+                if response.status_code != 200:
+                    raise ModelError("model_http_error", retryable=response.status_code >= 500)
+                if response.headers.get("content-type", "").split(";")[0] != "application/json":
+                    raise ModelError("invalid_model_content_type")
+                if response.headers.get("content-encoding", "identity").lower() != "identity":
+                    raise ModelError("unsupported_model_encoding")
+                size = response.headers.get("content-length")
+                if size is not None and (not size.isdigit() or int(size) > 262_144):
+                    raise ModelError("model_response_too_large")
+                raw = bytearray()
+                async for chunk in response.aiter_bytes(chunk_size=65_536):
+                    if len(raw) + len(chunk) > 262_144:
+                        raise ModelError("model_response_too_large")
+                    raw.extend(chunk)
+            value = json.loads(raw, object_pairs_hook=_json_object, parse_constant=_reject_constant)
+            if not isinstance(value, dict):
+                raise ValueError("object required")
+            return value
+        except (httpx.HTTPError, OSError):
+            raise ModelError("model_transport_error", retryable=True) from None
+        except (ValueError, TypeError, RecursionError):
+            raise ModelError("invalid_model_response") from None
+
+    def _tag(self, tags: dict[str, Any]) -> None:
+        models = tags.get("models")
+        if not isinstance(models, list) or len(models) > 1000:
+            raise ModelError("model_identity_mismatch")
+        matching = [
+            item
+            for item in models
+            if isinstance(item, dict) and item.get("name") == self.settings.model_tag
+        ]
+        if len(matching) != 1 or matching[0].get("digest") != self.settings.expected_model_digest:
+            raise ModelError("model_identity_mismatch")
+
+    async def inspect_identity(self, client: httpx.AsyncClient) -> ModelIdentity:
+        version = await self._json(client, "GET", "/api/version")
+        self._tag(await self._json(client, "GET", "/api/tags"))
+        shown = await self._json(
+            client, "POST", "/api/show", body={"model": self.settings.model_tag, "verbose": False}
+        )
+        try:
+            info = shown["model_info"]
+            identity = ModelIdentity(
+                model_tag=self.settings.model_tag,
+                digest=self.settings.expected_model_digest,
+                runtime_version=version["version"],
+                template_hash=hashlib.sha256(shown["template"].encode()).hexdigest(),
+                template_source=shown["template_source"],
+                context_tokens=info["qwen3.context_length"],
+                tokenizer_model=info["tokenizer.ggml.model"],
+            )
+            if (
+                identity.runtime_version != self.counter.runtime_version
+                or identity.template_hash != self.counter.template_hash
+                or identity.template_source != "gguf_chat_template"
+                or identity.tokenizer_model != "gpt2"
+                or "completion" not in shown["capabilities"]
+            ):
+                raise ValueError("unqualified rendering identity")
+            return identity
+        except (ValueError, TypeError, KeyError, AttributeError):
+            raise ModelError("model_identity_mismatch") from None
+
+    def client(self, timeout: float) -> httpx.AsyncClient:
+        return httpx.AsyncClient(
+            base_url=self.settings.model_endpoint,
+            timeout=httpx.Timeout(timeout, connect=min(3, timeout)),
+            transport=self.transport,
+            trust_env=False,
+            follow_redirects=False,
+            headers={"Content-Type": "application/json", "Accept-Encoding": "identity"},
+        )
+
+    async def generate(
+        self,
+        packet: PackedEvidence,
+        ledger: BudgetLedger,
+        task_id: str,
+        owner_id: str,
+        *,
+        retry_of: str | None = None,
+    ) -> ModelCallResult:
+        packet = PackedEvidence.model_validate(packet)
+        if (
+            packet.model_tag != self.settings.model_tag
+            or packet.count_method != self.counter.name
+            or packet.input_tokens != self.counter.count(packet.wire_json)
+        ):
+            raise ModelError("model_packet_mismatch")
+        self.counter.validate_assets()
+        admission = self._qualification(packet)
+        task = ledger.store.get_task(task_id, owner_id)
+        if task.request != packet.request:
+            raise ModelError("task_packet_mismatch")
+        ledger.reserve(
+            task_id,
+            owner_id,
+            packet.producer_id,
+            "model",
+            input_tokens=packet.input_tokens,
+            output_tokens=packet.output_limit,
+            retry_of=retry_of,
+        )
+        actual_input: int | None = 0
+        actual_output: int | None = 0
+        outcome: Outcome = "fatal_error"
+        start = time.monotonic()
+        try:
+            timeout = min(90.0, ledger.remaining_seconds(task_id, owner_id))
+            async with asyncio.timeout(timeout), self.client(timeout) as client:
+                identity = await self.inspect_identity(client)
+                if admission is not None and identity != admission.identity:
+                    raise ModelError("model_not_qualified")
+                ledger.remaining_seconds(task_id, owner_id)  # No late/cancelled dispatch.
+                actual_input = actual_output = (
+                    None  # Once IO may start, missing usage stays charged.
+                )
+                response = await self._json(client, "POST", "/api/chat", wire=packet.wire_json)
+                actual_input = _count(response.get("prompt_eval_count"))
+                actual_output = _count(response.get("eval_count"))
+                if actual_input is None or actual_output is None:
+                    raise ModelError("model_usage_unavailable")
+                if (
+                    response.get("model") != self.settings.model_tag
+                    or response.get("done") is not True
+                ):
+                    raise ModelError("invalid_model_completion")
+                if response.get("done_reason") != "stop":
+                    raise ModelError("model_output_truncated")
+                message = response.get("message")
+                if not isinstance(message, dict) or message.get("role") != "assistant":
+                    raise ModelError("invalid_model_message")
+                if message.get("thinking") or message.get("tool_calls"):
+                    raise ModelError("unexpected_model_channel")
+                text = message.get("content")
+                if not isinstance(text, str):
+                    raise ModelError("invalid_model_output")
+                try:
+                    comparison = ModelComparison.model_validate_json(text)
+                except ValidationError:
+                    raise ModelError("invalid_model_output") from None
+                ledger.remaining_seconds(task_id, owner_id)
+                self._tag(await self._json(client, "GET", "/api/tags"))
+                result = ModelCallResult(
+                    comparison=comparison,
+                    identity=identity,
+                    prompt_hash=packet.prompt_hash,
+                    response_hash=text_sha256(text),
+                    actual_input=actual_input,
+                    actual_output=actual_output,
+                    duration_seconds=time.monotonic() - start,
+                )
+                outcome = "ok"
+        except TimeoutError:
+            outcome = "retryable_error"
+            raise ModelError("model_timeout", retryable=True) from None
+        except ModelError as error:
+            outcome = "retryable_error" if error.retryable else "fatal_error"
+            raise
+        finally:
+            # Runs after cancellation too; observed usage is retained and unknown usage is not zero.
+            ledger.reconcile(
+                task_id,
+                owner_id,
+                packet.producer_id,
+                actual_input=actual_input,
+                actual_output=actual_output,
+                outcome=outcome,
+            )
+        ledger.remaining_seconds(task_id, owner_id)
+        return result

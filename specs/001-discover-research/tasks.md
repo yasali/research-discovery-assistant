@@ -2,8 +2,8 @@
 
 **Input**: [spec.md](spec.md), [plan.md](plan.md), [research.md](research.md),
 [data-model.md](data-model.md) and [contracts](contracts/interfaces.md).
-**Status**: User authorized continuation on 26 October 2026; T001–T012 and T014–T015 are implemented and verified within their stated scopes.
-See `docs/evidence/discover/evidence-packing.md` and `pilot-complete.md` for current results.
+**Status**: User authorized continuation on 26 October 2026; T001–T012 and T014–T016 are implemented and verified within their stated scopes.
+See `docs/evidence/discover/model-transport.md`, `evidence-packing.md` and `pilot-complete.md` for current results.
 The user approved the constitution and all pending draft documents on 26 October 2026.
 The design checklist records blanket approval; scientific acceptance still requires actual evidence.
 **Tests**: Required by DSC-015. Write boundary/contract tests before the corresponding implementation.
@@ -39,7 +39,7 @@ The design checklist records blanket approval; scientific acceptance still requi
 - [ ] T013 [US2] **Fifteen task/graded-pool proposals, three smoke scenarios and rubric prepared; human task/label review remains pending.** Define reviewed development/smoke tasks, graded relevance pool and claim rubric in `evals/{dev,smoke}.jsonl`, `evals/rubric.md` and `docs/evaluation-plan.md` before model tuning. Record held-out protection policy without reading or creating final gold labels in normal agent context. [DSC-014]
 - [X] T014 [US2] Write supplied/wrong-version/fabricated citation, incomplete-context and missing-methods cases in `tests/contracts/test_evidence.py`. [DSC-005–007, DSC-015]
 - [X] T015 [US2] Implement bounded complete-prompt packing, per-producing-call membership and trusted locator construction in `src/research_assistant/evidence.py`. [DSC-005–007, DSC-009]
-- [ ] T016 [US2] Adapt bounded Ollama transport/schema/token accounting into `src/research_assistant/adapters/model.py`; provide transport fixtures in `tests/integration/test_model_transport.py` and an explicit readiness smoke in `tests/real/test_model.py`. Requalify current model identity/research schema separately. [DSC-006, DSC-007, DSC-009, DSC-015]
+- [X] T016 [US2] **Bounded transport, pinned assets and two public protocol probes verified; this is not research-quality acceptance or universal token parity.** Adapt bounded Ollama transport/schema/token accounting into `src/research_assistant/adapters/model.py`; provide transport fixtures in `tests/integration/test_model_transport.py` and an explicit readiness smoke in `tests/real/test_model.py`. Requalify current model identity/research schema separately. [DSC-006, DSC-007, DSC-009, DSC-015]
 - [ ] T017 [US2] Implement fixed validate/search/retrieve/pack/generate/check/report stages and deterministic partial fallback in `src/research_assistant/workflow.py`; test controlled outcomes in `tests/integration/test_fixed_workflow.py`. [DSC-006, DSC-007, DSC-009, DSC-010]
 - [ ] T018 [US2] Implement comparison/evidence/status UI and Markdown report generation in `src/research_assistant/templates/`, `static/` and `export.py`; preserve dimension units, uncertainty and incomparable results. [DSC-005, DSC-007, DSC-011–013]
 

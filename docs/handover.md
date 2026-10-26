@@ -22,9 +22,9 @@ about Spec Kit. This record distinguishes actual source inspection from historic
 
 Spec Kit is initialized and Discover is the active specification. The user ratified constitution
 v1.0.0 and approved all pending drafts on 26 October 2026. Foundation, source adapters and frozen
-search services now pass 117 deterministic checks. The selected fifty-record pilot (42 abstracts,
+search services now pass 135 deterministic checks. The selected fifty-record pilot (42 abstracts,
 five permission-checked full texts) are cached and searchable through the CLI/API/UI. Source/semantic review,
-model qualification and release remain separate. No model call or scientific evaluation has run.
+model qualification and release remain separate. Two public model protocol probes passed; no scientific-quality evaluation has run.
 
 Git initially discovered `/Users/Yasir.Ali` as an ancestor repository. The user subsequently supplied
 a project-local repository and moved the documents into it on 26 October 2026. Its root is now
@@ -37,6 +37,6 @@ integrity and documentation links passed. Spec Kit resolves the active feature i
 
 Inspect the [technical pilot evidence](evidence/discover/pilot-complete.md). T001–T012 are verified
 within scope. T013 task/rubric proposals exist with human label review pending. T014/T015 evidence packing
-and structural citation checks are verified. Next is bounded model transport and fixed workflow
-implementation; tokenizer/backend parity and model identity need separate qualification. Pilot source/semantic review remains human evidence; source
+and structural citation checks are verified. T016 transport and limited public protocol qualification now pass. Next is the fixed comparison
+workflow. The guarded tokenizer method remains non-exact; human label/claim review is pending. Pilot source/semantic review remains human evidence; source
 counts and passing fixtures do not establish scientific support or model quality.

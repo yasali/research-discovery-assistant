@@ -1,0 +1,43 @@
+{
+  "profile_version": "qwen-local-v1",
+  "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+  "expected_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "runtime_version": "0.40.11",
+  "ollama_template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+  "tokenizer": {
+    "repository": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "implementation": "tokenizers",
+    "implementation_version": "0.23.3",
+    "assets": {
+      "tokenizer.json": {
+        "path": "data/models/qwen3-4b-instruct-2507/cdbee75f17c01a7cc42f958dc650907174af0554/tokenizer.json",
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "bytes": 11422654,
+        "source_url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/resolve/cdbee75f17c01a7cc42f958dc650907174af0554/tokenizer.json"
+      },
+      "tokenizer_config.json": {
+        "path": "data/models/qwen3-4b-instruct-2507/cdbee75f17c01a7cc42f958dc650907174af0554/tokenizer_config.json",
+        "sha256": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3",
+        "bytes": 9377,
+        "source_url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/resolve/cdbee75f17c01a7cc42f958dc650907174af0554/tokenizer_config.json"
+      },
+      "config.json": {
+        "path": "data/models/qwen3-4b-instruct-2507/cdbee75f17c01a7cc42f958dc650907174af0554/config.json",
+        "sha256": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+        "bytes": 727,
+        "source_url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/resolve/cdbee75f17c01a7cc42f958dc650907174af0554/config.json"
+      },
+      "LICENSE": {
+        "path": "data/models/qwen3-4b-instruct-2507/cdbee75f17c01a7cc42f958dc650907174af0554/LICENSE",
+        "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+        "bytes": 11343,
+        "source_url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/resolve/cdbee75f17c01a7cc42f958dc650907174af0554/LICENSE"
+      }
+    },
+    "vocabulary_size": 151669,
+    "add_bos_token": false,
+    "eos_token": "<|im_end|>",
+    "chat_template_sha256": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326"
+  }
+}

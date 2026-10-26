@@ -144,6 +144,12 @@ class BudgetLedger:
             self.store._task(connection, task_id, owner_id)
             return _usage(self._reservations(connection, task_id))
 
+    def remaining_seconds(self, task_id: str, owner_id: str) -> float:
+        with self.store.transaction() as connection:
+            task = self.store._task(connection, task_id, owner_id)
+            self._active(task)
+            return max(0.0, (task.deadline_at - self._now()).total_seconds())
+
     def reserve(
         self,
         task_id: str,

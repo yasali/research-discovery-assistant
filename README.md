@@ -83,9 +83,9 @@ uv run mypy src/research_assistant
 uv run pytest -q
 ```
 
-The current checkpoint has **117 passing checks**, including read-only diagnostics, evidence/record
+The current checkpoint has **135 passing checks**, including read-only diagnostics, evidence/record
 integrity, ownership, migrations, reservation races, retries, cancellation and actual child-process
-exit recovery. See [evidence packing verification](docs/evidence/discover/evidence-packing.md)
+exit recovery. See [model transport verification](docs/evidence/discover/model-transport.md)
 and the [original foundation checkpoint](docs/evidence/discover/foundation.md).
 Actual-model and live-source tests are separately marked and excluded by default.
 
@@ -115,3 +115,17 @@ producer-scoped citations against the immutable corpus. Its default token count 
 estimate; backend/tokenizer qualification is separate. Fifteen development proposals and the
 [rubric](evals/rubric.md) are prepared; human source/label review is still pending. These services
 have not yet been connected to a live comparison workflow.
+
+Explicit local-model commands are now available:
+
+```bash
+uv run research-discovery-assistant model-check
+uv run research-discovery-assistant model-smoke --qualify
+```
+
+`model-check` performs zero inference. The smoke runs two public protocol probes under one isolated
+budget; it does not run research-quality evaluation. Existing pinned tokenizer assets are required
+under the configured data directory, with hashes in `configs/model-profile.json`; no command
+implicitly downloads them or model weights. The default pytest run excludes actual-model tests.
+The local model passed these two protocol probes; token counting remains a qualified conservative
+method rather than a universal exact-parity claim. Fixed comparisons are the next implementation.
