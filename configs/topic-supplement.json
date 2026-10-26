@@ -1,0 +1,11 @@
+{
+  "topic": "Reproducibility and evaluation of machine-learning studies",
+  "search": "reproducible machine learning healthcare evaluation",
+  "cutoff_date": "2026-10-26",
+  "pilot_metadata_limit": 5,
+  "pilot_full_text_target": 2,
+  "metadata_target": 5,
+  "full_text_target": 2,
+  "evaluation_access": "frozen",
+  "source_review": "docs/source-review.md"
+}

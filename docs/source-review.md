@@ -1,12 +1,12 @@
 # Pilot source review
 
-**Status**: Initial metadata sample collected and searchable; pilot expansion and human source
-decisions remain pending. Document approval is recorded separately.
+**Status**: Technical 50-record/five-text pilot selected and searchable. Agent source/parser
+checks are recorded; human relevance and semantic decisions remain pending.
 **Scope**: [topic boundaries](../data/topic-scope.md), [configuration](../configs/topic.json).
 
-Current counts: **50 metadata records, 42 abstracts and one permission-checked imported full text**. Synthetic test
+Current counts: **50 selected metadata records, 42 abstracts and five permission-checked full texts**. Synthetic test
 fixtures are excluded. The bounded collection command and source parsers are implemented. This is
-the development pilot collection; the five-full-text target is not yet complete.
+the development pilot collection; the technical five-full-text target is complete.
 
 ## Initial live metadata sample
 
@@ -97,3 +97,13 @@ The [PICV publisher rights statement](https://link.springer.com/article/10.1186/
 was also checked for CC BY 4.0 and recorded in `configs/fulltext-picv.json`. Its BioC request returned
 HTTP 429 and the import stopped, recording `rate_limited`. It is not counted as acquired or read.
 Four more usable licensed texts are needed; acquisition does not expand permissions on failure.
+
+## Current technical pilot
+
+The completed [technical audit and lineage](evidence/discover/pilot-complete.md) supersede the
+shortage above. The current selected collection has 50 metadata records, 42 abstracts and five
+permission-checked full texts (713 passages). The prior failure outcomes are retained as history.
+Two bounded supplementary five-candidate queries supported replacement selection; the selected
+pilot remains fifty, with explicit exclusions and parent hashes. Human scientific/relevance review
+is still pending. Full-text source hashes, paragraph samples and coarse-section limitations are
+recorded in that evidence document.

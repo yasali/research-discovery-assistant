@@ -1,6 +1,6 @@
 # Discover interface contracts
 
-**Status**: CLI help/version, `doctor`, `collect`, `freeze`, `build-index`, `search`, `serve` and `import-text`
+**Status**: CLI help/version, `doctor`, `collect`, `freeze`, `build-index`, `search`, `serve`, `import-text`, `inspect-rights` and `curate-pilot`
 are implemented. HTTP home, static assets, corpus/search/paper/passage reads are available.
 Comparison/task/control/evaluation/export commands and routes remain designs.
 
@@ -18,7 +18,9 @@ status in JSON; they are not silently reported as a successful complete comparis
 | `collect --config PATH --limit N` | Bounded approved topic query, raw snapshots and cursor checkpoint; stop at limit/end/free-allowance issue. |
 | `freeze --collection ID` | Publish a cached unreviewed development snapshot; explicitly migrate local storage. |
 | `serve --port PORT` | Bind local search/evidence interface to loopback; default port 8002. |
-| `import-text --manifest PATH [--live]` | Explicit registered BioC acquisition with recorded licence/DOI/version; immutable derived collection; blocked/partial errors preserved. Completed cached imports need no network. `--reparse-cached SHA256` explicitly recovers a failed single-text parse from verified bytes without dispatch. |
+| `import-text --manifest PATH [--live]` | Explicit registered BioC acquisition with recorded licence/DOI/version; immutable derived collection; blocked/partial errors preserved. Completed cached imports need no network. `--retry-failed --live` allows one counted transient retry after any Retry-After; in-flight uncertainty blocks dispatch. `--reparse-cached SHA256` explicitly recovers a failed single-text parse from verified bytes without dispatch. |
+| `inspect-rights --collection ID --paper ID --pmc ID [--live]` | Cached or explicitly live front-matter permission check; registered DOI/PMCID binding, no article body. |
+| `curate-pilot --manifest PATH` | Offline explicit selection of at most fifty cached records, immutable lineage/exclusions; human review remains separate. |
 | `build-index --corpus ID` | Deterministic versioned index over the selected frozen corpus; verify hashes before publication. |
 | `search --query TEXT --corpus ID` | At most ten candidates with ranks, reasons and truthful source access. |
 | `run --mode fixed --task ID` | New recorded root task and fixed workflow result/status/trace. `single` and `coordinated` remain unavailable until later features. |

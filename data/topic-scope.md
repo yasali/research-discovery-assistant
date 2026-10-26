@@ -1,6 +1,7 @@
 # Pilot topic and inclusion boundaries
 
-**Status**: Pilot configuration; no papers or permissions have been audited yet.
+**Status**: Technical pilot selected: 50 metadata records and five permission-checked full texts.
+Agent parser/source audit is recorded; human relevance and semantic review remain separate.
 **Snapshot cutoff**: 26 October 2026 (inclusive publication date).
 
 Topic: reproducibility and evaluation of machine-learning studies. Include studies or methods work

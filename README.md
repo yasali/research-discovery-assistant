@@ -23,6 +23,10 @@ uv run research-discovery-assistant search --corpus ACTUAL_CORPUS_ID --query rep
 uv run research-discovery-assistant serve --port 8002
 # Explicit, licence-recorded network acquisition (existing cache is reused):
 uv run research-discovery-assistant import-text --manifest configs/fulltext-pilot.json --live
+# For a recorded transient failure only; honours Retry-After and permits one retry:
+uv run research-discovery-assistant import-text --manifest configs/fulltext-picv.json --live --retry-failed
+# Select the fifty-record pilot after the imports listed in its manifest exist:
+uv run research-discovery-assistant curate-pilot --manifest configs/pilot-curation.json
 ```
 
 The project selects existing CPython 3.12.14 through `.python-version`; compatible runtime and
@@ -45,7 +49,7 @@ model dispatch is still ahead.
 
 The local [search interface](http://127.0.0.1:8002) runs with `serve`. Search and evidence reads use
 only the frozen local collection and verify original source hashes. The current development
-snapshot has 50 records, 42 abstracts, 200 passages and one licensed full text. It remains
+snapshot has 50 records, 42 abstracts, 713 passages and five permission-checked full texts. It remains
 unreviewed for scientific relevance. `freeze` explicitly provisions/migrates storage; `doctor`,
 API reads and Python imports do not. Comparisons, agent modes and preferences remain upcoming.
 The [architecture diagrams](docs/architecture.md) describe those intended research flows.
@@ -79,7 +83,7 @@ uv run mypy src/research_assistant
 uv run pytest -q
 ```
 
-The current checkpoint has **104 passing checks**, including read-only diagnostics, evidence/record
+The current checkpoint has **111 passing checks**, including read-only diagnostics, evidence/record
 integrity, ownership, migrations, reservation races, retries, cancellation and actual child-process
 exit recovery. See [search verification evidence](docs/evidence/discover/frozen-search.md)
 and the [original foundation checkpoint](docs/evidence/discover/foundation.md).
@@ -102,5 +106,6 @@ learner mastery. Source adapters now support bounded OpenAlex collection/cursor 
 permission-recorded BioC parsing. Raw responses and normalized checkpoints stay under ignored
 `data/raw/`; repeated completed collections read verified cached bytes without a network call.
 `OPENALEX_API_KEY`, if supplied for cursor pagination, is sent in a header and never written to the
-checkpoint. The first five-record check used no key. One full-text licence has been verified and imported; four texts remain to reach the pilot
-target. The next permitted import stopped on a rate limit. See the [pilot evidence](docs/evidence/discover/pilot-import.md).
+checkpoint. The first five-record check used no key. Five texts have recorded permissions and parser audits. Explicit counted retries recovered two
+rate-limited imports. The selected pilot stays at fifty records through immutable curation;
+human relevance and semantic review remain separate. See the [pilot evidence](docs/evidence/discover/pilot-complete.md).

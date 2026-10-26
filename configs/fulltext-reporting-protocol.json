@@ -1,0 +1,14 @@
+{
+  "collection_id": "collection-d627f55e0bd16d9d3a432a72",
+  "permissions": [
+    {
+      "paper_id": "openalex:W3180959755",
+      "version_id": "snapshot:59cc3d70f86101e9c1fd6c69",
+      "pmc_id": "PMC8273461",
+      "licence": "CC-BY-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "permission_evidence": "PMC OAI front matter checked 2026-10-26T21:00:37.962035+00:00; SHA-256 bff77cbe2f82c7f34e6a26be08e2c25ede00754934120b959a6e45689da6b662. https://creativecommons.org/licenses/by/4.0/ This is an open access article distributed in accordance with the Creative Commons Attribution 4.0 Unported (CC BY 4.0) license, which permits others to copy, redistribute, remix, transform and build upon this work for any purpose, provided the original work is properly cited, a link to the licence is given, and indication of whether changes were made. See: https://creativecommons.org/licenses/by/4.0/ . Attribution: retain registered authors/title/DOI and licence link. Identify BioC paragraph extraction; images and supplements excluded; third-party exceptions remain applicable.",
+      "expected_doi": "10.1136/bmjopen-2020-048008"
+    }
+  ]
+}

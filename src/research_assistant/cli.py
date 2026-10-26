@@ -123,7 +123,19 @@ def parser() -> argparse.ArgumentParser:
         "--live", action="store_true", help="Allow registered BioC acquisition"
     )
     text_import.add_argument("--reparse-cached", help="Reparse a failed single-text cached SHA-256")
-    for command in (freeze, index, search, serve, text_import):
+    text_import.add_argument(
+        "--retry-failed", action="store_true", help="Explicitly retry one transient import failure"
+    )
+    rights = commands.add_parser(
+        "inspect-rights", help="Inspect registered PMC front-matter rights"
+    )
+    rights.add_argument("--collection", required=True)
+    rights.add_argument("--paper", required=True)
+    rights.add_argument("--pmc", required=True)
+    rights.add_argument("--live", action="store_true")
+    curate = commands.add_parser("curate-pilot", help="Select at most fifty cached pilot records")
+    curate.add_argument("--manifest", required=True, type=Path)
+    for command in (freeze, index, search, serve, text_import, rights, curate):
         command.add_argument("--settings", type=Path, help="Optional application TOML settings")
     return result
 
@@ -132,7 +144,15 @@ def main(argv: list[str] | None = None) -> int:
     arguments = parser().parse_args(argv)
     if arguments.command == "collect":
         return _collect_command(arguments)
-    if arguments.command in {"freeze", "build-index", "search", "serve", "import-text"}:
+    if arguments.command in {
+        "freeze",
+        "build-index",
+        "search",
+        "serve",
+        "import-text",
+        "inspect-rights",
+        "curate-pilot",
+    }:
         return _library_command(arguments)
     try:
         settings = load_settings(arguments.config)
@@ -214,6 +234,36 @@ def _library_command(arguments: argparse.Namespace) -> int:
 
     try:
         settings = load_settings(arguments.settings)
+        if arguments.command == "curate-pilot":
+            from research_assistant.curation import curate_collections, load_curation
+
+            curated = curate_collections(settings.data_dir, load_curation(arguments.manifest))
+            print(
+                json.dumps(
+                    {
+                        "collection_id": curated.collection_id,
+                        "selected_count": curated.selected_count,
+                        "excluded_count": len(curated.excluded),
+                        "review_status": curated.review_status,
+                    },
+                    sort_keys=True,
+                )
+            )
+            return 0
+        if arguments.command == "inspect-rights":
+            from research_assistant.adapters.rights import inspect_rights
+
+            review = asyncio.run(
+                inspect_rights(
+                    settings.data_dir,
+                    arguments.collection,
+                    arguments.paper,
+                    arguments.pmc,
+                    live=arguments.live,
+                )
+            )
+            print(review.model_dump_json())
+            return 0 if review.status == "permitted" else 1
         if arguments.command == "import-text":
             from research_assistant.fulltext_import import import_texts, load_import_request
 
@@ -223,6 +273,7 @@ def _library_command(arguments: argparse.Namespace) -> int:
                     load_import_request(arguments.manifest),
                     live=arguments.live,
                     reparse_cached=arguments.reparse_cached,
+                    retry_failed=arguments.retry_failed,
                 )
             )
             print(
@@ -234,6 +285,12 @@ def _library_command(arguments: argparse.Namespace) -> int:
                         "passages": sum(len(item.parsed.sections) for item in receipt.completed),
                         "request_attempts": receipt.request_attempts,
                         "error": receipt.error,
+                        "retries_used": receipt.retries_used,
+                        "retry_not_before": (
+                            receipt.retry_not_before.isoformat()
+                            if receipt.retry_not_before
+                            else None
+                        ),
                     },
                     sort_keys=True,
                 )

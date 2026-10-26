@@ -1,0 +1,67 @@
+{
+  "choices": [
+    {
+      "collection_id": "collection-71e2a7135951b72776b697fc",
+      "paper_ids": [
+        "openalex:W3108226083",
+        "openalex:W4320151392",
+        "openalex:W7161706840",
+        "openalex:W7214453335",
+        "openalex:W7170632957",
+        "openalex:W7128443135",
+        "openalex:W3179396747",
+        "openalex:W7215090693",
+        "openalex:W2807111212",
+        "openalex:W7202379883",
+        "openalex:W7204473763",
+        "openalex:W2997681568",
+        "openalex:W7169768297",
+        "openalex:W4385576721",
+        "openalex:W3197433610",
+        "openalex:W3013688454",
+        "openalex:W7171668869",
+        "openalex:W7223093655",
+        "openalex:W3138114698",
+        "openalex:W2953773463",
+        "openalex:W2896499847",
+        "openalex:W7222277518",
+        "openalex:W4390906064",
+        "openalex:W3036942246",
+        "openalex:W3154727635",
+        "openalex:W4322619436",
+        "openalex:W2098142369",
+        "openalex:W3121912651",
+        "openalex:W4382362073",
+        "openalex:W7134917101",
+        "openalex:W3183977027",
+        "openalex:W4409415146",
+        "openalex:W3011700633",
+        "openalex:W7104726648",
+        "openalex:W4205249749",
+        "openalex:W7117565150",
+        "openalex:W4318203350",
+        "openalex:W7130532890",
+        "openalex:W7128479424",
+        "openalex:W43047020",
+        "openalex:W4405920643",
+        "openalex:W2963523898",
+        "openalex:W4385018165",
+        "openalex:W2746769743",
+        "openalex:W4416078719",
+        "openalex:W4283312137",
+        "openalex:W4400519758",
+        "openalex:W4409574025"
+      ],
+      "reason": "Retain the original topic candidates and three permission-checked texts; exclude W2125085449 and W2061734050 because their metadata concerns reproducing-kernel mathematics, outside the ML reproducibility/evaluation scope. This is agent curation, not human scientific acceptance."
+    },
+    {
+      "collection_id": "collection-358aaa2290f17012972c4ed4",
+      "paper_ids": [
+        "openalex:W3180959755",
+        "openalex:W4416328760"
+      ],
+      "reason": "Add the permission-checked reporting-guideline protocol and reporting-quality study to reach five pilot full texts. Other supplementary candidates remain unselected."
+    }
+  ],
+  "max_records": 50
+}

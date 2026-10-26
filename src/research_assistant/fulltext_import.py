@@ -1,10 +1,16 @@
 """Explicit, bounded BioC imports produce a new collection; frozen snapshots never change."""
 
-from datetime import UTC, datetime
+import fcntl
+import hashlib
+import os
+import stat
+from collections.abc import Iterator
+from contextlib import contextmanager
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Literal, Self
 
-from pydantic import Field, model_validator
+from pydantic import AwareDatetime, Field, model_validator
 
 from research_assistant.acquisition import (
     MAX_STATE_BYTES,
@@ -45,7 +51,10 @@ class ImportReceipt(Record):
     completed: tuple[ImportedText, ...] = Field(default=(), max_length=5)
     pending_paper: str | None = None
     error: str | None = None
-    request_attempts: int = Field(default=0, ge=0, le=5)
+    request_attempts: int = Field(default=0, ge=0, le=6)
+    retries_used: int = Field(default=0, ge=0, le=1)
+    retryable: bool | None = None
+    retry_not_before: AwareDatetime | None = None
     reprocessed_from_cache: bool = False
 
 
@@ -97,9 +106,47 @@ def _publish(data_dir: Path, base: CollectionCheckpoint, receipt: ImportReceipt)
         }
     )
     _write_atomic(destination / "collection.json", canonical_json(derived).encode(), immutable=True)
-    _write_atomic(
-        destination / "text-import.json", canonical_json(receipt).encode(), immutable=True
-    )
+    published = destination / "text-import.json"
+    if published.exists():
+        try:
+            published_receipt = ImportReceipt.model_validate_json(
+                read_regular(published, MAX_STATE_BYTES)
+            )
+        except ValueError:
+            raise SourceError("import_integrity") from None
+        if (
+            "retryable" not in published_receipt.model_fields_set
+            and receipt.status == "complete"
+            and receipt.retryable in {None, False}
+        ):
+            # Earlier completed receipts did not store this now-irrelevant dispatch hint.
+            published_receipt = published_receipt.model_copy(
+                update={"retryable": receipt.retryable}
+            )
+        if published_receipt != receipt:
+            raise SourceError("import_integrity")
+    else:
+        _write_atomic(published, canonical_json(receipt).encode(), immutable=True)
+
+
+@contextmanager
+def _exclusive_import(path: Path) -> Iterator[None]:
+    descriptor: int | None = None
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        descriptor = os.open(path, os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
+        if not stat.S_ISREG(os.fstat(descriptor).st_mode):
+            raise SourceError("import_lock_unavailable")
+        try:
+            fcntl.flock(descriptor, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise SourceError("import_busy") from None
+        yield
+    except OSError:
+        raise SourceError("import_lock_unavailable") from None
+    finally:
+        if descriptor is not None:
+            os.close(descriptor)  # OS also releases the advisory lock after a crash.
 
 
 async def import_texts(
@@ -109,6 +156,37 @@ async def import_texts(
     live: bool = False,
     fetcher: SafeFetcher | None = None,
     reparse_cached: str | None = None,
+    retry_failed: bool = False,
+) -> ImportReceipt:
+    if reparse_cached is not None and retry_failed:
+        raise SourceError("conflicting_import_actions")
+    request = TextImportRequest.model_validate(request)
+    raw = read_regular(
+        collection_path(data_dir, request.collection_id) / "collection.json", MAX_STATE_BYTES
+    )
+    identity = text_sha256(canonical_json(request) + hashlib.sha256(raw).hexdigest())
+    path = data_dir / "raw" / ".text-imports" / f"{identity}.json"
+    if not live and not path.exists():
+        raise SourceError("live_import_required")
+    with _exclusive_import(path.with_suffix(".lock")):
+        return await _import_texts(
+            data_dir,
+            request,
+            live=live,
+            fetcher=fetcher,
+            reparse_cached=reparse_cached,
+            retry_failed=retry_failed,
+        )
+
+
+async def _import_texts(
+    data_dir: Path,
+    request: TextImportRequest,
+    *,
+    live: bool = False,
+    fetcher: SafeFetcher | None = None,
+    reparse_cached: str | None = None,
+    retry_failed: bool = False,
 ) -> ImportReceipt:
     request = TextImportRequest.model_validate(request)
     base_dir = collection_path(data_dir, request.collection_id)
@@ -130,10 +208,11 @@ async def import_texts(
             or permission.expected_doi != paper.doi
         ):
             raise SourceError("unregistered_text_version")
-    base_hash = text_sha256(base_raw.decode())
+    base_hash = hashlib.sha256(base_raw).hexdigest()
     request_hash = text_sha256(canonical_json(request) + base_hash)
     collection_id = f"collection-{request_hash[:24]}"
     receipt_path = data_dir / "raw" / ".text-imports" / f"{request_hash}.json"
+    receipt: ImportReceipt | None = None
     if receipt_path.exists():
         try:
             receipt = ImportReceipt.model_validate_json(read_regular(receipt_path, MAX_STATE_BYTES))
@@ -171,19 +250,49 @@ async def import_texts(
         if receipt.status in {"complete", "partial"}:
             _publish(data_dir, base, receipt)
             return receipt
-        # An interrupted dispatch is uncertain. Never issue another request implicitly.
+        # An interrupted dispatch is uncertain; retry cannot manufacture an outcome.
         if receipt.pending_paper is not None:
             receipt = receipt.model_copy(update={"status": "blocked", "error": "uncertain_import"})
             _save(receipt_path, receipt)
-        return receipt
+            if retry_failed:
+                raise SourceError("uncertain_import")
+            return receipt
+        if not retry_failed:
+            return receipt
+        if not live:
+            raise SourceError("live_import_required")
+        if receipt.retries_used >= 1:
+            raise SourceError("import_retry_limit")
+        # Older receipts lack retry metadata. Explicit recovery allows only known transient codes.
+        eligible = receipt.retryable is True or (
+            receipt.retryable is None
+            and receipt.error
+            in {"rate_limited", "source_timeout", "source_transport_error", "source_server_error"}
+        )
+        if receipt.status != "blocked" or not eligible or receipt.completed:
+            raise SourceError("import_retry_not_available")
+        if receipt.retry_not_before is not None and datetime.now(UTC) < receipt.retry_not_before:
+            raise SourceError("retry_not_due")
+        receipt = receipt.model_copy(
+            update={
+                "status": "importing",
+                "error": None,
+                "retries_used": receipt.retries_used + 1,
+                "retryable": False,
+                "retry_not_before": None,
+            }
+        )
+    elif retry_failed:
+        raise SourceError("import_retry_not_available")
     if reparse_cached is not None:
         raise SourceError("cached_reparse_not_available")
     if not live:
         raise SourceError("live_import_required")
     client = fetcher or SafeFetcher()
-    receipt = ImportReceipt(
-        request_hash=request_hash, base_hash=base_hash, collection_id=collection_id
-    )
+    if receipt is None:
+        receipt = ImportReceipt(
+            request_hash=request_hash, base_hash=base_hash, collection_id=collection_id
+        )
     for permission in request.permissions:
         receipt = receipt.model_copy(
             update={
@@ -213,6 +322,12 @@ async def import_texts(
                 update={
                     "pending_paper": None,
                     "error": error.code,
+                    "retryable": error.retryable,
+                    "retry_not_before": (
+                        datetime.now(UTC) + timedelta(seconds=error.retry_after or 1.0)
+                        if error.code == "rate_limited" and error.retryable
+                        else None
+                    ),
                     "status": "partial" if receipt.completed else "blocked",
                 }
             )

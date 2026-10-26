@@ -15,9 +15,13 @@ import httpx
 if TYPE_CHECKING:
     from research_assistant.adapters.fulltext import PermittedText
 
-Service = Literal["openalex", "pmc_bioc"]
+Service = Literal["openalex", "pmc_bioc", "pmc_rights"]
 Resolver = Callable[[str], Awaitable[tuple[str, ...]]]
-HOSTS = {"openalex": "api.openalex.org", "pmc_bioc": "www.ncbi.nlm.nih.gov"}
+HOSTS = {
+    "openalex": "api.openalex.org",
+    "pmc_bioc": "www.ncbi.nlm.nih.gov",
+    "pmc_rights": "pmc.ncbi.nlm.nih.gov",
+}
 
 
 def _retry_delay(value: str) -> float | None:
@@ -79,6 +83,18 @@ class SafeFetcher:
             if not re.fullmatch(r"/works(?:/W[0-9]+)?", path):
                 raise SourceError("unsupported_source_route")
             allowed = {"search", "filter", "per_page", "cursor", "select", "sort"}
+        elif service == "pmc_rights":
+            if (
+                path != "/api/oai/v1/mh/"
+                or params is None
+                or params.get("verb") != "GetRecord"
+                or params.get("metadataPrefix") != "pmc_fm"
+                or not re.fullmatch(
+                    r"oai:pubmedcentral\.nih\.gov:[1-9][0-9]*", params.get("identifier", "")
+                )
+            ):
+                raise SourceError("unsupported_source_route")
+            allowed = {"verb", "identifier", "metadataPrefix"}
         else:
             if not re.fullmatch(
                 r"/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/PMC[1-9][0-9]*/unicode", path
@@ -98,7 +114,7 @@ class SafeFetcher:
         ):
             raise SourceError("invalid_source_credentials")
         host = HOSTS[service]
-        limit = min(self.max_bytes, 4 * 1024 * 1024 if service == "openalex" else self.max_bytes)
+        limit = min(self.max_bytes, 4 * 1024 * 1024 if service != "pmc_bioc" else self.max_bytes)
         headers = {"Host": host, "Accept-Encoding": "identity"}
         if api_key is not None:
             headers["Authorization"] = f"Bearer {api_key}"
