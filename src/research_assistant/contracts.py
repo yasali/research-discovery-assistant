@@ -342,6 +342,8 @@ class TaskRecord(Record):
     step: int = Field(default=0, ge=0)
     evidence_ids: tuple[Identifier, ...] = Field(default=(), max_length=1000)
     last_error_code: Identifier | None = None
+    report_hash: Sha256 | None = None
+    manifest_hash: Sha256 | None = None
 
     @field_validator("created_at", "deadline_at")
     @classmethod
@@ -356,6 +358,8 @@ class TaskRecord(Record):
         if self.status == "failed" and self.last_error_code is None:
             raise ValueError("failed task requires a reason")
         _unique(self.evidence_ids)
+        if (self.report_hash is None) != (self.manifest_hash is None):
+            raise ValueError("report and manifest identities must be recorded together")
         return self
 
 
@@ -475,11 +479,12 @@ class ResearchReport(Record):
     comparison_rows: tuple[ComparisonRow, ...] = Field(default=(), max_length=5)
     findings: tuple[EvidenceItem, ...] = Field(default=(), max_length=100)
     disagreements: tuple[EvidenceItem, ...] = Field(default=(), max_length=50)
-    gaps: tuple[NonBlank, ...] = Field(default=(), max_length=100)
+    gaps: tuple[NonBlank, ...] = Field(default=(), max_length=200)
     citations: tuple[Citation, ...] = Field(default=(), max_length=200)
     error_code: Identifier | None = None
     corpus_date: date
     run_manifest_hash: Sha256
+    semantic_review: Literal["unreviewed"] = "unreviewed"
 
     @model_validator(mode="after")
     def report_integrity(self) -> Self:

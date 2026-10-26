@@ -4,6 +4,7 @@ import hashlib
 import sqlite3
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
+from datetime import UTC, datetime
 from pathlib import Path
 
 from alembic import command
@@ -134,6 +135,8 @@ def _root(task: TaskRecord) -> str:
                 "step": 0,
                 "evidence_ids": (),
                 "last_error_code": None,
+                "report_hash": None,
+                "manifest_hash": None,
             }
         )
     )
@@ -348,6 +351,62 @@ class Store:
     def get_task(self, task_id: str, owner_id: str) -> TaskRecord:
         with self.transaction() as connection:
             return self._task(connection, task_id, owner_id)
+
+    def claim_task(self, task_id: str, owner_id: str) -> TaskRecord:
+        with self.transaction(write=True) as connection:
+            task = self._task(connection, task_id, owner_id)
+            if task.status != "queued":
+                raise StorageError("task_already_started")
+            changed = TaskRecord.model_validate(
+                task.model_dump()
+                | {
+                    "status": "running",
+                    "step": task.step + 1,
+                }
+            )
+            self._save_task(connection, changed)
+            self._event(connection, task_id, "running")
+            return changed
+
+    def publish_task_result(
+        self,
+        task_id: str,
+        owner_id: str,
+        *,
+        status: TaskStatus,
+        report_hash: str,
+        manifest_hash: str,
+        evidence_ids: tuple[str, ...],
+        publish: Callable[[], None],
+        code: str | None = None,
+    ) -> TaskRecord:
+        """Serialize publication with cancellation; unreferenced CAS objects are never reports."""
+        with self.transaction(write=True) as connection:
+            task = self._task(connection, task_id, owner_id)
+            diagnostic = task.status == "failed" and status == "failed" and task.report_hash is None
+            if status not in {"completed", "partial", "failed"} or (
+                status not in TRANSITIONS.get(task.status, set()) and not diagnostic
+            ):
+                raise StorageError("task_inactive")
+            if status == "completed" and datetime.now(UTC) >= task.deadline_at:
+                raise StorageError("deadline_exhausted")
+            changed = TaskRecord.model_validate(
+                task.model_dump()
+                | {
+                    "status": status,
+                    "step": task.step + 1,
+                    "last_error_code": code,
+                    "report_hash": report_hash,
+                    "manifest_hash": manifest_hash,
+                    "evidence_ids": evidence_ids,
+                }
+            )
+            publish()
+            if status == "completed" and datetime.now(UTC) >= task.deadline_at:
+                raise StorageError("deadline_exhausted")
+            self._save_task(connection, changed)
+            self._event(connection, task_id, "report_published")
+            return changed
 
     def create_task(self, task: TaskRecord) -> TaskRecord:
         body, digest = _encoded(task)

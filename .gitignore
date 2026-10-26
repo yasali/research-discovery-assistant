@@ -225,5 +225,6 @@ data/raw/
 data/fulltext/
 data/models/
 data/corpora/
+data/runs/
 data/*.sqlite3*
 experiments/
