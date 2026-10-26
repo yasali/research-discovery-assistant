@@ -205,3 +205,37 @@ async def test_frozen_mode_bypasses_missing_text_network() -> None:
     client = fetcher(lambda request: calls.append(request))
     result = await client.fetch_permitted_text(permission(), live=False)
     assert result is None and calls == []
+
+
+def test_bioc_fixed_doctype_and_front_identifiers_without_external_loading() -> None:
+    raw = (
+        b'<!DOCTYPE collection SYSTEM "BioC.dtd"><collection><document><id>123</id>'
+        b'<passage><infon key="type">front</infon>'
+        b'<infon key="article-id_pmc">123</infon>'
+        b'<infon key="article-id_doi">10.1234/test</infon>'
+        b"<offset>0</offset><text>Synthetic title</text></passage></document></collection>"
+    )
+    parsed = parse_bioc(raw, permission(expected_doi="10.1234/test"), datetime.now(UTC))
+    assert parsed.sections[0].text == "Synthetic title"
+    assert parsed.source.parser_version == "bioc-v2"
+    with pytest.raises(SourceError):
+        parse_bioc(
+            raw.replace(b"BioC.dtd", b"https://example.org/external.dtd"),
+            permission(),
+            datetime.now(UTC),
+        )
+    with pytest.raises(SourceError):
+        parse_bioc(
+            raw.replace(b"<document>", b'<document><infon key="article-id_pmc">999</infon>'),
+            permission(),
+            datetime.now(UTC),
+        )
+
+
+def test_bioc_declaration_text_inside_a_passage_is_preserved() -> None:
+    raw = BIOC.replace(
+        b"Exact licensed fixture.",
+        b'<![CDATA[<!DOCTYPE collection SYSTEM "BioC.dtd">]]>',
+    )
+    parsed = parse_bioc(raw, permission(), datetime.now(UTC))
+    assert parsed.sections[0].text == '<!DOCTYPE collection SYSTEM "BioC.dtd">'

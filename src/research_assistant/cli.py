@@ -117,7 +117,13 @@ def parser() -> argparse.ArgumentParser:
     search.add_argument("--limit", type=int, default=10)
     serve = commands.add_parser("serve", help="Serve the local search and evidence interface")
     serve.add_argument("--port", type=int, default=8002)
-    for command in (freeze, index, search, serve):
+    text_import = commands.add_parser("import-text", help="Import explicitly permitted BioC text")
+    text_import.add_argument("--manifest", required=True, type=Path)
+    text_import.add_argument(
+        "--live", action="store_true", help="Allow registered BioC acquisition"
+    )
+    text_import.add_argument("--reparse-cached", help="Reparse a failed single-text cached SHA-256")
+    for command in (freeze, index, search, serve, text_import):
         command.add_argument("--settings", type=Path, help="Optional application TOML settings")
     return result
 
@@ -126,7 +132,7 @@ def main(argv: list[str] | None = None) -> int:
     arguments = parser().parse_args(argv)
     if arguments.command == "collect":
         return _collect_command(arguments)
-    if arguments.command in {"freeze", "build-index", "search", "serve"}:
+    if arguments.command in {"freeze", "build-index", "search", "serve", "import-text"}:
         return _library_command(arguments)
     try:
         settings = load_settings(arguments.config)
@@ -208,6 +214,31 @@ def _library_command(arguments: argparse.Namespace) -> int:
 
     try:
         settings = load_settings(arguments.settings)
+        if arguments.command == "import-text":
+            from research_assistant.fulltext_import import import_texts, load_import_request
+
+            receipt = asyncio.run(
+                import_texts(
+                    settings.data_dir,
+                    load_import_request(arguments.manifest),
+                    live=arguments.live,
+                    reparse_cached=arguments.reparse_cached,
+                )
+            )
+            print(
+                json.dumps(
+                    {
+                        "collection_id": receipt.collection_id,
+                        "status": receipt.status,
+                        "full_texts": len(receipt.completed),
+                        "passages": sum(len(item.parsed.sections) for item in receipt.completed),
+                        "request_attempts": receipt.request_attempts,
+                        "error": receipt.error,
+                    },
+                    sort_keys=True,
+                )
+            )
+            return 0 if receipt.status == "complete" else 1
         if arguments.command == "freeze":
             corpus = freeze_collection(settings.data_dir, arguments.collection)
             result = {

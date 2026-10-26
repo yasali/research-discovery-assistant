@@ -1,6 +1,7 @@
 """Permission-recorded BioC text with original paragraph/offset locators and no XML fallback."""
 
 import hashlib
+import re
 from datetime import datetime
 from typing import Literal, Self
 
@@ -19,7 +20,7 @@ from research_assistant.contracts import (
     text_sha256,
 )
 
-PARSER_VERSION = "bioc-v1"
+PARSER_VERSION = "bioc-v2"
 
 
 class PermittedText(Record):
@@ -51,12 +52,29 @@ def parse_bioc(raw: bytes, permission: PermittedText, acquired_at: datetime) -> 
         permission = PermittedText.model_validate(permission)
         if not raw or len(raw) > 20 * 1024 * 1024:
             raise ValueError("XML bound")
-        root = fromstring(raw, forbid_dtd=True, forbid_entities=True, forbid_external=True)
+        # BioC emits this fixed declaration. Discard it without loading any DTD;
+        # every other declaration/entity remains rejected by the safe parser.
+        xml = re.sub(
+            rb'\A(\s*(?:<\?xml[^>]{0,256}\?>\s*)?)<!DOCTYPE collection SYSTEM "BioC.dtd">',
+            rb"\1",
+            raw,
+            count=1,
+        )
+        root = fromstring(xml, forbid_dtd=True, forbid_entities=True, forbid_external=True)
         documents = root.findall("document")
         if len(documents) != 1:
             raise ValueError("one registered article required")
         document = documents[0]
         infons = {item.attrib.get("key"): item.text for item in document.findall("infon")}
+        for front in document.findall("passage"):
+            fields = {item.attrib.get("key"): item.text for item in front.findall("infon")}
+            if fields.get("type") != "front":
+                continue
+            for key in ("article-id_pmc", "article-id_doi"):
+                if key in fields:
+                    if key in infons and infons[key] != fields[key]:
+                        raise ValueError("conflicting article identity")
+                    infons[key] = fields[key]
         identity = infons.get("article-id_pmc") or document.findtext("id") or ""
         if identity.removeprefix("PMC") != permission.pmc_id.removeprefix("PMC"):
             raise ValueError("article identity differs")

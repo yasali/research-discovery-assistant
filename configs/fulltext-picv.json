@@ -1,0 +1,14 @@
+{
+  "collection_id": "collection-cd0620d20ca64fc09bca6285",
+  "permissions": [
+    {
+      "paper_id": "openalex:W2807111212",
+      "version_id": "snapshot:b3aab91719328be103af0cb1",
+      "pmc_id": "PMC5907739",
+      "licence": "CC-BY-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "permission_evidence": "Agent inspected https://link.springer.com/article/10.1186/s13040-018-0167-7 rights and permissions on 2026-10-26: Piette and Moore 2018, CC BY 4.0; preserve author/title/DOI attribution, licence link and identify BioC paragraph extraction. Article text only; supplements and images are not acquired.",
+      "expected_doi": "10.1186/s13040-018-0167-7"
+    }
+  ]
+}

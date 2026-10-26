@@ -127,6 +127,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         item = store.get_passage(corpus_id, passage_id, source_reader(settings.data_dir, manifest))
         return JSONResponse(item.model_dump(mode="json"))
 
+    @application.get("/api/sources/{source_id}")
+    def source(source_id: str, corpus_id: str) -> JSONResponse:
+        manifest = store.get_manifest(corpus_id)
+        selected = next((item for item in manifest.sources if item.source_id == source_id), None)
+        if selected is None:
+            return JSONResponse({"error": "unregistered_source"}, status_code=404)
+        if selected.status == "stored":
+            source_reader(settings.data_dir, manifest)(selected)
+        return JSONResponse(selected.model_dump(mode="json"))
+
     return application
 
 

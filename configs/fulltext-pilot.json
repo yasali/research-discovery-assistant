@@ -1,0 +1,14 @@
+{
+  "collection_id": "collection-3bbbd645ea866bd48b11e5f3",
+  "permissions": [
+    {
+      "paper_id": "openalex:W4390906064",
+      "version_id": "snapshot:356f3162f1ab1aac24561aca",
+      "pmc_id": "PMC10791964",
+      "licence": "CC-BY-4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "permission_evidence": "Agent inspected https://pmc.ncbi.nlm.nih.gov/articles/PMC10791964/ copyright/licence section on 2026-10-26: authors 2024; CC BY 4.0; attribution and licence link required; third-party material exceptions apply. Text paragraphs only; preserve author/title/DOI attribution in registered metadata.",
+      "expected_doi": "10.1007/s00701-024-05892-8"
+    }
+  ]
+}

@@ -76,6 +76,14 @@ async def test_collect_freeze_index_search_and_inspect(tmp_path: Path) -> None:
             f"/api/passages/{passages[0].passage_id}", params={"corpus_id": corpus.corpus_id}
         )
         assert read.status_code == 200 and read.json()["text"] == passages[0].text
+        source = await client.get(
+            f"/api/sources/{passages[0].source_id}", params={"corpus_id": corpus.corpus_id}
+        )
+        assert source.status_code == 200
+        assert source.json()["source_id"] == passages[0].source_id
+        assert (
+            await client.get("/api/sources/unknown", params={"corpus_id": corpus.corpus_id})
+        ).status_code == 404
         assert (await client.post("/api/search", content=b"x" * 65_537)).status_code == 413
         assert (
             await client.post(
@@ -91,6 +99,11 @@ async def test_collect_freeze_index_search_and_inspect(tmp_path: Path) -> None:
             f"/api/passages/{passages[0].passage_id}", params={"corpus_id": corpus.corpus_id}
         )
         assert invalid.status_code >= 400
+        assert (
+            await client.post(
+                "/api/search", json={"question": "evaluation", "corpus_id": corpus.corpus_id}
+            )
+        ).status_code == 409
 
 
 @pytest.mark.asyncio

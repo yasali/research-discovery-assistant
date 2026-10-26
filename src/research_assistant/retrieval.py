@@ -154,11 +154,13 @@ class Retriever:
     ) -> tuple[PaperHit, ...]:
         if type(limit) is not int or not 1 <= limit <= 10:
             raise SourceError("invalid_result_limit")
+        manifest = self.store.get_manifest(corpus_id)
         query = literal_query(question)
         if not query:
             return ()
-        manifest = self.store.get_manifest(corpus_id)
         papers = {item.paper_id: item for item in manifest.papers}
+        sources = {item.source_id: item for item in manifest.sources}
+        reader = source_reader(self.data_dir, manifest)
         filters = filters or ResearchFilters()
         rows = self._query(
             corpus_id,
@@ -182,6 +184,10 @@ class Retriever:
                 continue
             if isinstance(score, bool) or not isinstance(score, (int, float)):
                 raise SourceError("index_integrity")
+            for source_id in paper.source_ids:
+                source = sources[source_id]
+                if source.status == "stored":
+                    reader(source)
             hits.append(
                 PaperHit(
                     paper=paper,
@@ -221,11 +227,5 @@ class Retriever:
         manifest = self.store.get_manifest(corpus_id)
         if paper_id not in {paper.paper_id for paper in manifest.papers}:
             raise SourceError("unregistered_paper")
-        rows = self._query(
-            corpus_id,
-            "SELECT passage_id FROM passages_fts WHERE paper_id=? "
-            "ORDER BY source_type,passage_id LIMIT 20",
-            (paper_id,),
-        )
         reader = source_reader(self.data_dir, manifest)
-        return tuple(self.store.get_passage(corpus_id, str(row[0]), reader) for row in rows)
+        return self.store.list_passages(corpus_id, reader, paper_id=paper_id)

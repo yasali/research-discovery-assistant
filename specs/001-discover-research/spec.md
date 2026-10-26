@@ -6,7 +6,8 @@
 
 **Created**: 2026-10-26
 
-**Status**: Draft — ready for requirements/design review; implementation not started.
+**Status**: Approved by the user on 2026-10-26. Implementation in progress; software, source
+and research acceptance are tracked separately in tasks and evidence records.
 
 **Input**: Implement the Research Discovery Assistant guide using spec-driven development. This
 first feature establishes Discover; adaptive research and coordinated workers follow separately.

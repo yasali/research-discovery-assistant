@@ -1,7 +1,7 @@
 # Discover validation quickstart
 
 **Current status**: Foundation, bounded metadata acquisition and frozen CLI/API/UI search are
-implemented. The development sample contains five records, three abstracts and zero full texts.
+implemented. The development sample contains 50 records, 42 abstracts and one licensed full text.
 Comparison/model/control interfaces below remain proposed until their tasks are implemented.
 
 ## Available now
@@ -42,8 +42,8 @@ research-discovery-assistant search --query 'evaluation reproducibility' --corpu
 research-discovery-assistant serve --port 8002
 ```
 
-These commands are implemented; replace placeholders with actual returned IDs. Full-text import
-and licensed-text pilot completion are still upcoming. Inspect actual
+These commands are implemented; replace placeholders with actual returned IDs. Full-text import is implemented; four more licensed texts are needed for the five-text pilot.
+The next permitted import stopped on a rate limit. Inspect actual
 metadata/full-text counts, licences, passage locators, source badges and relevance. A source absent
 from the frozen snapshot must remain unavailable without a runtime download.
 

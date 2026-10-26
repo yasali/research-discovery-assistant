@@ -256,16 +256,32 @@ class Store:
             )
             return tuple(self._manifest(connection, str(value)) for value in ids)
 
-    def list_passages(self, corpus_id: str, source_reader: SourceReader) -> tuple[Passage, ...]:
+    def list_passages(
+        self, corpus_id: str, source_reader: SourceReader, *, paper_id: str | None = None
+    ) -> tuple[Passage, ...]:
         with self.transaction() as connection:
             manifest = self._manifest(connection, corpus_id)
+            suffix = "ORDER BY passage_id"
+            parameters = {"corpus": corpus_id}
+            if paper_id is not None:
+                if paper_id not in {item.paper_id for item in manifest.papers}:
+                    raise StorageError("paper_unavailable")
+                parameters["paper"] = paper_id
+                suffix = (
+                    "AND json_extract(record,'$.paper_id')=:paper "
+                    "ORDER BY CASE json_extract(record,'$.source_type') "
+                    "WHEN 'metadata' THEN 0 WHEN 'abstract' THEN 1 ELSE 2 END, "
+                    "CAST(substr(json_extract(record,'$.locator.paragraph_id'), "
+                    "instr(json_extract(record,'$.locator.paragraph_id'),':')+1) AS INTEGER), "
+                    "passage_id LIMIT 20"
+                )
             rows = (
                 connection.execute(
                     text(
                         "SELECT passage_id,record,record_hash FROM passages "
-                        "WHERE corpus_id=:corpus ORDER BY passage_id"
+                        "WHERE corpus_id=:corpus " + suffix
                     ),
-                    {"corpus": corpus_id},
+                    parameters,
                 )
                 .mappings()
                 .all()

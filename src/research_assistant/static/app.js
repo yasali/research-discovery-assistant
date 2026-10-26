@@ -6,6 +6,7 @@ function element(tag, text, className) {
   if (className) node.className = className;
   return node;
 }
+const fullTextCount = (count) => `${count} ${count === 1 ? "full text" : "full texts"}`;
 let collections = [];
 let viewGeneration = 0;
 let evidenceGeneration = 0;
@@ -18,17 +19,18 @@ async function jsonRequest(url, options) {
 function describeCollection() {
   const selected = collections.find((item) => item.corpus_id === byId("corpus").value);
   byId("collection-info").textContent = selected
-    ? `${selected.papers} papers · ${selected.abstracts} abstracts · ${selected.full_texts} full texts · ${selected.date}. Unreviewed development snapshot.`
+    ? `${selected.papers} papers · ${selected.abstracts} abstracts · ${fullTextCount(selected.full_texts)} · ${selected.date}. Unreviewed development snapshot.`
     : "No local collection is ready yet.";
   byId("search-button").disabled = !selected;
 }
 async function loadCollections() {
   try {
     collections = (await jsonRequest("/api/corpora")).corpora;
+    collections.sort((a, b) => b.full_texts - a.full_texts || b.papers - a.papers || b.date.localeCompare(a.date));
     const select = byId("corpus");
     select.replaceChildren();
     for (const item of collections) {
-      const option = element("option", item.topic);
+      const option = element("option", `${item.topic} · ${item.papers} papers · ${fullTextCount(item.full_texts)}`);
       option.value = item.corpus_id;
       select.append(option);
     }
@@ -86,7 +88,7 @@ byId("search-form").addEventListener("submit", async (event) => {
     });
     if (generation !== viewGeneration) return;
     byId("papers").replaceChildren(...data.papers.map(showPaper));
-    byId("result-count").textContent = `${data.papers.length} results`;
+    byId("result-count").textContent = `${data.papers.length} ${data.papers.length === 1 ? "result" : "results"}`;
     byId("status").textContent = data.papers.length
       ? "Ranked by keyword relevance. Inspect the available evidence before drawing conclusions."
       : "No matching papers in this collection and filter range.";
@@ -107,6 +109,23 @@ async function showEvidence(paper) {
     const url = `/api/papers/${encodeURIComponent(paper.paper_id)}/passages?corpus_id=${encodeURIComponent(corpusId)}`;
     const data = await jsonRequest(url);
     if (generation !== evidenceGeneration) return;
+    const sourceIds = [...new Set(data.passages.map((item) => item.source_id))];
+    const sources = await Promise.all(sourceIds.map((id) => jsonRequest(
+      `/api/sources/${encodeURIComponent(id)}?corpus_id=${encodeURIComponent(corpusId)}`
+    )));
+    if (generation !== evidenceGeneration) return;
+    for (const source of sources) {
+      const attribution = element("article", undefined, "source");
+      attribution.append(element("p", `${paper.authors.join(", ")} · ${paper.title}`, "meta"));
+      const link = element("a", `${source.source_type.replace("_", " ")} source`, "source-link");
+      if (/^https?:\/\//.test(source.origin_url)) link.href = source.origin_url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      attribution.append(link);
+      attribution.append(element("p", `Licence: ${source.licence || "Not recorded"}. ${source.permission_evidence || "No reuse permission recorded."}`, "provenance"));
+      if (source.source_type === "full_text") attribution.append(element("p", "Displayed as extracted BioC paragraphs; original bytes and paragraph offsets retained. Images and supplements are excluded.", "meta"));
+      byId("passages").append(attribution);
+    }
     for (const passage of data.passages) {
       const block = element("article", undefined, "passage");
       const location = passage.locator.kind === "paragraph"
@@ -117,7 +136,7 @@ async function showEvidence(paper) {
       block.append(
         element("span", passage.source_type.replace("_", " "), `badge ${passage.source_type}`),
         element("p", location, "meta"), element("pre", passage.text),
-        element("p", `Passage ${passage.passage_id} · SHA-256 ${passage.text_hash} · parser ${passage.parser_version}`, "provenance")
+        element("p", `Version ${passage.version_id} · Source ${passage.source_id} · Passage ${passage.passage_id} · SHA-256 ${passage.text_hash} · parser ${passage.parser_version}`, "provenance")
       );
       byId("passages").append(block);
     }

@@ -21,6 +21,8 @@ uv run research-discovery-assistant freeze --collection collection-bf407630f9830
 uv run research-discovery-assistant build-index --corpus ACTUAL_CORPUS_ID
 uv run research-discovery-assistant search --corpus ACTUAL_CORPUS_ID --query reproducibility
 uv run research-discovery-assistant serve --port 8002
+# Explicit, licence-recorded network acquisition (existing cache is reused):
+uv run research-discovery-assistant import-text --manifest configs/fulltext-pilot.json --live
 ```
 
 The project selects existing CPython 3.12.14 through `.python-version`; compatible runtime and
@@ -42,10 +44,10 @@ fixtures. Source adapters support bounded live collection and permission-recorde
 model dispatch is still ahead.
 
 The local [search interface](http://127.0.0.1:8002) runs with `serve`. Search and evidence reads use
-only the frozen local collection and verify original source hashes. The five-record development
-snapshot has three abstracts, eight passages and zero full texts. It is explicitly unreviewed for
-scientific relevance. `freeze` explicitly provisions/migrates storage; imports, `doctor`, API reads
-and module imports do not. Comparisons, agent modes and preferences remain upcoming work.
+only the frozen local collection and verify original source hashes. The current development
+snapshot has 50 records, 42 abstracts, 200 passages and one licensed full text. It remains
+unreviewed for scientific relevance. `freeze` explicitly provisions/migrates storage; `doctor`,
+API reads and Python imports do not. Comparisons, agent modes and preferences remain upcoming.
 The [architecture diagrams](docs/architecture.md) describe those intended research flows.
 
 ## Explicit configuration
@@ -66,7 +68,7 @@ uv run research-discovery-assistant doctor --config /absolute/path/to/local.toml
 Paths in a configuration file resolve relative to that file. Loading settings does not create
 them. Settings are validated, unknown keys are rejected and errors do not echo configuration
 values. This local-model configuration accepts literal loopback endpoints; public-source download
-permissions will be enforced by a separate acquisition service.
+permissions are enforced by the separate acquisition service.
 
 ## Development checks
 
@@ -77,7 +79,7 @@ uv run mypy src/research_assistant
 uv run pytest -q
 ```
 
-The current checkpoint has **100 passing checks**, including read-only diagnostics, evidence/record
+The current checkpoint has **104 passing checks**, including read-only diagnostics, evidence/record
 integrity, ownership, migrations, reservation races, retries, cancellation and actual child-process
 exit recovery. See [search verification evidence](docs/evidence/discover/frozen-search.md)
 and the [original foundation checkpoint](docs/evidence/discover/foundation.md).
@@ -100,4 +102,5 @@ learner mastery. Source adapters now support bounded OpenAlex collection/cursor 
 permission-recorded BioC parsing. Raw responses and normalized checkpoints stay under ignored
 `data/raw/`; repeated completed collections read verified cached bytes without a network call.
 `OPENALEX_API_KEY`, if supplied for cursor pagination, is sent in a header and never written to the
-checkpoint. The first five-record check used no key. Full-text audits remain pending.
+checkpoint. The first five-record check used no key. One full-text licence has been verified and imported; four texts remain to reach the pilot
+target. The next permitted import stopped on a rate limit. See the [pilot evidence](docs/evidence/discover/pilot-import.md).

@@ -82,7 +82,7 @@ def freeze_collection(data_dir: Path, collection_id: str) -> CorpusManifest:
     corpus_id = f"corpus:{identity}"
     manifest = CorpusManifest(
         corpus_id=corpus_id,
-        created_at=max(item.acquired_at for item in state.pages),
+        created_at=max(source.acquired_at for item in records for source in item.sources),
         topic=state.topic.topic,
         cutoff_date=state.topic.cutoff_date,
         papers=tuple(item.paper for item in records),

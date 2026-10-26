@@ -22,8 +22,8 @@ about Spec Kit. This record distinguishes actual source inspection from historic
 
 Spec Kit is initialized and Discover is the active specification. The user ratified constitution
 v1.0.0 and approved all pending drafts on 26 October 2026. Foundation, source adapters and frozen
-search services now pass 100 deterministic checks. Five live metadata records (three abstracts,
-zero full texts) are cached and searchable through the CLI/API/UI. Source/semantic review,
+search services now pass 104 deterministic checks. Fifty live metadata records (42 abstracts,
+one licensed full text) are cached and searchable through the CLI/API/UI. Source/semantic review,
 model qualification and release remain separate. No model call or scientific evaluation has run.
 
 Git initially discovered `/Users/Yasir.Ali` as an ancestor repository. The user subsequently supplied
@@ -35,6 +35,6 @@ integrity and documentation links passed. Spec Kit resolves the active feature i
 
 ## Next bounded task
 
-Inspect the [search verification evidence](evidence/discover/frozen-search.md). Complete T008's
-50-record metadata pilot and T009's licensed full-text import/audit before the fixed comparison
-milestone. The [source review](source-review.md) distinguishes actual data from remaining audits.
+Inspect the [pilot import evidence](evidence/discover/pilot-import.md). T008's 50-record metadata
+pilot is complete. T009's import service works; four more licensed texts are needed. A second
+BioC import stopped on rate limit. Complete that pilot before model tuning. The [source review](source-review.md) distinguishes actual data from remaining audits.

@@ -4,9 +4,9 @@
 decisions remain pending. Document approval is recorded separately.
 **Scope**: [topic boundaries](../data/topic-scope.md), [configuration](../configs/topic.json).
 
-Current counts: **5 collected metadata records; 0 permission-audited full texts**. Synthetic test
+Current counts: **50 metadata records, 42 abstracts and one permission-checked imported full text**. Synthetic test
 fixtures are excluded. The bounded collection command and source parsers are implemented. This is
-the initial inspection sample, before the 50-record/five-full-text pilot is complete.
+the development pilot collection; the five-full-text target is not yet complete.
 
 ## Initial live metadata sample
 
@@ -69,3 +69,31 @@ Corpus `corpus:1e0866c9313054c82e305a6bb85c835f9071365e40b9466a5a0de454f2fdfe54`
 contains five records, three abstracts and eight archived passages. It is a development snapshot,
 not the reviewed pilot or final benchmark. Freeze and index used only the existing cached bytes.
 The UI labels it unreviewed and distinguishes metadata/abstract availability from absent full text.
+
+## Metadata pilot and first licensed text — 26 October 2026
+
+The bounded 50-record collection completed in one anonymous request with zero normalization issues.
+Checkpoint: `data/raw/collection-3bbbd645ea866bd48b11e5f3/collection.json`.
+Original response SHA-256: `a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f`.
+It contains 42 abstracts; four records lack DOI and none lack publication date. Types include
+16 articles, 11 conference papers, 11 preprints, four datasets, three book chapters, three software
+records, one other record and one report. These counts do not substitute for relevance review.
+
+The agent inspected the [original licence statement for PMC10791964](https://pmc.ncbi.nlm.nih.gov/articles/PMC10791964/)
+and recorded CC BY 4.0 with attribution and third-party-material exceptions in
+`configs/fulltext-pilot.json`. BioC bytes were acquired via its documented API, then checked against
+DOI `10.1007/s00701-024-05892-8` and the registered OpenAlex metadata version. The parser stored
+108 paragraphs, preserving offsets; source coverage is TITLE, ABSTRACT, INTRO, CONCL, ACK_FUND,
+COMP_INT and REF. This is a review article; no Methods section is invented. Images and supplements
+were not acquired. Metadata retains authors/title/DOI attribution; source records retain licence
+and evidence. Raw bytes are unchanged; BioC extracts paragraph text into locators.
+
+The resulting development corpus is
+`corpus:258001c158adbff0f21ec454d1cc70b4ff0db4b145a25993aa0022cfd75a5a88`:
+50 metadata records, 42 abstracts, one full text and 200 passages. Agent permission/parser checks
+are recorded; human scientific review and claim support remain unassessed.
+
+The [PICV publisher rights statement](https://link.springer.com/article/10.1186/s13040-018-0167-7)
+was also checked for CC BY 4.0 and recorded in `configs/fulltext-picv.json`. Its BioC request returned
+HTTP 429 and the import stopped, recording `rate_limited`. It is not counted as acquired or read.
+Four more usable licensed texts are needed; acquisition does not expand permissions on failure.
