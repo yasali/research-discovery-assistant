@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Discovery Assistant</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/"><span class="mark">R</span><span>Research Discovery<span class="brand-sub">Your local evidence library</span></span></a><span class="local">● Local workspace</span></header>
+  <main>
+    <section class="intro"><p class="eyebrow">DISCOVER · INSPECT · UNDERSTAND</p><h1>Start with the evidence.</h1><p class="lede">Find relevant papers in your collection and inspect the source passages behind them.</p></section>
+    <div class="workspace">
+      <aside class="controls"><h2>Your research question</h2><form id="search-form">
+        <label for="question">What would you like to explore?</label><textarea id="question" maxlength="2000" rows="5" required placeholder="How do these studies evaluate machine-learning reproducibility?"></textarea>
+        <label for="corpus">Collection</label><select id="corpus" required><option value="">Loading collections…</option></select>
+        <p id="collection-info" class="hint"></p>
+        <div class="years"><div><label for="year-from">From year</label><input id="year-from" type="number" min="1000" max="9999" placeholder="Any"></div><div><label for="year-to">To year</label><input id="year-to" type="number" min="1000" max="9999" placeholder="Any"></div></div>
+        <label class="check"><input id="full-text" type="checkbox"> Stored full text only</label>
+        <button class="primary" id="search-button" type="submit">Find papers <span aria-hidden="true">→</span></button>
+      </form><div class="note"><strong>Availability is part of the answer.</strong><p>Metadata, abstracts and full text are labelled separately. Inspecting one passage does not mean the entire paper has been reviewed.</p></div></aside>
+      <section class="results" aria-labelledby="results-heading"><div class="results-top"><h2 id="results-heading">Reading list</h2><span id="result-count" class="hint"></span></div><p id="status" role="status" aria-live="polite">Choose a collection and ask a question to begin.</p><div id="papers"></div></section>
+    </div>
+    <section id="evidence" class="evidence" hidden aria-labelledby="evidence-title"><div class="results-top"><h2 id="evidence-title">Source evidence</h2><button id="close-evidence" class="secondary" type="button">Close</button></div><p id="evidence-status" role="status"></p><div id="passages"></div></section>
+    <footer>Frozen local collections · Development snapshots require relevance and source review</footer>
+  </main>
+</body>
+</html>

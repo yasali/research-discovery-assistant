@@ -73,7 +73,7 @@ def doctor(settings: Settings) -> dict[str, Any]:
             "budget_ledger": "implemented",
             "metadata_collection": "implemented",
             "bioc_parser": "implemented",
-            "search": "not_implemented",
+            "search": "implemented",
             "fixed_comparison": "not_implemented",
             "single_agent": "not_implemented",
             "coordinated": "not_implemented",
@@ -86,7 +86,7 @@ def parser() -> argparse.ArgumentParser:
     result = argparse.ArgumentParser(
         prog="research-discovery-assistant",
         description="Local research discovery and passage-backed comparisons.",
-        epilog="Implemented: diagnostics and metadata collection. Comparisons are in development.",
+        epilog="Frozen search is available. Comparisons are in development.",
     )
     result.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     commands = result.add_subparsers(dest="command", required=True)
@@ -107,6 +107,18 @@ def parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Explicitly retry one crash-uncertain attempt",
     )
+    freeze = commands.add_parser("freeze", help="Publish a cached development collection")
+    freeze.add_argument("--collection", required=True)
+    index = commands.add_parser("build-index", help="Build a frozen lexical index")
+    index.add_argument("--corpus", required=True)
+    search = commands.add_parser("search", help="Search a frozen corpus without a model")
+    search.add_argument("--corpus", required=True)
+    search.add_argument("--query", required=True)
+    search.add_argument("--limit", type=int, default=10)
+    serve = commands.add_parser("serve", help="Serve the local search and evidence interface")
+    serve.add_argument("--port", type=int, default=8002)
+    for command in (freeze, index, search, serve):
+        command.add_argument("--settings", type=Path, help="Optional application TOML settings")
     return result
 
 
@@ -114,6 +126,8 @@ def main(argv: list[str] | None = None) -> int:
     arguments = parser().parse_args(argv)
     if arguments.command == "collect":
         return _collect_command(arguments)
+    if arguments.command in {"freeze", "build-index", "search", "serve"}:
+        return _library_command(arguments)
     try:
         settings = load_settings(arguments.config)
     except ConfigurationError:
@@ -184,3 +198,46 @@ def _collect_command(arguments: argparse.Namespace) -> int:
         in {"invalid_configuration", "invalid_topic_configuration", "invalid_collection_limit"}
         else 1
     )
+
+
+def _library_command(arguments: argparse.Namespace) -> int:
+    from research_assistant.adapters.sources import SourceError
+    from research_assistant.corpus import freeze_collection
+    from research_assistant.retrieval import Retriever, build_index
+    from research_assistant.storage import StorageError
+
+    try:
+        settings = load_settings(arguments.settings)
+        if arguments.command == "freeze":
+            corpus = freeze_collection(settings.data_dir, arguments.collection)
+            result = {
+                "corpus_id": corpus.corpus_id,
+                "papers": len(corpus.papers),
+                "abstracts": sum(item.abstract_available for item in corpus.papers),
+                "full_texts": sum(item.full_text_status == "stored" for item in corpus.papers),
+                "review_status": "unreviewed_development_snapshot",
+            }
+        elif arguments.command == "build-index":
+            result = build_index(settings.data_dir, arguments.corpus).model_dump(mode="json")
+        elif arguments.command == "search":
+            hits = Retriever(settings.data_dir).search_papers(
+                arguments.corpus, arguments.query, limit=arguments.limit
+            )
+            result = {"papers": [item.model_dump(mode="json") for item in hits]}
+        else:
+            if not 1 <= arguments.port <= 65535:
+                raise SourceError("invalid_port")
+            import uvicorn
+
+            from research_assistant.api import create_app
+
+            uvicorn.run(create_app(settings), host="127.0.0.1", port=arguments.port)
+            return 0
+        print(json.dumps(result, sort_keys=True))
+        return 0
+    except ConfigurationError:
+        code = "invalid_configuration"
+    except (SourceError, StorageError) as error:
+        code = error.code
+    print(json.dumps({"error": code}), file=sys.stderr)
+    return 1

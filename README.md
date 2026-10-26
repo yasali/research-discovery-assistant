@@ -6,7 +6,8 @@ and [Discover specification](specs/001-discover-research/spec.md).
 
 ## Current implementation
 
-The package and evidence/control foundation (T001–T006) is implemented and verified. Available commands:
+The package, evidence/control services, bounded metadata collector and frozen search interface
+are implemented. Available commands:
 
 ```bash
 uv sync --locked
@@ -15,6 +16,11 @@ uv run research-discovery-assistant --version
 uv run research-discovery-assistant doctor
 uv run research-discovery-assistant doctor --json
 uv run research-discovery-assistant collect --config configs/topic.json --limit 5 --json
+uv run research-discovery-assistant freeze --collection collection-bf407630f98303bfeffed1b1
+# Use the corpus_id printed by freeze:
+uv run research-discovery-assistant build-index --corpus ACTUAL_CORPUS_ID
+uv run research-discovery-assistant search --corpus ACTUAL_CORPUS_ID --query reproducibility
+uv run research-discovery-assistant serve --port 8002
 ```
 
 The project selects existing CPython 3.12.14 through `.python-version`; compatible runtime and
@@ -24,17 +30,22 @@ the executable is `research-discovery-assistant`.
 `doctor` reports installed versions, data-path presence and configured model identity. It performs
 no network request, inference, subprocess provisioning, database open/migration or data-directory
 creation. Exit 0 means the diagnostic completed. Its `status: not_ready` accurately reflects the
-current foundation: research workflows are not implemented, a corpus is not provisioned and model
-compatibility is not checked. A present file/directory is labelled `present_unverified`; database
+current state: comparison workflows and model compatibility are not ready. Source and corpus
+presence depend on explicit collection, freeze and index commands. A present file/directory is labelled `present_unverified`; database
 schema compatibility is not checked by this diagnostic.
 
 Implemented library services include strict paper/source/passage/report contracts, explicit Alembic
 migrations, immutable corpus publication, verified passage reads, owned task transitions and a
 durable shared-budget ledger. Reservations are atomic, retries count, unknown usage stays charged
 and crash recovery preserves the original deadline. These services are verified with synthetic
-fixtures; source acquisition and model/tool dispatch adapters are still ahead.
+fixtures. Source adapters support bounded live collection and permission-recorded BioC parsing;
+model dispatch is still ahead.
 
-Search, comparison, the HTTP UI, agent modes and preference controls arrive in subsequent tasks.
+The local [search interface](http://127.0.0.1:8002) runs with `serve`. Search and evidence reads use
+only the frozen local collection and verify original source hashes. The five-record development
+snapshot has three abstracts, eight passages and zero full texts. It is explicitly unreviewed for
+scientific relevance. `freeze` explicitly provisions/migrates storage; imports, `doctor`, API reads
+and module imports do not. Comparisons, agent modes and preferences remain upcoming work.
 The [architecture diagrams](docs/architecture.md) describe those intended research flows.
 
 ## Explicit configuration
@@ -66,9 +77,9 @@ uv run mypy src/research_assistant
 uv run pytest -q
 ```
 
-The current checkpoint has **94 passing checks**, including read-only diagnostics, evidence/record
+The current checkpoint has **100 passing checks**, including read-only diagnostics, evidence/record
 integrity, ownership, migrations, reservation races, retries, cancellation and actual child-process
-exit recovery. See [current verification evidence](docs/evidence/discover/records-and-control.md)
+exit recovery. See [search verification evidence](docs/evidence/discover/frozen-search.md)
 and the [original foundation checkpoint](docs/evidence/discover/foundation.md).
 Actual-model and live-source tests are separately marked and excluded by default.
 
@@ -83,8 +94,8 @@ Use the installed Spec Kit 1.1.3 Codex skills. The local active feature is
 - [Source/code reuse inventory](docs/handover.md)
 - [Whole-project roadmap](docs/implementation-roadmap.md)
 
-The user authorized continuation on 26 October 2026 with the design checklist pending. Checklist
-items remain reviewer-owned; software verification does not establish scientific claim quality or
+The user explicitly approved the constitution and all pending draft documents on 26 October
+2026. Constitution v1.0.0 is ratified and design approval is recorded; software verification does not establish scientific claim quality or
 learner mastery. Source adapters now support bounded OpenAlex collection/cursor recovery and
 permission-recorded BioC parsing. Raw responses and normalized checkpoints stay under ignored
 `data/raw/`; repeated completed collections read verified cached bytes without a network call.

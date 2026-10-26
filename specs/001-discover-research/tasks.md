@@ -2,10 +2,10 @@
 
 **Input**: [spec.md](spec.md), [plan.md](plan.md), [research.md](research.md),
 [data-model.md](data-model.md) and [contracts](contracts/interfaces.md).
-**Status**: User authorized continuation on 26 October 2026; T001–T007 are implemented and verified within their stated scopes.
-See `docs/evidence/discover/records-and-control.md` for current results.
-The design checklist remains reviewer-owned and pending; continuation is not a claim that each
-review item or scientific acceptance criterion was personally assessed.
+**Status**: User authorized continuation on 26 October 2026; T001–T007 and T010–T012 are implemented and verified within their stated scopes.
+See `docs/evidence/discover/frozen-search.md` for current results.
+The user approved the constitution and all pending draft documents on 26 October 2026.
+The design checklist records blanket approval; scientific acceptance still requires actual evidence.
 **Tests**: Required by DSC-015. Write boundary/contract tests before the corresponding implementation.
 **Format**: `Tnnn [USn] description`, with mapped requirements. Paths below are planned files.
 
@@ -28,9 +28,9 @@ review item or scientific acceptance criterion was personally assessed.
 - [X] T007 [US1] Write malformed metadata, permission, redirect/private-host, size, unsafe XML and frozen-no-network cases in `tests/contracts/test_sources.py`. [DSC-002, DSC-003, DSC-008, DSC-015]
 - [ ] T008 [US1] **Adapter/CLI implemented; first five live records cached, 50-record pilot still pending.** Implement bounded OpenAlex normalization/raw snapshots/cursor collection in `src/research_assistant/adapters/openalex.py`; inspect five records, then collect toward the pilot under current verified access policy. [DSC-001–003, DSC-008]
 - [ ] T009 [US1] **BioC parser/permission model implemented; live full-text audit/import still pending.** Implement one verified permitted structured-text acquisition/import route and registered-source policy in `src/research_assistant/adapters/fulltext.py`; audit five full texts with licence and parser/section evidence. Add reused PDF parsing only if those sources require it. [DSC-001–003, DSC-005, DSC-008]
-- [ ] T010 [US1] Implement immutable corpus/passages/manifests and version-aware deduplication in `src/research_assistant/corpus.py`; record actual pilot counts/shortages in `docs/source-review.md`. [DSC-001–003, DSC-005]
-- [ ] T011 [US1] Write deterministic paper/passage ranking and source-change cases in `tests/unit/test_retrieval.py`, then bounded literal FTS retrieval in `src/research_assistant/retrieval.py`. [DSC-003–005]
-- [ ] T012 [US1] Implement search/source-access UI, escaped evidence, corpus/filter controls and CLI/API search/read routes in `src/research_assistant/{api,cli}.py`, `templates/index.html` and `static/`; verify via `tests/integration/test_search_api.py`. [DSC-004, DSC-005, DSC-008, DSC-011, DSC-013]
+- [X] T010 [US1] Implement immutable corpus/passages/manifests and version-aware deduplication in `src/research_assistant/corpus.py`; record actual pilot counts/shortages in `docs/source-review.md`. [DSC-001–003, DSC-005]
+- [X] T011 [US1] Write deterministic paper/passage ranking and source-change cases in `tests/unit/test_retrieval.py`, then bounded literal FTS retrieval in `src/research_assistant/retrieval.py`. [DSC-003–005]
+- [X] T012 [US1] Implement search/source-access UI, escaped evidence, corpus/filter controls and CLI/API search/read routes in `src/research_assistant/{api,cli}.py`, `templates/index.html` and `static/`; verify via `tests/integration/test_search_api.py`. [DSC-004, DSC-005, DSC-008, DSC-011, DSC-013]
 
 ## Phase 4: User Story 2 — Fixed cited comparison (P1)
 

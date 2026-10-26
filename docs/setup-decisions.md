@@ -89,3 +89,11 @@ The agent ran 65 passing deterministic tests, including an eight-caller race and
 exiting after reservation. Ruff, formatting and strict mypy passed. Migration/source publication
 ran only against temporary synthetic test databases. Pilot scope/configuration/review fields are
 ready; real collection, licence audit and model inference remain unperformed.
+
+## Document ratification — 26 October 2026
+
+The user explicitly approved the constitution and all other draft documents waiting for approval
+and instructed implementation to continue. Recorded constitution v1.0.0 as ratified, the Discover
+specification/plan/supporting drafts as approved, and the reviewer-owned design checklist as
+approved through this blanket instruction. This supersedes earlier pending-approval notes above.
+No source audit, scientific acceptance, release, push or learner assessment is implied.

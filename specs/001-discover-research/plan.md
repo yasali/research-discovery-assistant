@@ -3,8 +3,8 @@
 **Branch**: No project branch created; proposed `codex/discover-research`.
 **Date**: 2026-10-26 | **Spec**: [spec.md](spec.md)
 **Status**: User authorized continuation on 26 October 2026. T001 package/environment/diagnostics
-are implemented and verified; remaining research functionality follows the design below. Reviewer
-checklist markers and formal constitution adoption remain pending, with permission to proceed.
+are implemented and verified; remaining research functionality follows the design below. The user approved the constitution and all pending draft documents on 26 October 2026;
+constitution v1.0.0 is ratified and design checklist approval is recorded.
 
 ## Summary
 
@@ -40,11 +40,11 @@ measurements before evaluation freeze. No production throughput claim.
 | Permitted reproducible sources | Recorded rights, source registry, frozen mode, safe XML/download boundary | Aligned in design; source pilot pending |
 | One application-owned budget | Durable reservations before calls; conservative recovery; deterministic partial fallback | Aligned in design; race/recovery checks pending |
 | Distinct data lifecycles | Task state only in Discover; preferences and feedback specified in later features | Aligned in design; no hidden durable memory |
-| Specs and measured decisions | Requirements, story tasks, review checklist, actual-model distinction and protected evaluation | Aligned in design; user adoption/design review pending |
+| Specs and measured decisions | Requirements, story tasks, review checklist, actual-model distinction and protected evaluation | Approved in design on 2026-10-26; measured acceptance remains separate |
 
-No technical principle exception is proposed. The user authorized implementation with individual
-checklist items pending. Formal constitution adoption and checklist review remain separately
-recorded, without fabricated review outcomes. Recheck these principles after implementation.
+No technical principle exception is proposed. The user explicitly approved the constitution and
+pending design documents on 26 October 2026. This records document acceptance, not application
+acceptance or scientific results. Recheck these principles after implementation.
 
 ## Project Structure
 

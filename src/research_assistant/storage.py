@@ -247,6 +247,42 @@ class Store:
         with self.transaction() as connection:
             return self._manifest(connection, corpus_id)
 
+    def list_manifests(self) -> tuple[CorpusManifest, ...]:
+        with self.transaction() as connection:
+            ids = (
+                connection.execute(text("SELECT corpus_id FROM corpora ORDER BY corpus_id"))
+                .scalars()
+                .all()
+            )
+            return tuple(self._manifest(connection, str(value)) for value in ids)
+
+    def list_passages(self, corpus_id: str, source_reader: SourceReader) -> tuple[Passage, ...]:
+        with self.transaction() as connection:
+            manifest = self._manifest(connection, corpus_id)
+            rows = (
+                connection.execute(
+                    text(
+                        "SELECT passage_id,record,record_hash FROM passages "
+                        "WHERE corpus_id=:corpus ORDER BY passage_id"
+                    ),
+                    {"corpus": corpus_id},
+                )
+                .mappings()
+                .all()
+            )
+            result = []
+            verified: set[str] = set()
+            for row in rows:
+                item = _decoded(Passage, row["record"], row["record_hash"])
+                if item.passage_id != row["passage_id"]:
+                    raise StorageError("journal_integrity")
+                source = _member(manifest, item)
+                if source.source_id not in verified:
+                    _verify_source(source, source_reader)
+                    verified.add(source.source_id)
+                result.append(item)
+            return tuple(result)
+
     def get_passage(self, corpus_id: str, passage_id: str, source_reader: SourceReader) -> Passage:
         with self.transaction() as connection:
             manifest = self._manifest(connection, corpus_id)

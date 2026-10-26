@@ -1,6 +1,7 @@
 # Pilot source review
 
-**Status**: Review structure ready; collection and human source decisions pending.
+**Status**: Initial metadata sample collected and searchable; pilot expansion and human source
+decisions remain pending. Document approval is recorded separately.
 **Scope**: [topic boundaries](../data/topic-scope.md), [configuration](../configs/topic.json).
 
 Current counts: **5 collected metadata records; 0 permission-audited full texts**. Synthetic test
@@ -32,7 +33,7 @@ No candidate is labelled as stored/read full text, and no licence audit is infer
   without a key; verified keys are required for cursor pagination beyond the first page. Use the
   documented bearer header when a key is supplied, keeping it out of request URLs and artifacts.
   Current documented page size is at most 100 records. Start with five inspection candidates;
-  adapter implementation and actual API response inspection are still pending.
+  the adapter and initial five-record response inspection are complete.
 - [OpenAlex access/pricing](https://help.openalex.org/access/pricing/) distinguishes free data
   from service usage. Acquisition must stop on allowance exhaustion; this project requires no
   purchased credits.
@@ -40,7 +41,8 @@ No candidate is labelled as stored/read full text, and no licence audit is infer
   XML/JSON by registered PMC/PubMed ID. Availability in BioC does not establish this project's
   per-article permission record; inspect actual licensing and original identifiers before import.
 
-This check retrieved service documentation, not research records or licensed article bytes.
+The documentation check itself retrieved service documentation. A separate later collection
+retrieved the five metadata records above; no licensed article bytes have yet been imported.
 
 ## Required record for each inspected source
 
@@ -60,3 +62,10 @@ inspect the permission and the original supporting sections. Preserve raw and no
 separately. Stop collection on exhausted allowance or a non-retryable policy failure; source
 unavailability cannot expand tool permissions. Do not freeze benchmark conclusions before the
 corpus/relevance/permission decisions have been recorded.
+
+## Frozen development snapshot
+
+Corpus `corpus:1e0866c9313054c82e305a6bb85c835f9071365e40b9466a5a0de454f2fdfe54`
+contains five records, three abstracts and eight archived passages. It is a development snapshot,
+not the reviewed pilot or final benchmark. Freeze and index used only the existing cached bytes.
+The UI labels it unreviewed and distinguishes metadata/abstract availability from absent full text.

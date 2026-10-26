@@ -1,7 +1,8 @@
 # Discover interface contracts
 
-**Status**: CLI help/version and read-only `doctor` are implemented in T001. Other commands and all
-HTTP routes below remain interface designs; they are not available yet.
+**Status**: CLI help/version, `doctor`, `collect`, `freeze`, `build-index`, `search` and `serve`
+are implemented. HTTP home, static assets, corpus/search/paper/passage reads are available.
+Comparison/task/control/evaluation/export commands and routes remain designs.
 
 ## CLI
 
@@ -15,6 +16,8 @@ status in JSON; they are not silently reported as a successful complete comparis
 | --- | --- |
 | `doctor` | Read-only local configuration/runtime/store status with redacted details; no downloads, migration or inference. |
 | `collect --config PATH --limit N` | Bounded approved topic query, raw snapshots and cursor checkpoint; stop at limit/end/free-allowance issue. |
+| `freeze --collection ID` | Publish a cached unreviewed development snapshot; explicitly migrate local storage. |
+| `serve --port PORT` | Bind local search/evidence interface to loopback; default port 8002. |
 | `import-text --manifest PATH` | Verified registered paper sources and licence evidence; parser coverage and typed unavailable outcomes. |
 | `build-index --corpus ID` | Deterministic versioned index over the selected frozen corpus; verify hashes before publication. |
 | `search --query TEXT --corpus ID` | At most ten candidates with ranks, reasons and truthful source access. |
@@ -41,6 +44,7 @@ Limit request JSON to 64 KiB and questions to 2,000 characters before expensive 
 | `GET /api/corpora` | Available immutable corpus IDs/dates/scope and source coverage. |
 | `POST /api/search` | Validated question, filters and corpus; ranked candidates or empty result. |
 | `GET /api/papers/{id}` | Registered paper metadata and availability, scoped to selected corpus. |
+| `GET /api/papers/{id}/passages` | At most twenty archived passages for one registered paper; verified source bytes. |
 | `GET /api/passages/{id}` | Exact registered passage/provenance; never arbitrary filesystem/URL access. |
 | `POST /api/tasks` | Validate `ResearchRequest`, create/enqueue fixed run and return task ID/status. |
 | `GET /api/tasks/{id}` | Read state/usage/report/trace; never starts or resumes work. |

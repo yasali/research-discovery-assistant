@@ -1,11 +1,12 @@
 <!--
 Sync Impact Report
-Version: template → 0.1.0 (initial draft for review, not a ratified constitution).
+Version: 0.1.0 → 1.0.0 (first ratification by explicit user approval, 2026-10-26).
 Principles: evidence honesty; permitted reproducible sources; application-owned limits;
 explicit state and memory boundaries; specifications and measured verification.
 Added: delivery constraints, development workflow and governance.
 Removed: template placeholders and illustrative principles unrelated to this project.
-Follow-up: TODO(RATIFICATION_DATE): record the user's review/adoption before implementation.
+Ratification: user explicitly approved the constitution and all pending draft documents.
+Principles are unchanged; this records adoption, not application acceptance.
 No application implementation is claimed by this document.
 -->
 # Research Discovery Assistant Constitution
@@ -76,10 +77,10 @@ inspect → explain, recording actual commands and remaining gaps without claimi
 
 ## Governance
 
-This document is an initial draft derived from the supplied guide, pending user adoption.
-Once ratified, changes require a stated reason, affected requirements and compatibility/migration
+The user ratified this document on 26 October 2026 by explicitly approving the constitution
+and all pending draft documents. Changes require a stated reason, affected requirements and compatibility/migration
 consequences. Use semantic versioning: major for incompatible principle changes, minor for added
 principles, patch for clarifications. Feature analysis MUST flag constitutional conflicts rather
 than weakening a principle to make an implementation pass. No commit, push or release is implied.
 
-**Version**: 0.1.0 | **Ratified**: TODO(RATIFICATION_DATE): pending user review | **Last Amended**: 2026-10-26
+**Version**: 1.0.0 | **Ratified**: 2026-10-26 | **Last Amended**: 2026-10-26

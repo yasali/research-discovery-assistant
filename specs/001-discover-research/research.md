@@ -87,4 +87,4 @@ benchmark revisions. The guide explicitly requires stronger, inspectable evidenc
 
 Exact locked dependency versions, pilot full-text availability, parser coverage and model performance
 require execution under the task list. They do not block defining contracts, and no readiness value
-is fabricated. User review/adoption of the specification and first task remains pending.
+is fabricated. The user approved the specification, first task and other pending drafts on 26 October 2026.

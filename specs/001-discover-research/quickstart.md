@@ -1,8 +1,8 @@
 # Discover validation quickstart
 
-**Current status**: T001–T006 foundation services are implemented. Spec Kit, CLI help/version/doctor
-and quality commands below are available. Research, acquisition and HTTP interfaces remain proposed until their
-tasks are implemented. No corpus collection or model run has happened here.
+**Current status**: Foundation, bounded metadata acquisition and frozen CLI/API/UI search are
+implemented. The development sample contains five records, three abstracts and zero full texts.
+Comparison/model/control interfaces below remain proposed until their tasks are implemented.
 
 ## Available now
 
@@ -30,25 +30,27 @@ uv run research-discovery-assistant doctor
 Expected: help and truthful readiness/version reporting, with missing store/corpus/model readiness
 explicit. `doctor` must not download assets, create a corpus, migrate storage or invoke inference.
 
-## After the pilot/retrieval tasks
+## Frozen search available now
 
-Run the approved acquisition/import/index commands with actual generated IDs, then search:
+Collect metadata, freeze the printed collection ID and index/search the printed corpus ID:
 
 ```text
 research-discovery-assistant collect --config configs/topic.json --limit 50
-research-discovery-assistant import-text --manifest data/fulltext-manifest.json
+research-discovery-assistant freeze --collection ACTUAL_COLLECTION_ID
 research-discovery-assistant build-index --corpus ACTUAL_CORPUS_ID
 research-discovery-assistant search --query 'evaluation reproducibility' --corpus ACTUAL_CORPUS_ID
+research-discovery-assistant serve --port 8002
 ```
 
-These examples require future implementation and real approved configuration. Inspect actual
+These commands are implemented; replace placeholders with actual returned IDs. Full-text import
+and licensed-text pilot completion are still upcoming. Inspect actual
 metadata/full-text counts, licences, passage locators, source badges and relevance. A source absent
 from the frozen snapshot must remain unavailable without a runtime download.
 
 ## After the comparison/control tasks
 
-Start the local UI with the future `uv run uvicorn research_assistant.api:app --host 127.0.0.1
---port 8002`. Ask a comparison question, inspect a claim's exact source passage and export its
+Start the local UI with `uv run research-discovery-assistant serve --port 8002`. Comparison
+controls will be added after the workflow is implemented. Ask a comparison question, inspect a claim's exact source passage and export its
 provenance. Repeat with a controlled missing-methods fixture: the report must expose the gap.
 Cancel a deliberately delayed run and recover a separate crashed active run without resetting
 its ledger/deadline. See [contracts](contracts/interfaces.md) for outcomes and state rules.
