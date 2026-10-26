@@ -73,6 +73,8 @@ def doctor(settings: Settings) -> dict[str, Any]:
             "budget_ledger": "implemented",
             "metadata_collection": "implemented",
             "bioc_parser": "implemented",
+            "evidence_packing": "implemented",
+            "citation_validation": "implemented",
             "search": "implemented",
             "fixed_comparison": "not_implemented",
             "single_agent": "not_implemented",

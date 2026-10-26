@@ -1,0 +1,180 @@
+"""Producer-scoped evidence and prompt bounds; synthetic checks are not semantic-quality audits."""
+
+import json
+
+import pytest
+from pydantic import ValidationError
+
+from research_assistant.contracts import ComparisonRow, EvidenceItem, ResearchRequest
+from research_assistant.evidence import (
+    ByteCounter,
+    EvidenceError,
+    ModelComparison,
+    pack_evidence,
+    validate_comparison,
+)
+
+
+def pack(sample_corpus, *, limit=20000, candidates=None, lookup=None):
+    manifest, passages, _ = sample_corpus
+    records = {item.passage_id: item for item in passages}
+    return pack_evidence(
+        ResearchRequest(question="Compare methods", corpus_id=manifest.corpus_id),
+        manifest,
+        producer_id="producer:1",
+        paper_ids=("paper:1",),
+        candidate_ids=candidates or tuple(records),
+        read_passage=lookup or records.__getitem__,
+        model_tag="synthetic-model",
+        input_limit=limit,
+        output_limit=100,
+    )
+
+
+def test_complete_prompt_count_and_trusted_citations(sample_corpus) -> None:
+    manifest, passages, _ = sample_corpus
+    packet = pack(sample_corpus)
+    assert packet.input_tokens == ByteCounter().count(packet.wire_json)
+    body = json.loads(packet.wire_json)
+    assert body["format"]["properties"]["comparison_rows"]
+    assert "source text" in body["messages"][0]["content"].lower()
+    assert passages[0].text in json.loads(body["messages"][1]["content"])["passages"][0]["text"]
+    comparison = ModelComparison(
+        completeness="complete",
+        comparison_rows=(
+            ComparisonRow(
+                paper_id="paper:1",
+                version_id="v1",
+                method=EvidenceItem(
+                    claim="Synthetic claim", evidence_ids=("passage:1",), level="full_text"
+                ),
+            ),
+        ),
+    )
+    validated = validate_comparison(comparison, packet, manifest)
+    assert validated.citations[0].excerpt == passages[0].text
+    assert validated.citations[0].producer_id == "producer:1"
+    assert validated.citations[0].source_url == manifest.sources[0].origin_url
+    assert validated.structural_only is True
+    with pytest.raises(ValidationError):
+        ModelComparison.model_validate(
+            comparison.model_dump() | {"source_url": "https://evil.example"}
+        )
+
+
+def test_unknown_unsupplied_and_wrong_version_citations_fail(sample_corpus) -> None:
+    manifest, passages, _ = sample_corpus
+    packet = pack(sample_corpus)
+    for key in ("fabricated", "passage:2"):
+        response = ModelComparison(
+            completeness="complete",
+            findings=(EvidenceItem(claim="Synthetic", evidence_ids=(key,), level="full_text"),),
+        )
+        with pytest.raises(EvidenceError, match="unsupplied_citation"):
+            validate_comparison(response, packet, manifest)
+    response = ModelComparison(
+        completeness="complete",
+        comparison_rows=(
+            ComparisonRow(
+                paper_id="paper:1",
+                version_id="wrong",
+                method=EvidenceItem(
+                    claim="Synthetic", evidence_ids=(passages[0].passage_id,), level="full_text"
+                ),
+            ),
+        ),
+    )
+    with pytest.raises(EvidenceError, match="wrong_paper_version"):
+        validate_comparison(response, packet, manifest)
+    altered = passages[0].model_copy(update={"version_id": "wrong"})
+    with pytest.raises(EvidenceError, match="unregistered_evidence"):
+        pack(sample_corpus, lookup=lambda key: altered)
+
+
+def test_packing_skips_whole_passages_and_counts_schema_and_omissions(sample_corpus) -> None:
+    manifest, passages, _ = sample_corpus
+    full = pack(sample_corpus)
+    empty = pack(sample_corpus, limit=full.input_tokens - 1)
+    assert empty.passages == ()
+    assert empty.omitted_ids == (passages[0].passage_id,)
+    assert empty.input_tokens <= full.input_tokens - 1
+    assert json.loads(empty.wire_json)["format"] == json.loads(full.wire_json)["format"]
+    with pytest.raises(EvidenceError, match="base_prompt_too_large"):
+        pack(sample_corpus, limit=10)
+    changed = full.model_copy(update={"wire_json": full.wire_json + "changed"})
+    with pytest.raises(ValidationError):
+        validate_comparison(
+            ModelComparison(completeness="insufficient", gaps=("No claims",)), changed, manifest
+        )
+
+
+def test_abstract_only_methods_is_partial_and_cannot_claim_full_text(sample_corpus) -> None:
+    manifest, passages, raw = sample_corpus
+    source = manifest.sources[0].model_copy(update={"source_type": "abstract"})
+    paper = manifest.papers[0].model_copy(
+        update={"full_text_status": "unavailable", "abstract_available": True}
+    )
+    manifest = manifest.model_copy(update={"sources": (source,), "papers": (paper,)})
+    passage = passages[0].model_copy(update={"source_type": "abstract"})
+    packet = pack((manifest, (passage,), raw))
+    assert packet.gaps and packet.passages[0].source_type == "abstract"
+    claim = EvidenceItem(
+        claim="Synthetic methods claim", evidence_ids=(passage.passage_id,), level="full_text"
+    )
+    with pytest.raises(EvidenceError, match="evidence_level_mismatch"):
+        validate_comparison(
+            ModelComparison(completeness="partial", findings=(claim,), gaps=("Only abstract",)),
+            packet,
+            manifest,
+        )
+    claim = claim.model_copy(update={"level": "abstract"})
+    with pytest.raises(EvidenceError, match="incomplete_context"):
+        validate_comparison(
+            ModelComparison(completeness="complete", findings=(claim,)), packet, manifest
+        )
+    checked = validate_comparison(
+        ModelComparison(completeness="partial", findings=(claim,), gaps=("Only abstract",)),
+        packet,
+        manifest,
+    )
+    assert packet.gaps[0] in checked.gaps
+
+
+def test_known_other_call_evidence_is_not_supplied_to_this_producer(sample_corpus) -> None:
+    manifest, passages, _ = sample_corpus
+    second = passages[0].model_copy(update={"passage_id": "passage:2"})
+    lookup = {passages[0].passage_id: passages[0], second.passage_id: second}
+    packet = pack(sample_corpus, candidates=("passage:2",), lookup=lookup.__getitem__)
+    response = ModelComparison(
+        completeness="complete",
+        findings=(
+            EvidenceItem(claim="Synthetic claim", evidence_ids=("passage:1",), level="full_text"),
+        ),
+    )
+    with pytest.raises(EvidenceError, match="unsupplied_citation"):
+        validate_comparison(response, packet, manifest)
+    packet = pack(sample_corpus)
+    altered_manifest = manifest.model_copy(update={"topic": "Different snapshot metadata"})
+    with pytest.raises(EvidenceError, match="wrong_corpus"):
+        validate_comparison(response, packet, altered_manifest)
+
+
+def test_large_passage_is_omitted_without_truncating_or_excluding_small_passage(
+    sample_corpus,
+) -> None:
+    from research_assistant.contracts import text_sha256
+
+    _, passages, _ = sample_corpus
+    large = passages[0].model_copy(
+        update={
+            "passage_id": "passage:large",
+            "text": "x" * 20000,
+            "text_hash": text_sha256("x" * 20000),
+        }
+    )
+    lookup = {large.passage_id: large, passages[0].passage_id: passages[0]}
+    packet = pack(sample_corpus, limit=16000, candidates=tuple(lookup), lookup=lookup.__getitem__)
+    assert packet.omitted_ids == (large.passage_id,)
+    assert packet.passages == (passages[0],)
+    assert packet.passages[0].text == passages[0].text
+    assert packet.input_tokens <= 16000

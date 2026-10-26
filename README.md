@@ -83,9 +83,9 @@ uv run mypy src/research_assistant
 uv run pytest -q
 ```
 
-The current checkpoint has **111 passing checks**, including read-only diagnostics, evidence/record
+The current checkpoint has **117 passing checks**, including read-only diagnostics, evidence/record
 integrity, ownership, migrations, reservation races, retries, cancellation and actual child-process
-exit recovery. See [search verification evidence](docs/evidence/discover/frozen-search.md)
+exit recovery. See [evidence packing verification](docs/evidence/discover/evidence-packing.md)
 and the [original foundation checkpoint](docs/evidence/discover/foundation.md).
 Actual-model and live-source tests are separately marked and excluded by default.
 
@@ -109,3 +109,9 @@ permission-recorded BioC parsing. Raw responses and normalized checkpoints stay 
 checkpoint. The first five-record check used no key. Five texts have recorded permissions and parser audits. Explicit counted retries recovered two
 rate-limited imports. The selected pilot stays at fifty records through immutable curation;
 human relevance and semantic review remain separate. See the [pilot evidence](docs/evidence/discover/pilot-complete.md).
+
+The offline evidence service packs whole passages into a bounded complete request and validates
+producer-scoped citations against the immutable corpus. Its default token count is explicitly an
+estimate; backend/tokenizer qualification is separate. Fifteen development proposals and the
+[rubric](evals/rubric.md) are prepared; human source/label review is still pending. These services
+have not yet been connected to a live comparison workflow.

@@ -3,7 +3,7 @@
 | Feature | Current state | Evidence / next gate |
 | --- | --- | --- |
 | Constitution v1.0.0 | Ratified 2026-10-26 | Explicit user approval of the constitution and all pending drafts. Principles unchanged. |
-| Discover / `001-discover-research` | Foundation, source adapters and frozen search implemented | 111 deterministic tests; selected pilot: 50 metadata records, 42 abstracts, 713 passages, five permission-checked full texts. Local CLI/API/UI search verified. [Search evidence](evidence/discover/frozen-search.md), [completed technical pilot](evidence/discover/pilot-complete.md). T001–T012 are complete within scope; human scientific review remains separate; comparisons and subsequent tasks are next. |
+| Discover / `001-discover-research` | Foundation, source adapters and frozen search implemented | 117 deterministic tests; selected pilot: 50 metadata records, 42 abstracts, 713 passages, five permission-checked full texts. Local CLI/API/UI search verified. [Search evidence](evidence/discover/frozen-search.md), [completed technical pilot](evidence/discover/pilot-complete.md). T001–T012 and T014–T015 are complete within scope; complete-prompt packing and producer citation validation are library services; T013 label proposals await human review; human scientific review remains separate; comparisons and subsequent tasks are next. |
 | Investigate | Roadmap | Separate INV specification after Discover acceptance; no LangChain integration here. |
 | Coordinate | Roadmap | Separate COO specification after bounded-agent acceptance; no LangGraph graph here. |
 | Remember and Improve | Roadmap | Separate MEM specification; no preference or feedback store here. |
