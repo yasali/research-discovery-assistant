@@ -1,0 +1,105 @@
+{
+  "schema_version": "abstract-context-guard-verification-v1",
+  "packing_version": "evidence-v3",
+  "legacy_packet_fixture_sha256": "0901f0727248d6b612ab85280836ed3f1ec635a1a1252933af50fe5defb92b08",
+  "prior_qualification_sha256": "9fc7aaa0e8cdc147786a220071f61e6d26a958fe652bcf082927d6cd8dbafef2",
+  "current_qualification_sha256": "d3317f530ae27ddbb2ad4413510725614e79513c915f54e9e37d2ce335bfc209",
+  "model_identity": {
+    "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "runtime_version": "0.40.11",
+    "template_hash": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+    "template_source": "gguf_chat_template",
+    "context_tokens": 262144,
+    "tokenizer_model": "gpt2"
+  },
+  "counter_profile_hash": "d0797739b5802e1a0573a25e1741a2d5c29915f25e30ef7968a8a0ee2394d984",
+  "model_schema_hash": "37522aef69ebfe9f68b65c9a9568086673b09a24864382bd68e4d1f46fa0e33e",
+  "system_hash": "fba10463edc591f7abb3ec0d44e9d4dab9bf60bae23d8d55c964b4ed7fa6c363",
+  "actual_protocol_smoke": {
+    "counter": "qwen3_chatml_schema_guard:aeb13307a71acd8f",
+    "counting_exact": false,
+    "errors": [],
+    "packing_version": "evidence-v3",
+    "probes": [
+      {
+        "estimated_input": 1735,
+        "name": "ascii",
+        "prompt_hash": "41573ec2d04fa32d54f466df636c6dc1494f1faa8a551dc511f294fa90daed85",
+        "reported_input": 669,
+        "reported_output": 27,
+        "seconds": 12.043781957996543,
+        "status": "passed"
+      },
+      {
+        "estimated_input": 1780,
+        "name": "unicode",
+        "prompt_hash": "00311a3bd81181c48e4f0071f17948794004be967ccc2c25fdeb5a95dfe80015",
+        "reported_input": 714,
+        "reported_output": 48,
+        "seconds": 1.939205665999907,
+        "status": "passed"
+      }
+    ],
+    "purpose": "protocol_and_accounting_only_not_research_quality",
+    "qualification_saved": true,
+    "record": "experiments/model-smoke/30f13db0b4114cf4ac2203c01a1f2548/result.json",
+    "run_id": "30f13db0b4114cf4ac2203c01a1f2548",
+    "status": "passed",
+    "usage": {
+      "accounting": "reported_and_reserved",
+      "input_tokens": 1383,
+      "model_calls": 2,
+      "output_tokens": 75,
+      "tool_attempts": 0,
+      "unresolved": 0
+    }
+  },
+  "protocol_root_status": "partial",
+  "root_limits": {
+    "max_tool_attempts": 12,
+    "max_model_calls": 2,
+    "max_input_tokens": 20000,
+    "max_output_tokens": 256,
+    "deadline_seconds": 120.0,
+    "tool_timeout_seconds": 10.0,
+    "max_retries_per_operation": 1
+  },
+  "historical_summary_sha256": "8265b7a1ee426175a49c704cca238a8a01ec35074486c0183ac809da45ab7cd9",
+  "uv_lock_sha256": "ce9281583e5400203e3a013c4fa13259fe27468510a4019b7110b4bd36d3f735",
+  "historical_bundles_verified": 15,
+  "historical_packet_files_unchanged": 127,
+  "historical_rejection_replays": 5,
+  "review_scope": "no_new_scientific_judgements_or_research_quality_run",
+  "code_hash_at_protocol_verification": "a6b871d3eabb2e9d71b2af5b8ae24a58a48b0a2142b80e65e4adc08e3e50aa62",
+  "checkpoint_code_hash": "ad4df8d56d581fdc5e989206f4434ed1057793a8f6e5e7cfc1d865ddef1ba8f1",
+  "recorded_at": "2026-10-27T21:53:05.378824+00:00",
+  "post_qualification_identity_check": {
+    "counter": "qwen3_chatml_schema_guard:aeb13307a71acd8f",
+    "counting_exact": false,
+    "identity": {
+      "context_tokens": 262144,
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+      "runtime_version": "0.40.11",
+      "template_hash": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_source": "gguf_chat_template",
+      "tokenizer_model": "gpt2"
+    },
+    "inference_calls": 0,
+    "packing_version": "evidence-v3",
+    "qualified": true
+  },
+  "recorded_legacy_comparison": {
+    "tasks": [
+      "task:31db8d654e2c4e568b3afd9ef986db45",
+      "task:1f6a083186f247518e43d8dec2d5a2b9"
+    ],
+    "packing_versions": [
+      "evidence-v2",
+      "evidence-v2"
+    ],
+    "comparable": false,
+    "reason": "missing_or_different_controlled_conditions"
+  }
+}

@@ -727,6 +727,8 @@ class FixedWorkflow:
                 f"Synthesis unavailable: {error or 'insufficient_context'}. "
                 "Retained evidence is not a generated comparison.",
             )
+            if packet is not None and not fatal:
+                gaps += packet.gaps
             status = "failed" if fatal else "partial"
             completeness = "insufficient"
         if packet is not None and packet.omitted_ids:

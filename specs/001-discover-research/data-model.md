@@ -27,6 +27,12 @@ The implemented public `ResearchRequest` contains question/corpus/mode/filters o
 task ID, root limits and restart-safe timestamps are supplied separately in the host's `TaskRecord`.
 The question bound and HTTP request-body limit are enforced before expensive work.
 
+New `PackedEvidence` records use `evidence-v3`: explicit ABSTRACT paragraphs inside full-text
+acquisitions do not satisfy non-abstract context requirements. Their missing-context gaps enter
+the counted prompt and completion validation. `evidence-v2` remains supported for exact historical
+inspection with its original rules; it cannot start new model dispatch. Recorded comparison controls
+include the saved packet version. Acquisition provenance and actual scientific support stay distinct.
+
 `ToolResult`: status `ok`, `empty`, `unavailable`, `retryable_error`, `fatal_error` or
 `budget_exhausted`; typed payload, error code, operation identity and provenance. Source unavailable
 is a normal outcome. A retry is a new counted attempt, never an implicit SDK side effect.

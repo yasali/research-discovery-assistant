@@ -32,6 +32,7 @@ from research_assistant.contracts import (
     canonical_json,
     text_sha256,
 )
+from research_assistant.evidence import PackedEvidence
 from research_assistant.storage import StorageError
 from research_assistant.workflow import FixedWorkflow
 
@@ -599,6 +600,7 @@ def compare_recorded(
             "task_id": key,
             "status": task.status,
             "error": task.last_error_code,
+            "packing_version": None,
             "usage": runner.ledger.usage(key, owner_id).model_dump(mode="json"),
         }
         if task.report_hash is None:
@@ -615,6 +617,13 @@ def compare_recorded(
             provenance = runner.read_provenance(key, owner_id)
             request = task.request.model_dump(mode="json")
             request.pop("mode")
+            packing_version = (
+                PackedEvidence.model_validate_json(
+                    runner._read_object(key, provenance.packet_object_hash, 4 * 1024 * 1024)
+                ).packing_version
+                if provenance.packet_object_hash
+                else None
+            )
             signature: dict[str, object] = {
                 "request": request,
                 "corpus_hash": provenance.corpus_hash,
@@ -623,6 +632,7 @@ def compare_recorded(
                 "tools_version": provenance.tools_version,
                 "counter_profile_hash": provenance.counter_profile_hash,
                 "model_schema_hash": provenance.model_schema_hash,
+                "packing_version": packing_version,
                 "limits": task.limits.model_dump(mode="json"),
             }
             signatures.append(signature if provenance.schema_version == "fixed-run-v2" else None)
@@ -633,6 +643,7 @@ def compare_recorded(
                     "semantic_review": "unreviewed",
                     "code_hash": provenance.code_hash,
                     "mode": task.request.mode,
+                    "packing_version": packing_version,
                     "manifest_hash": task.manifest_hash,
                     "prompt_hash": provenance.prompt_hash,
                     "created_to_manifest_seconds": max(
@@ -647,7 +658,7 @@ def compare_recorded(
     return {
         "schema_version": "recorded-comparison-v1",
         "comparable": comparable,
-        "basis": "same_request_corpus_model_tools_counter_and_root_limits",
+        "basis": "same_request_corpus_model_tools_counter_packet_policy_and_root_limits",
         "reason": None if comparable else "missing_or_different_controlled_conditions",
         "shared_conditions": signatures[0] if comparable else None,
         "runs": rows,

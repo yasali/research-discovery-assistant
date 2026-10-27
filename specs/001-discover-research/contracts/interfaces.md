@@ -95,6 +95,14 @@ size. The local Ollama transport is a separate trusted configured adapter, not p
 source downloader to access private networks. The selected model receives only packed text/schema;
 its output must pass application evidence checks before report publication.
 
+The host creates `evidence-v3` packets. Explicit abstracts inside full-text acquisitions cannot
+satisfy non-abstract full-text context; missing supplied context prevents a complete result and
+remains visible in valid partial/fallback reports. Historical v2 packets retain their original
+validation rules for inspection; new dispatch rejects them with `legacy_evidence_read_only`.
+Protocol qualification binds the current packet version; an old stamp cannot admit new packets.
+Recorded-run comparison includes that saved version in its controlled conditions. A body passage
+or a broad INTRO label alone does not establish semantic methods completeness or claim support.
+
 ## Integration acceptance cases
 
 - Unknown/wrong-corpus/unsupplied passage IDs are rejected at the correct boundary.

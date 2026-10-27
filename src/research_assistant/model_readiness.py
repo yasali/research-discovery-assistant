@@ -23,7 +23,11 @@ from research_assistant.contracts import (
     canonical_json,
     text_sha256,
 )
-from research_assistant.evidence import SYSTEM_INSTRUCTION, pack_evidence
+from research_assistant.evidence import (
+    CURRENT_PACKING_VERSION,
+    SYSTEM_INSTRUCTION,
+    pack_evidence,
+)
 from research_assistant.storage import Store, migrate
 
 
@@ -49,7 +53,7 @@ async def check_model(settings: Settings, profile: Path) -> dict[str, object]:
             previous.passed
             and previous.identity == identity
             and previous.counter_profile_hash == counter.profile_hash
-            and previous.packing_version == "evidence-v2"
+            and previous.packing_version == CURRENT_PACKING_VERSION
             and previous.schema_hash == schema_hash()
             and previous.system_hash == text_sha256(SYSTEM_INSTRUCTION)
         )
@@ -60,6 +64,7 @@ async def check_model(settings: Settings, profile: Path) -> dict[str, object]:
         "counter": counter.name,
         "counting_exact": counter.exact,
         "qualified": qualified,
+        "packing_version": CURRENT_PACKING_VERSION,
         "inference_calls": 0,
     }
 
@@ -224,7 +229,7 @@ async def smoke_model(
             checked_at=datetime.now(UTC),
             identity=identities[0],
             counter_profile_hash=counter.profile_hash,
-            packing_version="evidence-v2",
+            packing_version=CURRENT_PACKING_VERSION,
             schema_hash=schema_hash(),
             system_hash=text_sha256(SYSTEM_INSTRUCTION),
             probe_count=len(probes),
@@ -234,6 +239,7 @@ async def smoke_model(
     report = {
         "status": "passed" if passed else "failed",
         "purpose": "protocol_and_accounting_only_not_research_quality",
+        "packing_version": CURRENT_PACKING_VERSION,
         "run_id": run_id,
         "probes": probes,
         "errors": errors,

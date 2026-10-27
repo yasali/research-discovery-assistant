@@ -1,53 +1,54 @@
-# Discover evaluation preparation
+# Discover development evaluation
 
-Fifteen development task proposals are in `evals/dev.jsonl`; three software smoke scenarios are in
-`evals/smoke.jsonl`. They bind the current immutable fifty-record/five-text pilot. Categories cover
-partitioning, simulations, metrics, leakage, reporting protocols/studies, uncertainty, source access,
-missing context and coarse parser labels. No model tuning, quality evaluation or held-out run has
-occurred. [Rubric](../evals/rubric.md) defines the proposed scoring and audit protocol.
+The fifteen development tasks in `evals/dev.jsonl` bind the immutable fifty-record/five-text pilot.
+The user accepted all fifteen completion criteria and twenty-nine relevance judgements; exact
+attribution, input hashes and the frozen partial-pool decision are recorded in the
+[batch evidence](evidence/discover/development-batch-review.md). Unjudged papers remain unjudged.
+Pool adequacy and whole-pilot relevance/source review remain open; partial-pool ranking scores are
+unavailable. The [rubric](../evals/rubric.md) governs independent claim and task review.
 
-Each proposed relevance grade records its agent origin. One bounded dev-01/PICV judgement and its criteria have now been accepted by the user;
-other human reviewer fields remain null. Unjudged results must not become irrelevant by default. T013 remains incomplete until
-qualified human relevance/task review is recorded. User document approval is not a substitute for
-source-grounded label review. Offline evidence/transport implementation may proceed; unreviewed
-labels must not be reported as a model-quality pass or used for tuning/final acceptance.
+The evaluator validates the entire reviewed task file, registered relevance IDs and frozen pool
+before creating a root or experiment directory. Unreviewed inputs stop with `labels_unreviewed`;
+unfrozen inputs stop before dispatch. It does not promote proposed judgements. Three separately
+labelled software smoke scenarios remain in `evals/smoke.jsonl`.
 
-Before quality evaluation: review and freeze the development pool, declare sampled claims and
-completion criteria, verify model identity/schema and tokenizer accounting, and record a run bundle.
-The fifteen held-out tasks and labels are externally supplied and protected; this work neither reads
-nor creates them. Three-mode comparisons and the final controlled experiment belong to later gates.
+## Recorded development baseline
 
-T021 tooling is now implemented. `configs/evaluation-dev.json` refers to the existing proposals and
-correctly stops with `labels_unreviewed`. The evaluator validates the whole file and frozen pool
-before starting a root or creating an experiment directory; it never promotes proposed labels.
-After actual review, the reviewer records task `reviewer`, `reviewed_at`, `completion_criteria`,
-`review_purpose: human_source_review`, `label_status: human_reviewed`, individual decisions in
-`reviewed_relevance_pool` with source basis/reviewer/date, and pool status/freeze date. A partial
-reviewed pool remains explicit and does not yield complete-pool ranking scores.
+One fixed-mode repetition attempted all fifteen approved tasks under their original limits.
+[All fifteen partial outcomes](evidence/discover/development-evaluation.md), validation errors,
+timeouts, usages, manifests and portable bundles are retained; none published a complete report.
+Ranking quality and human task-success rate remain unmeasured. No tuning or held-out run occurred.
 
-Use `claims --run ID` to obtain report-bound claim IDs/context. Independently supplied `ClaimAudit`
-JSONL and optional `TaskReview` JSON are scored with `score --run ID --audits PATH --review PATH`.
-Scores record exact report/audit hashes and explicit audited/unaudited counts without modifying the
-historical report. No audit rows or semantic grades have been authored for the real development runs.
-See [tooling verification](evidence/discover/evaluation-tooling.md) for schemas, limits and commands.
+The five-task claim sample was declared before report inspection, including empty/timeout cases.
+The user subsequently [approved displayed claims C1–C5](evidence/discover/claim-review-results.md):
+five supported / five audited, covering five of ten published material claims. This is an attributed
+purposive sample, not independent whole-paper inspection or an estimate for every task. Five claims
+remain unaudited and no task-success reviews were supplied. The original evaluation summary retains
+its creation-time zero-audit state; the later scores have a separate immutable lifecycle.
 
-The first specific source-review decision is preserved in
-[dev-01 decision evidence](evidence/discover/dev-01-review-decision.md). Its partial pool is not frozen
-and yields no Recall@10/nDCG score. The whole default set still fails the pre-dispatch review gate
-because the other fourteen tasks are unreviewed. A review of one candidate must not be propagated
-to the same paper in other questions or to a complete relevance pool.
+## Review and inspection
 
-## Current approved subset
+Use `claims --run ID` to export report-bound claim IDs, exact cited passages and comparison context.
+Supply actual `ClaimAudit` JSONL and optional `TaskReview` JSON through
+`score --run ID --audits PATH [--review PATH]`. Do not infer a judgement from approval of engineering,
+source hashes, model completeness or a fixture. Empty claim precision remains undefined; a fabricated
+core conclusion fails its task even if other claims are supported.
 
-The user has now accepted all 15 task criteria and 29 original relevance proposals. The
-[batch decision and freeze](evidence/discover/development-batch-review.md) records a frozen partial
-pool. The default evaluator can now run that declared subset, retaining unavailable ranking scores
-and all outcomes. Pool adequacy, whole-pilot inclusion/rights, claim audits and learning evidence
-remain separate. Earlier `labels_unreviewed` observations above describe the pre-approval state.
+Inspect separate scores with `reviews --run ID` or the saved report's **Saved reviews** panel.
+[Verified review inspection](evidence/discover/saved-review-inspection.md) retains each record's
+reviewer, purpose and coverage, including overlapping/conflicting reviews. It does not merge a
+favorable aggregate, authenticate reviewers or rewrite reports. Scientific acceptance stays open.
 
-## First actual pass recorded
+## Packet-policy compatibility
 
-The approved partial subset has now run once: [15 partial reports, no published complete report](evidence/discover/development-evaluation.md).
-All outcomes and original ledgers are retained. The predeclared five-task sample has five material
-claims awaiting actual human judgement; the other five published claims remain outside that sample.
-All claim/task audit fields are blank, precision is undefined and no scientific acceptance is inferred.
+The recorded baseline used v2 evidence packets. New runs use the
+[v3 abstract-context guard](evidence/discover/abstract-context-guard.md), with separately repeated
+public protocol qualification. Historical packets/outputs retain their original validation rules;
+the baseline was not rerun or reclassified. Recorded-run comparisons include packet version, so
+v2/v3 context policies cannot be described as identical controlled conditions. Protocol probes do
+not provide a research-quality result or exact tokenizer/backend parity.
+
+The fifteen held-out tasks/labels remain externally supplied and protected; normal coding-agent
+work neither reads nor creates them. Pilot expansion, final architecture selection, the three-mode
+135-run study, human learning evidence and release require their separately specified evidence.
+T013/T023/T028 remain open for their actual remaining review and acceptance obligations.

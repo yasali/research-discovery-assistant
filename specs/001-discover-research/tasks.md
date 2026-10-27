@@ -2,7 +2,7 @@
 
 **Input**: [spec.md](spec.md), [plan.md](plan.md), [research.md](research.md),
 [data-model.md](data-model.md) and [contracts](contracts/interfaces.md).
-**Status**: User authorized continuation on 26 October 2026; T001–T012, T014–T022, T024–T027 and T029–T036 are implemented and verified within their stated scopes. Human review/acceptance T013/T023/T028 remains open; see `docs/evidence/discover/{convergence,acceptance}.md`.
+**Status**: User authorized continuation on 26 October 2026; T001–T012, T014–T022, T024–T027 and T029–T037 are implemented and verified within their stated scopes. Human review/acceptance T013/T023/T028 remains open; see `docs/evidence/discover/{convergence,acceptance}.md`.
 See `docs/evidence/discover/model-transport.md`, `evidence-packing.md` and `pilot-complete.md` for current results.
 The user approved the constitution and all pending draft documents on 26 October 2026.
 The design checklist records blanket approval; scientific acceptance still requires actual evidence.
@@ -150,3 +150,15 @@ actual-model test deselected; three isolated Node rendering checks, Ruff/format/
 syntax pass. CLI/API expose the three existing approval artifacts without new judgements or
 historical rewrites. New-panel live browser/keyboard verification is skipped after URL-policy
 denial on the existing error page; no visual pass is claimed. T013/T023/T028 remain open.
+
+## Phase 11: Abstract-only context guard
+
+- [X] T037 [US2] Introduce a new host-selected evidence packet version that does not count explicitly located abstracts inside full-text acquisitions as supplied body context. Reject complete output when only such abstracts are supplied, preserve abstract-labelled partial citations and source provenance, and retain exact historical v2 wire/gap/bundle validation. Bind model readiness/qualification and recorded-run comparison controls to the packet version, prevent new legacy-packet dispatch, and verify independent synthetic boundaries before the two public bounded protocol probes. Preserve historical evaluation outcomes, original assets/lock, broad INTRO semantics and review gates; do not rerun/tune the baseline or claim scientific improvement. [DSC-005–007, DSC-012, DSC-014–015, DSC-SC-002; Constitution I/V]
+
+T037 evidence: `docs/evidence/discover/abstract-context-guard.{md,json}`. 220 Python tests pass,
+one actual-model test deselected; lint/format/mypy, JavaScript syntax and three Node checks pass.
+Two separate bounded public v3 protocol probes passed (1,383 input / 75 output tokens, two calls,
+zero unresolved). The old qualification stamp was preserved; new readiness is v3-qualified.
+All 15 historical bundles, 127 packet files and five rejection replays remain consistent with
+their original v2 rules. No development-baseline rerun, historical outcome rewrite or new
+scientific judgement; T013/T023/T028 and human learning remain open.

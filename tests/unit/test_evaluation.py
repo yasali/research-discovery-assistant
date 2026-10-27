@@ -440,3 +440,83 @@ def test_review_reads_reject_links_and_excess_records(saved_reviews, kind):
             (directory / (hashlib.sha256(padded).hexdigest() + ".json")).write_bytes(padded)
     with pytest.raises(EvaluationError, match="invalid_review_artifact"):
         read_recorded_reviews(runner, report.task_id, "fixture-owner")
+
+
+@pytest.mark.parametrize("other_version", ["evidence-v3", "evidence-v2", None])
+def test_recorded_comparison_keeps_packet_context_policy_controlled(
+    sample_corpus, sample_task, other_version
+):
+    from types import SimpleNamespace
+
+    from research_assistant.budgets import BudgetUsage
+    from research_assistant.evaluation import compare_recorded
+    from research_assistant.evidence import pack_evidence
+
+    manifest, passages, _ = sample_corpus
+    packet = pack_evidence(
+        sample_task.request,
+        manifest,
+        producer_id="fixture",
+        paper_ids=("paper:1",),
+        candidate_ids=("passage:1",),
+        read_passage=lambda key: passages[0],
+        model_tag="fixture-model",
+    )
+    roots = ("task:first", "task:second")
+    versions = {roots[0]: "evidence-v3", roots[1]: other_version}
+    usage = BudgetUsage(
+        tool_attempts=0, model_calls=0, input_tokens=0, output_tokens=0, unresolved=0
+    )
+    provenance = dict(
+        corpus_hash="0" * 64,
+        expected_model_tag="fixture-model",
+        expected_model_digest="1" * 64,
+        tools_version="frozen-search-v1",
+        counter_profile_hash="2" * 64,
+        model_schema_hash="3" * 64,
+        schema_version="fixed-run-v2",
+        code_hash="4" * 64,
+        prompt_hash="5" * 64,
+        published_at=None,
+    )
+
+    class FixtureRunner:
+        store = SimpleNamespace(
+            get_task=lambda key, owner: sample_task.model_copy(
+                update={
+                    "task_id": key,
+                    "status": "partial",
+                    "report_hash": "6" * 64,
+                    "manifest_hash": "7" * 64,
+                }
+            )
+        )
+        ledger = SimpleNamespace(usage=lambda key, owner: usage)
+
+        def read_report(self, key, owner):
+            assert owner == "fixture-owner" and key in roots
+            return report_fixture(sample_corpus, 1).model_copy(update={"task_id": key})
+
+        def read_provenance(self, key, owner):
+            return SimpleNamespace(
+                **provenance, packet_object_hash="8" * 64 if versions[key] else None
+            )
+
+        def _read_object(self, key, digest, limit):
+            assert digest == "8" * 64 and versions[key] is not None
+            return (
+                packet.model_copy(update={"packing_version": versions[key]})
+                .model_dump_json()
+                .encode()
+            )
+
+    compared = compare_recorded(FixtureRunner(), roots, "fixture-owner")
+    assert compared["comparable"] is (other_version == "evidence-v3")
+    assert tuple(row["packing_version"] for row in compared["runs"]) == (
+        "evidence-v3",
+        other_version,
+    )
+    if other_version == "evidence-v3":
+        assert compared["shared_conditions"]["packing_version"] == "evidence-v3"
+    else:
+        assert compared["shared_conditions"] is None

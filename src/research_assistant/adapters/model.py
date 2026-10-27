@@ -15,6 +15,7 @@ from research_assistant.config import Settings
 from research_assistant.contracts import ModelIdentity as ModelIdentity
 from research_assistant.contracts import NonBlank, Record, Sha256, text_sha256
 from research_assistant.evidence import (
+    CURRENT_PACKING_VERSION,
     SYSTEM_INSTRUCTION,
     ModelComparison,
     PackedEvidence,
@@ -227,6 +228,8 @@ class ModelAdapter:
         retry_of: str | None = None,
     ) -> ModelCallResult:
         packet = PackedEvidence.model_validate(packet)
+        if packet.packing_version != CURRENT_PACKING_VERSION:
+            raise ModelError("legacy_evidence_read_only")
         if (
             packet.model_tag != self.settings.model_tag
             or packet.count_method != self.counter.name

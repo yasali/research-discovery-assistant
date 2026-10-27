@@ -256,3 +256,110 @@ def test_source_control_tokens_stay_json_data_and_thinking_is_disabled(sample_co
     assert "<|im_start|>" not in body["messages"][1]["content"]
     assert json.loads(body["messages"][1]["content"])["passages"][0]["text"] == text
     assert packet.passages[0].text_hash == text_sha256(text)
+
+
+@pytest.mark.parametrize("section", ["ABSTRACT", "Abstract"])
+def test_only_full_text_container_abstract_is_not_complete_body_context(sample_corpus, section):
+    manifest, passages, raw = sample_corpus
+    passage = passages[0].model_copy(
+        update={"locator": ParagraphLocator(section=section, paragraph_id="abstract:1")}
+    )
+    packet = pack((manifest, (passage,), raw))
+    claim = EvidenceItem(
+        claim="Synthetic abstract statement", evidence_ids=(passage.passage_id,), level="abstract"
+    )
+    with pytest.raises(EvidenceError, match="incomplete_context"):
+        validate_comparison(
+            ModelComparison(completeness="complete", findings=(claim,)), packet, manifest
+        )
+    assert packet.packing_version == "evidence-v3" and packet.gaps
+    wire = json.loads(json.loads(packet.wire_json)["messages"][1]["content"])
+    assert wire["context_gaps"] == list(packet.gaps)
+    partial = validate_comparison(
+        ModelComparison(completeness="partial", findings=(claim,), gaps=("Only abstract",)),
+        packet,
+        manifest,
+    )
+    assert packet.gaps[0] in partial.gaps
+    assert partial.citations[0].source_type == "full_text"
+    assert partial.citations[0].locator == passage.locator
+    assert partial.citations[0].text_hash == passage.text_hash
+    assert packet.input_tokens == ByteCounter().count(packet.wire_json)
+
+
+@pytest.mark.parametrize("section", ["Methods", "INTRO"])
+def test_body_context_guard_does_not_treat_broad_intro_as_absent_methods(sample_corpus, section):
+    manifest, passages, raw = sample_corpus
+    passage = passages[0].model_copy(
+        update={"locator": ParagraphLocator(section=section, paragraph_id="body:1")}
+    )
+    packet = pack((manifest, (passage,), raw))
+    assert not packet.gaps
+    validate_comparison(
+        ModelComparison(
+            completeness="complete",
+            findings=(
+                EvidenceItem(
+                    claim="Synthetic body", evidence_ids=(passage.passage_id,), level="full_text"
+                ),
+            ),
+        ),
+        packet,
+        manifest,
+    )
+
+
+def test_body_omitted_by_budget_does_not_erase_abstract_only_gap(sample_corpus):
+    from research_assistant.contracts import text_sha256
+
+    manifest, passages, raw = sample_corpus
+    abstract = passages[0].model_copy(
+        update={"locator": ParagraphLocator(section="ABSTRACT", paragraph_id="abstract:1")}
+    )
+    body = passages[0].model_copy(
+        update={
+            "passage_id": "passage:body",
+            "text": "x" * 10000,
+            "text_hash": text_sha256("x" * 10000),
+        }
+    )
+    both = (manifest, (abstract, body), raw)
+    packet = pack(both, limit=pack((manifest, (abstract,), raw)).input_tokens + 100)
+    assert packet.passages == (abstract,) and packet.omitted_ids == (body.passage_id,)
+    assert packet.gaps
+    complete_packet = pack(both)
+    assert complete_packet.passages == (abstract, body) and not complete_packet.gaps
+
+
+def test_frozen_v2_abstract_packet_keeps_original_wire_gap_and_validation(sample_corpus):
+    import hashlib
+    from pathlib import Path
+
+    from research_assistant.evidence import PackedEvidence
+
+    raw = (Path(__file__).parents[1] / "fixtures/evidence-v2-abstract.json").read_bytes()
+    packet = PackedEvidence.model_validate_json(raw)
+    assert packet.packing_version == "evidence-v2" and not packet.gaps
+    with pytest.raises(ValidationError, match="incoherent packed evidence"):
+        PackedEvidence.model_validate(packet.model_copy(update={"packing_version": "evidence-v3"}))
+    assert (
+        hashlib.sha256(raw).hexdigest()
+        == "0901f0727248d6b612ab85280836ed3f1ec635a1a1252933af50fe5defb92b08"
+    )
+    checked = validate_comparison(
+        ModelComparison(
+            completeness="complete",
+            findings=(
+                EvidenceItem(
+                    claim="Historical synthetic claim",
+                    evidence_ids=("passage:1",),
+                    level="abstract",
+                ),
+            ),
+        ),
+        packet,
+        sample_corpus[0],
+    )
+    assert checked.citations[0].source_type == "full_text"
+    assert checked.citations[0].locator.section == "ABSTRACT"
+    assert PackedEvidence.model_validate_json(packet.model_dump_json()) == packet

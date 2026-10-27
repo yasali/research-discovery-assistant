@@ -83,6 +83,7 @@ async def prepared(tmp_path):
         "publication_deadline",
         "provider_error",
         "profile_change",
+        "complete_missing_context",
     ],
 )
 async def test_fixed_pipeline_returns_honest_report_and_owned_hashes(
@@ -122,6 +123,9 @@ async def test_fixed_pipeline_returns_honest_report_and_owned_hashes(
                 ],
                 "gaps": ["No full-text methods supplied."],
             }
+            if outcome == "complete_missing_context":
+                content["completeness"] = "complete"
+                content["gaps"] = []
             if outcome == "late_cancel":
                 service.store.transition_task(task.task_id, "owner:1", "cancelled")
             if outcome == "source_change":
@@ -208,6 +212,9 @@ async def test_fixed_pipeline_returns_honest_report_and_owned_hashes(
         assert report.findings and report.citations
     if outcome == "bad_citation":
         assert not report.findings and report.error_code == "unsupplied_citation"
+    if outcome == "complete_missing_context":
+        assert not report.findings and report.error_code == "incomplete_context"
+        assert any("No non-abstract full-text passage supplied" in gap for gap in report.gaps)
     if outcome == "no_capacity":
         assert not report.findings and report.error_code == "budget_exhausted"
     if outcome in {"deadline", "publication_deadline"}:

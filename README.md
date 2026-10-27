@@ -86,7 +86,7 @@ uv run mypy src/research_assistant
 uv run pytest -q
 ```
 
-The current checkpoint has **208 passing checks**, including read-only diagnostics, evidence/record
+The current checkpoint has **220 passing checks**, including read-only diagnostics, evidence/record
 integrity, ownership, migrations, reservation races, retries, cancellation and actual child-process
 exit recovery. See [model transport verification](docs/evidence/discover/model-transport.md)
 and the [original foundation checkpoint](docs/evidence/discover/foundation.md).
@@ -207,3 +207,8 @@ original corpus/model/limits and every historical outcome.
 Saved reports now expose **Saved reviews → Load saved reviews**. The read-only CLI/API and panel
 verify separate review artifacts and show reviewer attribution, purpose and claim coverage without
 merging conflicting judgements or rewriting reports. See [verification and browser limits](docs/evidence/discover/saved-review-inspection.md).
+
+New comparisons use the [v3 context guard](docs/evidence/discover/abstract-context-guard.md): an
+explicit abstract inside a full-text file cannot establish non-abstract context. Historical v2 runs
+remain inspectable, while model readiness and recorded comparisons distinguish packet versions.
+The two bounded v3 protocol probes passed; scientific acceptance remains separate.

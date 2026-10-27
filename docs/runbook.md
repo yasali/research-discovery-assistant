@@ -164,3 +164,17 @@ do not authenticate the named reviewer or establish scientific acceptance. Reads
 32 regular files, 2 MiB each and 8 MiB total; invalid records fail with `invalid_review_artifact`.
 See [the inspection evidence](evidence/discover/saved-review-inspection.md), including the skipped
 live browser check.
+
+## Evidence packet compatibility
+
+New host packets use `evidence-v3`. Historical `evidence-v2` reports/bundles remain inspectable under
+their original rules, but legacy packets cannot start new inference. `model-check` reports the
+current packet version and performs zero inference; an older qualification is insufficient. Run
+`uv run research-discovery-assistant model-smoke --qualify` explicitly to repeat the two public,
+bounded protocol probes when qualification is needed. They do not run development questions or
+prove research quality. See [v3 verification](evidence/discover/abstract-context-guard.md).
+
+An explicit ABSTRACT paragraph inside a full-text source remains an abstract for supplied-context
+completeness. Missing non-abstract context is sent in the counted prompt and retained in partial
+fallback gaps. A broad INTRO label alone does not prove methods are absent. The `compare` command
+includes packet version among controlled conditions; do not treat v2/v3 policies as equivalent.

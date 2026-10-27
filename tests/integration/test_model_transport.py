@@ -236,3 +236,72 @@ async def test_client_cancellation_keeps_unknown_usage_reserved(setup_model) -> 
     usage = ledger.usage("task:1", "owner:1")
     assert usage.model_calls == 1 and usage.unresolved == 1
     assert usage.input_tokens == packet.input_tokens and usage.output_tokens == packet.output_limit
+
+
+@pytest.mark.asyncio
+async def test_legacy_evidence_is_readable_but_cannot_start_new_model_dispatch(setup_model):
+    _, ledger, packet, counter = setup_model
+    paths = []
+
+    def serve(request):
+        paths.append(request.url.path)
+        return httpx.Response(200, json=response_for(request.url.path))
+
+    adapter = ModelAdapter(
+        Settings(model_tag="fixture-model", expected_model_digest="0" * 64),
+        counter=counter,
+        transport=httpx.MockTransport(serve),
+        qualification_mode=True,
+    )
+    legacy = packet.model_copy(update={"packing_version": "evidence-v2"})
+    with pytest.raises(ModelError, match="legacy_evidence_read_only"):
+        await adapter.generate(legacy, ledger, "task:1", "owner:1")
+    assert paths == []
+    usage = ledger.usage("task:1", "owner:1")
+    assert usage.model_calls == 0 and usage.unresolved == 0
+
+
+@pytest.mark.asyncio
+async def test_old_packet_qualification_does_not_admit_current_packets(setup_model, tmp_path):
+    from datetime import UTC, datetime
+
+    from research_assistant.adapters.model import Qualification, schema_hash
+    from research_assistant.contracts import ModelIdentity, canonical_json, text_sha256
+    from research_assistant.evidence import SYSTEM_INSTRUCTION
+
+    _, ledger, packet, counter = setup_model
+    paths = []
+
+    def serve(request):
+        paths.append(request.url.path)
+        return httpx.Response(200, json=response_for(request.url.path))
+
+    adapter = ModelAdapter(
+        Settings(model_tag="fixture-model", expected_model_digest="0" * 64),
+        counter=counter,
+        transport=httpx.MockTransport(serve),
+    )
+    adapter.qualification_path = tmp_path / "old-qualification.json"
+    qualification = Qualification(
+        checked_at=datetime.now(UTC),
+        identity=ModelIdentity(
+            model_tag="fixture-model",
+            digest="0" * 64,
+            runtime_version="0.40.11",
+            template_hash=counter.template_hash,
+            template_source="gguf_chat_template",
+            context_tokens=262144,
+            tokenizer_model="gpt2",
+        ),
+        counter_profile_hash=counter.profile_hash,
+        packing_version="evidence-v2",
+        schema_hash=schema_hash(),
+        system_hash=text_sha256(SYSTEM_INSTRUCTION),
+        probe_count=2,
+        passed=True,
+    )
+    adapter.qualification_path.write_text(canonical_json(qualification))
+    with pytest.raises(ModelError, match="model_not_qualified"):
+        await adapter.generate(packet, ledger, "task:1", "owner:1")
+    assert paths == []
+    assert ledger.usage("task:1", "owner:1").model_calls == 0
