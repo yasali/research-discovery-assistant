@@ -86,7 +86,7 @@ uv run mypy src/research_assistant
 uv run pytest -q
 ```
 
-The current checkpoint has **184 passing checks**, including read-only diagnostics, evidence/record
+The current checkpoint has **185 passing checks**, including read-only diagnostics, evidence/record
 integrity, ownership, migrations, reservation races, retries, cancellation and actual child-process
 exit recovery. See [model transport verification](docs/evidence/discover/model-transport.md)
 and the [original foundation checkpoint](docs/evidence/discover/foundation.md).
@@ -194,3 +194,8 @@ One [bounded dev-01/PICV relevance judgement](docs/evidence/discover/dev-01-revi
 its completion criteria are now accepted by the user. The remaining 28 proposed relevance judgements
 and 14 task criteria are grouped in the native Markdown batch described in the
 [review handoff](docs/development-review-handoff.md); partial/unfrozen review still blocks evaluation.
+
+The first approved-subset development pass retained [all 15 partial outcomes](docs/evidence/discover/development-evaluation.md),
+including validation failures and timeouts. No published complete report or scientific acceptance
+was established. Five preselected material claims and five task reviews are ready for source-grounded
+human audit; the original corpus/model/limits and every outcome are preserved.

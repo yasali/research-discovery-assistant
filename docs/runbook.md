@@ -128,3 +128,23 @@ external review are recorded in [convergence](evidence/discover/convergence.md).
 
 For source-grounded human input, prepare the offline [development-review worksheet](development-review-handoff.md).
 Preparation does not change evaluation labels or run the model.
+
+## Prepare the recorded claim audit
+
+The first development pass is local at
+`experiments/dev/eval-e1b27874a77c4da58e1892063aabc9ac/`. It produced fifteen partial reports;
+[results and limitations](evidence/discover/development-evaluation.md) distinguish software output
+from scientific review. From this checkout with original frozen assets, choose a new output path:
+
+```bash
+uv run --locked --no-sync python scripts/prepare_claim_review.py \
+  --evaluation-dir experiments/dev/eval-e1b27874a77c4da58e1892063aabc9ac \
+  --output experiments/claim-review/my-review
+```
+
+The script verifies task/root/report/bundle bindings before export, preserves the preselected five
+tasks including failed/empty cases, and creates blank claim/task drafts. It does not execute work or
+author judgements. Read `review-card.md` with its exact sources and frozen criteria, then supply
+actual support/core/fabrication and task-outcome reviews. Blank drafts cannot pass the scorer.
+Existing output directories are protected from overwrite. Partial relevance pools do not yield
+ranking scores; report support/task success and audited/unaudited denominators separately.

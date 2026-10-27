@@ -44,3 +44,10 @@ The user has now accepted all 15 task criteria and 29 original relevance proposa
 pool. The default evaluator can now run that declared subset, retaining unavailable ranking scores
 and all outcomes. Pool adequacy, whole-pilot inclusion/rights, claim audits and learning evidence
 remain separate. Earlier `labels_unreviewed` observations above describe the pre-approval state.
+
+## First actual pass recorded
+
+The approved partial subset has now run once: [15 partial reports, no published complete report](evidence/discover/development-evaluation.md).
+All outcomes and original ledgers are retained. The predeclared five-task sample has five material
+claims awaiting actual human judgement; the other five published claims remain outside that sample.
+All claim/task audit fields are blank, precision is undefined and no scientific acceptance is inferred.
