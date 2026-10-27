@@ -10,8 +10,8 @@ scope and missing evidence; it does not complete T013, T023 or T028.
 | Actual-model fixed-workflow smoke | 1 run: partial; 12,650 input / 141 output tokens, 6 tools, 1 model call, 0 unresolved | [Integration evidence](actual-model-workflow.md); no complete comparison, 0 material claims, no quality score. |
 | Source-review progress | 29 accepted relevance judgements and 15 task criteria, frozen partial pool | [Batch decision/freeze](development-batch-review.md). Pool adequacy and whole-pilot inclusion/rights are separate; no ranking or scientific acceptance inferred. |
 | Reviewed development runs | 15/15 attempted; 15 partial reports, 0 published complete reports | [Actual pass](development-evaluation.md): 4 evidence-level rejections, 1 incomplete-context rejection and 2 timeouts; no replacements or retries. |
-| Human-audited research claims | 0 supported / 0 audited; 10 material claims total | Precision is undefined. Five claims in a preselected five-task sample await review; human task-success rate is unmeasured. Published completeness is separately 0/15. |
-| Software suite | 185 passed, 1 actual-model test deselected | Includes controlled failure, citation/source-integrity, budget, cancellation and recovery cases. Fixtures do not establish model quality. |
+| Attributed claim approval | 5 supported / 5 audited; 10 material claims total (50% coverage) | [C1–C5 approval](claim-review-results.md) is attributed to the user against the exact review card; 100% within this purposive sample. Five claims remain unaudited; task success is unmeasured. No independently observed whole-paper inspection. Published completeness remains 0/15. |
+| Software suite | 192 passed, 1 actual-model test deselected | Includes [conservative abstract labels](abstract-label-correction.md), controlled failure, citation/source-integrity, budget, cancellation and recovery cases. Fixtures do not establish model quality. |
 | Installed packaging | Wheel and offline/read-only container smoke passed; 0 provider calls | Clean installation, UI assets, lock/profile metadata, read-only diagnostics and explicit migrations verified. |
 | Browser coverage | Comparison/recovery and deferred trace/bundle controls checked | Fresh partial/cancelled saved-run views, rendered traces and the bundle control passed on 27 October; see [browser evidence](browser-verification.md). Worksheet local-file preview remains denied by URL policy. |
 
@@ -21,11 +21,12 @@ The pilot remains at 50/5. No expansion toward 300/30 and no protected held-out 
 was performed. All failed/partial/cancelled fixture outcomes remain covered by the saved-outcome
 and scoring checks; they are not reclassified as successful research tasks.
 
-To close the gate, an actual reviewer must supply source-grounded task/relevance decisions and
-pilot relevance/source review, then freeze the development pool before evaluation. Run the qualified
-development workflow under its recorded limits; retain every planned, failed, cancelled and partial
-outcome. Independently audit declared material-claim samples and task completion using report-bound
-IDs, preserving units, evidence levels and the fabricated-core-conclusion failure rule. Report
+The 15-task exploratory run used the approved, frozen partial pool; the later C1–C5 approval is
+stored separately without rewriting its historical zero-audit summary. To close the remaining gate,
+supply pool-adequacy and whole-pilot relevance/source review plus report-bound task-completion
+judgements. Preserve the purposive claim sample and its coverage limits, units, evidence levels
+and fabricated-core-conclusion failure rule. Retain every planned, failed, cancelled and partial
+outcome. Report
 supported/audited and audited/total claim counts, task success/total planned tasks, ranking judgement
 coverage, failures, time/tokens/tool calls and skipped checks. Use [the evaluation plan](../../evaluation-plan.md)
 and [rubric](../../../evals/rubric.md); do not replace human evidence with generated labels.

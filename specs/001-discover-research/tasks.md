@@ -127,3 +127,16 @@ T033 used the now-approved, frozen partial subset under the evaluator's existing
 The source/task review precondition was met for all 15 declared inputs; T013 remains open for full
 pool adequacy/review coverage, and ranking quality is unmeasured. No tuning, scientific acceptance,
 pilot expansion or release was inferred from the exploratory pass.
+
+- [X] T034 Record the user's approval of displayed claims C1–C5 as attributed support judgements bound to the exact review card/report/evidence IDs. Treat audited material claims as core conservatively, without inventing task-success reviews or whole-paper inspection. Save separate audit scores and aggregate audited/unaudited denominators while preserving historical reports/summaries. Diagnose the saved evidence-level/context rejections without new inference, weakened validators or changed historical outcomes; append a separate corrective task only for a demonstrated defect. [DSC-005–007, DSC-012–015; T023/T028 progress]
+
+- [X] T035 Accept a conservative abstract claim label for a paragraph with an explicit ABSTRACT locator acquired inside a full-text source. Preserve acquisition provenance, original packet/manifests and historical exports. Add independent synthetic contracts proving this narrow case while still rejecting abstract-to-full-text upgrades, abstract labels on body text, metadata/body mismatches and unsupplied/version errors. Replay the saved development rejections offline to prove the real overclaims/context failure remain rejected; do not rewrite outcomes or call this a quality gain. [DSC-005–007, DSC-015; diagnosis in T034]
+
+T034/T035 evidence: `docs/evidence/discover/{claim-review-results,abstract-label-correction}.md` and
+`evals/reviews/claims-c1-c5-20261027/`. Five attributed supported claims out of five audited, ten
+total; no task-success judgement or overall semantic acceptance. Seven new synthetic contracts;
+192 tests pass, one actual-model test deselected. Offline replay with network/subprocess denied
+keeps all five original responses rejected and verifies all 15 bundles, 127 packet file hashes,
+three separate score artifacts and the unchanged evaluation summary/lock. No new inference,
+source acquisition, historical outcome rewrite or reviewer-owned checklist edit. T013/T023/T028
+remain open for the specific remaining scientific/source/task review obligations.

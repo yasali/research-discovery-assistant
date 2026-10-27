@@ -14,6 +14,7 @@ from research_assistant.contracts import (
     Identifier,
     NonBlank,
     PaperRecord,
+    ParagraphLocator,
     Passage,
     Record,
     ResearchRequest,
@@ -345,7 +346,19 @@ def validate_comparison(
             item = passages.get(key)
             if item is None:
                 raise EvidenceError("unsupplied_citation")
-            if claim.level != "inference" and claim.level != item.source_type:
+            # A full-text acquisition can contain an explicitly located abstract.
+            # Keep that source provenance while permitting the conservative claim label.
+            abstract_in_full_text = (
+                claim.level == "abstract"
+                and item.source_type == "full_text"
+                and isinstance(item.locator, ParagraphLocator)
+                and item.locator.section.casefold() == "abstract"
+            )
+            if (
+                claim.level != "inference"
+                and claim.level != item.source_type
+                and not abstract_in_full_text
+            ):
                 raise EvidenceError("evidence_level_mismatch")
             used.add(key)
     if packet.gaps and comparison.completeness == "complete":

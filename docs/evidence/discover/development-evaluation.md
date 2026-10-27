@@ -86,7 +86,7 @@ Outcomes, source snapshot, metadata and summary are local at
 remain outside Git. The snapshot and each root bind the evaluation/task/repetition/dev split and
 source/canonical task hashes; this was verified for every root.
 
-## Next scientific review
+## Audit preparation and subsequent approval
 
 The [audit plan](development-evaluation-audit-plan.md) declared dev-01, dev-04, dev-06, dev-11 and
 dev-13 before inspecting reports. It retains the timeout and empty outcomes. The sample contains
@@ -106,6 +106,12 @@ Review each claim's support/core status against its cited text and each task's c
 evidence honesty, gaps and missing-source behavior against the frozen accepted criteria. Keep
 outside-sample claims explicitly unaudited. Empty-claim outcomes have undefined precision.
 Historical reports remain semantically unreviewed; review scores have a separate lifecycle.
+
+After this pass, the user approved the displayed claims C1–C5. The separately recorded
+[attributed approval](claim-review-results.md) covers 5 supported / 5 audited claims out of 10
+published claims; no task-success reviews were supplied. The original summary's zero audit count
+is preserved as the state at evaluation time. The later [abstract-label correction](abstract-label-correction.md)
+preserves every outcome and does not rerun the baseline or claim a quality gain.
 
 T033 completes the bounded pass and audit-input preparation. T013's full-pool review coverage and
 T023/T028's scientific/source/claim acceptance obligations remain open. The >=90% supported-claim

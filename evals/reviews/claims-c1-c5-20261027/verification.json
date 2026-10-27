@@ -1,0 +1,49 @@
+{
+  "schema_version": "offline-claim-checkpoint-verification-v1",
+  "recorded_at": "2026-10-27T21:26:32Z",
+  "bundles_verified": 15,
+  "packet_files_unchanged": 127,
+  "historical_summary_sha256": "8265b7a1ee426175a49c704cca238a8a01ec35074486c0183ac809da45ab7cd9",
+  "uv_lock_sha256": "ce9281583e5400203e3a013c4fa13259fe27468510a4019b7110b4bd36d3f735",
+  "audit_score_artifacts_verified": 3,
+  "supported_claims": 5,
+  "audited_claims": 5,
+  "total_material_claims": 10,
+  "task_reviews": 0,
+  "rejections_replayed": [
+    {
+      "development_task_id": "dev-05",
+      "replayed_error": "evidence_level_mismatch",
+      "packet_hash": "0f02857de1810cc4a023974cd35a871635d5491fdbdc812e2bcce7b90bffad0b",
+      "response_hash": "20f0d6cfd24e0ad51a783a479307e4e38ca4700486f165a72e9888c691955417"
+    },
+    {
+      "development_task_id": "dev-06",
+      "replayed_error": "incomplete_context",
+      "packet_hash": "841e34d4a1d360c73a7d56c2bdcf73da519ab416a8e4931f7d9740bf0969312c",
+      "response_hash": "4911f9664460be95eccd3361f01ff945385b439e80e84df3c9527c96e7564060"
+    },
+    {
+      "development_task_id": "dev-07",
+      "replayed_error": "evidence_level_mismatch",
+      "packet_hash": "385c9eddeafd5d811fb6b57034fd902aed2705fe5abf8757b3050e506e971853",
+      "response_hash": "d09a83d8124421d8db4e98660f6377b86e4c20492618ac7a834eed4a4686e317"
+    },
+    {
+      "development_task_id": "dev-09",
+      "replayed_error": "evidence_level_mismatch",
+      "packet_hash": "9f54197c88dfa7b66862c78d14cbed00634bcfaa533023b2e7f2a0d15bda509e",
+      "response_hash": "8767aa940ee7ef2b9b908f6ec5c71096d23f439d7b0f0859be81277e8e6de654"
+    },
+    {
+      "development_task_id": "dev-10",
+      "replayed_error": "evidence_level_mismatch",
+      "packet_hash": "50d9240dac28c1c92e9402822a6eccbb789607479263a6ba0221921015cd635a",
+      "response_hash": "08d7427a0c64d2c7d7cecab32ddad90d52162491c615505357a2c6b93af24e2f"
+    }
+  ],
+  "isolated_dev_10_conservative_abstract_claims_accepted": 5,
+  "provider_calls": 0,
+  "network_and_subprocess": "denied",
+  "historical_outcomes_rewritten": false
+}

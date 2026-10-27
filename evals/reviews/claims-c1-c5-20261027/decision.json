@@ -1,0 +1,111 @@
+{
+  "schema_version": "claim-review-approval-v1",
+  "recorded_at": "2026-10-27T21:17:11Z",
+  "reviewer": "user in this chat",
+  "user_reply": "approve and continue",
+  "interpretation": "Approval of displayed C1–C5 is recorded as supported for those five claims only.",
+  "review_card_sha256": "74ccb74c63886e4fdf996bf8dc75442e5798b6fdce2bac89932e12ae3ff5d074",
+  "claim_labels": {
+    "C1": {
+      "development_task_id": "dev-04",
+      "claim_id": "claim:e4e7f80dfacac024881f8cfc73df19180155414e3167956a806adf334b16b85d",
+      "report_hash": "4fd858b54222da83cb41aa51aa20c72bef6e0267171af2288c38aca697c474a2"
+    },
+    "C2": {
+      "development_task_id": "dev-04",
+      "claim_id": "claim:63d129cffadf8cc3211b19b2fcb8ba2cba5fd2f13be2b3bf2b9334d0c80c8e2c",
+      "report_hash": "4fd858b54222da83cb41aa51aa20c72bef6e0267171af2288c38aca697c474a2"
+    },
+    "C3": {
+      "development_task_id": "dev-04",
+      "claim_id": "claim:7e874223a86a5144b38df8318233da597dcb2caf0f6979ad5f5ff0f6b4b84d11",
+      "report_hash": "4fd858b54222da83cb41aa51aa20c72bef6e0267171af2288c38aca697c474a2"
+    },
+    "C4": {
+      "development_task_id": "dev-11",
+      "claim_id": "claim:9eb177f15b4ec6c7754b78ed5d205a20a4d412d6d4e0c9e17a449f37bd486e53",
+      "report_hash": "029a2cefb9863d70874e31f403c5150f718ef5116e42021e7c3146babe61d17f"
+    },
+    "C5": {
+      "development_task_id": "dev-13",
+      "claim_id": "claim:ad6e21571a8191bee90b4b41fcd6292b2938d0e541e5d1a4669cc8ccc1b8ee00",
+      "report_hash": "4e8c0ef3fab8c53cac3f132cc04c9287a5434319f472f67a74f5a8fc65f8df94"
+    }
+  },
+  "core_policy": "All audited material claims are conservatively treated as core by the host; this is not a separately supplied reviewer classification.",
+  "excluded_scope": [
+    "task completion",
+    "remaining five claims",
+    "whole-paper inspection",
+    "pilot inclusion/rights",
+    "pool adequacy",
+    "learner mastery",
+    "release"
+  ],
+  "score_references": [
+    {
+      "development_task_id": "dev-04",
+      "task_id": "task:31db8d654e2c4e568b3afd9ef986db45",
+      "audit_file": "evals/reviews/claims-c1-c5-20261027/dev-04.jsonl",
+      "score_artifact_hash": "2fe10aff31aaf6ceb0c35186ccc7f2cbdf366af875c77ba7b7ec8c842b74bffe",
+      "report_hash": "4fd858b54222da83cb41aa51aa20c72bef6e0267171af2288c38aca697c474a2",
+      "score": {
+        "total_material_claims": 3,
+        "supported": 3,
+        "audited": 3,
+        "unaudited": 0,
+        "precision": 1.0,
+        "fabricated_core_failure": false,
+        "task_success": null,
+        "review_basis": "human_source_review",
+        "semantic_acceptance": "not_assessed"
+      }
+    },
+    {
+      "development_task_id": "dev-11",
+      "task_id": "task:1f6a083186f247518e43d8dec2d5a2b9",
+      "audit_file": "evals/reviews/claims-c1-c5-20261027/dev-11.jsonl",
+      "score_artifact_hash": "210bff5535d337444d8fcf09461f19fa3fb34defee68173de5f8d52cf6382714",
+      "report_hash": "029a2cefb9863d70874e31f403c5150f718ef5116e42021e7c3146babe61d17f",
+      "score": {
+        "total_material_claims": 1,
+        "supported": 1,
+        "audited": 1,
+        "unaudited": 0,
+        "precision": 1.0,
+        "fabricated_core_failure": false,
+        "task_success": null,
+        "review_basis": "human_source_review",
+        "semantic_acceptance": "not_assessed"
+      }
+    },
+    {
+      "development_task_id": "dev-13",
+      "task_id": "task:4d9e67166c244851a9cba4314768aec4",
+      "audit_file": "evals/reviews/claims-c1-c5-20261027/dev-13.jsonl",
+      "score_artifact_hash": "f5de1ed0696b3275114884038492709604e74c4864b0f16fb20d323ef5dd056b",
+      "report_hash": "4e8c0ef3fab8c53cac3f132cc04c9287a5434319f472f67a74f5a8fc65f8df94",
+      "score": {
+        "total_material_claims": 1,
+        "supported": 1,
+        "audited": 1,
+        "unaudited": 0,
+        "precision": 1.0,
+        "fabricated_core_failure": false,
+        "task_success": null,
+        "review_basis": "human_source_review",
+        "semantic_acceptance": "not_assessed"
+      }
+    }
+  ],
+  "aggregate": {
+    "total_material_claims": 10,
+    "audited": 5,
+    "supported": 5,
+    "unaudited": 5,
+    "sample_precision": 1.0,
+    "claim_audit_coverage": 0.5,
+    "task_reviews": 0,
+    "semantic_acceptance": "not_assessed"
+  }
+}

@@ -86,7 +86,7 @@ uv run mypy src/research_assistant
 uv run pytest -q
 ```
 
-The current checkpoint has **185 passing checks**, including read-only diagnostics, evidence/record
+The current checkpoint has **192 passing checks**, including read-only diagnostics, evidence/record
 integrity, ownership, migrations, reservation races, retries, cancellation and actual child-process
 exit recovery. See [model transport verification](docs/evidence/discover/model-transport.md)
 and the [original foundation checkpoint](docs/evidence/discover/foundation.md).
@@ -168,9 +168,10 @@ uv run research-discovery-assistant claims --run ACTUAL_TASK_ID
 uv run research-discovery-assistant score --run ACTUAL_TASK_ID --audits human-audits.jsonl
 ```
 
-The current development proposals return `labels_unreviewed` before dispatch. Ranking scores keep
-unjudged papers explicit; claim precision requires independent report-bound audits and is undefined
-for an empty audit set. Failed/cancelled runs remain recorded. See [evaluation tooling](docs/evidence/discover/evaluation-tooling.md).
+Unreviewed development inputs return `labels_unreviewed` before dispatch. The current 15 task
+criteria and 29 relevance judgements are approved and frozen as a partial pool. Ranking scores keep
+unjudged papers explicit; claim precision requires report-bound audits and is undefined for an empty
+audit set. Failed/cancelled runs remain recorded. See [evaluation tooling](docs/evidence/discover/evaluation-tooling.md).
 
 The [runbook](docs/runbook.md) covers clean checks, installed-wheel verification, frozen serving,
 inspection/cancellation/recovery/export and review-gated evaluation. The pinned Docker image builds
@@ -190,12 +191,14 @@ An inactive [Investigate draft](specs/002-investigate-research/spec.md) preserve
 planning work. Discover remains active under the latest project instructions; no framework has been
 installed. See [sequencing status](docs/engineering-sequencing.md).
 
-One [bounded dev-01/PICV relevance judgement](docs/evidence/discover/dev-01-review-decision.md) and
-its completion criteria are now accepted by the user. The remaining 28 proposed relevance judgements
-and 14 task criteria are grouped in the native Markdown batch described in the
-[review handoff](docs/development-review-handoff.md); partial/unfrozen review still blocks evaluation.
+The [dev-01/PICV decision](docs/evidence/discover/dev-01-review-decision.md) and
+[subsequent batch approval](docs/evidence/discover/development-batch-review.md) record all 29 accepted
+relevance judgements and 15 task criteria. This frozen partial pool permits an exploratory
+development pass; pool adequacy and whole-pilot source review remain open.
 
 The first approved-subset development pass retained [all 15 partial outcomes](docs/evidence/discover/development-evaluation.md),
 including validation failures and timeouts. No published complete report or scientific acceptance
-was established. Five preselected material claims and five task reviews are ready for source-grounded
-human audit; the original corpus/model/limits and every outcome are preserved.
+was established. The user subsequently [approved C1–C5](docs/evidence/discover/claim-review-results.md):
+5 supported / 5 audited claims, covering 5 of 10 published claims. Task success remains unmeasured.
+A [conservative abstract-label fix](docs/evidence/discover/abstract-label-correction.md) preserves the
+original corpus/model/limits and every historical outcome.

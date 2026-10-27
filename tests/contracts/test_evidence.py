@@ -5,7 +5,12 @@ import json
 import pytest
 from pydantic import ValidationError
 
-from research_assistant.contracts import ComparisonRow, EvidenceItem, ResearchRequest
+from research_assistant.contracts import (
+    ComparisonRow,
+    EvidenceItem,
+    ParagraphLocator,
+    ResearchRequest,
+)
 from research_assistant.evidence import (
     ByteCounter,
     EvidenceError,
@@ -138,6 +143,65 @@ def test_abstract_only_methods_is_partial_and_cannot_claim_full_text(sample_corp
         manifest,
     )
     assert packet.gaps[0] in checked.gaps
+
+
+@pytest.mark.parametrize("section", ["ABSTRACT", "Abstract"])
+def test_full_text_source_abstract_allows_conservative_abstract_label(sample_corpus, section):
+    manifest, passages, raw = sample_corpus
+    passage = passages[0].model_copy(
+        update={"locator": ParagraphLocator(section=section, paragraph_id="abstract:1")}
+    )
+    packet = pack((manifest, (passage,), raw))
+    response = ModelComparison(
+        completeness="partial",
+        findings=(
+            EvidenceItem(
+                claim="Synthetic abstract statement",
+                evidence_ids=(passage.passage_id,),
+                level="abstract",
+            ),
+        ),
+        gaps=("Synthetic limited context",),
+    )
+    checked = validate_comparison(response, packet, manifest)
+    assert checked.comparison.findings[0].level == "abstract"
+    assert checked.citations[0].source_type == "full_text"
+    assert checked.citations[0].locator == passage.locator
+    assert checked.citations[0].text_hash == passage.text_hash
+    # The acquisition-origin label used by historical packets remains compatible.
+    historical = response.model_copy(
+        update={"findings": (response.findings[0].model_copy(update={"level": "full_text"}),)}
+    )
+    assert validate_comparison(historical, packet, manifest).citations == checked.citations
+
+
+@pytest.mark.parametrize(
+    ("section", "level"),
+    [
+        ("Methods", "abstract"),
+        ("INTRO", "abstract"),
+        ("TITLE", "abstract"),
+        ("Methods", "metadata"),
+        ("ABSTRACT", "metadata"),
+    ],
+)
+def test_conservative_abstract_exception_does_not_allow_other_mismatches(
+    sample_corpus, section, level
+):
+    manifest, passages, raw = sample_corpus
+    passage = passages[0].model_copy(
+        update={"locator": ParagraphLocator(section=section, paragraph_id="body:1")}
+    )
+    packet = pack((manifest, (passage,), raw))
+    response = ModelComparison(
+        completeness="partial",
+        findings=(
+            EvidenceItem(claim="Synthetic", evidence_ids=(passage.passage_id,), level=level),
+        ),
+        gaps=("Synthetic limited context",),
+    )
+    with pytest.raises(EvidenceError, match="evidence_level_mismatch"):
+        validate_comparison(response, packet, manifest)
 
 
 def test_known_other_call_evidence_is_not_supplied_to_this_producer(sample_corpus) -> None:
