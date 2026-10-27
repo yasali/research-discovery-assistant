@@ -17,7 +17,7 @@ repository permissions and disables persisted checkout credentials.
 
 Agent-run evidence:
 
-- Locked Ruff, format, strict mypy and **181 pytest tests pass; one actual-model test is deselected**.
+- Locked Ruff, format, strict mypy and **184 pytest tests pass; one actual-model test is deselected**.
 - Wheel build succeeds. An isolated temporary environment installs the exact hash-checked exported
   runtime requirements and the wheel. From an empty working directory, `scripts/verify_installed.py`
   passes lock/profile, read-only doctor, empty ASGI UI/static/corpus reads and explicit packaged
@@ -27,8 +27,12 @@ Agent-run evidence:
 - Docker Desktop's installed engine was initially stopped; it was started through its CLI without
   changing settings. Engine observed: **29.8.0**. The image builds successfully from the pinned bases;
   build context was **437.22 kB**, with an allowlist excluding local data/model/source/cache content.
-- Local image `research-discovery-assistant:verify-20261027` has manifest-list digest
-  `sha256:9fceda30d6bdc8e8a459fa0e5ac72cc5560c35c4a2f663848e3eff91bc9c0f11` for this build.
+- The initial T024 image had manifest-list digest
+  `sha256:9fceda30d6bdc8e8a459fa0e5ac72cc5560c35c4a2f663848e3eff91bc9c0f11`.
+  After T026/T027, the final rebuilt `research-discovery-assistant:verify-20261027` image has image
+  ID `sha256:e46120ee065b029c828d2d6648be232ad425d532e4749f26bb3764fb43ce46d1`
+  (an image/config ID, not the earlier manifest-list digest). The installed-wheel smoke was rerun
+  against both the final native wheel and this rebuilt image; both passed with zero provider calls.
 - `docker run --rm --read-only --network none ... doctor --json` exits 0 with missing corpus/storage,
   Python 3.12.14, SQLite 3.40.1 and model readiness explicitly not checked.
 - The installed smoke also passes inside that network-disabled/read-only image, using only a

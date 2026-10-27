@@ -8,7 +8,7 @@ from typing import Literal, Self
 from pydantic import AwareDatetime, Field, model_validator
 from sqlalchemy import Connection, text
 
-from research_assistant.contracts import Identifier, Record, TaskRecord
+from research_assistant.contracts import Identifier, ModelIdentity, Record, TaskRecord
 from research_assistant.storage import ACTIVE, Store, _decoded, _encoded
 
 CallKind = Literal["tool", "model"]
@@ -35,9 +35,15 @@ class Reservation(Record):
     attempt: int = Field(default=0, ge=0, le=1)
     created_at: AwareDatetime | None = None
     reconciled_at: AwareDatetime | None = None
+    model_identity: ModelIdentity | None = None
+    model_observed_at: AwareDatetime | None = None
 
     @model_validator(mode="after")
     def consistent_attempt(self) -> Self:
+        if self.kind == "tool" and self.model_identity is not None:
+            raise ValueError("tool reservation cannot carry model identity")
+        if (self.model_identity is None) != (self.model_observed_at is None):
+            raise ValueError("model observation identity and time differ")
         if self.kind == "tool" and any(
             (
                 self.input_reserved,
@@ -219,6 +225,48 @@ class BudgetLedger:
             )
             self.store._event(connection, task_id, f"reserved:{kind}")
             return candidate
+
+    def observe_model_identity(
+        self, task_id: str, owner_id: str, operation_id: str, identity: ModelIdentity
+    ) -> None:
+        identity = ModelIdentity.model_validate(identity)
+        with self.store.transaction(write=True) as connection:
+            task = self.store._task(connection, task_id, owner_id)
+            previous = next(
+                (
+                    item
+                    for item in self._reservations(connection, task_id)
+                    if item.operation_id == operation_id
+                ),
+                None,
+            )
+            if previous is None or previous.kind != "model":
+                raise BudgetError("invalid_model_observation")
+            if task.execution_context is not None and (
+                task.execution_context.expected_model_tag != identity.model_tag
+                or task.execution_context.expected_model_digest != identity.digest
+            ):
+                raise BudgetError("model_observation_mismatch")
+            if previous.model_identity is not None:
+                if previous.model_identity != identity:
+                    raise BudgetError("model_observation_conflict")
+                return
+            changed = Reservation.model_validate(
+                previous.model_dump()
+                | {
+                    "model_identity": identity,
+                    "model_observed_at": max(self._now(), previous.created_at or self._now()),
+                }
+            )
+            body, digest = _encoded(changed)
+            connection.execute(
+                text(
+                    "UPDATE reservations SET record=:record,record_hash=:digest "
+                    "WHERE task_id=:task AND operation_id=:operation"
+                ),
+                {"record": body, "digest": digest, "task": task_id, "operation": operation_id},
+            )
+            self.store._event(connection, task_id, "model_identity_observed")
 
     def reconcile(
         self,

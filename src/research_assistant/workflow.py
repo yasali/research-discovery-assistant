@@ -38,7 +38,9 @@ from research_assistant.contracts import (
     Citation,
     ComparisonRow,
     CorpusManifest,
+    EvaluationBinding,
     EvidenceItem,
+    ExecutionContext,
     Identifier,
     PaperSelection,
     Passage,
@@ -69,6 +71,7 @@ from research_assistant.tracing import (
     PortableRunBundle,
     RunProvenance,
     StageEvent,
+    TaskDiagnostic,
     host_runtime,
     record_schema_hash,
     software_identity,
@@ -182,20 +185,33 @@ class FixedWorkflow:
         owner_id: str,
         *,
         limits: RootLimits | None = None,
+        evaluation: EvaluationBinding | None = None,
     ) -> TaskRecord:
         self._assert_code()
         request = ResearchRequest.model_validate(request)
         now = datetime.now(UTC)
         ceilings = limits or RootLimits()
+        manifest = self.store.get_manifest(request.corpus_id)
+        task_id = f"task:{uuid4().hex}"
+        configuration_hash = text_sha256(self.settings.model_dump_json() + canonical_json(ceilings))
         task = TaskRecord(
-            task_id=f"task:{uuid4().hex}",
+            task_id=task_id,
             owner_id=owner_id,
             request=request,
             limits=ceilings,
             created_at=now,
             deadline_at=now + timedelta(seconds=ceilings.deadline_seconds),
-            configuration_hash=text_sha256(
-                self.settings.model_dump_json() + canonical_json(ceilings)
+            configuration_hash=configuration_hash,
+            execution_context=ExecutionContext(
+                trace_id="trace:" + text_sha256(task_id)[:32],
+                request_hash=text_sha256(canonical_json(request)),
+                configuration_hash=configuration_hash,
+                code_hash=self.code_hash,
+                lock_hash=self.lock_hash,
+                corpus_hash=text_sha256(canonical_json(manifest)),
+                expected_model_tag=self.settings.model_tag,
+                expected_model_digest=self.settings.expected_model_digest,
+                evaluation=evaluation,
             ),
         )
         return self.store.create_task(task)
@@ -303,6 +319,7 @@ class FixedWorkflow:
             "error": task.last_error_code,
             "execution_active": self.execution_active(task_id, owner_id),
             "checkpoint_available": task.checkpoint_hash is not None,
+            "trace_id": task.execution_context.trace_id if task.execution_context else None,
             "report": report.model_dump(mode="json") if report else None,
         }
 
@@ -750,6 +767,15 @@ class FixedWorkflow:
         packet_hash = hashlib.sha256(packet_body).hexdigest() if packet_body is not None else None
         response_body = generated.response_json.encode() if generated else None
         response_hash = hashlib.sha256(response_body).hexdigest() if response_body else None
+        with self.store.transaction() as connection:
+            observations = tuple(
+                item.model_identity
+                for item in self.ledger._reservations(connection, task.task_id)
+                if item.model_identity is not None
+            )
+        observed_identity = (
+            generated.identity if generated else observations[-1] if observations else None
+        )
         provenance = RunProvenance(
             task_id=task.task_id,
             trace_id=trace_id,
@@ -764,7 +790,7 @@ class FixedWorkflow:
             prompt_hash=packet.prompt_hash if packet else None,
             packet_object_hash=packet_hash,
             model_response_hash=generated.response_hash if generated else None,
-            model_identity=generated.identity.model_dump(mode="json") if generated else None,
+            model_identity=observed_identity.model_dump(mode="json") if observed_identity else None,
             producer_id=producer,
             supplied_evidence_ids=tuple(p.passage_id for p in supplied),
             status=status,
@@ -789,6 +815,7 @@ class FixedWorkflow:
             model_options=json.loads(packet.wire_json)["options"] if packet else None,
             published_at=datetime.now(UTC),
             host_runtime=host_runtime(),
+            execution_context=task.execution_context,
         )
         provenance_body = canonical_json(provenance).encode()
         manifest_hash = hashlib.sha256(provenance_body).hexdigest()
@@ -872,6 +899,7 @@ class FixedWorkflow:
             or provenance.task_id != task_id
             or provenance.request_hash != text_sha256(canonical_json(task.request))
             or provenance.configuration_hash != task.configuration_hash
+            or provenance.execution_context != task.execution_context
             or provenance.corpus_id != report.corpus_id
             or provenance.status != task.status
             or report.trace_id != provenance.trace_id
@@ -879,6 +907,15 @@ class FixedWorkflow:
             raise StorageError("artifact_integrity")
         corpus = self.store.get_manifest(report.corpus_id)
         if text_sha256(canonical_json(corpus)) != provenance.corpus_hash:
+            raise StorageError("artifact_integrity")
+        context = task.execution_context
+        if context is not None and (
+            context.corpus_hash != provenance.corpus_hash
+            or context.code_hash != provenance.code_hash
+            or context.lock_hash != provenance.lock_hash
+            or context.expected_model_tag != provenance.expected_model_tag
+            or context.expected_model_digest != provenance.expected_model_digest
+        ):
             raise StorageError("artifact_integrity")
         if provenance.packet_object_hash is not None:
             packet_raw = self._read_object(task_id, provenance.packet_object_hash, 4 * 1024 * 1024)
@@ -939,6 +976,50 @@ class FixedWorkflow:
                 raise StorageError("artifact_integrity")
         return report
 
+    def diagnostic_trace(self, task_id: str, owner_id: str) -> TaskDiagnostic:
+        from research_assistant.budgets import _usage
+
+        with self.store.transaction() as connection:
+            task = self.store._task(connection, task_id, owner_id)
+            reservations = self.ledger._reservations(connection, task_id)
+        checkpoint_stage = None
+        inspection_error = None
+        counter_hash = None
+        events: tuple[StageEvent, ...] = ()
+        if task.checkpoint_hash is not None:
+            try:
+                checkpoint = RunCheckpoint.model_validate_json(
+                    self._read_object(task_id, task.checkpoint_hash, 8 * 1024 * 1024)
+                )
+                if checkpoint.task_id != task_id:
+                    raise StorageError("checkpoint_integrity")
+                checkpoint_stage = checkpoint.next_stage
+                counter_hash = checkpoint.counter_profile_hash
+                events = checkpoint.events
+            except (StorageError, ValueError) as error:
+                inspection_error = (
+                    error.code
+                    if isinstance(error, StorageError)
+                    else "checkpoint_schema_unavailable"
+                )
+        return TaskDiagnostic(
+            task_id=task_id,
+            status=task.status,
+            context=task.execution_context,
+            context_status="captured" if task.execution_context else "legacy_not_recorded",
+            created_at=task.created_at,
+            deadline_at=task.deadline_at,
+            configuration_hash=task.configuration_hash,
+            error_code=task.last_error_code,
+            checkpoint_hash=task.checkpoint_hash,
+            checkpoint_stage=checkpoint_stage,
+            checkpoint_inspection_error=inspection_error,
+            counter_profile_hash=counter_hash,
+            events=events,
+            reservations=reservations,
+            usage=_usage(reservations),
+        )
+
     def export_bundle(self, task_id: str, owner_id: str) -> PortableRunBundle:
         task = self.store.get_task(task_id, owner_id)
         report = self.read_report(task_id, owner_id)
@@ -988,12 +1069,15 @@ class FixedWorkflow:
         return bundle
 
     def read_provenance(self, task_id: str, owner_id: str) -> RunProvenance:
+        if self.store.get_task(task_id, owner_id).manifest_hash is None:
+            raise StorageError("report_unavailable")
         _, body = self.read_trace_document(task_id, owner_id)
         return RunProvenance.model_validate_json(body)
 
     def read_trace_document(self, task_id: str, owner_id: str) -> tuple[str, bytes]:
-        self.read_report(task_id, owner_id)
         task = self.store.get_task(task_id, owner_id)
         if task.manifest_hash is None:
-            raise StorageError("report_unavailable")
+            body = canonical_json(self.diagnostic_trace(task_id, owner_id)).encode()
+            return hashlib.sha256(body).hexdigest(), body
+        self.read_report(task_id, owner_id)
         return task.manifest_hash, self._read_object(task_id, task.manifest_hash, 4 * 1024 * 1024)

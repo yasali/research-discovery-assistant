@@ -15,12 +15,14 @@ from research_assistant.budgets import BudgetUsage, Reservation, _usage
 from research_assistant.code_identity import lock_hash, package_hash
 from research_assistant.contracts import (
     CorpusManifest,
+    ExecutionContext,
     Identifier,
     Passage,
     Record,
     ResearchReport,
     Sha256,
     TaskRecord,
+    TaskStatus,
     canonical_json,
     text_sha256,
 )
@@ -152,6 +154,29 @@ class RunProvenance(Record):
     model_options: dict[str, Any] | None = None
     published_at: AwareDatetime | None = None
     host_runtime: dict[str, str | None] = Field(default_factory=dict)
+    execution_context: ExecutionContext | None = None
+
+
+class TaskDiagnostic(Record):
+    schema_version: Literal["task-diagnostic-v1"] = "task-diagnostic-v1"
+    task_id: Identifier
+    status: TaskStatus
+    context: ExecutionContext | None
+    context_status: Literal["captured", "legacy_not_recorded"]
+    created_at: AwareDatetime
+    deadline_at: AwareDatetime
+    recorded_at: AwareDatetime = Field(default_factory=lambda: datetime.now(UTC))
+    configuration_hash: Sha256
+    error_code: Identifier | None
+    checkpoint_hash: Sha256 | None
+    checkpoint_stage: str | None
+    checkpoint_inspection_error: Identifier | None
+    counter_profile_hash: Sha256 | None
+    events: tuple[StageEvent, ...] = Field(max_length=100)
+    reservations: tuple[Reservation, ...] = Field(max_length=2000)
+    usage: BudgetUsage
+    source_verification: Literal["not_rechecked_diagnostic_only"] = "not_rechecked_diagnostic_only"
+    semantic_review: Literal["unreviewed"] = "unreviewed"
 
 
 class PortableObject(Record):
@@ -201,10 +226,19 @@ def verify_bundle(bundle: PortableRunBundle) -> ResearchReport:
             or provenance.corpus_id != report.corpus_id
             or provenance.request_hash != text_sha256(canonical_json(task.request))
             or provenance.configuration_hash != task.configuration_hash
+            or provenance.execution_context != task.execution_context
             or provenance.corpus_hash != text_sha256(canonical_json(bundle.corpus))
             or any(item.task_id != task.task_id for item in bundle.reservations)
             or len({item.operation_id for item in bundle.reservations}) != len(bundle.reservations)
             or _usage(bundle.reservations) != bundle.journal_usage
+        ):
+            raise ValueError()
+        if task.execution_context is not None and (
+            task.execution_context.corpus_hash != provenance.corpus_hash
+            or task.execution_context.code_hash != provenance.code_hash
+            or task.execution_context.lock_hash != provenance.lock_hash
+            or task.execution_context.expected_model_tag != provenance.expected_model_tag
+            or task.execution_context.expected_model_digest != provenance.expected_model_digest
         ):
             raise ValueError()
         required = {task.report_hash, task.manifest_hash}

@@ -461,7 +461,11 @@ class Store:
                 if _root(previous) != _root(task):
                     raise StorageError("task_conflict")
                 return previous
-            self._manifest(connection, task.request.corpus_id)
+            manifest = self._manifest(connection, task.request.corpus_id)
+            if task.execution_context is not None and (
+                task.execution_context.corpus_hash != text_sha256(canonical_json(manifest))
+            ):
+                raise StorageError("root_context_mismatch")
             connection.execute(
                 text(
                     "INSERT INTO tasks(task_id,owner_id,corpus_id,status,record,record_hash) "

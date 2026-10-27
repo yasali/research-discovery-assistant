@@ -329,6 +329,39 @@ class RootLimits(Record):
         return self
 
 
+class ModelIdentity(Record):
+    model_tag: NonBlank
+    digest: Sha256
+    runtime_version: NonBlank
+    template_hash: Sha256
+    template_source: NonBlank
+    context_tokens: int = Field(ge=24000)
+    tokenizer_model: NonBlank
+
+
+class EvaluationBinding(Record):
+    evaluation_id: Identifier
+    development_task_id: Identifier
+    repetition: int = Field(ge=1, le=3)
+    split: Literal["dev"] = "dev"
+    taskset_hash: Sha256
+    source_task_file_hash: Sha256
+    review_basis: Literal["human_source_review", "software_fixture"]
+
+
+class ExecutionContext(Record):
+    schema_version: Literal["root-context-v1"] = "root-context-v1"
+    trace_id: Identifier
+    request_hash: Sha256
+    configuration_hash: Sha256
+    code_hash: Sha256
+    lock_hash: Sha256 | None
+    corpus_hash: Sha256
+    expected_model_tag: NonBlank
+    expected_model_digest: Sha256
+    evaluation: EvaluationBinding | None = None
+
+
 class TaskRecord(Record):
     task_id: Identifier
     owner_id: Identifier
@@ -345,6 +378,7 @@ class TaskRecord(Record):
     report_hash: Sha256 | None = None
     manifest_hash: Sha256 | None = None
     checkpoint_hash: Sha256 | None = None
+    execution_context: ExecutionContext | None = None
 
     @field_validator("created_at", "deadline_at")
     @classmethod
@@ -361,6 +395,12 @@ class TaskRecord(Record):
         _unique(self.evidence_ids)
         if (self.report_hash is None) != (self.manifest_hash is None):
             raise ValueError("report and manifest identities must be recorded together")
+        if self.execution_context is not None and (
+            self.execution_context.trace_id != "trace:" + text_sha256(self.task_id)[:32]
+            or self.execution_context.request_hash != text_sha256(canonical_json(self.request))
+            or self.execution_context.configuration_hash != self.configuration_hash
+        ):
+            raise ValueError("root context differs from task")
         return self
 
 

@@ -294,6 +294,7 @@ async function refreshRun(taskId = activeTaskId, generation = runGeneration) {
     const data = await jsonRequest(`/api/tasks/${encodeURIComponent(taskId)}`);
     if (generation !== runGeneration) return;
     byId("comparison").hidden = false;
+    byId("inspect-trace").hidden = false;
     byId("run-question").textContent = data.request.question;
     byId("run-badge").textContent = data.status.replaceAll("_", " ");
     const terminal = ["completed", "partial", "failed", "cancelled"].includes(data.status);
@@ -321,6 +322,7 @@ async function refreshRun(taskId = activeTaskId, generation = runGeneration) {
     if (generation !== runGeneration) return;
     byId("run-status").textContent = `Cannot read this run: ${error.message}. Use Refresh status to retry the read.`;
     byId("run-report").replaceChildren();
+    byId("run-trace").hidden = true;
     byId("export-run").hidden = true;
     byId("export-bundle").hidden = true;
   }
@@ -337,6 +339,8 @@ byId("compare-button").addEventListener("click", async () => {
   byId("run-badge").textContent = "starting";
   byId("run-status").textContent = "Creating a recorded fixed comparison…";
   byId("run-report").replaceChildren(); byId("run-usage").textContent = "";
+  byId("run-trace").hidden = true; byId("run-trace").textContent = "";
+  byId("inspect-trace").hidden = true;
   byId("export-run").hidden = true; byId("cancel-run").hidden = true;
   byId("export-bundle").hidden = true;
   byId("resume-run").hidden = true;
@@ -362,6 +366,22 @@ byId("cancel-run").addEventListener("click", async () => {
   } catch (error) { byId("run-status").textContent = `Cancellation could not complete: ${error.message}`; byId("cancel-run").disabled = false; }
 });
 byId("refresh-run").addEventListener("click", () => refreshRun());
+byId("inspect-trace").addEventListener("click", async () => {
+  if (!activeTaskId) return;
+  const key = activeTaskId;
+  byId("inspect-trace").disabled = true;
+  try {
+    const trace = await jsonRequest(`/api/tasks/${encodeURIComponent(key)}/trace`);
+    if (key !== activeTaskId) return;
+    byId("run-trace").textContent = JSON.stringify(trace, null, 2);
+    byId("run-trace").hidden = false;
+  } catch (error) {
+    if (key === activeTaskId) {
+      byId("run-trace").textContent = `Trace could not be verified: ${error.message}`;
+      byId("run-trace").hidden = false;
+    }
+  } finally { byId("inspect-trace").disabled = false; }
+});
 byId("resume-run").addEventListener("click", async () => {
   if (!activeTaskId) return;
   byId("resume-run").disabled = true;

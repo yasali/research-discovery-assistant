@@ -53,3 +53,8 @@ human source judgement, held-out result or semantic pass is claimed.
 
 T013/T023 stay open for actual human task/label/source/claim review and measured acceptance. No
 reviewer-owned checklist or learning/mastery marker was rewritten.
+
+T027 additionally binds evaluation/task/repetition/dev-split and frozen task-file/taskset hashes into
+immutable host-owned root context and portable provenance. Tampered bundle context is rejected;
+public task requests cannot choose it. The final suite has 184 passing tests, one actual-model test
+deselected; [convergence](convergence.md) records this extension. Human review remains pending.

@@ -49,6 +49,38 @@ def test_only_one_caller_can_reserve_the_last_unit(
     assert book.usage("task:1", "owner:1").tool_attempts == 1
 
 
+def test_model_identity_observation_preserves_usage_and_cannot_reopen_cancelled_task(
+    tmp_path: Path, sample_corpus: CorpusFixture, sample_task: TaskRecord
+) -> None:
+    from research_assistant.contracts import ModelIdentity
+
+    book = ledger(tmp_path / "state.sqlite3", sample_corpus, sample_task)
+    book.reserve("task:1", "owner:1", "model:1", "model", input_tokens=100, output_tokens=50)
+    usage = book.usage("task:1", "owner:1")
+    identity = ModelIdentity(
+        model_tag="fixture-model",
+        digest="0" * 64,
+        runtime_version="fixture",
+        template_hash="1" * 64,
+        template_source="fixture",
+        context_tokens=24000,
+        tokenizer_model="fixture",
+    )
+    with pytest.raises(BudgetError, match="invalid_model_observation"):
+        book.observe_model_identity("task:1", "owner:1", "missing", identity)
+    book.observe_model_identity("task:1", "owner:1", "model:1", identity)
+    assert book.usage("task:1", "owner:1") == usage
+    book.store.transition_task("task:1", "owner:1", "cancelled")
+    book.observe_model_identity("task:1", "owner:1", "model:1", identity)
+    with pytest.raises(BudgetError, match="model_observation_conflict"):
+        book.observe_model_identity(
+            "task:1", "owner:1", "model:1", identity.model_copy(update={"digest": "2" * 64})
+        )
+    with pytest.raises(BudgetError, match="task_inactive"):
+        book.reserve("task:1", "owner:1", "model:2", "model")
+    assert book.usage("task:1", "owner:1") == usage
+
+
 def test_unknown_usage_survives_restart_then_reconciles_once(
     tmp_path: Path, sample_corpus: CorpusFixture, sample_task: TaskRecord
 ) -> None:

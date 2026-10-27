@@ -18,6 +18,7 @@ from research_assistant.adapters.model import ModelError
 from research_assistant.adapters.sources import SourceError
 from research_assistant.budgets import BudgetError, BudgetUsage
 from research_assistant.contracts import (
+    EvaluationBinding,
     EvidenceItem,
     Identifier,
     NonBlank,
@@ -457,6 +458,16 @@ async def run_development(
                 ResearchRequest(question=task.question, corpus_id=task.corpus_id),
                 owner_id,
                 limits=plan.limits,
+                evaluation=EvaluationBinding(
+                    evaluation_id=evaluation_id,
+                    development_task_id=task.task_id,
+                    repetition=planned.repetition,
+                    taskset_hash=hashlib.sha256(task_snapshot).hexdigest(),
+                    source_task_file_hash=taskset_hash,
+                    review_basis="software_fixture"
+                    if task.review_purpose == "software_fixture"
+                    else "human_source_review",
+                ),
             )
             outcomes[index] = planned.model_copy(
                 update={"run_task_id": root.task_id, "status": "queued"}

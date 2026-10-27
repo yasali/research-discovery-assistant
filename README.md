@@ -86,7 +86,7 @@ uv run mypy src/research_assistant
 uv run pytest -q
 ```
 
-The current checkpoint has **181 passing checks**, including read-only diagnostics, evidence/record
+The current checkpoint has **184 passing checks**, including read-only diagnostics, evidence/record
 integrity, ownership, migrations, reservation races, retries, cancellation and actual child-process
 exit recovery. See [model transport verification](docs/evidence/discover/model-transport.md)
 and the [original foundation checkpoint](docs/evidence/discover/foundation.md).
@@ -140,6 +140,7 @@ Recorded task controls are available without the server:
 ```bash
 uv run research-discovery-assistant run --corpus ACTUAL_CORPUS_ID --query evaluation --mode fixed
 uv run research-discovery-assistant status --run ACTUAL_TASK_ID
+uv run research-discovery-assistant trace --run ACTUAL_TASK_ID
 uv run research-discovery-assistant cancel --run ACTUAL_TASK_ID
 uv run research-discovery-assistant resume --run ACTUAL_TASK_ID
 uv run research-discovery-assistant export --run ACTUAL_TASK_ID --format markdown
@@ -152,7 +153,9 @@ the original deadline. An uncertain dispatch is not resent: it produces an evide
 report. Terminal tasks cannot resume. See [task recovery verification](docs/evidence/discover/task-recovery.md).
 
 Run manifests record code/lock/schema/model/counter/source identities, safe stage events and observed
-host versions. A server whose packaged files changed must restart before new comparisons. Bundle
+host versions. New roots preserve creation-time context even when cancelled or failed before a report;
+`trace` returns safe diagnostics for those outcomes. Evaluation runs also bind task/split/repetition
+and frozen taskset identities into their portable provenance. A server whose packaged files changed must restart before new comparisons. Bundle
 inspection works offline without a journal; original source/index/model assets remain required for
 raw-source rechecking and full reproduction. See [provenance verification and its limits](docs/evidence/discover/run-provenance.md).
 
@@ -174,3 +177,7 @@ inspection/cancellation/recovery/export and review-gated evaluation. The pinned 
 locally and passes read-only/network-disabled diagnostics and installed-package checks; it contains
 no model/corpus assets. The GitHub workflow is defined but has not been triggered by a push. See
 [reproduction evidence](docs/evidence/discover/reproduction.md) and [fault drills](docs/evidence/discover/fault-drills.md).
+
+[Convergence](docs/evidence/discover/convergence.md) closes the identified software gaps.
+The [Discover acceptance record](docs/evidence/discover/acceptance.md) remains open for actual human
+task/source/claim review; document approval is already recorded.

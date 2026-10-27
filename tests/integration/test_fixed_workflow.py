@@ -182,6 +182,16 @@ async def test_fixed_pipeline_returns_honest_report_and_owned_hashes(
         with pytest.raises(BudgetError, match="task_inactive"):
             await service.execute(task.task_id, "owner:1")
         assert service.store.get_task(task.task_id, "owner:1").status == "cancelled"
+        diagnostic = service.diagnostic_trace(task.task_id, "owner:1")
+        assert (
+            diagnostic.context.trace_id and diagnostic.context.expected_model_tag == "fixture-model"
+        )
+        assert diagnostic.reservations[0].kind == "tool"
+        observations = [
+            item.model_identity for item in diagnostic.reservations if item.kind == "model"
+        ]
+        assert len(observations) == 1 and observations[0].digest == "0" * 64
+        assert "supplied title" not in diagnostic.model_dump_json()
         with pytest.raises(StorageError, match="report_unavailable"):
             service.read_report(task.task_id, "owner:1")
         return
@@ -258,6 +268,9 @@ async def test_task_api_creates_once_and_reads_saved_export(prepared):
         payload = {"question": "evaluation methods", "corpus_id": corpus.corpus_id}
         bad = await client.post("/api/tasks", json=payload | {"owner_id": "chosen-by-client"})
         assert bad.status_code == 422
+        assert (
+            await client.post("/api/tasks", json=payload | {"execution_context": {}})
+        ).status_code == 422
         for headers in (
             {"Origin": "https://elsewhere.invalid"},
             {"Host": "elsewhere.invalid"},
@@ -471,6 +484,26 @@ async def test_fixture_evaluation_retains_every_outcome_and_unstarted_run(
         if outcome == "partial":
             assert all(item.ranking.recall_at_10 == 1 for item in records)
             assert all(item.claim_score.precision is None for item in records)
+            for item in records:
+                binding = service.store.get_task(
+                    item.run_task_id, "local-user"
+                ).execution_context.evaluation
+                assert binding.evaluation_id == summary["evaluation_id"]
+                assert binding.taskset_hash == summary["taskset_hash"] and binding.split == "dev"
+                assert (
+                    service.read_provenance(
+                        item.run_task_id, "local-user"
+                    ).execution_context.evaluation
+                    == binding
+                )
+            from research_assistant.tracing import PortableRunBundle, verify_bundle
+
+            portable = service.export_bundle(records[0].run_task_id, "local-user")
+            assert verify_bundle(portable).task_id == records[0].run_task_id
+            changed = json.loads(portable.model_dump_json())
+            changed["task"]["execution_context"]["evaluation"]["taskset_hash"] = "0" * 64
+            with pytest.raises(StorageError, match="bundle_integrity"):
+                verify_bundle(PortableRunBundle.model_validate_json(json.dumps(changed)))
             restricted = service.create_task(
                 ResearchRequest(question=task.question, corpus_id=corpus.corpus_id),
                 "local-user",
@@ -482,3 +515,57 @@ async def test_fixture_evaluation_retains_every_outcome_and_unstarted_run(
             )
             assert not different["comparable"]
             assert different["reason"] == "missing_or_different_controlled_conditions"
+
+
+@pytest.mark.asyncio
+async def test_queued_cancellation_has_read_only_trace_context_without_report(prepared, capsys):
+    from research_assistant.cli import main
+
+    data, corpus = prepared
+    service = FixedWorkflow(Settings(data_dir=data))
+    task = service.create_task(
+        ResearchRequest(question="evaluation", corpus_id=corpus.corpus_id), "local-user"
+    )
+    service.cancel(task.task_id, "local-user")
+    assert not service.directory(task.task_id).exists()
+    settings = data / "trace-settings.toml"
+    settings.write_text(f'data_dir = "{data}"\n')
+    assert main(["trace", "--run", task.task_id, "--settings", str(settings)]) == 0
+    assert json.loads(capsys.readouterr().out)["schema_version"] == "task-diagnostic-v1"
+    assert not service.directory(task.task_id).exists()
+    app = create_app(service.settings, workflow=service)
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=app), base_url="http://127.0.0.1:8002"
+    ) as client:
+        response = await client.get(f"/api/tasks/{task.task_id}/trace")
+        assert response.status_code == 200
+        diagnostic = response.json()
+        assert diagnostic["schema_version"] == "task-diagnostic-v1"
+        assert diagnostic["status"] == "cancelled" and diagnostic["context"]["trace_id"]
+        assert diagnostic["context"]["code_hash"] == service.code_hash
+        assert diagnostic["usage"]["model_calls"] == 0
+        assert "findings" not in diagnostic and "packet" not in diagnostic
+        assert (await client.get(f"/api/tasks/{task.task_id}/export")).status_code == 404
+    assert not service.directory(task.task_id).exists()
+
+
+@pytest.mark.asyncio
+async def test_artifact_write_failure_keeps_journal_diagnostics(prepared, monkeypatch):
+    from research_assistant.adapters.sources import SourceError
+
+    data, corpus = prepared
+    service = FixedWorkflow(Settings(data_dir=data))
+    task = service.create_task(
+        ResearchRequest(question="evaluation", corpus_id=corpus.corpus_id), "local-user"
+    )
+
+    def denied(*args):
+        raise SourceError("cache_unavailable")
+
+    monkeypatch.setattr(service, "_save_checkpoint", denied)
+    with pytest.raises(SourceError, match="cache_unavailable"):
+        await service.execute(task.task_id, "local-user")
+    diagnostic = service.diagnostic_trace(task.task_id, "local-user")
+    assert diagnostic.status == "failed" and diagnostic.error_code == "cache_unavailable"
+    assert diagnostic.context.corpus_hash and diagnostic.context.expected_model_digest
+    assert diagnostic.usage.model_calls == 0

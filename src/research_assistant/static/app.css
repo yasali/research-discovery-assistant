@@ -268,6 +268,9 @@ button:disabled {
   color:var(--muted);
   overflow-wrap:anywhere
 }
+pre.provenance {
+  white-space:pre-wrap
+}
 footer {
   font-size:11px;
   color:var(--muted);

@@ -61,5 +61,9 @@ not an application failure. Earlier comparison/recovery browser checks stand; th
 routes were checked with the in-process ASGI fixtures and JavaScript passed syntax checking. No
 fresh live-browser manifest/bundle view is claimed.
 
-T021 evaluation tooling and the later fault/acceptance/runbook/convergence tasks remain. Human
-development-task/label and scientific source/claim review remain separate and pending.
+Later work completed evaluation tooling, fault drills, packaging and the convergence assessment.
+T026/T027 add creation-time root context, report-free safe diagnostic traces and portable evaluation
+task/split bindings; see [convergence](convergence.md). Published historical manifest bytes remain
+unchanged. Fresh browser validation of these diagnostic controls is also unperformed under the same
+automatic-review usage limit. Human development-task/label and scientific source/claim review remain
+pending in the [acceptance record](acceptance.md).

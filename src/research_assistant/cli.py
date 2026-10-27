@@ -160,6 +160,7 @@ def parser() -> argparse.ArgumentParser:
     task_commands = []
     for name, description in (
         ("status", "Read recorded task status without starting work"),
+        ("trace", "Read saved provenance or non-report task diagnostics"),
         ("cancel", "Cancel an owned task without resetting usage"),
         ("resume", "Explicitly recover a compatible interrupted task"),
         ("export", "Print a verified saved report or portable bundle"),
@@ -220,6 +221,7 @@ def main(argv: list[str] | None = None) -> int:
         "model-smoke",
         "run",
         "status",
+        "trace",
         "cancel",
         "resume",
         "export",
@@ -336,6 +338,7 @@ def _library_command(arguments: argparse.Namespace) -> int:
         if arguments.command in {
             "run",
             "status",
+            "trace",
             "cancel",
             "resume",
             "export",
@@ -497,6 +500,10 @@ def _task_command(arguments: argparse.Namespace, settings: Settings) -> int:
             print(report.model_dump_json())
             return 1 if report.status == "failed" else 0
         task_id = arguments.run
+        if arguments.command == "trace":
+            _, body = runner.read_trace_document(task_id, owner)
+            print(body.decode())
+            return 0
         if arguments.command == "claims":
             report = runner.read_report(task_id, owner)
             from research_assistant.contracts import canonical_json, text_sha256

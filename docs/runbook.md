@@ -74,6 +74,7 @@ Restart the local server after changing packaged code/lock bytes; stale processe
 ```bash
 uv run research-discovery-assistant run --corpus CORPUS_ID --query 'QUESTION' --mode fixed
 uv run research-discovery-assistant status --run TASK_ID
+uv run research-discovery-assistant trace --run TASK_ID
 uv run research-discovery-assistant cancel --run TASK_ID
 uv run research-discovery-assistant resume --run TASK_ID
 uv run research-discovery-assistant export --run TASK_ID --format markdown
@@ -86,7 +87,10 @@ new dispatch and late findings. Resume requires an owned, compatible, unexpired 
 and preserves spent/unknown usage and the original deadline. Uncertain dispatched work is not resent;
 the host returns partial retained evidence. Terminal tasks cannot resume. Unsupported/incompatible
 or expired work returns typed errors. Failed artifact writes remain failed diagnostics when no report
-can be published; no empty success is manufactured.
+can be published; no empty success is manufactured. `trace` reads a saved manifest for a published
+report or safe journal diagnostics otherwise, without scheduling work or creating a run directory.
+New roots include creation-time code/lock/corpus/model context; older missing context is explicit.
+Diagnostics do not recheck source authenticity or expose late response findings.
 
 Bundles verify artifact consistency offline, not raw-source authenticity or scientific support.
 Keep original source/index/model assets for full source rechecking/reproduction. Claims and review
@@ -100,7 +104,8 @@ uv run research-discovery-assistant eval --split dev --config configs/evaluation
 ```
 
 The last command currently stops with `labels_unreviewed`; real source-grounded label review is
-pending. Empty audit precision is undefined, and fixture/schema/citation passes do not establish
+pending. Evaluation task/split/repetition and frozen taskset hashes are host-owned and retained in
+root/portable provenance; public requests cannot select them. Empty audit precision is undefined, and fixture/schema/citation passes do not establish
 semantic support. No held-out path is discovered or supplied here. See `docs/evaluation-plan.md`.
 
 ## Container software reproduction
@@ -117,3 +122,6 @@ GitHub quality/container jobs are defined but are only triggered by a separately
 
 Actual results and limitations: [fault drills](evidence/discover/fault-drills.md),
 [reproduction evidence](evidence/discover/reproduction.md), [provenance](evidence/discover/run-provenance.md).
+
+Current gate: [acceptance](evidence/discover/acceptance.md). Completed engineering review and remaining
+external review are recorded in [convergence](evidence/discover/convergence.md).

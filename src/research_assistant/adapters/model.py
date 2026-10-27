@@ -12,6 +12,7 @@ from pydantic import AwareDatetime, Field, ValidationError, model_validator
 from research_assistant.acquisition import _json_object, _reject_constant, read_regular
 from research_assistant.budgets import BudgetLedger, Outcome
 from research_assistant.config import Settings
+from research_assistant.contracts import ModelIdentity as ModelIdentity
 from research_assistant.contracts import NonBlank, Record, Sha256, text_sha256
 from research_assistant.evidence import (
     SYSTEM_INSTRUCTION,
@@ -36,16 +37,6 @@ class ModelCounter(TokenCounter, Protocol):
     template_hash: str
 
     def validate_assets(self) -> None: ...
-
-
-class ModelIdentity(Record):
-    model_tag: NonBlank
-    digest: Sha256
-    runtime_version: NonBlank
-    template_hash: Sha256
-    template_source: NonBlank
-    context_tokens: int = Field(ge=24000)
-    tokenizer_model: NonBlank
 
 
 class Qualification(Record):
@@ -266,6 +257,7 @@ class ModelAdapter:
                 identity = await self.inspect_identity(client)
                 if admission is not None and identity != admission.identity:
                     raise ModelError("model_not_qualified")
+                ledger.observe_model_identity(task_id, owner_id, packet.producer_id, identity)
                 ledger.remaining_seconds(task_id, owner_id)  # No late/cancelled dispatch.
                 actual_input = actual_output = (
                     None  # Once IO may start, missing usage stays charged.

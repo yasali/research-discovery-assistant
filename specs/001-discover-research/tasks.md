@@ -2,7 +2,7 @@
 
 **Input**: [spec.md](spec.md), [plan.md](plan.md), [research.md](research.md),
 [data-model.md](data-model.md) and [contracts](contracts/interfaces.md).
-**Status**: User authorized continuation on 26 October 2026; T001–T012, T014–T022 and T024 are implemented and verified within their stated scopes. Human review/acceptance T013/T023 and convergence T025 remain.
+**Status**: User authorized continuation on 26 October 2026; T001–T012, T014–T022 and T024–T027 are implemented and verified within their stated scopes. Human review/acceptance T013/T023/T028 remains open; see `docs/evidence/discover/{convergence,acceptance}.md`.
 See `docs/evidence/discover/model-transport.md`, `evidence-packing.md` and `pilot-complete.md` for current results.
 The user approved the constitution and all pending draft documents on 26 October 2026.
 The design checklist records blanket approval; scientific acceptance still requires actual evidence.
@@ -56,7 +56,7 @@ The design checklist records blanket approval; scientific acceptance still requi
 - [X] T022 Run the missing-methods, injection, duplicate-version, unavailable-source, cancellation and recovery drills; record actual results in `docs/evidence/discover/fault-drills.md`. Do not alter protected labels or gates to pass. [DSC-003, DSC-007–010, DSC-015]
 - [ ] T023 Run actual-adapter/model smoke and reviewed development claims; record scope, source counts, numerator/denominator, failures and skipped checks in `docs/evidence/discover/acceptance.md`. Expand corpus only after pilot review. [DSC-001, DSC-014, DSC-015]
 - [X] T024 Run Ruff/format/mypy/pytest and clean runbook reproduction; add deterministic CI/container configuration in `.github/workflows/quality.yml`, `Dockerfile` and `.dockerignore`. Update `README.md` and `docs/runbook.md`. [DSC-011–013, DSC-015; evidence: ../../docs/evidence/discover/reproduction.md]
-- [ ] T025 Perform Spec Kit convergence and source/requirement review, append remaining work without weakening criteria, and record the Discover gate in `docs/feature-register.md` before the separate Investigate specification. [DSC-001–015]
+- [X] T025 Perform Spec Kit convergence and source/requirement review, append remaining work without weakening criteria, and record the Discover gate in `docs/feature-register.md` before the separate Investigate specification. Scientific acceptance remains open; see `docs/evidence/discover/{convergence,acceptance}.md`. [DSC-001–015]
 
 ## Dependencies and Execution Order
 
@@ -97,3 +97,14 @@ CLI/package names; why doctor performs no acquisition/inference; current reposit
 
 **Stop condition**: Deliver this bounded task and its verification evidence before the next task's
 review. Do not represent author-generated code as learner understanding or overall project completion.
+
+## Phase 7: Convergence
+
+- [X] T026 [US3] Persist host-owned creation-time trace/code/lock/corpus/model context and expose safe trace diagnostics for cancelled/failed roots without a published report; retain any observed model identity and unknown usage without publishing late findings. Verify queued cancellation, in-call cancellation and failed artifact publication in focused contract/API tests. Per DSC-012, US3/AC1 and T020 (partial, HIGH).
+- [X] T027 [US3] Bind development evaluation ID, task ID, repetition, split and frozen taskset hash into the immutable task context and portable run provenance; verify exported bundles retain those bindings and reject mismatched context. Public requests must not choose this host context. Per DSC-012, DSC-014 and T021 (partial, HIGH).
+- [ ] T028 Record externally supplied actual human task/relevance/source/claim review evidence, then execute and report the qualified development acceptance run with all failures and declared denominators. Preserve the 50/5 pilot and protected held-out boundary; document approval and software fixtures cannot substitute for scientific review. Completes remaining T013/T023 obligations per DSC-001, DSC-014, DSC-015 and Constitution V (partial, HIGH).
+
+T026/T027 verification: 184 tests passed, one actual-model test deselected; locked Ruff/format/mypy,
+JavaScript syntax, installed-wheel and offline/read-only container smoke passed. See
+`docs/evidence/discover/convergence.md`. T013/T023/T028 remain open for actual human evidence;
+blanket authorization already permits the engineering work and is not a semantic review.
