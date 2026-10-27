@@ -95,7 +95,7 @@ Actual-model and live-source tests are separately marked and excluded by default
 ## Specification and progress
 
 Use the installed Spec Kit 1.1.3 Codex skills. The local active feature is
-`specs/001-discover-research`; its selection is independent of Git branch names.
+`specs/001-discover-research`; Discover remains the implemented baseline and its human review is open; its selection is independent of Git branch names.
 
 - [Feature register](docs/feature-register.md)
 - [Ordered tasks and T001 contract](specs/001-discover-research/tasks.md)
@@ -185,3 +185,7 @@ task/source/claim review; document approval is already recorded.
 The [development review handoff](docs/development-review-handoff.md) includes a reproducible offline
 worksheet for the existing 15 proposals and 50/5 pilot; human judgements remain blank. Deferred live
 trace and bundle controls now have [browser verification](docs/evidence/discover/browser-verification.md).
+
+An inactive [Investigate draft](specs/002-investigate-research/spec.md) preserves the interrupted
+planning work. Discover remains active under the latest project instructions; no framework has been
+installed. See [sequencing status](docs/engineering-sequencing.md).

@@ -31,4 +31,5 @@ and [rubric](../../../evals/rubric.md); do not replace human evidence with gener
 
 Document authorization is already recorded. The missing input is substantive review evidence,
 not another generic approval. No learner mastery, scientific acceptance, release or three-mode
-comparison is claimed. Investigate remains behind the recorded Discover gate.
+comparison is claimed. Discover remains active under the latest project instructions. The interrupted
+Investigate planning is preserved as inactive; see [sequencing status](../../engineering-sequencing.md).

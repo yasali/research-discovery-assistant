@@ -24,6 +24,9 @@ no task, migration, label judgement or provider call. Existing output directorie
 reviewer edits cannot be overwritten. It does not inspect any held-out paths. Missing corpus bytes
 must be restored through the existing provenance-aware setup; preparation never fetches them.
 
+The [bounded dev-01 card](dev-01-source-review.md) now provides three exact METHODS paragraphs
+and one specific proposed source judgement, with all human decision fields still unreviewed.
+
 Start with **dev-01**: “How does the PICV study define and compare training/test partitioning?”
 Expand each candidate and inspect its question-matching passages, source access and exact metadata.
 The worksheet asks for:
