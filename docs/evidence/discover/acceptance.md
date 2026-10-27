@@ -7,6 +7,7 @@ scope and missing evidence; it does not complete T013, T023 or T028.
 | --- | --- | --- |
 | Frozen pilot | 50 metadata records, 42 abstracts, 5 permission-checked structured full texts, 713 passages | Technical acquisition/parser audit recorded in [pilot evidence](pilot-complete.md); human relevance and semantic review pending. |
 | Actual local-model protocol smoke | 2 public synthetic probes passed; 1,373 input and 54 output tokens, 2 calls, 0 unresolved reservations | Transport/schema qualification only; see [model transport](model-transport.md). Not research claims. |
+| Actual-model fixed-workflow smoke | 1 run: partial; 12,650 input / 141 output tokens, 6 tools, 1 model call, 0 unresolved | [Integration evidence](actual-model-workflow.md); no complete comparison, 0 material claims, no quality score. |
 | Reviewed development quality runs | 0 | Current proposals are rejected with `labels_unreviewed` before model dispatch. Fifteen task proposals exist; no tuning or quality run has occurred. |
 | Human-audited research claims | 0 supported / 0 audited | Precision is undefined; the target of at least 90% has not been measured or met. No sampled research runs or task-completion denominator is available. |
 | Software suite | 184 passed, 1 actual-model test deselected | Includes controlled failure, citation/source-integrity, budget, cancellation and recovery cases. Fixtures do not establish model quality. |
