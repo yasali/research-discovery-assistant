@@ -25,7 +25,8 @@ reviewer edits cannot be overwritten. It does not inspect any held-out paths. Mi
 must be restored through the existing provenance-aware setup; preparation never fetches them.
 
 The [bounded dev-01 card](dev-01-source-review.md) now provides three exact METHODS paragraphs
-and one specific proposed source judgement, with all human decision fields still unreviewed.
+and its now-accepted PICV grade-2 judgement/completion criteria. This is one reviewed candidate in
+a partial, unfrozen pool; other human decisions remain pending.
 
 Start with **dev-01**: “How does the PICV study define and compare training/test partitioning?”
 Expand each candidate and inspect its question-matching passages, source access and exact metadata.
@@ -63,3 +64,21 @@ blank-decision, source-escaping and existing-output protection checks passed. Th
 preview was denied by the browser URL policy (only HTTP/HTTPS protocols permitted); no alternate
 browser or HTTP-serving workaround was attempted. Offline structure/content checks are not a claim
 of visual browser verification for this worksheet.
+
+## Current batch after the first decision
+
+The user's specific dev-01/PICV approval is recorded in
+[decision evidence](evidence/discover/dev-01-review-decision.md). A new local packet at
+`experiments/review-preparation/discover-20261027-review-batch/` retains that recorded review separately
+from pending decisions. Open `review-batch.md` for all remaining proposals and their deduplicated,
+exact source excerpts. It contains **28 pending proposed relevance judgements and 14 pending task
+criteria**. Other retrieved papers remain unjudged; pool adequacy, pilot inclusion/rights and claim
+support are separate decisions. The preparation tool creates no additional human judgement.
+
+The native Markdown file is an offline alternative to the browser-blocked local HTML preview;
+no alternate browser or HTTP-serving workaround is used. `context.json` and `worksheet.json` are
+version 2 preparation documents, with recorded review metadata separate from blank pending fields.
+Previous version-1 packets retain their original bytes. The Markdown/context outputs are generated
+source excerpts and remain ignored by Git; `configs/development-review-criteria.json` contains only
+agent-proposed criteria, not gold answers or accepted human labels. Accepted criteria in the task
+record take precedence over these proposals.

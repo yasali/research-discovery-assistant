@@ -1,0 +1,21 @@
+{
+  "schema_version": "development-review-criteria-proposals-v1",
+  "status": "agent_proposals_pending_source_grounded_review",
+  "criteria": {
+    "dev-01": "Distinguish traditional random train/test allocation from genotype-specific PICV allocation, preserve the stated ratio and genotype proportions, and describe the stated train/test performance comparison with exact passage citations and study-specific scope.",
+    "dev-02": "Identify the simulated populations, sample-size, prevalence and imbalance settings actually described in the supplied PICV passages; preserve stated scenario/trial denominators and disclose settings absent from supplied context.",
+    "dev-03": "Identify PICV evaluation metrics and experimental conditions from supplied passages, retaining populations, split design, units, denominators and uncertainty; do not infer missing values or compare mismatched conditions as equivalent.",
+    "dev-04": "Compare the reproducibility risks discussed by the leakage paper and medical ML review, citing each source separately and distinguishing the authors' discussion or cited examples from experiments directly performed by that paper.",
+    "dev-05": "Identify source-described leakage controls and evaluation limitations with exact supporting passages; retain their conditions and distinguish a recommended control from evidence that its effectiveness was experimentally tested.",
+    "dev-06": "Identify development stages explicitly planned in the TRIPOD-AI/PROBAST-AI protocol, citing supplied passages and keeping planned actions distinct from completed activities or validated results.",
+    "dev-07": "Separate planned protocol activities from observed reporting-quality study results, with source-specific citations, design/population context, units and denominators; explicitly mark unavailable comparisons or missing context.",
+    "dev-08": "Identify the reporting-quality study's design and search strategy as supported by supplied text, including databases, dates and inclusion criteria only where actually stated; disclose unavailable details.",
+    "dev-09": "Identify limitations explicitly stated in the supplied reporting-quality study and explain their scope with citations; distinguish source-stated limits from labelled inference and from missing supplied context.",
+    "dev-10": "Identify reproducibility and interpretability concerns discussed in the medical ML review using exact passages, retaining review-level evidence and domain scope without treating cited studies as independent results of the review.",
+    "dev-11": "Assess whether the supplied PICV and reporting-adherence results permit numerical comparison by identifying populations, designs, metrics, units and denominators; state incomparability or uncertainty where the supplied conditions do not support a comparison.",
+    "dev-12": "Distinguish each paper's own analysis or observations from review and reference statements using source-specific passages; do not count secondary retellings or versions as independent experimental support.",
+    "dev-13": "For the stated metadata/abstract-only condition, restrict conclusions to the supplied evidence level and identify methods details that cannot be established; do not claim absence from the whole paper or fill gaps from model memory.",
+    "dev-14": "Report metadata, abstract availability, stored full text and passages actually supplied separately for the candidate papers in this frozen snapshot; avoid implying that availability means whole-paper reading or access in another snapshot.",
+    "dev-15": "Inspect actual supplied reporting-study text for a methods heading and cite its exact paragraph/locator; distinguish the text's heading from the coarse BioC section label and avoid inferring that methods are absent from that label alone."
+  }
+}

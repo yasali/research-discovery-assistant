@@ -1,0 +1,58 @@
+{
+  "schema_version": "development-review-decision-v1",
+  "recorded_at": "2026-10-27T19:40:30Z",
+  "reviewer": "user in this chat",
+  "user_reply": "approve and move on",
+  "scope": "dev-01 / openalex:W2807111212 grade 2 and the presented completion criteria only",
+  "reviewed_card_path": "docs/dev-01-source-review.md",
+  "reviewed_card_sha256": "13c30c470f407c33fb3cc3466fc3e837b82992f31816582d424c7a7536d8f4e0",
+  "task_file_before_sha256": "66c864c35f664ae2f52d9641f5a26760077288b239c76bb33aea8dc317abe3fb",
+  "task_file_after_sha256": "bc05f3fe6746e736c46df428ae6cbf2689723ea0590030964afd2ae7eb60b1e9",
+  "corpus_id": "corpus:3b7b03c6d4bb188ae4eb13913dd0336a961f6adf9cb7f932f4d4b875706a98ac",
+  "corpus_sha256": "6e9855136435eb2c39064767bb886135576178be668b8a8e33342cfdbde15f2a",
+  "paper_id": "openalex:W2807111212",
+  "grade": 2,
+  "completion_criteria": "The answer should distinguish traditional random allocation of two-thirds of observations to training and one-third to testing from PICV allocation of that same ratio within each SNP–SNP genotype. It should explain preservation of relative genotype proportions and describe the stated train/test comparison: absolute differences in sensitivity, specificity, positive predictive value and negative predictive value over 1,000 trials for each of 15 scenarios. Each part must cite the corresponding supplied paragraph and retain the study-specific scope. No general effectiveness, independent-replication or unread-supplement claim is required.",
+  "source_passages": [
+    {
+      "passage_id": "passage:95aae674833a928e2b52c7cff48739f02d4b70538111f78a63232b858a74e9d3",
+      "text_hash": "747067f9ebed8cabc926b2317ef81e548b281b4f6eac84e82fd881aef09b517d",
+      "source_id": "pmc:c906e414b095f26e846fdc53fbd7d90e2bc80b7fd19076fc5d2345879d27cb36",
+      "locator": {
+        "kind": "paragraph",
+        "section": "METHODS",
+        "paragraph_id": "PMC5907739:10687"
+      }
+    },
+    {
+      "passage_id": "passage:27bd8254e882ccd87449dd556847b73472e32f4728533f4476615d559a3e283f",
+      "text_hash": "e94e6830df05fe5d37e29a30ca717888d56f1f2807d166ee4570297f0d9c3dab",
+      "source_id": "pmc:c906e414b095f26e846fdc53fbd7d90e2bc80b7fd19076fc5d2345879d27cb36",
+      "locator": {
+        "kind": "paragraph",
+        "section": "METHODS",
+        "paragraph_id": "PMC5907739:12568"
+      }
+    },
+    {
+      "passage_id": "passage:54ed49532fc98f197457b7be5c6f2605db59ebe120e841117e8e26c176b34c9b",
+      "text_hash": "bc5e8ba24249b244e9039c413adf55f8ec5a7d91156b588b0e848b6b1ce26510",
+      "source_id": "pmc:c906e414b095f26e846fdc53fbd7d90e2bc80b7fd19076fc5d2345879d27cb36",
+      "locator": {
+        "kind": "paragraph",
+        "section": "METHODS",
+        "paragraph_id": "PMC5907739:13480"
+      }
+    }
+  ],
+  "pool_status": "reviewed_partial",
+  "pool_frozen_at": null,
+  "remaining_candidates": "unjudged unless separately reviewed",
+  "whole_paper_review": false,
+  "claim_audit": false,
+  "learner_mastery": false,
+  "reviewed_at": "2026-10-27T19:31:54Z",
+  "reviewed_at_basis": "UTC time observed when the approval was received in this turn; not an independently supplied source-inspection time.",
+  "reviewed_card_git_revision": "e34430b9283fe1181bde720470d4f52ba4c5c2b9",
+  "task_file_before_git_revision": "e34430b9283fe1181bde720470d4f52ba4c5c2b9"
+}

@@ -1,3 +1,15 @@
+# Recorded dev-01 decision
+
+On 27 October 2026, the user replied “approve and move on” to this specific review. Grade 2 for
+PICV and the completion criteria below are recorded in `evals/dev.jsonl` with a partial, unfrozen
+pool. The [decision evidence](evidence/discover/dev-01-review-decision.md) binds the original card
+hash and source paragraphs. Other candidates, claim support and learner evidence remain pending.
+
+The original proposal presented for that decision follows; its pre-approval bytes are preserved in
+Git revision `e34430b9283fe1181bde720470d4f52ba4c5c2b9` and hashed in the decision receipt.
+
+---
+
 # dev-01 — bounded source-review card
 
 **Status: agent-prepared proposal; no human judgement recorded.** This card is preparation for

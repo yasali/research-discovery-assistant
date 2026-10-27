@@ -6,8 +6,8 @@ partitioning, simulations, metrics, leakage, reporting protocols/studies, uncert
 missing context and coarse parser labels. No model tuning, quality evaluation or held-out run has
 occurred. [Rubric](../evals/rubric.md) defines the proposed scoring and audit protocol.
 
-Each proposed relevance grade records its agent origin. Human reviewer fields are deliberately
-null, and unjudged results must not become irrelevant by default. T013 remains incomplete until
+Each proposed relevance grade records its agent origin. One bounded dev-01/PICV judgement and its criteria have now been accepted by the user;
+other human reviewer fields remain null. Unjudged results must not become irrelevant by default. T013 remains incomplete until
 qualified human relevance/task review is recorded. User document approval is not a substitute for
 source-grounded label review. Offline evidence/transport implementation may proceed; unreviewed
 labels must not be reported as a model-quality pass or used for tuning/final acceptance.
@@ -30,3 +30,9 @@ JSONL and optional `TaskReview` JSON are scored with `score --run ID --audits PA
 Scores record exact report/audit hashes and explicit audited/unaudited counts without modifying the
 historical report. No audit rows or semantic grades have been authored for the real development runs.
 See [tooling verification](evidence/discover/evaluation-tooling.md) for schemas, limits and commands.
+
+The first specific source-review decision is preserved in
+[dev-01 decision evidence](evidence/discover/dev-01-review-decision.md). Its partial pool is not frozen
+and yields no Recall@10/nDCG score. The whole default set still fails the pre-dispatch review gate
+because the other fourteen tasks are unreviewed. A review of one candidate must not be propagated
+to the same paper in other questions or to a complete relevance pool.

@@ -189,3 +189,8 @@ trace and bundle controls now have [browser verification](docs/evidence/discover
 An inactive [Investigate draft](specs/002-investigate-research/spec.md) preserves the interrupted
 planning work. Discover remains active under the latest project instructions; no framework has been
 installed. See [sequencing status](docs/engineering-sequencing.md).
+
+One [bounded dev-01/PICV relevance judgement](docs/evidence/discover/dev-01-review-decision.md) and
+its completion criteria are now accepted by the user. The remaining 28 proposed relevance judgements
+and 14 task criteria are grouped in the native Markdown batch described in the
+[review handoff](docs/development-review-handoff.md); partial/unfrozen review still blocks evaluation.

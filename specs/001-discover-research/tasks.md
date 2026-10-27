@@ -2,7 +2,7 @@
 
 **Input**: [spec.md](spec.md), [plan.md](plan.md), [research.md](research.md),
 [data-model.md](data-model.md) and [contracts](contracts/interfaces.md).
-**Status**: User authorized continuation on 26 October 2026; T001–T012, T014–T022, T024–T027 and T029–T031 are implemented and verified within their stated scopes. Human review/acceptance T013/T023/T028 remains open; see `docs/evidence/discover/{convergence,acceptance}.md`.
+**Status**: User authorized continuation on 26 October 2026; T001–T012, T014–T022, T024–T027 and T029–T032 are implemented and verified within their stated scopes. Human review/acceptance T013/T023/T028 remains open; see `docs/evidence/discover/{convergence,acceptance}.md`.
 See `docs/evidence/discover/model-transport.md`, `evidence-packing.md` and `pilot-complete.md` for current results.
 The user approved the constitution and all pending draft documents on 26 October 2026.
 The design checklist records blanket approval; scientific acceptance still requires actual evidence.
@@ -118,3 +118,5 @@ blanket authorization already permits the engineering work and is not a semantic
 ## Phase 9: Interrupted-state reconciliation and bounded review input
 
 - [X] T031 Restore active Discover selection and consistent status documentation under the latest user instructions; preserve interrupted Investigate work as inactive drafts. Prepare a bounded dev-01 source-review card using exact verified PICV paragraphs, explicit attribution, proposed relevance/completion criteria and unreviewed status, without promoting labels or human learning markers. Verify the source text/hashes and standard software checks before recording this preparation complete. [DSC-005, DSC-012–015; T013/T028 preparation; evidence: `docs/evidence/discover/interrupted-state-recovery.md`; 184 tests pass, no human judgement inferred]
+
+- [X] T032 Record the user's specific dev-01 PICV grade-2 and completion-criteria approval with exact source/card/file identities and a partial, unfrozen relevance pool. Preserve all other proposal/label states. Add a native Markdown batch-review artifact and proposed criteria for the remaining development questions to `scripts/prepare_development_review.py` and `configs/development-review-criteria.json`, keeping accepted judgements separate from pending proposals and ranking/pilot/claim/learning gates open. Verify default evaluation remains blocked before dispatch and validate the generated artifacts. [DSC-012–015; T013/T028 partial progress; evidence: `docs/evidence/discover/dev-01-review-decision.md`; one recorded judgement, 28 proposals pending, 184 tests pass]
