@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from research_assistant import __version__
+from research_assistant.code_identity import default_model_profile
 from research_assistant.config import ConfigurationError, Settings, load_settings
 
 DEPENDENCIES = (
@@ -148,7 +149,7 @@ def parser() -> argparse.ArgumentParser:
         "--qualify", action="store_true", help="Save protocol qualification if both probes pass"
     )
     for command in (model_check, model_smoke):
-        command.add_argument("--profile", type=Path, default=Path("configs/model-profile.json"))
+        command.add_argument("--profile", type=Path, default=default_model_profile())
     run = commands.add_parser("run", help="Run one recorded fixed comparison")
     run.add_argument("--query", required=True)
     run.add_argument("--corpus", required=True)

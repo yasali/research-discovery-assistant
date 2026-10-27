@@ -32,6 +32,9 @@ dev = [
     "types-defusedxml>=0.7.0.20260504",
 ]
 
+[tool.setuptools]
+include-package-data = false
+
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["research_assistant*"]
@@ -39,6 +42,9 @@ namespaces = false
 
 [tool.setuptools.package-data]
 research_assistant = ["templates/*.html", "static/*.css", "static/*.js"]
+
+[tool.setuptools.data-files]
+"share/research-discovery-assistant" = ["uv.lock", ".python-version", "configs/model-profile.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

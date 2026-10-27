@@ -1,0 +1,119 @@
+# Local Discover runbook
+
+Use Python 3.12.14 and uv 0.12.5 from the repository root. No Spec Kit, sibling-project or model
+upgrade is required. Explicit setup installs the locked application environment:
+
+```bash
+uv sync --locked
+uv run research-discovery-assistant --help
+uv run research-discovery-assistant doctor --json
+```
+
+`doctor` reads versions/path presence; it does not connect to storage/providers, migrate, acquire
+assets or infer. Missing data/model readiness is expected on a clean checkout.
+
+## Reproduce software checks without source/model downloads
+
+```bash
+uv run --locked --no-sync ruff check .
+uv run --locked --no-sync ruff format --check .
+uv run --locked --no-sync mypy src/research_assistant
+uv run --locked --no-sync pytest -q
+node --check src/research_assistant/static/app.js
+```
+
+The fixtures explicitly create isolated synthetic corpora/journals, inspect/export citations and
+exercise cancellation/crash recovery. Actual-model/live-source markers are excluded. The installed
+wheel smoke is also available; use a new temporary environment and an empty working directory:
+
+```bash
+uv build --wheel --out-dir /tmp/rda-dist
+uv export --locked --no-dev --no-emit-project -o /tmp/rda-requirements.txt
+uv venv --python 3.12.14 /tmp/rda-wheel-env
+uv pip sync --python /tmp/rda-wheel-env/bin/python --require-hashes /tmp/rda-requirements.txt
+uv pip install --python /tmp/rda-wheel-env/bin/python --no-deps /tmp/rda-dist/*.whl
+```
+
+Then run `/tmp/rda-wheel-env/bin/python /ABSOLUTE/REPOSITORY/scripts/verify_installed.py
+--expected-lock LOCKFILE_SHA256` from an empty directory. Obtain the SHA-256 of this checkout's
+`uv.lock`; do not substitute a guessed value. The script checks packaged metadata/UI and performs
+only its explicit temporary migration, with zero provider calls.
+
+## Use the existing frozen pilot
+
+The selected local pilot is fifty metadata records, forty-two abstracts, five permission-checked
+texts and 713 passages. Its cached bytes are intentionally outside Git. If those local assets are
+available, use their exact snapshot; live recollection is a new unreviewed snapshot, not an identical
+replacement. Current corpus ID:
+
+```text
+corpus:3b7b03c6d4bb188ae4eb13913dd0336a961f6adf9cb7f932f4d4b875706a98ac
+```
+
+```bash
+uv run research-discovery-assistant search --corpus CORPUS_ID --query evaluation
+uv run research-discovery-assistant serve --port 8002
+```
+
+Open `http://127.0.0.1:8002/`. Find papers, inspect their source access/paragraph/hash/licence and use
+Compare papers with citations. At most five candidates supply bounded comparison context. Missing
+text is not fetched in frozen execution. Source availability does not imply a whole paper was read.
+The current model needs its existing pinned assets and explicit protocol qualification:
+
+```bash
+uv run research-discovery-assistant model-check
+uv run research-discovery-assistant model-smoke --qualify
+```
+
+`model-check` performs no inference. The optional smoke explicitly runs two public synthetic probes
+under an isolated ledger; it is not research-quality acceptance. No command downloads model assets.
+Restart the local server after changing packaged code/lock bytes; stale processes refuse new work.
+
+## Inspect, cancel, recover and export
+
+```bash
+uv run research-discovery-assistant run --corpus CORPUS_ID --query 'QUESTION' --mode fixed
+uv run research-discovery-assistant status --run TASK_ID
+uv run research-discovery-assistant cancel --run TASK_ID
+uv run research-discovery-assistant resume --run TASK_ID
+uv run research-discovery-assistant export --run TASK_ID --format markdown
+uv run research-discovery-assistant export --run TASK_ID --format bundle > run.json
+uv run research-discovery-assistant inspect-bundle --path run.json
+```
+
+Saved `?run=TASK_ID` URLs and status/export reads do not execute or resume work. Cancellation prevents
+new dispatch and late findings. Resume requires an owned, compatible, unexpired interrupted checkpoint
+and preserves spent/unknown usage and the original deadline. Uncertain dispatched work is not resent;
+the host returns partial retained evidence. Terminal tasks cannot resume. Unsupported/incompatible
+or expired work returns typed errors. Failed artifact writes remain failed diagnostics when no report
+can be published; no empty success is manufactured.
+
+Bundles verify artifact consistency offline, not raw-source authenticity or scientific support.
+Keep original source/index/model assets for full source rechecking/reproduction. Claims and review
+artifacts have separate immutable lifecycles:
+
+```bash
+uv run research-discovery-assistant claims --run TASK_ID
+uv run research-discovery-assistant score --run TASK_ID --audits human-audits.jsonl --review human-task-review.json
+uv run research-discovery-assistant compare --runs TASK_ID_A TASK_ID_B
+uv run research-discovery-assistant eval --split dev --config configs/evaluation-dev.json
+```
+
+The last command currently stops with `labels_unreviewed`; real source-grounded label review is
+pending. Empty audit precision is undefined, and fixture/schema/citation passes do not establish
+semantic support. No held-out path is discovered or supplied here. See `docs/evaluation-plan.md`.
+
+## Container software reproduction
+
+```bash
+docker build --tag research-discovery-assistant:local .
+docker run --rm --read-only --network none research-discovery-assistant:local doctor --json
+```
+
+The image pins Python/uv manifests and locked runtime packages and contains no research/model bytes.
+It defaults to read-only diagnostics. Use native local serving for the verified UI/model deployment;
+the loopback model policy is unchanged and no public/container listener exception is included.
+GitHub quality/container jobs are defined but are only triggered by a separately authorized push.
+
+Actual results and limitations: [fault drills](evidence/discover/fault-drills.md),
+[reproduction evidence](evidence/discover/reproduction.md), [provenance](evidence/discover/run-provenance.md).

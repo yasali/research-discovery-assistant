@@ -168,3 +168,9 @@ uv run research-discovery-assistant score --run ACTUAL_TASK_ID --audits human-au
 The current development proposals return `labels_unreviewed` before dispatch. Ranking scores keep
 unjudged papers explicit; claim precision requires independent report-bound audits and is undefined
 for an empty audit set. Failed/cancelled runs remain recorded. See [evaluation tooling](docs/evidence/discover/evaluation-tooling.md).
+
+The [runbook](docs/runbook.md) covers clean checks, installed-wheel verification, frozen serving,
+inspection/cancellation/recovery/export and review-gated evaluation. The pinned Docker image builds
+locally and passes read-only/network-disabled diagnostics and installed-package checks; it contains
+no model/corpus assets. The GitHub workflow is defined but has not been triggered by a push. See
+[reproduction evidence](docs/evidence/discover/reproduction.md) and [fault drills](docs/evidence/discover/fault-drills.md).

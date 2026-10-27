@@ -27,7 +27,12 @@ from research_assistant.adapters.model import (
 from research_assistant.adapters.sources import SourceError
 from research_assistant.adapters.tokenizer import QwenCounter
 from research_assistant.budgets import BudgetError, BudgetLedger, Outcome
-from research_assistant.code_identity import CodeIdentityError, lock_hash, package_hash
+from research_assistant.code_identity import (
+    CodeIdentityError,
+    default_model_profile,
+    lock_hash,
+    package_hash,
+)
 from research_assistant.config import Settings
 from research_assistant.contracts import (
     Citation,
@@ -141,7 +146,7 @@ class FixedWorkflow:
         *,
         counter: ModelCounter | None = None,
         model: ModelAdapter | None = None,
-        profile: Path = Path("configs/model-profile.json"),
+        profile: Path | None = None,
     ) -> None:
         self.settings = settings
         self.store = Store(settings.data_dir / "state.sqlite3")
@@ -157,7 +162,7 @@ class FixedWorkflow:
                 model.counter.name,
             ):
                 raise ModelError("model_profile_mismatch")
-        self.profile = profile
+        self.profile = profile if profile is not None else default_model_profile()
         # Capture package/lock bytes with this running workflow instance. No Git subprocess,
         # provider request, database connection or directory creation occurs here.
         self.code_hash = IMPORTED_CODE_HASH

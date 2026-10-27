@@ -2,7 +2,8 @@
 
 **Current status**: Foundation, bounded metadata acquisition and frozen CLI/API/UI search are
 implemented. The development sample contains 50 records, 42 abstracts and five permission-checked full texts.
-Comparison/model/control interfaces below remain proposed until their tasks are implemented.
+Fixed comparison/control, portable provenance, evaluator tooling and reproduction checks are now
+implemented. Human task/source/claim review and scientific acceptance remain open.
 
 ## Available now
 
@@ -48,10 +49,10 @@ fifty-record pilot after its named imports are available. Inspect actual
 metadata/full-text counts, licences, passage locators, source badges and relevance. A source absent
 from the frozen snapshot must remain unavailable without a runtime download.
 
-## After the comparison/control tasks
+## Comparison and control available now
 
 Start the local UI with `uv run research-discovery-assistant serve --port 8002`. Comparison
-controls will be added after the workflow is implemented. Ask a comparison question, inspect a claim's exact source passage and export its
+controls create recorded fixed runs. Ask a comparison question, inspect a claim's exact source passage and export its
 provenance. Repeat with a controlled missing-methods fixture: the report must expose the gap.
 Cancel a deliberately delayed run and recover a separate crashed active run without resetting
 its ledger/deadline. See [contracts](contracts/interfaces.md) for outcomes and state rules.
@@ -68,3 +69,6 @@ uv run pytest -q
 Actual-model smoke must have a separate marker/command and result record. Fixture success does
 not establish model quality. Record skipped checks, actual source/claim review, counts and failures.
 No held-out evaluation path is included in this guide; supply it separately after freeze.
+
+Use the [complete local runbook](../../docs/runbook.md) for wheel/container checks, task CLI and
+review-gated development evaluation. Current unreviewed labels cannot start a quality run.

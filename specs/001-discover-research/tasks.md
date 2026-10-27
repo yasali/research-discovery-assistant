@@ -2,7 +2,7 @@
 
 **Input**: [spec.md](spec.md), [plan.md](plan.md), [research.md](research.md),
 [data-model.md](data-model.md) and [contracts](contracts/interfaces.md).
-**Status**: User authorized continuation on 26 October 2026; T001–T012 and T014–T021 are implemented and verified within their stated scopes.
+**Status**: User authorized continuation on 26 October 2026; T001–T012, T014–T022 and T024 are implemented and verified within their stated scopes. Human review/acceptance T013/T023 and convergence T025 remain.
 See `docs/evidence/discover/model-transport.md`, `evidence-packing.md` and `pilot-complete.md` for current results.
 The user approved the constitution and all pending draft documents on 26 October 2026.
 The design checklist records blanket approval; scientific acceptance still requires actual evidence.
@@ -53,9 +53,9 @@ The design checklist records blanket approval; scientific acceptance still requi
 
 ## Phase 6: Integration and Discover gate
 
-- [ ] T022 Run the missing-methods, injection, duplicate-version, unavailable-source, cancellation and recovery drills; record actual results in `docs/evidence/discover/fault-drills.md`. Do not alter protected labels or gates to pass. [DSC-003, DSC-007–010, DSC-015]
+- [X] T022 Run the missing-methods, injection, duplicate-version, unavailable-source, cancellation and recovery drills; record actual results in `docs/evidence/discover/fault-drills.md`. Do not alter protected labels or gates to pass. [DSC-003, DSC-007–010, DSC-015]
 - [ ] T023 Run actual-adapter/model smoke and reviewed development claims; record scope, source counts, numerator/denominator, failures and skipped checks in `docs/evidence/discover/acceptance.md`. Expand corpus only after pilot review. [DSC-001, DSC-014, DSC-015]
-- [ ] T024 Run Ruff/format/mypy/pytest and clean runbook reproduction; add deterministic CI/container configuration in `.github/workflows/quality.yml`, `Dockerfile` and `.dockerignore`. Update `README.md` and `docs/runbook.md`. [DSC-011–013, DSC-015]
+- [X] T024 Run Ruff/format/mypy/pytest and clean runbook reproduction; add deterministic CI/container configuration in `.github/workflows/quality.yml`, `Dockerfile` and `.dockerignore`. Update `README.md` and `docs/runbook.md`. [DSC-011–013, DSC-015; evidence: ../../docs/evidence/discover/reproduction.md]
 - [ ] T025 Perform Spec Kit convergence and source/requirement review, append remaining work without weakening criteria, and record the Discover gate in `docs/feature-register.md` before the separate Investigate specification. [DSC-001–015]
 
 ## Dependencies and Execution Order

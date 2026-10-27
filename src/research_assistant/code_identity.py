@@ -3,6 +3,7 @@
 import hashlib
 import os
 import stat
+import sys
 from pathlib import Path
 
 
@@ -47,4 +48,13 @@ def package_hash() -> str:
 
 def lock_hash() -> str | None:
     lock = Path(__file__).resolve().parent.parent.parent / "uv.lock"
+    if not lock.is_file():
+        lock = Path(sys.prefix) / "share" / "research-discovery-assistant" / "uv.lock"
     return hashlib.sha256(_read(lock, 4 * 1024 * 1024)).hexdigest() if lock.is_file() else None
+
+
+def default_model_profile() -> Path:
+    source = Path(__file__).resolve().parent.parent.parent / "configs" / "model-profile.json"
+    if source.is_file():
+        return source
+    return Path(sys.prefix) / "share" / "research-discovery-assistant" / "model-profile.json"
