@@ -16,3 +16,17 @@ Before quality evaluation: review and freeze the development pool, declare sampl
 completion criteria, verify model identity/schema and tokenizer accounting, and record a run bundle.
 The fifteen held-out tasks and labels are externally supplied and protected; this work neither reads
 nor creates them. Three-mode comparisons and the final controlled experiment belong to later gates.
+
+T021 tooling is now implemented. `configs/evaluation-dev.json` refers to the existing proposals and
+correctly stops with `labels_unreviewed`. The evaluator validates the whole file and frozen pool
+before starting a root or creating an experiment directory; it never promotes proposed labels.
+After actual review, the reviewer records task `reviewer`, `reviewed_at`, `completion_criteria`,
+`review_purpose: human_source_review`, `label_status: human_reviewed`, individual decisions in
+`reviewed_relevance_pool` with source basis/reviewer/date, and pool status/freeze date. A partial
+reviewed pool remains explicit and does not yield complete-pool ranking scores.
+
+Use `claims --run ID` to obtain report-bound claim IDs/context. Independently supplied `ClaimAudit`
+JSONL and optional `TaskReview` JSON are scored with `score --run ID --audits PATH --review PATH`.
+Scores record exact report/audit hashes and explicit audited/unaudited counts without modifying the
+historical report. No audit rows or semantic grades have been authored for the real development runs.
+See [tooling verification](evidence/discover/evaluation-tooling.md) for schemas, limits and commands.

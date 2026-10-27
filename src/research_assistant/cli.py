@@ -161,15 +161,27 @@ def parser() -> argparse.ArgumentParser:
         ("status", "Read recorded task status without starting work"),
         ("cancel", "Cancel an owned task without resetting usage"),
         ("resume", "Explicitly recover a compatible interrupted task"),
-        ("export", "Print a verified saved report as Markdown"),
+        ("export", "Print a verified saved report or portable bundle"),
+        ("claims", "Export report-bound material claim IDs for independent review"),
+        ("score", "Score explicitly supplied claim audits without inference"),
     ):
         command = commands.add_parser(name, help=description)
         command.add_argument("--run", required=True)
         task_commands.append(command)
         if name == "export":
             command.add_argument("--format", choices=("markdown", "bundle"), default="markdown")
+        if name == "score":
+            command.add_argument("--audits", type=Path, required=True)
+            command.add_argument("--review", type=Path)
     inspect_bundle = commands.add_parser("inspect-bundle", help="Verify a portable run offline")
     inspect_bundle.add_argument("--path", type=Path, required=True)
+    evaluate = commands.add_parser("eval", help="Record development runs after label review")
+    evaluate.add_argument("--split", choices=("dev",), default="dev")
+    evaluate.add_argument(
+        "--config", type=Path, required=True, help="Explicit evaluation JSON plan"
+    )
+    compare = commands.add_parser("compare", help="Compare registered runs under recorded controls")
+    compare.add_argument("--runs", nargs="+", required=True)
     for command in (
         freeze,
         index,
@@ -181,6 +193,8 @@ def parser() -> argparse.ArgumentParser:
         model_check,
         model_smoke,
         run,
+        evaluate,
+        compare,
         *task_commands,
     ):
         command.add_argument("--settings", type=Path, help="Optional application TOML settings")
@@ -208,6 +222,10 @@ def main(argv: list[str] | None = None) -> int:
         "cancel",
         "resume",
         "export",
+        "claims",
+        "score",
+        "eval",
+        "compare",
     }:
         return _library_command(arguments)
     try:
@@ -291,7 +309,39 @@ def _library_command(arguments: argparse.Namespace) -> int:
 
     try:
         settings = load_settings(arguments.settings)
-        if arguments.command in {"run", "status", "cancel", "resume", "export"}:
+        if arguments.command == "eval":
+            from research_assistant.evaluation import (
+                EvaluationError,
+                load_evaluation_plan,
+                run_development,
+            )
+            from research_assistant.workflow import FixedWorkflow
+
+            try:
+                summary = asyncio.run(
+                    run_development(
+                        FixedWorkflow(settings),
+                        load_evaluation_plan(arguments.config),
+                        "local-user",
+                    )
+                )
+                print(json.dumps(summary, sort_keys=True))
+                statuses = summary.get("statuses")
+                failed = isinstance(statuses, dict) and bool(statuses.get("failed"))
+                return 1 if summary.get("status") == "cancelled" or failed else 0
+            except EvaluationError as error:
+                print(json.dumps({"error": error.code}), file=sys.stderr)
+                return 1
+        if arguments.command in {
+            "run",
+            "status",
+            "cancel",
+            "resume",
+            "export",
+            "claims",
+            "score",
+            "compare",
+        }:
             return _task_command(arguments, settings)
         if arguments.command in {"model-check", "model-smoke"}:
             from research_assistant.model_readiness import check_model, smoke_model
@@ -409,6 +459,12 @@ def _task_command(arguments: argparse.Namespace, settings: Settings) -> int:
     from research_assistant.adapters.sources import SourceError
     from research_assistant.budgets import BudgetError
     from research_assistant.contracts import ResearchFilters, ResearchRequest
+    from research_assistant.evaluation import (
+        EvaluationError,
+        compare_recorded,
+        material_claims,
+        score_recorded,
+    )
     from research_assistant.evidence import EvidenceError
     from research_assistant.export import markdown_report
     from research_assistant.storage import StorageError
@@ -418,6 +474,11 @@ def _task_command(arguments: argparse.Namespace, settings: Settings) -> int:
     runner = FixedWorkflow(settings)
     task_id = None
     try:
+        if arguments.command == "compare":
+            print(
+                json.dumps(compare_recorded(runner, tuple(arguments.runs), owner), sort_keys=True)
+            )
+            return 0
         if arguments.command == "run":
             request = ResearchRequest(
                 question=arguments.query,
@@ -435,6 +496,33 @@ def _task_command(arguments: argparse.Namespace, settings: Settings) -> int:
             print(report.model_dump_json())
             return 1 if report.status == "failed" else 0
         task_id = arguments.run
+        if arguments.command == "claims":
+            report = runner.read_report(task_id, owner)
+            from research_assistant.contracts import canonical_json, text_sha256
+
+            print(
+                json.dumps(
+                    {
+                        "task_id": task_id,
+                        "report_hash": text_sha256(canonical_json(report)),
+                        "semantic_review": "unreviewed",
+                        "material_claims": [
+                            item.model_dump(mode="json") for item in material_claims(report)
+                        ],
+                        "citations": [item.model_dump(mode="json") for item in report.citations],
+                    },
+                    sort_keys=True,
+                )
+            )
+            return 0
+        if arguments.command == "score":
+            print(
+                json.dumps(
+                    score_recorded(runner, task_id, owner, arguments.audits, arguments.review),
+                    sort_keys=True,
+                )
+            )
+            return 0
         if arguments.command == "resume":
             report = asyncio.run(runner.resume(task_id, owner))
             print(report.model_dump_json())
@@ -463,7 +551,14 @@ def _task_command(arguments: argparse.Namespace, settings: Settings) -> int:
         return 0
     except ValidationError:
         code = "invalid_request"
-    except (SourceError, StorageError, BudgetError, ModelError, EvidenceError) as error:
+    except (
+        SourceError,
+        StorageError,
+        BudgetError,
+        ModelError,
+        EvidenceError,
+        EvaluationError,
+    ) as error:
         code = error.code
     except KeyboardInterrupt:
         code = "cancelled"

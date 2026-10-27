@@ -1,0 +1,264 @@
+"""Scorer fixtures are arithmetic/software checks, not human research judgements."""
+
+from datetime import UTC, date, datetime
+from pathlib import Path
+
+import pytest
+
+from research_assistant.config import Settings
+from research_assistant.contracts import Citation, EvidenceItem, ResearchReport
+from research_assistant.evaluation import (
+    ClaimAudit,
+    DevelopmentTask,
+    EvaluationError,
+    EvaluationPlan,
+    RelevanceJudgement,
+    material_claims,
+    run_development,
+    score_claims,
+    score_ranking,
+    score_recorded,
+)
+from research_assistant.workflow import FixedWorkflow
+
+NOW = datetime(2026, 10, 26, tzinfo=UTC)
+
+
+def reviewed_task():
+    return DevelopmentTask(
+        task_id="dev-fixture",
+        split="dev",
+        corpus_id="corpus:1",
+        category="software_fixture",
+        question="Synthetic evaluation",
+        label_status="software_fixture",
+        reviewer="fixture reviewer",
+        reviewed_at=NOW,
+        review_purpose="software_fixture",
+        completion_criteria="Fixture only",
+        pool_status="reviewed_frozen_adequate",
+        pool_frozen_at=NOW,
+        reviewed_relevance_pool=tuple(
+            RelevanceJudgement(
+                paper_id=f"paper:{index}",
+                grade=grade,
+                basis="Synthetic arithmetic fixture",
+                reviewer="fixture reviewer",
+                reviewed_at=NOW,
+            )
+            for index, grade in [(1, 2), (2, 1), (3, 0)]
+        ),
+    )
+
+
+def report_fixture(sample_corpus, count):
+    corpus, passages, _ = sample_corpus
+    passage = passages[0]
+    citation = Citation(
+        passage_id=passage.passage_id,
+        corpus_id=corpus.corpus_id,
+        paper_id=passage.paper_id,
+        version_id=passage.version_id,
+        source_id=passage.source_id,
+        source_type="full_text",
+        locator=passage.locator,
+        text_hash=passage.text_hash,
+        excerpt=passage.text,
+        producer_id="fixture",
+        source_url=corpus.sources[0].origin_url,
+    )
+    return ResearchReport(
+        task_id="task:fixture",
+        corpus_id=corpus.corpus_id,
+        trace_id="trace:fixture",
+        status="partial",
+        completeness="partial",
+        gaps=("Synthetic fixture",),
+        findings=tuple(
+            EvidenceItem(
+                claim=f"Fixture claim {index}",
+                evidence_ids=(passage.passage_id,),
+                level="full_text",
+            )
+            for index in range(count)
+        ),
+        citations=(citation,) if count else (),
+        corpus_date=date(2026, 10, 26),
+        run_manifest_hash="0" * 64,
+    )
+
+
+def test_ranking_reports_unjudged_results_instead_of_zero_relevance():
+    task = reviewed_task()
+    ideal = score_ranking(task, ("paper:1", "paper:2"))
+    assert ideal.recall_at_10 == 1 and ideal.ndcg_at_10 == 1
+    missing = score_ranking(task, ("paper:unknown", "paper:1"))
+    assert missing.recall_at_10 is None and missing.ndcg_at_10 is None
+    assert missing.judged_returned == 1 and missing.returned == 2
+    assert missing.unavailable_reason == "unjudged_returned_papers"
+    empty = score_ranking(task, ())
+    assert empty.recall_at_10 == 0 and empty.ndcg_at_10 == 0
+
+
+def test_empty_and_partial_claim_audits_have_explicit_denominators(sample_corpus):
+    empty = score_claims(report_fixture(sample_corpus, 0), ())
+    assert empty.precision is None and empty.audited == 0 and empty.total_material_claims == 0
+    report = report_fixture(sample_corpus, 2)
+    claims = material_claims(report)
+    audit = ClaimAudit(
+        task_id=report.task_id,
+        report_hash=claims[0].report_hash,
+        claim_id=claims[0].claim_id,
+        judgement="supported",
+        is_core=False,
+        fabricated_core=False,
+        reviewer="fixture reviewer",
+        reviewed_at=NOW,
+        purpose="software_fixture",
+        source_basis="Synthetic fixture only",
+        evidence_ids=claims[0].item.evidence_ids,
+    )
+    scored = score_claims(report, (audit,))
+    assert scored.precision == 1 and scored.audited == 1 and scored.unaudited == 1
+    assert (
+        scored.semantic_acceptance == "not_assessed" and scored.review_basis == "software_fixture"
+    )
+    with pytest.raises(EvaluationError, match="invalid_claim_audit"):
+        score_claims(report, (audit, audit))
+
+
+def test_fabricated_core_fails_even_when_most_claims_are_supported(sample_corpus):
+    report = report_fixture(sample_corpus, 100)
+    audits = tuple(
+        ClaimAudit(
+            task_id=report.task_id,
+            report_hash=claim.report_hash,
+            claim_id=claim.claim_id,
+            judgement="contradicted" if index == 0 else "supported",
+            is_core=index == 0,
+            fabricated_core=index == 0,
+            reviewer="fixture reviewer",
+            reviewed_at=NOW,
+            purpose="software_fixture",
+            source_basis="Synthetic fixture only",
+            evidence_ids=claim.item.evidence_ids,
+        )
+        for index, claim in enumerate(material_claims(report))
+    )
+    scored = score_claims(report, audits)
+    assert scored.precision == 0.99 and scored.fabricated_core_failure
+    assert scored.task_success is False
+
+
+@pytest.mark.asyncio
+async def test_current_unreviewed_dev_labels_stop_before_dispatch_or_output(tmp_path, monkeypatch):
+    runner = FixedWorkflow(Settings(data_dir=tmp_path / "absent"))
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("Unreviewed tasks cannot create or dispatch a research run")
+
+    monkeypatch.setattr(runner, "create_task", forbidden)
+    plan = EvaluationPlan(
+        tasks_path=Path(__file__).parents[2] / "evals" / "dev.jsonl",
+        output_dir=tmp_path / "evaluation-output",
+    )
+    with pytest.raises(EvaluationError, match="labels_unreviewed"):
+        await run_development(runner, plan, "local-user")
+    assert not plan.output_dir.exists() and not runner.settings.data_dir.exists()
+
+
+def test_audit_score_is_separate_and_bound_to_the_exact_report(sample_corpus, tmp_path):
+    import json
+
+    report = report_fixture(sample_corpus, 1)
+    claim = material_claims(report)[0]
+    audit = ClaimAudit(
+        task_id=report.task_id,
+        report_hash=claim.report_hash,
+        claim_id=claim.claim_id,
+        judgement="supported",
+        is_core=False,
+        fabricated_core=False,
+        reviewer="fixture reviewer",
+        reviewed_at=NOW,
+        purpose="software_fixture",
+        source_basis="Synthetic fixture only",
+        evidence_ids=claim.item.evidence_ids,
+    )
+
+    class FixtureRunner:
+        def read_report(self, key, owner):
+            assert key == report.task_id
+            return report
+
+        def directory(self, key):
+            return tmp_path / "recorded" / "fixture"
+
+    path = tmp_path / "audit.jsonl"
+    path.write_text(audit.model_dump_json() + "\n")
+    result = score_recorded(FixtureRunner(), report.task_id, "fixture-owner", path)
+    saved = tmp_path / "recorded" / "fixture" / "audits" / f"{result['score_artifact_hash']}.json"
+    assert json.loads(saved.read_text())["score"]["precision"] == 1
+    assert result["score"]["semantic_acceptance"] == "not_assessed"
+    assert result["score"]["review_basis"] == "software_fixture"
+    assert report.semantic_review == "unreviewed"
+    path.write_text(audit.model_copy(update={"report_hash": "1" * 64}).model_dump_json() + "\n")
+    with pytest.raises(EvaluationError, match="invalid_claim_audit"):
+        score_recorded(FixtureRunner(), report.task_id, "fixture-owner", path)
+
+
+def test_cli_rejects_other_splits_before_reading_any_task_file(tmp_path):
+    from research_assistant.cli import main
+
+    with pytest.raises(SystemExit) as stopped:
+        main(["eval", "--split", "heldout", "--config", str(tmp_path / "not-opened.json")])
+    assert stopped.value.code == 2 and not tuple(tmp_path.iterdir())
+
+
+def test_claim_export_covers_cells_disagreements_and_result_context(sample_corpus):
+    from research_assistant.contracts import ComparisonRow
+
+    report = report_fixture(sample_corpus, 1)
+    item = report.findings[0]
+    row = ComparisonRow(
+        paper_id="paper:1",
+        version_id="v1",
+        method=item,
+        metric=item,
+        reported_result=item,
+        limitations=(item,),
+        units="percentage points",
+        denominator="12 synthetic items",
+    )
+    illustrated = ResearchReport.model_validate(
+        report.model_dump()
+        | {
+            "findings": (),
+            "disagreements": (item,),
+            "comparison_rows": (row,),
+        }
+    )
+    claims = material_claims(illustrated)
+    assert len(claims) == 5 and len({claim.claim_id for claim in claims}) == 5
+    result = next(claim for claim in claims if claim.location.endswith("reported_result"))
+    assert result.units == "percentage points" and result.denominator == "12 synthetic items"
+    assert result.paper_id == "paper:1" and result.version_id == "v1"
+
+
+@pytest.mark.asyncio
+async def test_entire_label_set_is_checked_before_starting_first_run(tmp_path):
+    first = reviewed_task()
+    second = first.model_copy(
+        update={
+            "task_id": "dev-pending",
+            "label_status": "agent_proposed_pending_human_review",
+            "review_purpose": "agent_proposal",
+        }
+    )
+    path = tmp_path / "dev.jsonl"
+    path.write_text(first.model_dump_json() + "\n" + second.model_dump_json() + "\n")
+    runner = FixedWorkflow(Settings(data_dir=tmp_path / "absent"))
+    plan = EvaluationPlan(tasks_path=path, output_dir=tmp_path / "outputs")
+    with pytest.raises(EvaluationError, match="labels_unreviewed"):
+        await run_development(runner, plan, "local-user", allow_fixture=True)
+    assert not runner.settings.data_dir.exists() and not plan.output_dir.exists()

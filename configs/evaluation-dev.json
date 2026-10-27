@@ -1,0 +1,7 @@
+{
+  "split": "dev",
+  "mode": "fixed",
+  "tasks_path": "../evals/dev.jsonl",
+  "output_dir": "../experiments/dev",
+  "repetitions": 1
+}

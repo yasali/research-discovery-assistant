@@ -384,3 +384,101 @@ async def test_cancel_remains_responsive_while_prompt_is_packed(prepared):
         assert status["status"] == "cancelled" and status["report"] is None
         assert status["usage"]["model_calls"] == 0
         assert (await client.get(f"/api/tasks/{key}/export")).status_code == 404
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("outcome", ["partial", "failed", "cancelled"])
+async def test_fixture_evaluation_retains_every_outcome_and_unstarted_run(
+    prepared, outcome, monkeypatch
+):
+    from datetime import UTC
+
+    from research_assistant.evaluation import (
+        DevelopmentTask,
+        EvaluationOutcome,
+        EvaluationPlan,
+        RelevanceJudgement,
+        compare_recorded,
+        run_development,
+    )
+
+    data, corpus = prepared
+    service = FixedWorkflow(Settings(data_dir=data))
+    reviewed_at = datetime(2026, 10, 26, tzinfo=UTC)
+    task = DevelopmentTask(
+        task_id="dev-fixture",
+        split="dev",
+        corpus_id=corpus.corpus_id,
+        category="software_fixture",
+        question="evaluation",
+        label_status="software_fixture",
+        reviewer="fixture reviewer",
+        reviewed_at=reviewed_at,
+        review_purpose="software_fixture",
+        completion_criteria="Software fixture only",
+        pool_status="reviewed_frozen_adequate",
+        pool_frozen_at=reviewed_at,
+        reviewed_relevance_pool=(
+            RelevanceJudgement(
+                paper_id=corpus.papers[0].paper_id,
+                grade=2,
+                basis="Software fixture only",
+                reviewer="fixture reviewer",
+                reviewed_at=reviewed_at,
+            ),
+        ),
+    )
+    path = data / "dev.jsonl"
+    path.write_text(task.model_dump_json() + "\n")
+    if outcome != "partial":
+
+        async def execute(key, owner):
+            if outcome == "cancelled":
+                service.cancel(key, owner)
+                raise asyncio.CancelledError()
+            service.store.transition_task(key, owner, "failed", code="fixture_failure")
+            raise StorageError("fixture_failure")
+
+        monkeypatch.setattr(service, "execute", execute)
+    plan = EvaluationPlan(
+        tasks_path=path,
+        output_dir=data / "experiments",
+        repetitions=2,
+        limits=RootLimits(max_model_calls=0),
+    )
+    summary = await run_development(service, plan, "local-user", allow_fixture=True)
+    records = tuple(
+        EvaluationOutcome.model_validate_json(line)
+        for line in (data / "experiments" / summary["evaluation_id"] / "outcomes.jsonl")
+        .read_bytes()
+        .splitlines()
+    )
+    assert len(records) == 2 and summary["planned_runs"] == 2
+    assert summary["review_basis"] == "software_fixture"
+    assert summary["supported_claim_precision"] is None and summary["audited_claims"] == 0
+    assert summary["resources"]["model_calls"] == 0
+    if outcome == "cancelled":
+        assert tuple(item.status for item in records) == ("cancelled", "not_started")
+        assert summary["attempted_runs"] == 1 and records[1].run_task_id is None
+    else:
+        assert tuple(item.status for item in records) == (outcome, outcome)
+        assert summary["attempted_runs"] == 2
+        comparison = compare_recorded(
+            service, tuple(item.run_task_id for item in records), "local-user"
+        )
+        assert len(comparison["runs"]) == 2
+        assert comparison["comparable"] == (outcome == "partial")
+        if outcome == "partial":
+            assert all(item.ranking.recall_at_10 == 1 for item in records)
+            assert all(item.claim_score.precision is None for item in records)
+            restricted = service.create_task(
+                ResearchRequest(question=task.question, corpus_id=corpus.corpus_id),
+                "local-user",
+                limits=RootLimits(max_model_calls=0, max_tool_attempts=0),
+            )
+            await service.execute(restricted.task_id, "local-user")
+            different = compare_recorded(
+                service, (records[0].run_task_id, restricted.task_id), "local-user"
+            )
+            assert not different["comparable"]
+            assert different["reason"] == "missing_or_different_controlled_conditions"

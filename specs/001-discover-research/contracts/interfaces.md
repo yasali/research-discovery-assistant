@@ -4,7 +4,8 @@
 are implemented, together with `run`, `status`, `cancel`, `resume` and `export`. HTTP home, static
 assets, corpus/search/paper/passage reads and task creation/status/cancel/resume/export are available.
 Hash-checked trace reads and portable bundle export/inspection are also available.
-Evaluation/recorded-run comparison commands remain designs.
+Development evaluation, recorded-run comparison and independent claim-audit scoring are implemented;
+unreviewed task/label files stop evaluation before dispatch.
 
 ## CLI
 
@@ -33,6 +34,8 @@ status in JSON; they are not silently reported as a successful complete comparis
 | `resume --run ID` | Recover only compatible active crashed runs under original usage/deadline. |
 | `eval --split dev --config PATH` | Portable per-task outputs/metrics, including errors; never discover/read held-out paths automatically. |
 | `compare --runs ID...` | Compare recorded configurations/results; meaningful three-mode study follows later. |
+| `claims --run ID` | Export exact report-bound material claim IDs, comparison context and citations for independent review. |
+| `score --run ID --audits PATH [--review PATH]` | Validate supplied claim/task reviews, record a separate immutable score artifact and report explicit denominators; no inference or automatic semantic acceptance. |
 | `export --run ID --format markdown` | Saved report with corpus date, citations, limitations and provenance. `--format bundle` emits a bounded portable inspection JSON document. |
 | `inspect-bundle --path PATH` | Offline hash/link consistency check; no journal/source acquisition/inference. Original assets remain required to recheck raw sources. |
 
