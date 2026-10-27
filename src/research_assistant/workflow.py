@@ -3,19 +3,20 @@
 import asyncio
 import fcntl
 import hashlib
+import json
 import os
 import stat
-import subprocess
 import time
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Any, Literal
+from typing import Literal
 from uuid import uuid4
 
 from pydantic import Field
 
+from research_assistant import IMPORTED_CODE_HASH, IMPORTED_LOCK_HASH
 from research_assistant.acquisition import _write_atomic, read_regular
 from research_assistant.adapters.model import (
     ModelAdapter,
@@ -25,7 +26,8 @@ from research_assistant.adapters.model import (
 )
 from research_assistant.adapters.sources import SourceError
 from research_assistant.adapters.tokenizer import QwenCounter
-from research_assistant.budgets import BudgetError, BudgetLedger, BudgetUsage, Outcome
+from research_assistant.budgets import BudgetError, BudgetLedger, Outcome
+from research_assistant.code_identity import CodeIdentityError, lock_hash, package_hash
 from research_assistant.config import Settings
 from research_assistant.contracts import (
     Citation,
@@ -47,7 +49,9 @@ from research_assistant.contracts import (
 )
 from research_assistant.corpus import source_reader
 from research_assistant.evidence import (
+    SYSTEM_INSTRUCTION,
     EvidenceError,
+    ModelComparison,
     PackedEvidence,
     ValidatedComparison,
     pack_evidence,
@@ -55,39 +59,16 @@ from research_assistant.evidence import (
 )
 from research_assistant.retrieval import PaperHit, Retriever, _checked_index
 from research_assistant.storage import ACTIVE, StorageError, Store
-
-
-class StageEvent(Record):
-    stage: Identifier
-    outcome: Literal["ok", "failed"]
-    seconds: float = Field(ge=0)
-    code: Identifier | None = None
-
-
-class RunProvenance(Record):
-    schema_version: Literal["fixed-run-v1"] = "fixed-run-v1"
-    workflow_version: Literal["fixed-v1"] = "fixed-v1"
-    task_id: Identifier
-    trace_id: Identifier
-    request_hash: Sha256
-    corpus_id: Identifier
-    corpus_hash: Sha256
-    index_hash: Sha256 | None
-    code_hash: Sha256
-    code_revision: str | None
-    lock_hash: Sha256 | None
-    configuration_hash: Sha256
-    prompt_hash: Sha256 | None
-    packet_object_hash: Sha256 | None
-    model_response_hash: Sha256 | None
-    model_identity: dict[str, Any] | None
-    producer_id: Identifier
-    supplied_evidence_ids: tuple[Identifier, ...] = Field(max_length=100)
-    status: Literal["completed", "partial", "failed"]
-    usage: BudgetUsage
-    events: tuple[StageEvent, ...] = Field(max_length=100)
-    errors: tuple[Identifier, ...] = Field(max_length=100)
-    semantic_review: Literal["unreviewed"] = "unreviewed"
+from research_assistant.tracing import (
+    PortableObject,
+    PortableRunBundle,
+    RunProvenance,
+    StageEvent,
+    host_runtime,
+    record_schema_hash,
+    software_identity,
+    verify_bundle,
+)
 
 
 class RunCheckpoint(Record):
@@ -107,6 +88,7 @@ class RunCheckpoint(Record):
     events: tuple[StageEvent, ...] = Field(default=(), max_length=100)
     error: Identifier | None = None
     fatal: bool = False
+    counter_profile_hash: Sha256 | None = None
 
 
 @contextmanager
@@ -130,8 +112,9 @@ def _exclusive_task(path: Path) -> Iterator[None]:
 
 
 @contextmanager
-def _stage(events: list[StageEvent], name: str) -> Iterator[None]:
+def _stage(events: list[StageEvent], name: str, operation_id: str | None = None) -> Iterator[None]:
     start = time.monotonic()
+    started_at = datetime.now(UTC)
     code = None
     try:
         yield
@@ -145,49 +128,10 @@ def _stage(events: list[StageEvent], name: str) -> Iterator[None]:
                 outcome="failed" if code else "ok",
                 seconds=time.monotonic() - start,
                 code=code,
+                started_at=started_at,
+                operation_id=operation_id,
             )
         )
-
-
-def _software() -> tuple[str, str | None, str | None]:
-    package = Path(__file__).parent.resolve()
-    hashes = []
-    for path in sorted(package.rglob("*")):
-        if path.suffix not in {".py", ".html", ".css", ".js"} or not path.is_file():
-            continue
-        if not path.resolve().is_relative_to(package):
-            raise StorageError("code_identity_unavailable")
-        body = read_regular(path, 2 * 1024 * 1024)
-        hashes.append(str(path.relative_to(package)) + hashlib.sha256(body).hexdigest())
-    root = package.parent.parent
-    revision = None
-    try:
-        top = subprocess.run(
-            ["git", "rev-parse", "--show-toplevel"],
-            cwd=root,
-            capture_output=True,
-            text=True,
-            timeout=2,
-            check=False,
-        )
-        if top.returncode == 0 and Path(top.stdout.strip()).resolve() == root:
-            head = subprocess.run(
-                ["git", "rev-parse", "HEAD"],
-                cwd=root,
-                capture_output=True,
-                text=True,
-                timeout=2,
-                check=False,
-            )
-            if head.returncode == 0:
-                revision = head.stdout.strip()
-    except (OSError, subprocess.TimeoutExpired):
-        pass
-    lock = root / "uv.lock"
-    lock_hash = (
-        hashlib.sha256(read_regular(lock, 4 * 1024 * 1024)).hexdigest() if lock.is_file() else None
-    )
-    return text_sha256("".join(hashes)), revision, lock_hash
 
 
 class FixedWorkflow:
@@ -205,7 +149,27 @@ class FixedWorkflow:
         self.retriever = Retriever(settings.data_dir)
         self.counter = counter
         self.model = model
+        if model is not None:
+            if counter is None:
+                self.counter = model.counter
+            elif (counter.profile_hash, counter.name) != (
+                model.counter.profile_hash,
+                model.counter.name,
+            ):
+                raise ModelError("model_profile_mismatch")
         self.profile = profile
+        # Capture package/lock bytes with this running workflow instance. No Git subprocess,
+        # provider request, database connection or directory creation occurs here.
+        self.code_hash = IMPORTED_CODE_HASH
+        self.lock_hash = IMPORTED_LOCK_HASH
+
+    def _assert_code(self) -> None:
+        try:
+            changed = package_hash() != self.code_hash or lock_hash() != self.lock_hash
+        except CodeIdentityError:
+            raise StorageError("code_identity_unavailable") from None
+        if changed:
+            raise StorageError("code_changed_restart_required")
 
     def create_task(
         self,
@@ -214,6 +178,7 @@ class FixedWorkflow:
         *,
         limits: RootLimits | None = None,
     ) -> TaskRecord:
+        self._assert_code()
         request = ResearchRequest.model_validate(request)
         now = datetime.now(UTC)
         ceilings = limits or RootLimits()
@@ -265,7 +230,7 @@ class FixedWorkflow:
             checkpoint = RunCheckpoint.model_validate_json(body)
         except ValueError:
             raise StorageError("checkpoint_incompatible") from None
-        code_hash, _, lock_hash = _software()
+        code_hash, _, saved_lock_hash, _ = software_identity()
         configuration = text_sha256(self.settings.model_dump_json() + canonical_json(task.limits))
         if (
             checkpoint.task_id != task.task_id
@@ -273,12 +238,13 @@ class FixedWorkflow:
             or checkpoint.configuration_hash != task.configuration_hash
             or checkpoint.configuration_hash != configuration
             or checkpoint.code_hash != code_hash
-            or checkpoint.lock_hash != lock_hash
+            or checkpoint.lock_hash != saved_lock_hash
         ):
             raise StorageError("checkpoint_incompatible")
         return checkpoint
 
     def _resume_context(self, task_id: str, owner_id: str) -> tuple[TaskRecord, RunCheckpoint]:
+        self._assert_code()
         task = self.store.get_task(task_id, owner_id)
         if task.status not in ACTIVE or task.status == "queued":
             raise StorageError("task_inactive")
@@ -343,6 +309,7 @@ class FixedWorkflow:
             pass
 
     async def execute(self, task_id: str, owner_id: str) -> ResearchReport:
+        self._assert_code()
         self.store.get_task(task_id, owner_id)
         with _exclusive_task(self.directory(task_id) / "execution.lock"):
             task = self.store.claim_task(task_id, owner_id)
@@ -386,10 +353,12 @@ class FixedWorkflow:
         action: Callable[[], T],
         events: list[StageEvent],
     ) -> T:
+        self._assert_code()
         operation = f"{task.task_id}:{stage}"
         self.ledger.reserve(task.task_id, task.owner_id, operation, "tool")
         self.store.transition_task(task.task_id, task.owner_id, "waiting_for_tool")
         start = time.monotonic()
+        started_at = datetime.now(UTC)
         outcome: Outcome = "fatal_error"
         code = None
         try:
@@ -418,6 +387,8 @@ class FixedWorkflow:
                     outcome="ok" if outcome == "ok" else "failed",
                     seconds=time.monotonic() - start,
                     code=code,
+                    started_at=started_at,
+                    operation_id=operation,
                 )
             )
             current = self.store.get_task(task.task_id, task.owner_id)
@@ -427,7 +398,7 @@ class FixedWorkflow:
     async def _execute(self, task: TaskRecord, checkpoint: RunCheckpoint | None) -> ResearchReport:
         task_id, owner_id = task.task_id, task.owner_id
         manifest = self.store.get_manifest(task.request.corpus_id)
-        code_hash, _, lock_hash = _software()
+        code_hash, _, saved_lock_hash, _ = software_identity()
         events = list(checkpoint.events) if checkpoint else []
         hits = checkpoint.hits if checkpoint else ()
         retained = checkpoint.retained if checkpoint else ()
@@ -436,6 +407,7 @@ class FixedWorkflow:
         checked = None
         error = checkpoint.error if checkpoint else None
         fatal = checkpoint.fatal if checkpoint else False
+        counter_profile_hash = checkpoint.counter_profile_hash if checkpoint else None
         stage = checkpoint.next_stage if checkpoint else "search"
         next_paper = checkpoint.next_paper if checkpoint else 0
 
@@ -449,7 +421,7 @@ class FixedWorkflow:
                     request_hash=text_sha256(canonical_json(task.request)),
                     configuration_hash=task.configuration_hash,
                     code_hash=code_hash,
-                    lock_hash=lock_hash,
+                    lock_hash=saved_lock_hash,
                     corpus_hash=text_sha256(canonical_json(manifest)),
                     next_stage=next_stage,
                     hits=hits,
@@ -460,6 +432,7 @@ class FixedWorkflow:
                     events=tuple(events),
                     error=error,
                     fatal=fatal,
+                    counter_profile_hash=counter_profile_hash,
                 ),
                 owner_id,
             )
@@ -537,6 +510,7 @@ class FixedWorkflow:
                 ):
                     raise BudgetError("budget_exhausted")
                 counter = self.counter or QwenCounter(self.settings.data_dir, self.profile)
+                counter_profile_hash = counter.profile_hash
                 reader = source_reader(self.settings.data_dir, manifest)
 
                 def pack() -> PackedEvidence:
@@ -566,13 +540,16 @@ class FixedWorkflow:
                 save("generate", len(selected))
                 stage = "generate"
             if stage == "generate":
+                self._assert_code()
                 no_repeat(f"{task_id}:synthesis")
                 if packet is None:
                     raise StorageError("checkpoint_integrity")
                 counter = self.counter or QwenCounter(self.settings.data_dir, self.profile)
+                if counter.profile_hash != counter_profile_hash:
+                    raise ModelError("model_profile_changed")
                 model = self.model or ModelAdapter(self.settings, counter=counter)
                 self.store.transition_task(task_id, owner_id, "synthesizing")
-                with _stage(events, "generate"):
+                with _stage(events, "generate", packet.producer_id):
                     generated = await model.generate(packet, self.ledger, task_id, owner_id)
                 save("check", len(selected))
                 stage = "check"
@@ -609,7 +586,17 @@ class FixedWorkflow:
             save("report", len(hits[:5]))
         try:
             return self._publish(
-                task, manifest, hits, retained, packet, generated, checked, events, error, fatal
+                task,
+                manifest,
+                hits,
+                retained,
+                packet,
+                generated,
+                checked,
+                events,
+                error,
+                fatal,
+                counter_profile_hash,
             )
         except StorageError as failure:
             if failure.code == "deadline_exhausted":
@@ -624,16 +611,37 @@ class FixedWorkflow:
                     events,
                     failure.code,
                     False,
+                    counter_profile_hash,
                 )
             if failure.code in {"source_unavailable", "source_integrity", "evidence_integrity"}:
                 return self._publish(
-                    task, manifest, (), (), packet, generated, None, events, failure.code, True
+                    task,
+                    manifest,
+                    (),
+                    (),
+                    packet,
+                    generated,
+                    None,
+                    events,
+                    failure.code,
+                    True,
+                    counter_profile_hash,
                 )
             raise
         except SourceError as failure:
             # Changed source bytes invalidate candidate evidence, not just the model's prose.
             return self._publish(
-                task, manifest, (), (), packet, generated, None, events, failure.code, True
+                task,
+                manifest,
+                (),
+                (),
+                packet,
+                generated,
+                None,
+                events,
+                failure.code,
+                True,
+                counter_profile_hash,
             )
 
     def _publish(
@@ -648,7 +656,9 @@ class FixedWorkflow:
         events: list[StageEvent],
         error: str | None,
         fatal: bool,
+        counter_profile_hash: str | None = None,
     ) -> ResearchReport:
+        self._assert_code()
         trace_id = "trace:" + text_sha256(task.task_id)[:32]
         status: Literal["completed", "partial", "failed"]
         completeness: Literal["complete", "partial", "insufficient"]
@@ -726,13 +736,15 @@ class FixedWorkflow:
                 citation.source_id,
             ):
                 raise SourceError("evidence_integrity")
-        code_hash, revision, lock_hash = _software()
+        code_hash, revision, saved_lock_hash, code_dirty = software_identity()
         try:
             index_hash = _checked_index(self.settings.data_dir, manifest.corpus_id).index_hash
         except (SourceError, StorageError):
             index_hash = None
         packet_body = canonical_json(packet).encode() if packet is not None else None
         packet_hash = hashlib.sha256(packet_body).hexdigest() if packet_body is not None else None
+        response_body = generated.response_json.encode() if generated else None
+        response_hash = hashlib.sha256(response_body).hexdigest() if response_body else None
         provenance = RunProvenance(
             task_id=task.task_id,
             trace_id=trace_id,
@@ -742,7 +754,7 @@ class FixedWorkflow:
             index_hash=index_hash,
             code_hash=code_hash,
             code_revision=revision,
-            lock_hash=lock_hash,
+            lock_hash=saved_lock_hash,
             configuration_hash=task.configuration_hash,
             prompt_hash=packet.prompt_hash if packet else None,
             packet_object_hash=packet_hash,
@@ -754,6 +766,24 @@ class FixedWorkflow:
             usage=self.ledger.usage(task.task_id, task.owner_id),
             events=tuple(events),
             errors=(error,) if error else (),
+            code_capture="package_import_source_snapshot",
+            code_dirty=code_dirty,
+            request_schema_hash=record_schema_hash(ResearchRequest),
+            report_schema_hash=record_schema_hash(ResearchReport),
+            model_schema_hash=record_schema_hash(ModelComparison),
+            checkpoint_schema_hash=record_schema_hash(RunCheckpoint),
+            system_hash=text_sha256(SYSTEM_INSTRUCTION),
+            tools_version="frozen-search-v1",
+            parser_versions=manifest.parser_versions,
+            expected_model_tag=self.settings.model_tag,
+            expected_model_digest=self.settings.expected_model_digest,
+            counter_profile_hash=counter_profile_hash,
+            counter_method=packet.count_method if packet else None,
+            counter_exact=packet.counting_exact if packet else None,
+            response_object_hash=response_hash,
+            model_options=json.loads(packet.wire_json)["options"] if packet else None,
+            published_at=datetime.now(UTC),
+            host_runtime=host_runtime(),
         )
         provenance_body = canonical_json(provenance).encode()
         manifest_hash = hashlib.sha256(provenance_body).hexdigest()
@@ -788,8 +818,13 @@ class FixedWorkflow:
         report_hash = hashlib.sha256(report_body).hexdigest()
 
         def publish() -> None:
+            self._assert_code()
             if packet_body is not None and packet_hash is not None:
                 _write_atomic(self._object(task.task_id, packet_hash), packet_body, immutable=True)
+            if response_body is not None and response_hash is not None:
+                _write_atomic(
+                    self._object(task.task_id, response_hash), response_body, immutable=True
+                )
             _write_atomic(
                 self._object(task.task_id, manifest_hash), provenance_body, immutable=True
             )
@@ -862,6 +897,14 @@ class FixedWorkflow:
                 raise StorageError("artifact_integrity")
         elif provenance.prompt_hash is not None:
             raise StorageError("artifact_integrity")
+        if provenance.response_object_hash is not None:
+            response = self._read_object(task_id, provenance.response_object_hash, 262_144)
+            if provenance.response_object_hash != provenance.model_response_hash:
+                raise StorageError("artifact_integrity")
+            try:
+                ModelComparison.model_validate_json(response)
+            except ValueError:
+                raise StorageError("artifact_integrity") from None
 
         def reader(source: SourceSnapshot) -> bytes:
             return source_reader(self.settings.data_dir, corpus)(source)
@@ -890,3 +933,62 @@ class FixedWorkflow:
             ):
                 raise StorageError("artifact_integrity")
         return report
+
+    def export_bundle(self, task_id: str, owner_id: str) -> PortableRunBundle:
+        task = self.store.get_task(task_id, owner_id)
+        report = self.read_report(task_id, owner_id)
+        if task.report_hash is None or task.manifest_hash is None:
+            raise StorageError("report_unavailable")
+        provenance = RunProvenance.model_validate_json(
+            self._read_object(task_id, task.manifest_hash, 4 * 1024 * 1024)
+        )
+        references = {task.report_hash, task.manifest_hash}
+        references.update(
+            digest
+            for digest in (
+                task.checkpoint_hash,
+                provenance.packet_object_hash,
+                provenance.response_object_hash,
+            )
+            if digest is not None
+        )
+        corpus = self.store.get_manifest(report.corpus_id)
+        reader = source_reader(self.settings.data_dir, corpus)
+        passages = tuple(
+            self.store.get_passage(report.corpus_id, item.passage_id, reader)
+            for item in report.citations
+        )
+        with self.store.transaction() as connection:
+            # A single journal snapshot includes all counters, including unresolved attempts.
+            self.store._task(connection, task_id, owner_id)
+            reservations = self.ledger._reservations(connection, task_id)
+        from research_assistant.budgets import _usage
+
+        bundle = PortableRunBundle(
+            task=task,
+            corpus=corpus,
+            passages=passages,
+            reservations=reservations,
+            journal_usage=_usage(reservations),
+            objects=tuple(
+                PortableObject(
+                    digest=digest, text=self._read_object(task_id, digest, 8 * 1024 * 1024).decode()
+                )
+                for digest in sorted(references)
+            ),
+        )
+        verify_bundle(bundle)
+        if len(bundle.model_dump_json().encode()) > 16 * 1024 * 1024:
+            raise StorageError("artifact_too_large")
+        return bundle
+
+    def read_provenance(self, task_id: str, owner_id: str) -> RunProvenance:
+        _, body = self.read_trace_document(task_id, owner_id)
+        return RunProvenance.model_validate_json(body)
+
+    def read_trace_document(self, task_id: str, owner_id: str) -> tuple[str, bytes]:
+        self.read_report(task_id, owner_id)
+        task = self.store.get_task(task_id, owner_id)
+        if task.manifest_hash is None:
+            raise StorageError("report_unavailable")
+        return task.manifest_hash, self._read_object(task_id, task.manifest_hash, 4 * 1024 * 1024)

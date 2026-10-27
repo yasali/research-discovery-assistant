@@ -228,14 +228,40 @@ def create_app(
         return {"task_id": task_id, "status": task.status}
 
     @application.get("/api/tasks/{task_id}/export")
-    def export_task(task_id: str) -> Response:
+    def export_task(task_id: str, format: str = "markdown") -> Response:
+        if format == "bundle":
+            bundle = runner.export_bundle(task_id, LOCAL_OWNER)
+            return Response(
+                bundle.model_dump_json(),
+                media_type="application/json",
+                headers={"Content-Disposition": 'attachment; filename="research-run.json"'},
+            )
+        if format != "markdown":
+            return JSONResponse({"error": "invalid_export_format"}, status_code=422)
         task = runner.store.get_task(task_id, LOCAL_OWNER)
         report = runner.read_report(task_id, LOCAL_OWNER)
-        body = markdown_report(report, task, runner.ledger.usage(task_id, LOCAL_OWNER))
+        body = markdown_report(
+            report,
+            task,
+            runner.ledger.usage(task_id, LOCAL_OWNER),
+            runner.read_provenance(task_id, LOCAL_OWNER),
+        )
         return Response(
             body,
             media_type="text/markdown",
             headers={"Content-Disposition": 'attachment; filename="research-report.md"'},
+        )
+
+    @application.get("/api/tasks/{task_id}/trace")
+    def task_trace(task_id: str) -> Response:
+        digest, body = runner.read_trace_document(task_id, LOCAL_OWNER)
+        return Response(
+            body,
+            media_type="application/json",
+            headers={
+                "ETag": f'"{digest}"',
+                "Cache-Control": "no-store",
+            },
         )
 
     @application.get("/", response_class=HTMLResponse)

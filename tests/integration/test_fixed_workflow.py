@@ -81,6 +81,8 @@ async def prepared(tmp_path):
         "deadline",
         "unknown_usage",
         "publication_deadline",
+        "provider_error",
+        "profile_change",
     ],
 )
 async def test_fixed_pipeline_returns_honest_report_and_owned_hashes(
@@ -105,6 +107,8 @@ async def test_fixed_pipeline_returns_honest_report_and_owned_hashes(
             }
         else:
             chats.append(req)
+            if outcome == "provider_error":
+                return httpx.Response(500, json={"error": "secret-canary: provider diagnostic"})
             packet = json.loads(json.loads(req.content)["messages"][1]["content"])
             key = packet["passages"][0]["passage_id"] if outcome != "bad_citation" else "fabricated"
             content = {
@@ -150,6 +154,15 @@ async def test_fixed_pipeline_returns_honest_report_and_owned_hashes(
         settings, counter=counter, transport=httpx.MockTransport(respond), qualification_mode=True
     )
     service = FixedWorkflow(settings, counter=counter, model=model)
+    if outcome == "profile_change":
+        original_checkpoint = service._save_checkpoint
+
+        def change_profile(checkpoint, owner):
+            original_checkpoint(checkpoint, owner)
+            if checkpoint.next_stage == "generate":
+                counter.profile_hash = "2" * 64
+
+        monkeypatch.setattr(service, "_save_checkpoint", change_profile)
     request = ResearchRequest(
         question="unmatchableword" if outcome == "empty" else "evaluation methods",
         corpus_id=corpus.corpus_id,
@@ -176,7 +189,11 @@ async def test_fixed_pipeline_returns_honest_report_and_owned_hashes(
     assert report.status == ("failed" if outcome in {"source_change", "overrun"} else "partial")
     assert report.gaps
     assert report.semantic_review == "unreviewed"
-    assert len(chats) == (0 if outcome in {"empty", "no_capacity", "no_tools"} else 1)
+    assert len(chats) == (
+        0 if outcome in {"empty", "no_capacity", "no_tools", "profile_change"} else 1
+    )
+    if outcome == "profile_change":
+        assert not report.findings and report.error_code == "model_profile_changed"
     if outcome == "partial":
         assert report.findings and report.citations
     if outcome == "bad_citation":
@@ -188,6 +205,11 @@ async def test_fixed_pipeline_returns_honest_report_and_owned_hashes(
     if outcome == "unknown_usage":
         assert not report.findings and report.error_code == "model_usage_unavailable"
         assert service.ledger.usage(task.task_id, "owner:1").unresolved == 1
+    if outcome == "provider_error":
+        assert not report.findings
+        assert (
+            "secret-canary" not in service.export_bundle(task.task_id, "owner:1").model_dump_json()
+        )
     saved = service.read_report(task.task_id, "owner:1")
     assert saved == report
     with pytest.raises(StorageError, match="task_unavailable"):
@@ -199,7 +221,15 @@ async def test_fixed_pipeline_returns_honest_report_and_owned_hashes(
     assert service.ledger.usage(task.task_id, "owner:1").model_calls == len(chats)
     if outcome == "partial":
         provenance = json.loads(service._object(task.task_id, root.manifest_hash).read_bytes())
-        for digest in (root.report_hash, root.manifest_hash, provenance["packet_object_hash"]):
+        from research_assistant.tracing import verify_bundle
+
+        assert verify_bundle(service.export_bundle(task.task_id, "owner:1")) == report
+        for digest in (
+            root.report_hash,
+            root.manifest_hash,
+            provenance["packet_object_hash"],
+            provenance["response_object_hash"],
+        ):
             path = service._object(task.task_id, digest)
             original = path.read_bytes()
             path.write_bytes(original + b" ")
@@ -249,6 +279,17 @@ async def test_task_api_creates_once_and_reads_saved_export(prepared):
         assert exported.headers["content-type"].startswith("text/markdown")
         assert "Synthesis unavailable" in exported.text
         assert status["report"]["run_manifest_hash"] in exported.text
+        trace = await client.get(f"/api/tasks/{task_id}/trace")
+        assert hashlib.sha256(trace.content).hexdigest() == status["report"]["run_manifest_hash"]
+        assert trace.json()["schema_version"] == "fixed-run-v2"
+        portable = await client.get(f"/api/tasks/{task_id}/export?format=bundle")
+        assert portable.status_code == 200
+        from research_assistant.tracing import PortableRunBundle, verify_bundle
+
+        assert (
+            verify_bundle(PortableRunBundle.model_validate_json(portable.content)).task_id
+            == task_id
+        )
         assert (await client.get("/api/tasks/unknown")).status_code == 404
 
 

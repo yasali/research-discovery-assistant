@@ -86,7 +86,7 @@ uv run mypy src/research_assistant
 uv run pytest -q
 ```
 
-The current checkpoint has **166 passing checks**, including read-only diagnostics, evidence/record
+The current checkpoint has **170 passing checks**, including read-only diagnostics, evidence/record
 integrity, ownership, migrations, reservation races, retries, cancellation and actual child-process
 exit recovery. See [model transport verification](docs/evidence/discover/model-transport.md)
 and the [original foundation checkpoint](docs/evidence/discover/foundation.md).
@@ -143,8 +143,15 @@ uv run research-discovery-assistant status --run ACTUAL_TASK_ID
 uv run research-discovery-assistant cancel --run ACTUAL_TASK_ID
 uv run research-discovery-assistant resume --run ACTUAL_TASK_ID
 uv run research-discovery-assistant export --run ACTUAL_TASK_ID --format markdown
+uv run research-discovery-assistant export --run ACTUAL_TASK_ID --format bundle > run.json
+uv run research-discovery-assistant inspect-bundle --path run.json
 ```
 
 Resume requires a compatible, unexpired interrupted checkpoint and preserves all original usage and
 the original deadline. An uncertain dispatch is not resent: it produces an evidence-only partial
 report. Terminal tasks cannot resume. See [task recovery verification](docs/evidence/discover/task-recovery.md).
+
+Run manifests record code/lock/schema/model/counter/source identities, safe stage events and observed
+host versions. A server whose packaged files changed must restart before new comparisons. Bundle
+inspection works offline without a journal; original source/index/model assets remain required for
+raw-source rechecking and full reproduction. See [provenance verification and its limits](docs/evidence/discover/run-provenance.md).

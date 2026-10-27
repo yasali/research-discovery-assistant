@@ -1,8 +1,8 @@
 # Discover data model
 
-**Status**: T002 strict record contracts and T003–T005 journal/reservation migrations are implemented
-and verified with synthetic fixtures. Run manifests and the complete research/report pipeline remain
-later tasks; schema validity does not establish scientific support.
+**Status**: Strict contracts, durable control, the fixed report pipeline, recovery and versioned
+run manifests are implemented through T020 and verified within their scopes. Evaluation tooling
+remains; schema validity does not establish scientific support.
 
 ## Immutable source and evidence records
 
@@ -25,7 +25,7 @@ request-body limit 64 KiB, adapted from the earlier application; enforce before 
 
 The implemented public `ResearchRequest` contains question/corpus/mode/filters only. Trusted owner,
 task ID, root limits and restart-safe timestamps are supplied separately in the host's `TaskRecord`.
-The question bound is enforced now; HTTP request-body enforcement arrives with the HTTP API.
+The question bound and HTTP request-body limit are enforced before expensive work.
 
 `ToolResult`: status `ok`, `empty`, `unavailable`, `retryable_error`, `fatal_error` or
 `budget_exhausted`; typed payload, error code, operation identity and provenance. Source unavailable
@@ -51,13 +51,19 @@ actual/estimated usage. Atomic transactions prevent two dispatches spending the 
 Crashes leave conservative unresolved capacity charged until reconciliation; unknown is not zero.
 
 Current reservations are keyed by root task and operation IDs and include reserved/actual counters,
-state, outcome and eligible retry ancestry. Tasks own absolute timestamps; full per-operation trace
-timestamps arrive with T020. Reusing an operation ID cannot authorize another dispatch. Reconciliation
+state, outcome, eligible retry ancestry and UTC creation/reconciliation times. Older records preserve
+missing times explicitly. Reusing an operation ID cannot authorize another dispatch. Reconciliation
 after cancellation can record actual spend but does not publish late findings or resume the task.
 
 `RunManifest`: code/working-tree identity, lock hash, source/corpus/index/parser/model/settings/
 prompt/tool/schema/workflow identities, task/split hash, usage/errors/timing and outcome/trace links.
 Do not accidentally use the ancestor home repository's HEAD as this project's code identity.
+
+`fixed-run-v2` adds schema/system/counter/parser/runtime identities, generation options and timed
+safe stage events. V1 reports remain readable without rewriting their bytes. `portable-run-v1`
+bundles contain hash-checked referenced artifacts and normalized evidence for offline inspection;
+original source/index/model assets remain separately required for raw-source rechecks or a full
+rerun. Inspection does not import a bundle into the journal or authorize dispatch.
 
 ## State transitions
 

@@ -3,6 +3,7 @@
 **Status**: CLI help/version, `doctor`, `collect`, `freeze`, `build-index`, `search`, `serve`, `import-text`, `inspect-rights`, `curate-pilot`, `model-check` and `model-smoke`
 are implemented, together with `run`, `status`, `cancel`, `resume` and `export`. HTTP home, static
 assets, corpus/search/paper/passage reads and task creation/status/cancel/resume/export are available.
+Hash-checked trace reads and portable bundle export/inspection are also available.
 Evaluation/recorded-run comparison commands remain designs.
 
 ## CLI
@@ -32,7 +33,8 @@ status in JSON; they are not silently reported as a successful complete comparis
 | `resume --run ID` | Recover only compatible active crashed runs under original usage/deadline. |
 | `eval --split dev --config PATH` | Portable per-task outputs/metrics, including errors; never discover/read held-out paths automatically. |
 | `compare --runs ID...` | Compare recorded configurations/results; meaningful three-mode study follows later. |
-| `export --run ID --format markdown` | Saved report with corpus date, citations, limitations and provenance. |
+| `export --run ID --format markdown` | Saved report with corpus date, citations, limitations and provenance. `--format bundle` emits a bounded portable inspection JSON document. |
+| `inspect-bundle --path PATH` | Offline hash/link consistency check; no journal/source acquisition/inference. Original assets remain required to recheck raw sources. |
 
 MCP is introduced by Investigate, not simulated in Discover. Its future adapter must preserve the
 same registered-ID source policies and normalized service payloads.
@@ -58,6 +60,8 @@ Limit request JSON to 64 KiB and questions to 2,000 characters before expensive 
 | `POST /api/tasks/{id}/cancel` | Trusted-owner cancellation with durable terminal transition. |
 | `POST /api/tasks/{id}/resume` | Explicit compatible crash recovery; original budget and deadline retained. |
 | `GET /api/tasks/{id}/export` | Saved Markdown report; explicit unavailable status until a report exists. |
+| `GET /api/tasks/{id}/export?format=bundle` | Hash-checked portable inspection JSON; no raw-source/model acquisition. |
+| `GET /api/tasks/{id}/trace` | Exact verified saved manifest bytes and hash ETag; read-only, including historical v1 documents. |
 
 Errors use a stable code and bounded safe message. Invalid input/unknown corpus/ID must not expose
 SQL, credentials or arbitrary local paths. Distinguish empty/unavailable from internal failure.

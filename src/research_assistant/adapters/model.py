@@ -4,10 +4,10 @@ import asyncio
 import hashlib
 import json
 import time
-from typing import Any, Protocol
+from typing import Any, Protocol, Self
 
 import httpx
-from pydantic import AwareDatetime, Field, ValidationError
+from pydantic import AwareDatetime, Field, ValidationError, model_validator
 
 from research_assistant.acquisition import _json_object, _reject_constant, read_regular
 from research_assistant.budgets import BudgetLedger, Outcome
@@ -68,6 +68,15 @@ class ModelCallResult(Record):
     actual_input: int = Field(ge=0)
     actual_output: int = Field(ge=0)
     duration_seconds: float = Field(ge=0)
+    response_json: str = Field(max_length=262_144)
+
+    @model_validator(mode="after")
+    def public_response_only(self) -> Self:
+        if text_sha256(self.response_json) != self.response_hash or (
+            ModelComparison.model_validate_json(self.response_json) != self.comparison
+        ):
+            raise ValueError("changed validated model response")
+        return self
 
 
 def schema_hash() -> str:
@@ -295,6 +304,7 @@ class ModelAdapter:
                     actual_input=actual_input,
                     actual_output=actual_output,
                     duration_seconds=time.monotonic() - start,
+                    response_json=text,
                 )
                 outcome = "ok"
         except TimeoutError:

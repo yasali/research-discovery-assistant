@@ -167,7 +167,9 @@ def parser() -> argparse.ArgumentParser:
         command.add_argument("--run", required=True)
         task_commands.append(command)
         if name == "export":
-            command.add_argument("--format", choices=("markdown",), default="markdown")
+            command.add_argument("--format", choices=("markdown", "bundle"), default="markdown")
+    inspect_bundle = commands.add_parser("inspect-bundle", help="Verify a portable run offline")
+    inspect_bundle.add_argument("--path", type=Path, required=True)
     for command in (
         freeze,
         index,
@@ -189,6 +191,8 @@ def main(argv: list[str] | None = None) -> int:
     arguments = parser().parse_args(argv)
     if arguments.command == "collect":
         return _collect_command(arguments)
+    if arguments.command == "inspect-bundle":
+        return _inspect_bundle(arguments.path)
     if arguments.command in {
         "freeze",
         "build-index",
@@ -440,9 +444,20 @@ def _task_command(arguments: argparse.Namespace, settings: Settings) -> int:
             print(json.dumps({"task_id": task.task_id, "status": task.status}))
             return 0
         if arguments.command == "export":
+            if arguments.format == "bundle":
+                print(runner.export_bundle(task_id, owner).model_dump_json())
+                return 0
             task = runner.store.get_task(task_id, owner)
             report = runner.read_report(task_id, owner)
-            print(markdown_report(report, task, runner.ledger.usage(task_id, owner)), end="")
+            print(
+                markdown_report(
+                    report,
+                    task,
+                    runner.ledger.usage(task_id, owner),
+                    runner.read_provenance(task_id, owner),
+                ),
+                end="",
+            )
             return 0
         print(json.dumps(runner.inspect(task_id, owner), sort_keys=True))
         return 0
@@ -454,3 +469,30 @@ def _task_command(arguments: argparse.Namespace, settings: Settings) -> int:
         code = "cancelled"
     print(json.dumps({"error": code, "task_id": task_id}), file=sys.stderr)
     return 2 if code == "invalid_request" else 1
+
+
+def _inspect_bundle(path: Path) -> int:
+    from research_assistant.acquisition import read_regular
+    from research_assistant.adapters.sources import SourceError
+    from research_assistant.storage import StorageError
+    from research_assistant.tracing import PortableRunBundle, verify_bundle
+
+    try:
+        bundle = PortableRunBundle.model_validate_json(read_regular(path, 16 * 1024 * 1024))
+        report = verify_bundle(bundle)
+        print(
+            json.dumps(
+                {
+                    "status": "verified_artifact_consistency",
+                    "task_id": report.task_id,
+                    "report_status": report.status,
+                    "semantic_review": report.semantic_review,
+                    "source_verification": bundle.source_verification,
+                },
+                sort_keys=True,
+            )
+        )
+        return 0
+    except (SourceError, StorageError, ValueError):
+        print(json.dumps({"error": "invalid_bundle"}), file=sys.stderr)
+        return 1

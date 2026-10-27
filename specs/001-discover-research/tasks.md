@@ -2,7 +2,7 @@
 
 **Input**: [spec.md](spec.md), [plan.md](plan.md), [research.md](research.md),
 [data-model.md](data-model.md) and [contracts](contracts/interfaces.md).
-**Status**: User authorized continuation on 26 October 2026; T001–T012 and T014–T019 are implemented and verified within their stated scopes.
+**Status**: User authorized continuation on 26 October 2026; T001–T012 and T014–T020 are implemented and verified within their stated scopes.
 See `docs/evidence/discover/model-transport.md`, `evidence-packing.md` and `pilot-complete.md` for current results.
 The user approved the constitution and all pending draft documents on 26 October 2026.
 The design checklist records blanket approval; scientific acceptance still requires actual evidence.
@@ -48,7 +48,7 @@ The design checklist records blanket approval; scientific acceptance still requi
 **Independent outcome**: Inspect/export outcomes and recover or cancel work under its original ledger.
 
 - [X] T019 [US3] Write late-response, crash-after-dispatch, expired-deadline and incompatible-schema cases in `tests/recovery/test_tasks.py`; implement legal state transitions, cancel/resume services and CLI/API routes in `src/research_assistant/{storage,workflow,api,cli}.py`. [DSC-009–011, DSC-013, DSC-015; evidence: ../../docs/evidence/discover/task-recovery.md]
-- [ ] T020 [US3] Implement safe observable trace/run manifests and portable artifact persistence in `src/research_assistant/tracing.py`; verify hashes, error recording and absent credentials/private reasoning in `tests/integration/test_manifests.py`. [DSC-012, DSC-015]
+- [X] T020 [US3] Implement safe observable trace/run manifests and portable artifact persistence in `src/research_assistant/tracing.py`; verify hashes, error recording and absent credentials/private reasoning in `tests/integration/test_manifests.py`. [DSC-012, DSC-015; evidence: ../../docs/evidence/discover/run-provenance.md]
 - [ ] T021 [US3] Implement development JSONL evaluator/scorers and recorded-run comparison in `src/research_assistant/evaluation.py`; include failures, undefined empty-claim precision and explicit audited denominators. Verify with `tests/unit/test_evaluation.py`. [DSC-013–015]
 
 ## Phase 6: Integration and Discover gate

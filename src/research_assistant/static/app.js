@@ -275,6 +275,16 @@ function renderReport(report) {
   }
   const provenance = element("details", undefined, "run-details");
   provenance.append(element("summary", "Run provenance"), element("p", `Corpus date ${report.corpus_date} · task ${report.task_id} · trace ${report.trace_id} · manifest SHA-256 ${report.run_manifest_hash} · semantic review ${report.semantic_review}`, "provenance"));
+  const inspect = element("button", "Inspect run manifest", "secondary"); inspect.type = "button";
+  const details = element("pre", "", "provenance");
+  inspect.addEventListener("click", async () => {
+    inspect.disabled = true;
+    try {
+      details.textContent = JSON.stringify(await jsonRequest(`/api/tasks/${encodeURIComponent(report.task_id)}/trace`), null, 2);
+    } catch (error) { details.textContent = `Cannot verify manifest: ${error.message}`; }
+    finally { inspect.disabled = false; }
+  });
+  provenance.append(inspect, details);
   container.append(provenance);
 }
 async function refreshRun(taskId = activeTaskId, generation = runGeneration) {
@@ -299,8 +309,10 @@ async function refreshRun(taskId = activeTaskId, generation = runGeneration) {
       : (statusMessages[data.status] || data.status);
     if (data.error) byId("run-status").textContent += ` (${data.error})`;
     byId("export-run").hidden = !data.report;
+    byId("export-bundle").hidden = !data.report;
     if (data.report) {
       byId("export-run").href = `/api/tasks/${encodeURIComponent(taskId)}/export`;
+      byId("export-bundle").href = `/api/tasks/${encodeURIComponent(taskId)}/export?format=bundle`;
       renderReport(data.report);
     }
     describeCollection();
@@ -310,6 +322,7 @@ async function refreshRun(taskId = activeTaskId, generation = runGeneration) {
     byId("run-status").textContent = `Cannot read this run: ${error.message}. Use Refresh status to retry the read.`;
     byId("run-report").replaceChildren();
     byId("export-run").hidden = true;
+    byId("export-bundle").hidden = true;
   }
 }
 byId("compare-button").addEventListener("click", async () => {
@@ -325,6 +338,7 @@ byId("compare-button").addEventListener("click", async () => {
   byId("run-status").textContent = "Creating a recorded fixed comparison…";
   byId("run-report").replaceChildren(); byId("run-usage").textContent = "";
   byId("export-run").hidden = true; byId("cancel-run").hidden = true;
+  byId("export-bundle").hidden = true;
   byId("resume-run").hidden = true;
   try {
     const data = await jsonRequest("/api/tasks", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(request) });

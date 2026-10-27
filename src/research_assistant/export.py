@@ -1,10 +1,12 @@
 """Saved-report presentation only; no retrieval, inference or Markdown interpretation."""
 
 import html
+import json
 import re
 
 from research_assistant.budgets import BudgetUsage
 from research_assistant.contracts import EvidenceItem, ResearchReport, TaskRecord
+from research_assistant.tracing import RunProvenance
 
 
 def _text(value: object) -> str:
@@ -16,7 +18,12 @@ def _cell(value: str | None) -> str:
     return _text(value).replace("\r", "").replace("\n", " / ") if value else "Not supplied"
 
 
-def markdown_report(report: ResearchReport, task: TaskRecord, usage: BudgetUsage) -> str:
+def markdown_report(
+    report: ResearchReport,
+    task: TaskRecord,
+    usage: BudgetUsage,
+    provenance: RunProvenance | None = None,
+) -> str:
     if report.task_id != task.task_id or report.corpus_id != task.request.corpus_id:
         raise ValueError("report_task_mismatch")
     labels = {item.passage_id: f"E{index}" for index, item in enumerate(report.citations, 1)}
@@ -129,4 +136,23 @@ def markdown_report(report: ResearchReport, task: TaskRecord, usage: BudgetUsage
         f"Error code: {_text(report.error_code or 'None')}",
         "",
     ]
+    if provenance is not None:
+        if provenance.task_id != task.task_id:
+            raise ValueError("report_task_mismatch")
+        lines += [
+            f"Code SHA-256: {provenance.code_hash} · revision: {_text(provenance.code_revision)} "
+            f"· package/lock dirty: {provenance.code_dirty}",
+            f"Lock SHA-256: {provenance.lock_hash}",
+            f"Model: {_text(provenance.expected_model_tag)} · "
+            f"digest: {provenance.expected_model_digest}",
+            f"Observed identity: {_text(json.dumps(provenance.model_identity, sort_keys=True))}",
+            f"Counter: {_text(provenance.counter_method)} · exact: {provenance.counter_exact} "
+            f"· profile SHA-256: {provenance.counter_profile_hash}",
+            f"Prompt SHA-256: {provenance.prompt_hash} · response SHA-256: "
+            f"{provenance.model_response_hash}",
+            f"Parsers: {_text(', '.join(provenance.parser_versions))}",
+            f"Request/report/model schema SHA-256: {provenance.request_schema_hash} / "
+            f"{provenance.report_schema_hash} / {provenance.model_schema_hash}",
+            "",
+        ]
     return "\n".join(lines)

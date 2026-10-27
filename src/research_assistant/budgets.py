@@ -5,7 +5,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from typing import Literal, Self
 
-from pydantic import Field, model_validator
+from pydantic import AwareDatetime, Field, model_validator
 from sqlalchemy import Connection, text
 
 from research_assistant.contracts import Identifier, Record, TaskRecord
@@ -33,6 +33,8 @@ class Reservation(Record):
     outcome: Outcome | None = None
     retry_of: Identifier | None = None
     attempt: int = Field(default=0, ge=0, le=1)
+    created_at: AwareDatetime | None = None
+    reconciled_at: AwareDatetime | None = None
 
     @model_validator(mode="after")
     def consistent_attempt(self) -> Self:
@@ -51,12 +53,19 @@ class Reservation(Record):
             self.outcome is not None
             or self.actual_input is not None
             or self.actual_output is not None
+            or self.reconciled_at is not None
         ):
             raise ValueError("unreconciled reservation has no usage result")
         if self.state != "reserved" and self.outcome is None:
             raise ValueError("reconciled outcome required")
         if self.state == "settled" and (self.actual_input is None or self.actual_output is None):
             raise ValueError("unknown usage must remain uncertain")
+        if (
+            self.created_at is not None
+            and self.reconciled_at is not None
+            and (self.reconciled_at < self.created_at)
+        ):
+            raise ValueError("usage observation precedes reservation")
         return self
 
     @property
@@ -170,6 +179,7 @@ class BudgetLedger:
                 output_reserved=output_tokens,
                 retry_of=retry_of,
                 attempt=int(retry_of is not None),
+                created_at=self._now(),
             )
         except ValueError:
             raise BudgetError("invalid_reservation") from None
@@ -243,6 +253,9 @@ class BudgetLedger:
                 "state": "settled"
                 if actual_input is not None and actual_output is not None
                 else "uncertain",
+                "reconciled_at": previous.reconciled_at
+                if previous.state == "settled"
+                else max(self._now(), previous.created_at or self._now()),
             }
             try:
                 changed = Reservation.model_validate(values)
