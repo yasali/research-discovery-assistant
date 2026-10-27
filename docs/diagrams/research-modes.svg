@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1220" height="1470" viewBox="0 0 1220 1470" role="img" aria-labelledby="title desc">
-<title id="title">Three research modes, one set of controls</title>
-<desc id="desc">A validated request selects fixed Python, a LangChain agent, or a LangGraph parent with up to three LangChain workers. All share corpus, model, policy and budget. A synthesis-capacity decision bypasses the model when insufficient, producing a deterministic partial evidence report. Application reference validation leads to a report or explicit failure status.</desc>
+<title id="title">Roadmap: fixed today; agent modes planned</title>
+<desc id="desc">A validated request selects fixed Python, a LangChain agent, or a LangGraph parent with up to three LangChain workers. All share corpus, model, policy and budget. A synthesis-capacity decision bypasses the model when insufficient, producing a deterministic partial evidence report. Application reference validation leads to a report or explicit failure status. Only fixed mode currently accepts requests.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#255a8a"/></marker></defs>
 <rect width="1220" height="1470" fill="#ffffff"/>
 <g font-family="Arial, Helvetica, sans-serif">
-<text x="40" y="48" font-size="28" font-weight="700" fill="#193149" text-anchor="start">Three research modes, one set of controls</text>
-<text x="40" y="80" font-size="16" font-weight="400" fill="#52677b" text-anchor="start">PROPOSED RESEARCH FLOW  ·  Foundation services exist; research pipeline pending</text>
+<text x="40" y="48" font-size="28" font-weight="700" fill="#193149" text-anchor="start">Roadmap: fixed today; agent modes planned</text>
+<text x="40" y="80" font-size="16" font-weight="400" fill="#52677b" text-anchor="start">CURRENT: FIXED ONLY  ·  LangChain, LangGraph and MCP routes below are planned</text>
 <rect x="410" y="130" width="400" height="100" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
-<text x="610.0" y="160" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Validated ResearchRequest</text>
-<text x="610.0" y="188" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Question + scope + corpus + mode</text>
+<text x="610.0" y="160" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Research request (conceptual)</text>
+<text x="610.0" y="188" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Today: fixed; future: three modes</text>
 <polygon points="610,275 790,340 610,405 430,340" fill="#fff7e7" stroke="#b18a3c" stroke-width="1.5"/>
 <text x="610" y="334" font-size="18" font-weight="700" fill="#193149" text-anchor="middle">Selected mode?</text>
 <text x="610" y="358" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">One route per request</text>
@@ -16,8 +16,8 @@
 <polyline points="430,340 220,340 220,480" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
 <polyline points="610,405 610,480" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
 <polyline points="790,340 1000,340 1000,480" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<text x="237" y="450" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">FIXED</text>
-<text x="627" y="450" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">SINGLE</text>
+<text x="237" y="450" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">FIXED · CURRENT</text>
+<text x="627" y="450" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">SINGLE · PLANNED</text>
 <text x="1017" y="450" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">COORDINATED</text>
 <rect x="50" y="480" width="340" height="140" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
 <text x="220.0" y="510" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Python fixed plan</text>
@@ -31,6 +31,7 @@
 <text x="1000.0" y="510" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">LangGraph + LangChain</text>
 <text x="1000.0" y="538" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Plan → one to three workers</text>
 <text x="1000.0" y="563" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Validate + merge evidence packets</text>
+<text x="1000.0" y="588" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">PLANNED</text>
 <polyline points="220,620 220,670 610,670" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter"/>
 <polyline points="1000,620 1000,670 610,670" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter"/>
 <polyline points="610,620 610,735" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
@@ -71,6 +72,6 @@
 <text x="72" y="962" font-size="17" font-weight="400" fill="#52677b" text-anchor="start"></text>
 <text x="72" y="987" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">MCP exposes the same services;</text>
 <text x="72" y="1012" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">it does not authorize actions.</text>
-<text x="40" y="1445" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Logical stages inside the selected mode. Cancellation stops new work; missing evidence and worker failures remain visible.</text>
+<text x="40" y="1445" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Roadmap only: non-fixed requests are rejected today. Cancellation stops new work; missing evidence and worker failures remain visible.</text>
 </g>
 </svg>

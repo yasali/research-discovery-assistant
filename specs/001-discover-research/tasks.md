@@ -108,3 +108,7 @@ T026/T027 verification: 184 tests passed, one actual-model test deselected; lock
 JavaScript syntax, installed-wheel and offline/read-only container smoke passed. See
 `docs/evidence/discover/convergence.md`. T013/T023/T028 remain open for actual human evidence;
 blanket authorization already permits the engineering work and is not a semantic review.
+
+## Phase 8: Review preparation and deferred verification
+
+- [X] T029 Prepare a reproducible offline development-review worksheet from the existing frozen pilot and explicit development proposals, retaining exact source/paragraph/hash context and blank human judgement fields without changing labels or invoking a model. Complete the deferred browser trace/export checks and update the architecture guide/diagrams to distinguish the implemented fixed flow from planned modes. Per DSC-005, DSC-011–015 and T028 preparation; T013/T023/T028 remain open until actual reviewer evidence exists. Evidence: `docs/development-review-handoff.md`, `docs/evidence/discover/browser-verification.md` and visually inspected SVGs in `docs/architecture.md`. Standard checks passed (184 tests, one actual-model test deselected); offline packet reproduction, escaping and overwrite protection passed with network/subprocess calls denied. Local-file worksheet browser preview remains denied by URL policy.

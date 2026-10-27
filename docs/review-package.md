@@ -1,4 +1,7 @@
-# Discover — first implementation review
+# Discover — first implementation review (26 October 2026)
+
+For the current source-grounded review input, use the [development review handoff](development-review-handoff.md).
+This page preserves the original implementation decision; the baseline has since been built.
 
 Spec Kit 1.1.3 is initialized and verified in this project. The whole application is assigned;
 Discover is the first feature. The guide's Section 7 requires specification and bounded-task review

@@ -11,7 +11,7 @@ scope and missing evidence; it does not complete T013, T023 or T028.
 | Human-audited research claims | 0 supported / 0 audited | Precision is undefined; the target of at least 90% has not been measured or met. No sampled research runs or task-completion denominator is available. |
 | Software suite | 184 passed, 1 actual-model test deselected | Includes controlled failure, citation/source-integrity, budget, cancellation and recovery cases. Fixtures do not establish model quality. |
 | Installed packaging | Wheel and offline/read-only container smoke passed; 0 provider calls | Clean installation, UI assets, lock/profile metadata, read-only diagnostics and explicit migrations verified. |
-| Browser coverage | Earlier comparison/recovery checks passed | Fresh manifest/bundle/diagnostic controls were not browser-verified because automatic approval review exhausted its usage allowance. API and syntax checks passed. |
+| Browser coverage | Comparison/recovery and deferred trace/bundle controls checked | Fresh partial/cancelled saved-run views, rendered traces and the bundle control passed on 27 October; see [browser evidence](browser-verification.md). Worksheet local-file preview remains denied by URL policy. |
 
 Corpus identity:
 `corpus:3b7b03c6d4bb188ae4eb13913dd0336a961f6adf9cb7f932f4d4b875706a98ac`.

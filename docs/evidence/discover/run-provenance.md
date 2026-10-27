@@ -67,3 +67,7 @@ task/split bindings; see [convergence](convergence.md). Published historical man
 unchanged. Fresh browser validation of these diagnostic controls is also unperformed under the same
 automatic-review usage limit. Human development-task/label and scientific source/claim review remain
 pending in the [acceptance record](acceptance.md).
+
+On 27 October, browser access was available again and the deferred partial/cancelled trace and bundle
+controls were checked successfully. See [browser verification](browser-verification.md). This closes
+the earlier runtime UI verification gap without changing the scientific acceptance state.

@@ -25,8 +25,8 @@ doctor/UI/profile/lock/migration smoke with zero provider calls; see [reproducti
 Diagnostics contain safe stage/error/identity/accounting metadata, not response text or packet
 findings. They explicitly do not recheck original sources or certify claims. Published manifests
 retain their original stored bytes; historical missing context is not fabricated. Trace controls
-passed in-process API and JavaScript checks; fresh browser validation remains blocked as documented
-in [run provenance](run-provenance.md).
+passed in-process API and JavaScript checks. Fresh partial/cancelled trace and bundle controls were
+subsequently checked in the browser; see [browser verification](browser-verification.md).
 
 T025's convergence and gate-recording work is complete. Discover scientific acceptance is **open**,
 not passed. See [acceptance](acceptance.md) and the [feature register](../../feature-register.md).

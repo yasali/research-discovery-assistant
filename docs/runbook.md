@@ -125,3 +125,6 @@ Actual results and limitations: [fault drills](evidence/discover/fault-drills.md
 
 Current gate: [acceptance](evidence/discover/acceptance.md). Completed engineering review and remaining
 external review are recorded in [convergence](evidence/discover/convergence.md).
+
+For source-grounded human input, prepare the offline [development-review worksheet](development-review-handoff.md).
+Preparation does not change evaluation labels or run the model.

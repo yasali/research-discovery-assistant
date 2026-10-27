@@ -1,4 +1,4 @@
-"""Generate the two proposed-architecture SVGs without third-party dependencies."""
+"""Generate current Discover and planned agent-mode SVGs without third-party dependencies."""
 
 from html import escape
 from pathlib import Path
@@ -10,7 +10,7 @@ BLUE = "#255a8a"
 
 
 class Diagram:
-    def __init__(self, width, height, title, description):
+    def __init__(self, width, height, title, description, subtitle):
         self.parts = [
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
             f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">',
@@ -26,7 +26,7 @@ class Diagram:
         self.text(
             40,
             80,
-            "PROPOSED RESEARCH FLOW  ·  Foundation services exist; research pipeline pending",
+            subtitle,
             size=16,
             color=MUTED,
         )
@@ -86,133 +86,166 @@ class Diagram:
 
 def discover():
     d = Diagram(
-        1020,
-        1400,
-        "Discover: from sources to an inspectable report",
-        "Planned data preparation feeds a frozen local corpus into a fixed request workflow. "
-        "Selected source text is packed for the local model; application checks references "
-        "and evidence labels before a report. Citation validity is not proof of claim support.",
+        1060,
+        1700,
+        "Discover: the implemented fixed workflow",
+        "Explicit OpenAlex and licensed PMC BioC ingestion prepares an immutable local corpus. "
+        "A validated fixed request retrieves bounded passages. Admissible synthesis packs text "
+        "for the pinned Qwen3 model through Ollama; unavailable synthesis bypasses the model. "
+        "Application citation checks precede publication. Cancellation excludes late findings; "
+        "diagnostic traces remain available without a report. Semantic review is separate.",
+        "IMPLEMENTED DISCOVER  ·  Local software verified; scientific acceptance remains open",
     )
-    d.text(60, 135, "PREPARE A CORPUS", size=16, weight=700, color=MUTED)
-    d.text(560, 135, "RUN A FIXED COMPARISON", size=16, weight=700, color=MUTED)
-
+    d.text(60, 135, "EXPLICIT PREPARATION", size=16, weight=700, color=MUTED)
+    d.text(560, 135, "ONE FIXED REQUEST", size=16, weight=700, color=MUTED)
     d.node(
         60,
         170,
         340,
         110,
-        "Research sources",
-        ["OpenAlex metadata / abstracts", "Permission-cleared full texts"],
+        "Registered public sources",
+        ["OpenAlex metadata / abstracts", "Licensed PMC BioC text"],
     )
     d.node(
         60,
         340,
         340,
         120,
-        "Python / HTTPX ingestion",
-        ["Preserve IDs, licences and hashes", "Structured text; PDF fallback"],
+        "Python / HTTPX adapters",
+        ["Allowlisted acquisition; safe XML", "Raw hashes, rights + parser identity"],
     )
     d.node(
         60,
         520,
         340,
         120,
-        "Versioned local corpus",
-        ["SQLite records + source files", "Passages, locators + lexical index"],
+        "Frozen corpus + SQLite FTS5",
+        ["Versioned records and paragraphs", "Verified source bytes + index hash"],
         fill="#eef7f2",
         stroke="#8cb8a0",
     )
     d.arrow((230, 280), (230, 340))
-    d.label(245, 316, "raw records / texts", anchor="start")
+    d.label(245, 316, "explicit collection", anchor="start")
     d.arrow((230, 460), (230, 520))
-    d.label(245, 497, "normalized evidence", anchor="start")
+    d.label(245, 497, "freeze + build index", anchor="start")
 
-    d.node(560, 170, 400, 95, "Jinja2 UI + small JavaScript", ["Question, filters, corpus + mode"])
-    d.node(560, 340, 400, 95, "FastAPI + Pydantic", ["Validate question, scope + corpus"])
+    d.node(
+        560, 170, 440, 95, "Jinja2 UI / JavaScript or CLI", ["Question, filters + frozen corpus"]
+    )
+    d.node(
+        560,
+        340,
+        440,
+        120,
+        "FastAPI / Pydantic + host",
+        ["Validate fixed request; assign root", "Capture context + durable limits"],
+    )
     d.node(
         560,
         520,
-        400,
+        440,
         120,
         "Python fixed retrieval",
-        ["Rank papers, then rank passages", "Predetermined, bounded search"],
+        ["Rank ≤10 papers; select ≤5", "Retrieve ≤4 passages per selection"],
     )
-    d.node(560, 720, 400, 95, "Evidence packing", ["Selected text + IDs / source locators"])
+    d.arrow((780, 265), (780, 340))
+    d.arrow((780, 460), (780, 520))
+    d.arrow((400, 580), (560, 580))
+    d.label(480, 558, "local text")
+
+    d.diamond(780, 760, 200, 65, ["Synthesis admissible?", "Evidence, assets + capacity"])
+    d.arrow((780, 640), (780, 695))
+    d.arrow((780, 825), (780, 890))
+    d.label(800, 863, "YES", anchor="start")
+    d.arrow((580, 760), (430, 760), (430, 1135), (400, 1135))
+    d.label(440, 742, "NO — bypass model")
     d.node(
         560,
         890,
-        400,
-        95,
-        "Selected local model",
-        ["Generate a structured comparison"],
+        440,
+        120,
+        "Evidence packer / Qwen tokenizer",
+        ["Whole selected paragraphs + schema", "Conservative complete-prompt count"],
+    )
+    d.node(
+        560,
+        1080,
+        440,
+        110,
+        "HTTPX → local Ollama / Qwen3",
+        ["Atomic reservation before dispatch", "Pinned Instruct model; structured JSON"],
         fill="#edf3fb",
         stroke="#92aecf",
     )
     d.node(
-        560,
-        1060,
-        400,
-        120,
-        "Application reference checks",
-        ["Corpus/version + supplied evidence", "References and evidence-level labels"],
+        60,
+        1080,
+        340,
+        110,
+        "Deterministic partial result",
+        ["Retained evidence + explicit gaps", "No extra model call"],
+        fill="#fff7e7",
+        stroke="#b18a3c",
     )
+    d.arrow((780, 1010), (780, 1080))
+    d.label(797, 1053, "bounded text + IDs", anchor="start")
     d.node(
         560,
-        1255,
-        400,
-        105,
-        "UI + report export",
-        ["Reading list, comparison + citations", "Gaps, status + provenance"],
+        1260,
+        440,
+        110,
+        "Application evidence checks",
+        ["Producing-call citation membership", "Source/version/hash + access level"],
+    )
+    d.arrow((780, 1190), (780, 1260))
+    d.node(
+        560,
+        1450,
+        440,
+        120,
+        "Journal + UI / Markdown / bundle",
+        ["Report or explicit failure / partial", "Usage, checkpoints + portable context"],
         fill="#eef7f2",
         stroke="#8cb8a0",
     )
-    d.arrow((760, 265), (760, 340))
-    d.arrow((760, 435), (760, 520))
-    d.label(775, 481, "validated request", anchor="start")
-    d.arrow((400, 580), (560, 580))
-    d.label(480, 558, "records + text")
-    d.arrow((760, 640), (760, 720))
-    d.label(775, 688, "bounded passages", anchor="start")
-    d.arrow((760, 815), (760, 890))
-    d.label(775, 860, "evidence under input limit", anchor="start")
-    d.arrow((760, 985), (760, 1060))
-    d.label(775, 1030, "comparison + references", anchor="start")
-    d.arrow((760, 1180), (760, 1255))
-    d.label(775, 1225, "checked output / failure status", anchor="start")
-
+    d.arrow((780, 1370), (780, 1450))
+    d.arrow((60, 1135), (30, 1135), (30, 1510), (560, 1510))
+    d.label(260, 1494, "verified host evidence")
     d.note(
         60,
-        750,
-        "Source access stays distinct",
+        850,
+        "The same safe fallback handles",
         [
-            "Metadata records",
-            "Abstracts",
-            "Stored full text",
-            "Passages actually read",
-            "",
-            "Only selected text reaches the model.",
+            "packing / model / schema failures.",
+            "Invalid evidence is never published.",
+            "Fatal source errors expose failure.",
         ],
     )
     d.note(
         60,
-        1005,
-        "Frozen evaluation mode",
+        1250,
+        "Control stays with the host",
         [
-            "Missing text stays unavailable.",
-            "No live download during evaluation.",
-            "No model-memory substitute for text.",
+            "Cancel: no late model findings.",
+            "Recover: original usage + deadline.",
+            "No report? Inspect safe diagnostics.",
         ],
     )
-    d.note(
+    d.text(
         60,
-        1185,
-        "Fixed does not mean no AI",
-        [
-            "The control path is predetermined.",
-            "Claim support needs a separate audit.",
-            "See the mode diagram for budgets",
-            "and the partial-report bypass.",
-        ],
+        1630,
+        "Frozen execution never fetches missing text. "
+        "Selected paragraphs reach the model, not entire papers.",
+        size=17,
+        color=MUTED,
+    )
+    d.text(
+        60,
+        1660,
+        "Citation integrity is structural. Human relevance and claim-support review "
+        "remain a separate acceptance gate.",
+        size=17,
+        color=MUTED,
     )
     d.save("discover-flow.svg")
 
@@ -221,21 +254,24 @@ def modes():
     d = Diagram(
         1220,
         1470,
-        "Three research modes, one set of controls",
+        "Roadmap: fixed today; agent modes planned",
         "A validated request selects fixed Python, a LangChain agent, or a LangGraph parent "
         "with up to three LangChain workers. All share corpus, model, policy and budget. "
         "A synthesis-capacity decision bypasses the model when insufficient, producing a "
         "deterministic partial evidence report. Application reference validation leads to "
-        "a report or explicit failure status.",
+        "a report or explicit failure status. Only fixed mode currently accepts requests.",
+        "CURRENT: FIXED ONLY  ·  LangChain, LangGraph and MCP routes below are planned",
     )
-    d.node(410, 130, 400, 100, "Validated ResearchRequest", ["Question + scope + corpus + mode"])
+    d.node(
+        410, 130, 400, 100, "Research request (conceptual)", ["Today: fixed; future: three modes"]
+    )
     d.diamond(610, 340, 180, 65, ["Selected mode?", "One route per request"])
     d.arrow((610, 230), (610, 275))
     d.arrow((430, 340), (220, 340), (220, 480))
     d.arrow((610, 405), (610, 480))
     d.arrow((790, 340), (1000, 340), (1000, 480))
-    d.label(237, 450, "FIXED", anchor="start")
-    d.label(627, 450, "SINGLE", anchor="start")
+    d.label(237, 450, "FIXED · CURRENT", anchor="start")
+    d.label(627, 450, "SINGLE · PLANNED", anchor="start")
     d.label(1017, 450, "COORDINATED", anchor="start")
     d.node(
         50,
@@ -259,7 +295,7 @@ def modes():
         340,
         140,
         "LangGraph + LangChain",
-        ["Plan → one to three workers", "Validate + merge evidence packets"],
+        ["Plan → one to three workers", "Validate + merge evidence packets", "PLANNED"],
     )
     d.arrow((220, 620), (220, 670), (610, 670), head=False)
     d.arrow((1000, 620), (1000, 670), (610, 670), head=False)
@@ -333,7 +369,7 @@ def modes():
     d.text(
         40,
         1445,
-        "Logical stages inside the selected mode. Cancellation stops new work; "
+        "Roadmap only: non-fixed requests are rejected today. Cancellation stops new work; "
         "missing evidence and worker failures remain visible.",
         size=17,
         color=MUTED,

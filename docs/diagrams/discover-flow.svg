@@ -1,81 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="1400" viewBox="0 0 1020 1400" role="img" aria-labelledby="title desc">
-<title id="title">Discover: from sources to an inspectable report</title>
-<desc id="desc">Planned data preparation feeds a frozen local corpus into a fixed request workflow. Selected source text is packed for the local model; application checks references and evidence labels before a report. Citation validity is not proof of claim support.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="1700" viewBox="0 0 1060 1700" role="img" aria-labelledby="title desc">
+<title id="title">Discover: the implemented fixed workflow</title>
+<desc id="desc">Explicit OpenAlex and licensed PMC BioC ingestion prepares an immutable local corpus. A validated fixed request retrieves bounded passages. Admissible synthesis packs text for the pinned Qwen3 model through Ollama; unavailable synthesis bypasses the model. Application citation checks precede publication. Cancellation excludes late findings; diagnostic traces remain available without a report. Semantic review is separate.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#255a8a"/></marker></defs>
-<rect width="1020" height="1400" fill="#ffffff"/>
+<rect width="1060" height="1700" fill="#ffffff"/>
 <g font-family="Arial, Helvetica, sans-serif">
-<text x="40" y="48" font-size="28" font-weight="700" fill="#193149" text-anchor="start">Discover: from sources to an inspectable report</text>
-<text x="40" y="80" font-size="16" font-weight="400" fill="#52677b" text-anchor="start">PROPOSED RESEARCH FLOW  ·  Foundation services exist; research pipeline pending</text>
-<text x="60" y="135" font-size="16" font-weight="700" fill="#52677b" text-anchor="start">PREPARE A CORPUS</text>
-<text x="560" y="135" font-size="16" font-weight="700" fill="#52677b" text-anchor="start">RUN A FIXED COMPARISON</text>
+<text x="40" y="48" font-size="28" font-weight="700" fill="#193149" text-anchor="start">Discover: the implemented fixed workflow</text>
+<text x="40" y="80" font-size="16" font-weight="400" fill="#52677b" text-anchor="start">IMPLEMENTED DISCOVER  ·  Local software verified; scientific acceptance remains open</text>
+<text x="60" y="135" font-size="16" font-weight="700" fill="#52677b" text-anchor="start">EXPLICIT PREPARATION</text>
+<text x="560" y="135" font-size="16" font-weight="700" fill="#52677b" text-anchor="start">ONE FIXED REQUEST</text>
 <rect x="60" y="170" width="340" height="110" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
-<text x="230.0" y="200" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Research sources</text>
+<text x="230.0" y="200" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Registered public sources</text>
 <text x="230.0" y="228" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">OpenAlex metadata / abstracts</text>
-<text x="230.0" y="253" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Permission-cleared full texts</text>
+<text x="230.0" y="253" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Licensed PMC BioC text</text>
 <rect x="60" y="340" width="340" height="120" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
-<text x="230.0" y="370" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Python / HTTPX ingestion</text>
-<text x="230.0" y="398" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Preserve IDs, licences and hashes</text>
-<text x="230.0" y="423" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Structured text; PDF fallback</text>
+<text x="230.0" y="370" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Python / HTTPX adapters</text>
+<text x="230.0" y="398" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Allowlisted acquisition; safe XML</text>
+<text x="230.0" y="423" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Raw hashes, rights + parser identity</text>
 <rect x="60" y="520" width="340" height="120" rx="10" fill="#eef7f2" stroke="#8cb8a0" stroke-width="1.5"/>
-<text x="230.0" y="550" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Versioned local corpus</text>
-<text x="230.0" y="578" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">SQLite records + source files</text>
-<text x="230.0" y="603" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Passages, locators + lexical index</text>
+<text x="230.0" y="550" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Frozen corpus + SQLite FTS5</text>
+<text x="230.0" y="578" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Versioned records and paragraphs</text>
+<text x="230.0" y="603" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Verified source bytes + index hash</text>
 <polyline points="230,280 230,340" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<text x="245" y="316" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">raw records / texts</text>
+<text x="245" y="316" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">explicit collection</text>
 <polyline points="230,460 230,520" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<text x="245" y="497" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">normalized evidence</text>
-<rect x="560" y="170" width="400" height="95" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
-<text x="760.0" y="200" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Jinja2 UI + small JavaScript</text>
-<text x="760.0" y="228" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Question, filters, corpus + mode</text>
-<rect x="560" y="340" width="400" height="95" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
-<text x="760.0" y="370" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">FastAPI + Pydantic</text>
-<text x="760.0" y="398" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Validate question, scope + corpus</text>
-<rect x="560" y="520" width="400" height="120" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
-<text x="760.0" y="550" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Python fixed retrieval</text>
-<text x="760.0" y="578" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Rank papers, then rank passages</text>
-<text x="760.0" y="603" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Predetermined, bounded search</text>
-<rect x="560" y="720" width="400" height="95" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
-<text x="760.0" y="750" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Evidence packing</text>
-<text x="760.0" y="778" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Selected text + IDs / source locators</text>
-<rect x="560" y="890" width="400" height="95" rx="10" fill="#edf3fb" stroke="#92aecf" stroke-width="1.5"/>
-<text x="760.0" y="920" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Selected local model</text>
-<text x="760.0" y="948" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Generate a structured comparison</text>
-<rect x="560" y="1060" width="400" height="120" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
-<text x="760.0" y="1090" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Application reference checks</text>
-<text x="760.0" y="1118" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Corpus/version + supplied evidence</text>
-<text x="760.0" y="1143" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">References and evidence-level labels</text>
-<rect x="560" y="1255" width="400" height="105" rx="10" fill="#eef7f2" stroke="#8cb8a0" stroke-width="1.5"/>
-<text x="760.0" y="1285" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">UI + report export</text>
-<text x="760.0" y="1313" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Reading list, comparison + citations</text>
-<text x="760.0" y="1338" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Gaps, status + provenance</text>
-<polyline points="760,265 760,340" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<polyline points="760,435 760,520" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<text x="775" y="481" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">validated request</text>
+<text x="245" y="497" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">freeze + build index</text>
+<rect x="560" y="170" width="440" height="95" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="780.0" y="200" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Jinja2 UI / JavaScript or CLI</text>
+<text x="780.0" y="228" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Question, filters + frozen corpus</text>
+<rect x="560" y="340" width="440" height="120" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="780.0" y="370" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">FastAPI / Pydantic + host</text>
+<text x="780.0" y="398" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Validate fixed request; assign root</text>
+<text x="780.0" y="423" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Capture context + durable limits</text>
+<rect x="560" y="520" width="440" height="120" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="780.0" y="550" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Python fixed retrieval</text>
+<text x="780.0" y="578" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Rank ≤10 papers; select ≤5</text>
+<text x="780.0" y="603" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Retrieve ≤4 passages per selection</text>
+<polyline points="780,265 780,340" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="780,460 780,520" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
 <polyline points="400,580 560,580" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<text x="480" y="558" font-size="15" font-weight="400" fill="#255a8a" text-anchor="middle">records + text</text>
-<polyline points="760,640 760,720" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<text x="775" y="688" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">bounded passages</text>
-<polyline points="760,815 760,890" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<text x="775" y="860" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">evidence under input limit</text>
-<polyline points="760,985 760,1060" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<text x="775" y="1030" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">comparison + references</text>
-<polyline points="760,1180 760,1255" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
-<text x="775" y="1225" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">checked output / failure status</text>
-<text x="60" y="750" font-size="18" font-weight="700" fill="#193149" text-anchor="start">Source access stays distinct</text>
-<text x="60" y="778" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Metadata records</text>
-<text x="60" y="803" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Abstracts</text>
-<text x="60" y="828" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Stored full text</text>
-<text x="60" y="853" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Passages actually read</text>
-<text x="60" y="878" font-size="17" font-weight="400" fill="#52677b" text-anchor="start"></text>
-<text x="60" y="903" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Only selected text reaches the model.</text>
-<text x="60" y="1005" font-size="18" font-weight="700" fill="#193149" text-anchor="start">Frozen evaluation mode</text>
-<text x="60" y="1033" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Missing text stays unavailable.</text>
-<text x="60" y="1058" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">No live download during evaluation.</text>
-<text x="60" y="1083" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">No model-memory substitute for text.</text>
-<text x="60" y="1185" font-size="18" font-weight="700" fill="#193149" text-anchor="start">Fixed does not mean no AI</text>
-<text x="60" y="1213" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">The control path is predetermined.</text>
-<text x="60" y="1238" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Claim support needs a separate audit.</text>
-<text x="60" y="1263" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">See the mode diagram for budgets</text>
-<text x="60" y="1288" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">and the partial-report bypass.</text>
+<text x="480" y="558" font-size="15" font-weight="400" fill="#255a8a" text-anchor="middle">local text</text>
+<polygon points="780,695 980,760 780,825 580,760" fill="#fff7e7" stroke="#b18a3c" stroke-width="1.5"/>
+<text x="780" y="754" font-size="18" font-weight="700" fill="#193149" text-anchor="middle">Synthesis admissible?</text>
+<text x="780" y="778" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Evidence, assets + capacity</text>
+<polyline points="780,640 780,695" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="780,825 780,890" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="800" y="863" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">YES</text>
+<polyline points="580,760 430,760 430,1135 400,1135" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="440" y="742" font-size="15" font-weight="400" fill="#255a8a" text-anchor="middle">NO — bypass model</text>
+<rect x="560" y="890" width="440" height="120" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="780.0" y="920" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Evidence packer / Qwen tokenizer</text>
+<text x="780.0" y="948" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Whole selected paragraphs + schema</text>
+<text x="780.0" y="973" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Conservative complete-prompt count</text>
+<rect x="560" y="1080" width="440" height="110" rx="10" fill="#edf3fb" stroke="#92aecf" stroke-width="1.5"/>
+<text x="780.0" y="1110" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">HTTPX → local Ollama / Qwen3</text>
+<text x="780.0" y="1138" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Atomic reservation before dispatch</text>
+<text x="780.0" y="1163" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Pinned Instruct model; structured JSON</text>
+<rect x="60" y="1080" width="340" height="110" rx="10" fill="#fff7e7" stroke="#b18a3c" stroke-width="1.5"/>
+<text x="230.0" y="1110" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Deterministic partial result</text>
+<text x="230.0" y="1138" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Retained evidence + explicit gaps</text>
+<text x="230.0" y="1163" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">No extra model call</text>
+<polyline points="780,1010 780,1080" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="797" y="1053" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">bounded text + IDs</text>
+<rect x="560" y="1260" width="440" height="110" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="780.0" y="1290" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Application evidence checks</text>
+<text x="780.0" y="1318" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Producing-call citation membership</text>
+<text x="780.0" y="1343" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Source/version/hash + access level</text>
+<polyline points="780,1190 780,1260" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="560" y="1450" width="440" height="120" rx="10" fill="#eef7f2" stroke="#8cb8a0" stroke-width="1.5"/>
+<text x="780.0" y="1480" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Journal + UI / Markdown / bundle</text>
+<text x="780.0" y="1508" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Report or explicit failure / partial</text>
+<text x="780.0" y="1533" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Usage, checkpoints + portable context</text>
+<polyline points="780,1370 780,1450" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="60,1135 30,1135 30,1510 560,1510" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="260" y="1494" font-size="15" font-weight="400" fill="#255a8a" text-anchor="middle">verified host evidence</text>
+<text x="60" y="850" font-size="18" font-weight="700" fill="#193149" text-anchor="start">The same safe fallback handles</text>
+<text x="60" y="878" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">packing / model / schema failures.</text>
+<text x="60" y="903" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Invalid evidence is never published.</text>
+<text x="60" y="928" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Fatal source errors expose failure.</text>
+<text x="60" y="1250" font-size="18" font-weight="700" fill="#193149" text-anchor="start">Control stays with the host</text>
+<text x="60" y="1278" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Cancel: no late model findings.</text>
+<text x="60" y="1303" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Recover: original usage + deadline.</text>
+<text x="60" y="1328" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">No report? Inspect safe diagnostics.</text>
+<text x="60" y="1630" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Frozen execution never fetches missing text. Selected paragraphs reach the model, not entire papers.</text>
+<text x="60" y="1660" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Citation integrity is structural. Human relevance and claim-support review remain a separate acceptance gate.</text>
 </g>
 </svg>

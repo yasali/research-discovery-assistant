@@ -181,3 +181,7 @@ no model/corpus assets. The GitHub workflow is defined but has not been triggere
 [Convergence](docs/evidence/discover/convergence.md) closes the identified software gaps.
 The [Discover acceptance record](docs/evidence/discover/acceptance.md) remains open for actual human
 task/source/claim review; document approval is already recorded.
+
+The [development review handoff](docs/development-review-handoff.md) includes a reproducible offline
+worksheet for the existing 15 proposals and 50/5 pilot; human judgements remain blank. Deferred live
+trace and bundle controls now have [browser verification](docs/evidence/discover/browser-verification.md).
