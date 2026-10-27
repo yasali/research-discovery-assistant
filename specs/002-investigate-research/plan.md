@@ -5,6 +5,10 @@ latest user instructions. Supporting data-model/contracts/quickstart/tasks and c
 analysis are not yet produced. This document does not authorize a framework installation or
 claim that any planned component exists.
 
+The [post-Discover readiness snapshot](../../docs/investigate-readiness.md) records the current
+v3 baseline, unchanged environment, declared local-model capabilities and concrete first runtime
+contract. It does not activate this feature or complete this draft's missing design artifacts.
+
 **Branch**: No new Git branch created; setup reports logical feature `002-investigate-research`.
 **Date**: 2026-10-27 | **Spec**: [spec.md](spec.md)
 
