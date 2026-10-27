@@ -4,6 +4,8 @@ import asyncio
 import hashlib
 import json
 import math
+import re
+import stat
 import statistics
 import time
 from datetime import UTC, datetime
@@ -280,6 +282,21 @@ class ClaimScore(Record):
     task_success: bool | None
     review_basis: Literal["unreviewed", "human_source_review", "software_fixture"]
     semantic_acceptance: Literal["not_assessed"] = "not_assessed"
+
+
+class RecordedClaimScore(Record):
+    """Existing immutable score format; integrity does not authenticate a reviewer."""
+
+    schema_version: Literal["claim-audit-score-v1"]
+    task_id: Identifier
+    report_hash: Sha256
+    audit_file_hash: Sha256
+    review_file_hash: Sha256 | None
+    score: ClaimScore
+    audits: tuple[ClaimAudit, ...] = Field(max_length=2000)
+    task_review: TaskReview | None
+    scored_at: AwareDatetime
+    claim_definition: Literal["material_claim_occurrences_including_comparison_cells"]
 
 
 def score_claims(
@@ -673,3 +690,61 @@ def score_recorded(
     digest = hashlib.sha256(body).hexdigest()
     _write_atomic(runner.directory(run_id) / "audits" / f"{digest}.json", body, immutable=True)
     return result | {"score_artifact_hash": digest}
+
+
+def read_recorded_reviews(runner: FixedWorkflow, run_id: str, owner_id: str) -> dict[str, object]:
+    """Verify all bounded saved scores independently; never merge or choose a winner."""
+    report = runner.read_report(run_id, owner_id)  # Authorize before reading audit paths.
+    report_hash = text_sha256(canonical_json(report))
+    claims = material_claims(report)
+    directory = runner.directory(run_id) / "audits"
+    records: list[dict[str, object]] = []
+    try:
+        try:
+            mode = directory.lstat().st_mode
+        except FileNotFoundError:
+            mode = None
+        if mode is not None:
+            if not stat.S_ISDIR(mode):
+                raise ValueError()
+            paths = []
+            for path in directory.iterdir():
+                paths.append(path)
+                if len(paths) > 32:
+                    raise ValueError()
+            total_bytes = 0
+            for path in sorted(paths):
+                if not re.fullmatch(r"[0-9a-f]{64}\.json", path.name):
+                    raise ValueError()
+                raw = read_regular(path, 2 * 1024 * 1024)
+                total_bytes += len(raw)
+                if total_bytes > 8 * 1024 * 1024:
+                    raise ValueError()
+                digest = hashlib.sha256(raw).hexdigest()
+                if digest != path.stem:
+                    raise ValueError()
+                recorded = RecordedClaimScore.model_validate_json(raw)
+                if (
+                    recorded.task_id != run_id
+                    or recorded.report_hash != report_hash
+                    or (recorded.task_review is None) != (recorded.review_file_hash is None)
+                    or recorded.score != score_claims(report, recorded.audits, recorded.task_review)
+                ):
+                    raise ValueError()
+                records.append(recorded.model_dump(mode="json") | {"score_artifact_hash": digest})
+    except (OSError, SourceError, ValueError, EvaluationError):
+        raise EvaluationError("invalid_review_artifact") from None
+    return {
+        "schema_version": "saved-claim-reviews-v1",
+        "task_id": run_id,
+        "report_hash": report_hash,
+        "report_semantic_review": report.semantic_review,
+        "total_material_claims": len(claims),
+        "material_claims": [claim.model_dump(mode="json") for claim in claims],
+        "records": records,
+        "record_policy": "independent_records_may_overlap_or_disagree",
+        "verification_scope": (
+            "hash_schema_report_binding_and_score_consistency_not_reviewer_authentication"
+        ),
+        "semantic_acceptance": "not_assessed",
+    }

@@ -166,6 +166,7 @@ def parser() -> argparse.ArgumentParser:
         ("export", "Print a verified saved report or portable bundle"),
         ("claims", "Export report-bound material claim IDs for independent review"),
         ("score", "Score explicitly supplied claim audits without inference"),
+        ("reviews", "Verify and read separate saved review records without inference"),
     ):
         command = commands.add_parser(name, help=description)
         command.add_argument("--run", required=True)
@@ -227,6 +228,7 @@ def main(argv: list[str] | None = None) -> int:
         "export",
         "claims",
         "score",
+        "reviews",
         "eval",
         "compare",
     }:
@@ -344,6 +346,7 @@ def _library_command(arguments: argparse.Namespace) -> int:
             "export",
             "claims",
             "score",
+            "reviews",
             "compare",
         }:
             return _task_command(arguments, settings)
@@ -467,6 +470,7 @@ def _task_command(arguments: argparse.Namespace, settings: Settings) -> int:
         EvaluationError,
         compare_recorded,
         material_claims,
+        read_recorded_reviews,
         score_recorded,
     )
     from research_assistant.evidence import EvidenceError
@@ -530,6 +534,9 @@ def _task_command(arguments: argparse.Namespace, settings: Settings) -> int:
                     sort_keys=True,
                 )
             )
+            return 0
+        if arguments.command == "reviews":
+            print(json.dumps(read_recorded_reviews(runner, task_id, owner), sort_keys=True))
             return 0
         if arguments.command == "resume":
             report = asyncio.run(runner.resume(task_id, owner))

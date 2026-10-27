@@ -86,7 +86,7 @@ uv run mypy src/research_assistant
 uv run pytest -q
 ```
 
-The current checkpoint has **192 passing checks**, including read-only diagnostics, evidence/record
+The current checkpoint has **208 passing checks**, including read-only diagnostics, evidence/record
 integrity, ownership, migrations, reservation races, retries, cancellation and actual child-process
 exit recovery. See [model transport verification](docs/evidence/discover/model-transport.md)
 and the [original foundation checkpoint](docs/evidence/discover/foundation.md).
@@ -166,6 +166,7 @@ uv run research-discovery-assistant eval --split dev --config configs/evaluation
 uv run research-discovery-assistant compare --runs ACTUAL_TASK_ID_A ACTUAL_TASK_ID_B
 uv run research-discovery-assistant claims --run ACTUAL_TASK_ID
 uv run research-discovery-assistant score --run ACTUAL_TASK_ID --audits human-audits.jsonl
+uv run research-discovery-assistant reviews --run ACTUAL_TASK_ID
 ```
 
 Unreviewed development inputs return `labels_unreviewed` before dispatch. The current 15 task
@@ -202,3 +203,7 @@ was established. The user subsequently [approved C1–C5](docs/evidence/discover
 5 supported / 5 audited claims, covering 5 of 10 published claims. Task success remains unmeasured.
 A [conservative abstract-label fix](docs/evidence/discover/abstract-label-correction.md) preserves the
 original corpus/model/limits and every historical outcome.
+
+Saved reports now expose **Saved reviews → Load saved reviews**. The read-only CLI/API and panel
+verify separate review artifacts and show reviewer attribution, purpose and claim coverage without
+merging conflicting judgements or rewriting reports. See [verification and browser limits](docs/evidence/discover/saved-review-inspection.md).

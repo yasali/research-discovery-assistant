@@ -2,7 +2,7 @@
 
 **Input**: [spec.md](spec.md), [plan.md](plan.md), [research.md](research.md),
 [data-model.md](data-model.md) and [contracts](contracts/interfaces.md).
-**Status**: User authorized continuation on 26 October 2026; T001–T012, T014–T022, T024–T027 and T029–T033 are implemented and verified within their stated scopes. Human review/acceptance T013/T023/T028 remains open; see `docs/evidence/discover/{convergence,acceptance}.md`.
+**Status**: User authorized continuation on 26 October 2026; T001–T012, T014–T022, T024–T027 and T029–T036 are implemented and verified within their stated scopes. Human review/acceptance T013/T023/T028 remains open; see `docs/evidence/discover/{convergence,acceptance}.md`.
 See `docs/evidence/discover/model-transport.md`, `evidence-packing.md` and `pilot-complete.md` for current results.
 The user approved the constitution and all pending draft documents on 26 October 2026.
 The design checklist records blanket approval; scientific acceptance still requires actual evidence.
@@ -140,3 +140,13 @@ keeps all five original responses rejected and verifies all 15 bundles, 127 pack
 three separate score artifacts and the unchanged evaluation summary/lock. No new inference,
 source acquisition, historical outcome rewrite or reviewer-owned checklist edit. T013/T023/T028
 remain open for the specific remaining scientific/source/task review obligations.
+
+## Phase 10: Saved review inspection
+
+- [X] T036 [US3] Expose separate immutable claim/task score records through read-only `reviews --run ID`, an owner-scoped HTTP read and the saved-report UI. Verify each artifact's bounded regular-file bytes, digest, schema, task/report binding and recomputed score before display. Keep overlapping/conflicting records separate with reviewer/purpose/source basis and explicit audited/total denominators; never select a favorable record, combine duplicate claims, promote fixture judgements or rewrite report semantics. Cover absent reviews, corruption/foreign binding, read-only/owner isolation and accessible escaped UI; record current approval as engineering continuation only. [DSC-011–015, Constitution I/IV/V; T021/T028 inspection follow-through]
+
+T036 evidence: `docs/evidence/discover/saved-review-inspection.md`. 208 Python tests pass, one
+actual-model test deselected; three isolated Node rendering checks, Ruff/format/mypy and JavaScript
+syntax pass. CLI/API expose the three existing approval artifacts without new judgements or
+historical rewrites. New-panel live browser/keyboard verification is skipped after URL-policy
+denial on the existing error page; no visual pass is claimed. T013/T023/T028 remain open.

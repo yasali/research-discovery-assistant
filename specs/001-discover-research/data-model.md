@@ -1,8 +1,8 @@
 # Discover data model
 
 **Status**: Strict contracts, durable control, the fixed report pipeline, recovery and versioned
-run manifests are implemented through T020 and verified within their scopes. Evaluation tooling
-remains; schema validity does not establish scientific support.
+run manifests, evaluation tooling and separate saved-review inspection are implemented and verified
+within their recorded task scopes. Schema validity does not establish scientific support.
 
 ## Immutable source and evidence records
 
@@ -64,6 +64,15 @@ safe stage events. V1 reports remain readable without rewriting their bytes. `po
 bundles contain hash-checked referenced artifacts and normalized evidence for offline inspection;
 original source/index/model assets remain separately required for raw-source rechecks or a full
 rerun. Inspection does not import a bundle into the journal or authorize dispatch.
+
+## Separate review records
+
+`RecordedClaimScore`: the existing immutable `claim-audit-score-v1` artifact binds task/report,
+original audit/review input hashes, individual attributed judgements, optional task review,
+computed denominators and scoring time. The read path revalidates the record and recomputes its
+score against the exact report. Inspection lists records independently, including conflicting
+reviews; it does not mutate `ResearchReport.semantic_review`, authenticate reviewers, train a model
+or amend an evaluation result. The API/CLI wrapper includes material claim IDs/text for inspection.
 
 ## State transitions
 

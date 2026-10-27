@@ -6,6 +6,7 @@ assets, corpus/search/paper/passage reads and task creation/status/cancel/resume
 Hash-checked trace reads and portable bundle export/inspection are also available.
 Development evaluation, recorded-run comparison and independent claim-audit scoring are implemented;
 unreviewed task/label files stop evaluation before dispatch.
+Separate saved scores can be verified and inspected through CLI/API and the report's Saved reviews panel.
 
 ## CLI
 
@@ -36,6 +37,7 @@ status in JSON; they are not silently reported as a successful complete comparis
 | `compare --runs ID...` | Compare recorded configurations/results; meaningful three-mode study follows later. |
 | `claims --run ID` | Export exact report-bound material claim IDs, comparison context and citations for independent review. |
 | `score --run ID --audits PATH [--review PATH]` | Validate supplied claim/task reviews, record a separate immutable score artifact and report explicit denominators; no inference or automatic semantic acceptance. |
+| `reviews --run ID` | Read verified saved score records independently, with attribution, purpose and coverage. No new judgement, inference or report rewrite. |
 | `export --run ID --format markdown` | Saved report with corpus date, citations, limitations and provenance. `--format bundle` emits a bounded portable inspection JSON document. |
 | `inspect-bundle --path PATH` | Offline hash/link consistency check; no journal/source acquisition/inference. Original assets remain required to recheck raw sources. |
 
@@ -65,6 +67,14 @@ Limit request JSON to 64 KiB and questions to 2,000 characters before expensive 
 | `GET /api/tasks/{id}/export` | Saved Markdown report; explicit unavailable status until a report exists. |
 | `GET /api/tasks/{id}/export?format=bundle` | Hash-checked portable inspection JSON; no raw-source/model acquisition. |
 | `GET /api/tasks/{id}/trace` | Exact verified saved manifest bytes and hash ETag; read-only, including historical v1 documents. |
+| `GET /api/tasks/{id}/reviews` | Owner-scoped, uncached inspection of separate saved scores. Verify bytes/hash/schema/report binding and recomputed scores; return `invalid_review_artifact` (409) on any invalid record. |
+
+Saved review reads admit at most 32 regular score files, 2 MiB per file and 8 MiB in total.
+Absent records return an empty list without creating directories; missing/foreign tasks retain the
+normal unavailable response. Claim IDs map to exact report text/citations. Overlapping or conflicting
+records remain separate; no record is chosen as authoritative or merged into an aggregate. Fixtures
+retain their purpose. Hash/score consistency does not authenticate the named reviewer or establish
+source support. Original reports, audit inputs and historical evaluation summaries remain unchanged.
 
 Errors use a stable code and bounded safe message. Invalid input/unknown corpus/ID must not expose
 SQL, credentials or arbitrary local paths. Distinguish empty/unavailable from internal failure.

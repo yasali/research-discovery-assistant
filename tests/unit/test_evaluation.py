@@ -277,3 +277,166 @@ async def test_entire_label_set_is_checked_before_starting_first_run(tmp_path):
     with pytest.raises(EvaluationError, match="labels_unreviewed"):
         await run_development(runner, plan, "local-user", allow_fixture=True)
     assert not runner.settings.data_dir.exists() and not plan.output_dir.exists()
+
+
+@pytest.fixture
+def saved_reviews(sample_corpus, tmp_path):
+    report = report_fixture(sample_corpus, 2)
+    claim = material_claims(report)[0]
+    audit = ClaimAudit(
+        task_id=report.task_id,
+        report_hash=claim.report_hash,
+        claim_id=claim.claim_id,
+        judgement="supported",
+        is_core=False,
+        fabricated_core=False,
+        reviewer="fixture reviewer <script>untrusted</script>",
+        reviewed_at=NOW,
+        purpose="software_fixture",
+        source_basis="Synthetic context, not a human judgement",
+        evidence_ids=claim.item.evidence_ids,
+    )
+
+    class FixtureRunner:
+        def read_report(self, key, owner):
+            from research_assistant.storage import StorageError
+
+            if owner != "fixture-owner" or key != report.task_id:
+                raise StorageError("task_unavailable")
+            return report
+
+        def directory(self, key):
+            assert key == report.task_id
+            return tmp_path / "recorded"
+
+    runner = FixtureRunner()
+
+    def record(item=audit):
+        path = tmp_path / "input.jsonl"
+        path.write_text(item.model_dump_json() + "\n")
+        return score_recorded(runner, report.task_id, "fixture-owner", path)
+
+    return runner, report, audit, record
+
+
+def test_saved_reviews_are_separate_report_bound_read_only_records(saved_reviews, monkeypatch):
+    import json
+    from pathlib import Path
+
+    from research_assistant.evaluation import read_recorded_reviews
+
+    runner, report, audit, record = saved_reviews
+    first = record()
+    second = record(audit.model_copy(update={"judgement": "contradicted"}))
+    directory = runner.directory(report.task_id) / "audits"
+    before = {p.name: p.read_bytes() for p in directory.iterdir()}
+
+    def forbidden(*args, **kwargs):
+        raise AssertionError("Review inspection must not write or provision")
+
+    monkeypatch.setattr(Path, "mkdir", forbidden)
+    monkeypatch.setattr(Path, "write_bytes", forbidden)
+    monkeypatch.setattr(Path, "write_text", forbidden)
+    result = read_recorded_reviews(runner, report.task_id, "fixture-owner")
+    assert result["report_hash"] == material_claims(report)[0].report_hash
+    assert result["report_semantic_review"] == "unreviewed"
+    assert result["total_material_claims"] == 2
+    rows = result["records"]
+    assert len(rows) == 2
+    assert {r["score_artifact_hash"] for r in rows} == {
+        first["score_artifact_hash"],
+        second["score_artifact_hash"],
+    }
+    assert {r["score"]["supported"] for r in rows} == {0, 1}
+    assert all(r["score"]["audited"] == 1 and r["score"]["unaudited"] == 1 for r in rows)
+    assert all(r["score"]["review_basis"] == "software_fixture" for r in rows)
+    assert all(r["score"]["task_success"] is None and r["task_review"] is None for r in rows)
+    assert all(r["audits"][0]["reviewer"] == audit.reviewer for r in rows)
+    assert before == {p.name: p.read_bytes() for p in directory.iterdir()}
+    assert json.loads(next(iter(before.values())))["report_hash"] == result["report_hash"]
+
+
+def test_absent_reviews_do_not_create_directory_and_owner_check_comes_first(saved_reviews):
+    from research_assistant.evaluation import read_recorded_reviews
+    from research_assistant.storage import StorageError
+
+    runner, report, _, _ = saved_reviews
+    assert read_recorded_reviews(runner, report.task_id, "fixture-owner")["records"] == []
+    assert not runner.directory(report.task_id).exists()
+    with pytest.raises(StorageError, match="task_unavailable"):
+        read_recorded_reviews(runner, report.task_id, "other-owner")
+
+
+@pytest.mark.parametrize(
+    "mutation",
+    ["bytes", "score", "report", "task", "claim", "extra_field", "schema", "review_binding"],
+)
+def test_saved_reviews_reject_corruption_and_rehashed_invalid_records(saved_reviews, mutation):
+    import hashlib
+    import json
+
+    from research_assistant.evaluation import read_recorded_reviews
+
+    runner, report, _, record = saved_reviews
+    result = record()
+    directory = runner.directory(report.task_id) / "audits"
+    path = directory / f"{result['score_artifact_hash']}.json"
+    raw = path.read_bytes()
+    if mutation == "bytes":
+        path.write_bytes(raw + b" ")
+    else:
+        body = json.loads(raw)
+        if mutation == "score":
+            body["score"]["supported"] = 0
+        elif mutation == "report":
+            body["report_hash"] = "a" * 64
+        elif mutation == "task":
+            body["task_id"] = "other-task"
+        elif mutation == "claim":
+            body["audits"][0]["claim_id"] = "claim:other"
+        elif mutation == "extra_field":
+            body["invented_acceptance"] = True
+        elif mutation == "schema":
+            body["schema_version"] = "unknown"
+        elif mutation == "review_binding":
+            body["review_file_hash"] = "b" * 64
+        changed = json.dumps(body).encode()
+        path.unlink()
+        (directory / (hashlib.sha256(changed).hexdigest() + ".json")).write_bytes(changed)
+    with pytest.raises(EvaluationError, match="invalid_review_artifact"):
+        read_recorded_reviews(runner, report.task_id, "fixture-owner")
+
+
+@pytest.mark.parametrize(
+    "kind", ["file_symlink", "directory_symlink", "count_bound", "file_bound", "total_bound"]
+)
+def test_review_reads_reject_links_and_excess_records(saved_reviews, kind):
+    from research_assistant.evaluation import read_recorded_reviews
+
+    runner, report, _, record = saved_reviews
+    record()
+    directory = runner.directory(report.task_id) / "audits"
+    path = next(directory.iterdir())
+    if kind == "file_symlink":
+        target = directory.parent / "other.json"
+        path.rename(target)
+        path.symlink_to(target)
+    elif kind == "directory_symlink":
+        target = directory.with_name("other")
+        directory.rename(target)
+        directory.symlink_to(target, target_is_directory=True)
+    elif kind == "count_bound":
+        for i in range(33):
+            (directory / f"{i:064x}.json").write_text("{}")
+    elif kind == "file_bound":
+        path.write_bytes(b" " * (2 * 1024 * 1024 + 1))
+    else:
+        import hashlib
+
+        raw = path.read_bytes()
+        path.unlink()
+        for i in range(5):
+            padded = raw + b" " * (1800000 + i)
+            (directory / (hashlib.sha256(padded).hexdigest() + ".json")).write_bytes(padded)
+    with pytest.raises(EvaluationError, match="invalid_review_artifact"):
+        read_recorded_reviews(runner, report.task_id, "fixture-owner")

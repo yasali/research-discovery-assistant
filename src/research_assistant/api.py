@@ -20,6 +20,7 @@ from research_assistant.budgets import BudgetError
 from research_assistant.config import Settings
 from research_assistant.contracts import ResearchRequest
 from research_assistant.corpus import source_reader
+from research_assistant.evaluation import EvaluationError, read_recorded_reviews
 from research_assistant.export import markdown_report
 from research_assistant.retrieval import Retriever
 from research_assistant.storage import ACTIVE, StorageError, Store
@@ -167,6 +168,10 @@ def create_app(
     async def source_failure(request: Request, error: SourceError) -> JSONResponse:
         return JSONResponse({"error": error.code}, status_code=409)
 
+    @application.exception_handler(EvaluationError)
+    async def review_failure(request: Request, error: EvaluationError) -> JSONResponse:
+        return JSONResponse({"error": error.code}, status_code=409)
+
     @application.exception_handler(StorageError)
     async def storage_failure(request: Request, error: StorageError) -> JSONResponse:
         status = (
@@ -262,6 +267,13 @@ def create_app(
                 "ETag": f'"{digest}"',
                 "Cache-Control": "no-store",
             },
+        )
+
+    @application.get("/api/tasks/{task_id}/reviews")
+    def task_reviews(task_id: str) -> JSONResponse:
+        return JSONResponse(
+            read_recorded_reviews(runner, task_id, LOCAL_OWNER),
+            headers={"Cache-Control": "no-store"},
         )
 
     @application.get("/", response_class=HTMLResponse)

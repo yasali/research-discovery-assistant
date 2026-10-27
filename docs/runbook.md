@@ -148,3 +148,19 @@ author judgements. Read `review-card.md` with its exact sources and frozen crite
 actual support/core/fabrication and task-outcome reviews. Blank drafts cannot pass the scorer.
 Existing output directories are protected from overwrite. Partial relevance pools do not yield
 ranking scores; report support/task success and audited/unaudited denominators separately.
+
+## Inspect separate saved reviews
+
+```bash
+uv run research-discovery-assistant reviews --run ACTUAL_TASK_ID
+node --test tests/ui/saved_reviews.test.cjs
+```
+
+In a saved report, expand **Saved reviews** and select **Load saved reviews**. This makes only a
+read request to `/api/tasks/ACTUAL_TASK_ID/reviews`. Records retain their own claim coverage,
+reviewer, purpose and source basis, including conflicting judgements and fixture reviews. A missing
+review is unmeasured; original report and evaluation artifacts stay unchanged. Hash/score checks
+do not authenticate the named reviewer or establish scientific acceptance. Reads are bounded to
+32 regular files, 2 MiB each and 8 MiB total; invalid records fail with `invalid_review_artifact`.
+See [the inspection evidence](evidence/discover/saved-review-inspection.md), including the skipped
+live browser check.

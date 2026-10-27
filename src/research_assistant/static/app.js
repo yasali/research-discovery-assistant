@@ -181,11 +181,65 @@ function locationText(locator) {
   if (locator.kind === "metadata") return `Metadata field: ${locator.field}`;
   return `Page ${locator.page} · span ${locator.start}–${locator.end}`;
 }
+function savedReviews(report) {
+  const panel = element("details", undefined, "run-details");
+  panel.append(element("summary", "Saved reviews"));
+  panel.append(element("p", "Review records are separate from the original report. Records may overlap or disagree; they are shown individually. Verifying a record does not authenticate its reviewer or establish scientific acceptance.", "hint"));
+  const load = element("button", "Load saved reviews", "secondary");
+  load.type = "button";
+  const status = element("p", "", "hint");
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+  const records = element("div");
+  panel.append(load, status, records);
+  load.addEventListener("click", async () => {
+    load.disabled = true;
+    records.replaceChildren();
+    status.textContent = "Verifying saved review records…";
+    try {
+      const data = await jsonRequest(`/api/tasks/${encodeURIComponent(report.task_id)}/reviews`);
+      status.textContent = data.records.length
+        ? `${data.records.length} separate review ${data.records.length === 1 ? "record" : "records"} · ${data.total_material_claims} material claims in this report. Scientific acceptance has not been assessed.`
+        : `No saved review records. ${data.total_material_claims} material claims; support and task success remain unmeasured.`;
+      const claims = new Map(data.material_claims.map((item) => [item.claim_id, item]));
+      for (const record of data.records) {
+        const block = element("article", undefined, "source");
+        const score = record.score;
+        const basis = { human_source_review: "Attributed human review", software_fixture: "Software fixture only", unreviewed: "Unreviewed" };
+        block.append(element("h4", basis[score.review_basis]));
+        block.append(element("p", `${score.supported}/${score.audited} audited claims supported · ${score.audited}/${score.total_material_claims} claims audited · ${score.unaudited} unaudited.`, "review-note"));
+        const task = score.task_success === null ? "Unmeasured" : score.task_success ? "Passed the supplied review" : "Failed the supplied review";
+        block.append(element("p", `Task success: ${task}. Fabricated core failure recorded: ${score.fabricated_core_failure ? "yes" : "no"}.`, "hint"));
+        for (const audit of record.audits) {
+          const item = element("details", undefined, "run-details");
+          const claim = claims.get(audit.claim_id);
+          item.append(element("summary", `${audit.judgement.replaceAll("_", " ")} · ${claim ? claim.location : audit.claim_id}`));
+          if (claim) item.append(element("p", claim.item.claim));
+          item.append(element("p", `Reviewer: ${audit.reviewer} · reviewed ${audit.reviewed_at} · ${audit.purpose.replaceAll("_", " ")}`, "meta"));
+          item.append(element("p", audit.source_basis));
+          item.append(element("p", `Core claim: ${audit.is_core ? "yes" : "no"} · fabricated core: ${audit.fabricated_core ? "yes" : "no"} · ${audit.claim_id} · evidence ${audit.evidence_ids.join(", ")}`, "provenance"));
+          block.append(item);
+        }
+        if (record.task_review) {
+          const review = record.task_review;
+          block.append(element("p", `Task reviewer: ${review.reviewer} · reviewed ${review.reviewed_at} · ${review.purpose.replaceAll("_", " ")}`, "meta"));
+          block.append(element("p", review.basis));
+        }
+        block.append(element("p", `Scored ${record.scored_at} · review SHA-256 ${record.score_artifact_hash} · report SHA-256 ${record.report_hash}`, "provenance"));
+        records.append(block);
+      }
+    } catch (error) {
+      status.textContent = `Saved reviews could not be verified: ${error.message}. No review judgement is shown.`;
+    } finally { load.disabled = false; }
+  });
+  return panel;
+}
 function renderReport(report) {
   const container = byId("run-report");
   container.replaceChildren();
   const verification = report.citations.length ? "Cited passage and source integrity checked." : "No cited claims were produced.";
-  container.append(element("p", `${verification} Scientific support is unreviewed. Different populations, splits, metrics and denominators may make results incomparable.`, "review-note"));
+  container.append(element("p", `${verification} The original report records scientific support as unreviewed; inspect saved reviews separately below. Different populations, splits, metrics and denominators may make results incomparable.`, "review-note"));
+  container.append(savedReviews(report));
   const labels = new Map(report.citations.map((item, index) => [item.passage_id, index + 1]));
   function claim(item) {
     const block = element("div", undefined, "claim");

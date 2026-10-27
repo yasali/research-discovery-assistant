@@ -569,3 +569,84 @@ async def test_artifact_write_failure_keeps_journal_diagnostics(prepared, monkey
     assert diagnostic.status == "failed" and diagnostic.error_code == "cache_unavailable"
     assert diagnostic.context.corpus_hash and diagnostic.context.expected_model_digest
     assert diagnostic.usage.model_calls == 0
+
+
+@pytest.mark.asyncio
+async def test_review_api_and_cli_read_separate_owned_records_without_dispatch(
+    prepared, monkeypatch, capsys
+):
+    from research_assistant.cli import main
+    from research_assistant.contracts import canonical_json, text_sha256
+    from research_assistant.evaluation import TaskReview, score_recorded
+
+    data, corpus = prepared
+    settings = Settings(data_dir=data)
+    runner = FixedWorkflow(settings)
+    request = ResearchRequest(question="evaluation methods", corpus_id=corpus.corpus_id)
+    task = runner.create_task(request, "local-user", limits=RootLimits(max_model_calls=0))
+    report = await runner.execute(task.task_id, "local-user")
+    foreign = runner.create_task(request, "other-owner", limits=RootLimits(max_model_calls=0))
+    await runner.execute(foreign.task_id, "other-owner")
+    app = create_app(settings, workflow=runner)
+    url = f"/api/tasks/{task.task_id}/reviews"
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=app), base_url="http://127.0.0.1:8002"
+    ) as client:
+        empty = await client.get(url)
+        assert empty.status_code == 200 and empty.json()["records"] == []
+        assert not (runner.directory(task.task_id) / "audits").exists()
+        assert (await client.get(f"/api/tasks/{foreign.task_id}/reviews")).status_code == 404
+        assert (await client.get("/api/tasks/unknown/reviews")).status_code == 404
+        audit_path = data / "fixture-audits.jsonl"
+        audit_path.write_text("")
+        review_path = data / "fixture-task-review.json"
+        review_path.write_text(
+            TaskReview(
+                task_id=task.task_id,
+                report_hash=text_sha256(canonical_json(report)),
+                completed=False,
+                missing_evidence_behavior=True,
+                evidence_honesty=True,
+                gaps_visible=True,
+                reviewer="Synthetic fixture reviewer",
+                reviewed_at=datetime.now().astimezone(),
+                purpose="software_fixture",
+                basis="Synthetic missing-context review only",
+            ).model_dump_json()
+        )
+        scored = score_recorded(runner, task.task_id, "local-user", audit_path, review_path)
+        settings_path = data / "fixture-settings.toml"
+        settings_path.write_text(f'data_dir = "{data}"\n')
+        before = {
+            p: p.read_bytes() for p in runner.directory(task.task_id).rglob("*") if p.is_file()
+        }
+
+        def forbidden(*args, **kwargs):
+            raise AssertionError("Review reads cannot dispatch or provision")
+
+        monkeypatch.setattr(runner, "create_task", forbidden)
+        monkeypatch.setattr(runner, "execute", forbidden)
+        monkeypatch.setattr("research_assistant.evaluation._write_atomic", forbidden)
+        monkeypatch.setattr("research_assistant.storage.migrate", forbidden)
+        response = await client.get(url)
+        assert response.status_code == 200
+        assert response.headers["cache-control"] == "no-store"
+        record = response.json()["records"][0]
+        assert record["score_artifact_hash"] == scored["score_artifact_hash"]
+        assert record["score"]["precision"] is None
+        assert record["score"]["task_success"] is False
+        assert record["score"]["review_basis"] == "software_fixture"
+        assert response.json()["report_semantic_review"] == "unreviewed"
+        assert main(["reviews", "--run", task.task_id, "--settings", str(settings_path)]) == 0
+        assert json.loads(capsys.readouterr().out) == response.json()
+        assert before == {
+            p: p.read_bytes() for p in runner.directory(task.task_id).rglob("*") if p.is_file()
+        }
+        artifact = (
+            runner.directory(task.task_id) / "audits" / (scored["score_artifact_hash"] + ".json")
+        )
+        artifact.write_bytes(artifact.read_bytes() + b" ")
+        invalid = await client.get(url)
+        assert invalid.status_code == 409 and invalid.json() == {"error": "invalid_review_artifact"}
+        assert main(["reviews", "--run", task.task_id, "--settings", str(settings_path)]) == 1
+        assert "invalid_review_artifact" in capsys.readouterr().err

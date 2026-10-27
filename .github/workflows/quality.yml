@@ -26,6 +26,7 @@ jobs:
       - run: uv run --locked --no-sync mypy src/research_assistant
       - run: uv run --locked --no-sync pytest -q
       - run: node --check src/research_assistant/static/app.js
+      - run: node --test tests/ui/saved_reviews.test.cjs
       - name: Verify installed wheel outside the checkout
         env:
           PYTHONDONTWRITEBYTECODE: "1"
