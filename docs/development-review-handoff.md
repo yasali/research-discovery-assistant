@@ -82,3 +82,12 @@ Previous version-1 packets retain their original bytes. The Markdown/context out
 source excerpts and remain ignored by Git; `configs/development-review-criteria.json` contains only
 agent-proposed criteria, not gold answers or accepted human labels. Accepted criteria in the task
 record take precedence over these proposals.
+
+## Batch decision recorded
+
+The user subsequently accepted the displayed 28 pending relevance judgements and 14 criteria.
+There are now 29 reviewed judgements and 15 accepted criteria in a frozen **partial** pool; see
+[decision and freeze](evidence/discover/development-batch-review.md). The preparation packets above
+are immutable historical snapshots of what was presented. Their old pending fields are not a claim
+that the current task file remains unreviewed. Other retrieved papers, pool adequacy, pilot
+inclusion/rights, generated claims and human learning evidence are still outside that approval.

@@ -1,7 +1,6 @@
 """Scorer fixtures are arithmetic/software checks, not human research judgements."""
 
 from datetime import UTC, date, datetime
-from pathlib import Path
 
 import pytest
 
@@ -151,19 +150,35 @@ def test_fabricated_core_fails_even_when_most_claims_are_supported(sample_corpus
 
 
 @pytest.mark.asyncio
-async def test_current_unreviewed_dev_labels_stop_before_dispatch_or_output(tmp_path, monkeypatch):
+@pytest.mark.parametrize("allow_fixture", [False, True])
+async def test_unreviewed_dev_labels_stop_before_dispatch_or_output(
+    tmp_path, monkeypatch, allow_fixture
+):
     runner = FixedWorkflow(Settings(data_dir=tmp_path / "absent"))
 
     def forbidden(*args, **kwargs):
         raise AssertionError("Unreviewed tasks cannot create or dispatch a research run")
 
     monkeypatch.setattr(runner, "create_task", forbidden)
+    # Keep this contract independent of the real development set's human review progress.
+    # With allow_fixture=True, the first row is admitted but the second must still block
+    # the entire file before any root is created. These are synthetic states only.
+    unreviewed = DevelopmentTask(
+        task_id="dev-unreviewed-fixture",
+        split="dev",
+        corpus_id="corpus:1",
+        category="software_fixture",
+        question="Synthetic task awaiting review",
+        label_status="agent_proposed_pending_human_review",
+    )
+    tasks_path = tmp_path / "synthetic-review-states.jsonl"
+    tasks_path.write_text(reviewed_task().model_dump_json() + "\n" + unreviewed.model_dump_json())
     plan = EvaluationPlan(
-        tasks_path=Path(__file__).parents[2] / "evals" / "dev.jsonl",
+        tasks_path=tasks_path,
         output_dir=tmp_path / "evaluation-output",
     )
     with pytest.raises(EvaluationError, match="labels_unreviewed"):
-        await run_development(runner, plan, "local-user")
+        await run_development(runner, plan, "local-user", allow_fixture=allow_fixture)
     assert not plan.output_dir.exists() and not runner.settings.data_dir.exists()
 
 

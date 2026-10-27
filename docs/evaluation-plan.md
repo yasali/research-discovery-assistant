@@ -36,3 +36,11 @@ The first specific source-review decision is preserved in
 and yields no Recall@10/nDCG score. The whole default set still fails the pre-dispatch review gate
 because the other fourteen tasks are unreviewed. A review of one candidate must not be propagated
 to the same paper in other questions or to a complete relevance pool.
+
+## Current approved subset
+
+The user has now accepted all 15 task criteria and 29 original relevance proposals. The
+[batch decision and freeze](evidence/discover/development-batch-review.md) records a frozen partial
+pool. The default evaluator can now run that declared subset, retaining unavailable ranking scores
+and all outcomes. Pool adequacy, whole-pilot inclusion/rights, claim audits and learning evidence
+remain separate. Earlier `labels_unreviewed` observations above describe the pre-approval state.
