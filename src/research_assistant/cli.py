@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from research_assistant import __version__
-from research_assistant.code_identity import default_model_profile
+from research_assistant.code_identity import default_agent_profile, default_model_profile
 from research_assistant.config import ConfigurationError, Settings, load_settings
 
 DEPENDENCIES = (
@@ -160,6 +160,20 @@ def parser() -> argparse.ArgumentParser:
     )
     integration.add_argument("--backend", choices=("langchain",), required=True)
     integration.add_argument("--profile", type=Path, default=default_model_profile())
+    counter_smoke = commands.add_parser(
+        "agent-counter-smoke",
+        help="Explicitly run four public full-history counting probes",
+        description=(
+            "Run four public counting probes on the existing local model, with no tool execution."
+        ),
+    )
+    counter_smoke.add_argument("--profile", type=Path, default=default_agent_profile())
+    counter_smoke.add_argument("--base-profile", type=Path, default=default_model_profile())
+    counter_smoke.add_argument(
+        "--qualify",
+        action="store_true",
+        help="Save a separate counter qualification or failed receipt",
+    )
     run = commands.add_parser("run", help="Run one recorded fixed comparison")
     run.add_argument("--query", required=True)
     run.add_argument("--corpus", required=True)
@@ -210,6 +224,7 @@ def parser() -> argparse.ArgumentParser:
         compare,
         *task_commands,
         integration,
+        counter_smoke,
     ):
         command.add_argument("--settings", type=Path, help="Optional application TOML settings")
     return result
@@ -232,6 +247,7 @@ def main(argv: list[str] | None = None) -> int:
         "model-check",
         "model-smoke",
         "integration-smoke",
+        "agent-counter-smoke",
         "run",
         "status",
         "trace",
@@ -378,6 +394,16 @@ def _library_command(arguments: argparse.Namespace) -> int:
             from research_assistant.integration_readiness import smoke_integration
 
             result = asyncio.run(smoke_integration(settings, arguments.profile))
+            print(json.dumps(result, sort_keys=True))
+            return 0 if result.get("status") == "passed" else 1
+        if arguments.command == "agent-counter-smoke":
+            from research_assistant.agent_readiness import smoke_agent_counter
+
+            result = asyncio.run(
+                smoke_agent_counter(
+                    settings, arguments.base_profile, arguments.profile, qualify=arguments.qualify
+                )
+            )
             print(json.dumps(result, sort_keys=True))
             return 0 if result.get("status") == "passed" else 1
         if arguments.command == "curate-pilot":

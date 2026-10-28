@@ -200,5 +200,10 @@ is also implemented. `uv run --locked pytest tests/integration/test_mcp_tools.py
 stdio initialization/discovery/calls against temporary synthetic sources, with zero model calls.
 Imports and construction start no subprocess; entering `private_mcp(service)` explicitly starts
 one private child under a host-owned existing task. No standalone public MCP listener is exposed.
-Full-history counting, ten native-tool probes and bounded agent runs remain later dependent tasks.
+The [full-history counter](evidence/investigate/counter.md) has a separate profile/qualification.
+`uv run --locked research-discovery-assistant agent-counter-smoke --qualify` explicitly runs four
+public model counting checks, with no tool execution or automatic retry. It saves a separate
+passed/failed active qualification, leaving fixed qualification unchanged. Changed code, schemas,
+profile, lock or model identity invalidates its readiness; imports/doctor never run these probes.
+The ten native-tool probes and bounded agent runs remain later dependent tasks.
 No automatic source/model acquisition or hosted tracing is enabled.

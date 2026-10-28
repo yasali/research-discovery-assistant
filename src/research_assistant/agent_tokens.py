@@ -1,0 +1,320 @@
+"""Separate conservative full-history counter; never inference or provisioning on import."""
+
+import hashlib
+import json
+from importlib.metadata import version
+from pathlib import Path
+from typing import Any, Literal
+
+from jinja2.sandbox import ImmutableSandboxedEnvironment
+from pydantic import Field
+
+from research_assistant.acquisition import _json_object, _reject_constant, read_regular
+from research_assistant.adapters.model import ModelError
+from research_assistant.adapters.tokenizer import QwenCounter
+from research_assistant.contracts import Identifier, Record, Sha256, text_sha256
+from research_assistant.evidence import ModelComparison
+
+MAX_WIRE_BYTES = 1_048_576
+CONTROL = (
+    "<|im_start|>",
+    "<|im_end|>",
+    "<|endoftext|>",
+    "<tool_call>",
+    "</tool_call>",
+    "<tool_response>",
+    "</tool_response>",
+)
+
+
+def _json(value: object) -> str:
+    return json.dumps(
+        value, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False
+    )
+
+
+def agent_tool_definitions() -> list[dict[str, Any]]:
+    from langchain_core.utils.function_calling import convert_to_openai_tool
+
+    from research_assistant.langchain_tools import research_tool_definitions
+
+    return research_tool_definitions() + [convert_to_openai_tool(ModelComparison)]
+
+
+class AgentCounterProfile(Record):
+    profile_version: Literal["agent-counter-v1"]
+    base_profile_sha256: Sha256
+    tool_schema_sha256: Sha256
+    langchain_core_version: str
+    jinja2_version: str
+    fixed_guard: Literal[256]
+    message_guard: Literal[16]
+    tool_guard: Literal[32]
+
+
+class _Function(Record):
+    name: Identifier
+    arguments: dict[str, Any]
+
+
+class _Call(Record):
+    function: _Function
+    type: Literal["function"] = "function"
+    id: str | None = Field(default=None, min_length=1, max_length=128)
+
+
+class _Message(Record):
+    role: Literal["system", "user", "assistant", "tool"]
+    content: str = Field(max_length=262_144)
+    tool_calls: tuple[_Call, ...] = Field(default=(), max_length=6)
+    tool_name: Identifier | None = None
+
+
+class _Options(Record):
+    temperature: Literal[0]
+    seed: Literal[0]
+    num_ctx: Literal[24000]
+    num_predict: int = Field(ge=1, le=512)
+
+
+class _Request(Record):
+    model: str
+    stream: Literal[False]
+    think: Literal[False]
+    messages: tuple[_Message, ...] = Field(min_length=2, max_length=32)
+    tools: list[dict[str, Any]]
+    format: dict[str, Any] | None = None
+    options: _Options
+
+
+class CountEstimate(Record):
+    request_hash: Sha256
+    frame_hash: Sha256
+    counter_profile_hash: Sha256
+    tool_schema_hash: Sha256
+    message_count: int = Field(ge=2, le=32)
+    wire_bytes: int = Field(gt=0, le=MAX_WIRE_BYTES)
+    wire_tokens: int = Field(ge=0)
+    rendered_tokens: int = Field(ge=0)
+    estimated_input: int = Field(gt=0)
+    exact: Literal[False] = False
+
+
+class AgentCounter:
+    exact = False
+
+    def __init__(self, data_dir: Path, base_profile: Path, profile: Path):
+        try:
+            raw = read_regular(profile, 65_536)
+            self.profile = AgentCounterProfile.model_validate_json(raw)
+            base_raw = read_regular(base_profile, 65_536)
+            if (
+                hashlib.sha256(base_raw).hexdigest() != self.profile.base_profile_sha256
+                or version("langchain-core") != self.profile.langchain_core_version
+                or version("jinja2") != self.profile.jinja2_version
+            ):
+                raise ValueError("profile identity")
+            self._tools_json = _json(agent_tool_definitions())
+            self.tool_schema_hash = text_sha256(self._tools_json)
+            if self.tool_schema_hash != self.profile.tool_schema_sha256:
+                raise ValueError("tool identity")
+            self.base = QwenCounter(data_dir, base_profile)
+            self.profile_hash = text_sha256(_json(self.profile.model_dump(mode="json")))
+            self.name = "qwen3_agent_history_guard_v1:" + self.profile_hash[:16]
+            self.model_tag = self.base.model_tag
+            self.expected_digest = self.base.expected_digest
+            self.runtime_version = self.base.runtime_version
+            self.template_hash = self.base.template_hash
+            self._profile_paths = [
+                (profile, hashlib.sha256(raw).hexdigest()),
+                (base_profile, hashlib.sha256(base_raw).hexdigest()),
+            ]
+            path = data_dir / Path(
+                self.base.profile["tokenizer"]["assets"]["tokenizer_config.json"]["path"]
+            ).relative_to("data")
+            template = json.loads(read_regular(path, 65_536))["chat_template"]
+            self.template = ImmutableSandboxedEnvironment(autoescape=False).from_string(template)
+        except Exception:
+            raise ModelError("agent_counter_unavailable_or_changed") from None
+
+    def validate_assets(self) -> None:
+        try:
+            self.base.validate_assets()
+            for path, digest in self._profile_paths:
+                if hashlib.sha256(read_regular(path, 65_536)).hexdigest() != digest:
+                    raise ValueError("profile changed")
+            if text_sha256(_json(agent_tool_definitions())) != self.tool_schema_hash:
+                raise ValueError("schema changed")
+        except Exception:
+            raise ModelError("agent_counter_unavailable_or_changed") from None
+
+    @property
+    def tools(self) -> list[dict[str, Any]]:
+        tools: list[dict[str, Any]] = json.loads(self._tools_json)
+        return tools  # Independent public views cannot mutate the identity.
+
+    def estimate(self, wire: str) -> CountEstimate:
+        try:
+            if not isinstance(wire, str) or not 0 < len(wire.encode()) <= MAX_WIRE_BYTES:
+                raise ValueError("wire bound")
+            body = json.loads(wire, object_pairs_hook=_json_object, parse_constant=_reject_constant)
+            request = _Request.model_validate_json(_json(body))
+            # Literal validation can conflate JSON booleans and numeric literals; bind exact JSON.
+            if request.model != self.model_tag or _json(request.tools) != _json(self.tools):
+                raise ValueError("request identity")
+            if (
+                body["stream"] is not False
+                or body["think"] is not False
+                or any(
+                    type(body["options"][key]) is not int
+                    for key in ("seed", "temperature", "num_ctx")
+                )
+            ):
+                raise ValueError("options identity")
+            if request.format is not None and _json(request.format) != _json(
+                ModelComparison.model_json_schema()
+            ):
+                raise ValueError("finish schema")
+            if any(marker in _json(body["messages"]) for marker in CONTROL):
+                raise ValueError("unescaped delimiter")
+            if [m.role for m in request.messages[:2]] != ["system", "user"]:
+                raise ValueError("history start")
+            names = {tool["function"]["name"] for tool in self.tools}
+            pending: list[str] = []
+            for index, message in enumerate(request.messages):
+                if message.role == "system" and index != 0:
+                    raise ValueError("late system message")
+                if message.role == "tool":
+                    if message.tool_calls or not pending or message.tool_name != pending.pop(0):
+                        raise ValueError("uncorrelated result")
+                else:
+                    if pending or message.tool_name is not None:
+                        raise ValueError("unresolved calls")
+                    if message.tool_calls:
+                        if message.role != "assistant" or any(
+                            call.function.name not in names for call in message.tool_calls
+                        ):
+                            raise ValueError("invalid calls")
+                        pending = [call.function.name for call in message.tool_calls]
+            if pending:
+                raise ValueError("incomplete tool group")
+            rendered = self.template.render(
+                messages=body["messages"],
+                tools=self.tools,
+                add_generation_prompt=True,
+                enable_thinking=False,
+            )
+            rendered_tokens = len(
+                self.base.tokenizer.encode(rendered, add_special_tokens=False).ids
+            )
+            wire_tokens = len(self.base.tokenizer.encode(wire, add_special_tokens=False).ids)
+            estimate = (
+                rendered_tokens
+                + max(wire_tokens, (len(wire.encode()) + 3) // 4)
+                + self.profile.fixed_guard
+                + len(request.messages) * self.profile.message_guard
+                + len(self.tools) * self.profile.tool_guard
+            )
+            return CountEstimate(
+                request_hash=text_sha256(wire),
+                frame_hash=text_sha256(rendered),
+                counter_profile_hash=self.profile_hash,
+                tool_schema_hash=self.tool_schema_hash,
+                message_count=len(request.messages),
+                wire_bytes=len(wire.encode()),
+                wire_tokens=wire_tokens,
+                rendered_tokens=rendered_tokens,
+                estimated_input=estimate,
+            )
+        except Exception:
+            raise ModelError("invalid_agent_counter_request") from None
+
+    def count(self, wire: str) -> int:
+        return self.estimate(wire).estimated_input
+
+
+def counter_probe_wires(model_tag: str) -> dict[str, str]:
+    """Four declared public counting shapes; synthetic past calls never execute tools."""
+    system = {
+        "role": "system",
+        "content": (
+            "Public token-counting check only. No research claims. "
+            "Reply briefly; do not call tools."
+        ),
+    }
+    user = {"role": "user", "content": "Reply OK. This synthetic fixture is not research evidence."}
+    one = [
+        system,
+        user,
+        {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {
+                    "function": {
+                        "name": "get_paper",
+                        "arguments": {"paper_id": "paper:public-fixture"},
+                    }
+                }
+            ],
+        },
+        {
+            "role": "tool",
+            "tool_name": "get_paper",
+            "content": '{"status":"unavailable","purpose":"synthetic counting fixture"}',
+        },
+    ]
+    parallel = [
+        system,
+        user,
+        {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+                {"function": {"name": name, "arguments": args}}
+                for name, args in [
+                    ("search_papers", {"query": "synthetic"}),
+                    ("get_paper", {"paper_id": "paper:public-fixture"}),
+                ]
+            ],
+        },
+        {
+            "role": "tool",
+            "tool_name": "search_papers",
+            "content": '{"status":"empty","purpose":"synthetic counting fixture"}',
+        },
+        {
+            "role": "tool",
+            "tool_name": "get_paper",
+            "content": '{"status":"unavailable","purpose":"synthetic counting fixture"}',
+        },
+    ]
+    repeated = parallel + [
+        {"role": "assistant", "content": "These synthetic results supply no research evidence."},
+        {
+            "role": "user",
+            "content": (
+                'Public Unicode café 🧪 and "quotes". Return an insufficient result with no claims '
+                "and one gap saying counting probe only."
+            ),
+        },
+    ]
+    result = {}
+    for name, messages in [
+        ("simple_tools", [system, user]),
+        ("one_result", one),
+        ("parallel_results", parallel),
+        ("repeated_context_format", repeated),
+    ]:
+        body = {
+            "model": model_tag,
+            "messages": messages,
+            "tools": agent_tool_definitions(),
+            "stream": False,
+            "think": False,
+            "options": {"temperature": 0, "seed": 0, "num_ctx": 24000, "num_predict": 128},
+        }
+        if name == "repeated_context_format":
+            body["format"] = ModelComparison.model_json_schema()
+        result[name] = _json(body)
+    return result

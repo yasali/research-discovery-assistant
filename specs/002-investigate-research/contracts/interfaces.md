@@ -105,6 +105,34 @@ older qualification or report identities.
 
 ## Later runtime and user controls
 
+T009 counter contract: use a distinct strict `agent-counter-v1` profile, bound to the unchanged
+fixed profile bytes, tokenizer/template/runtime identities, installed schema conversion and exact
+five research tools plus `ModelComparison` finish schema. Count the entire bounded request and
+rendered history on every call, including all earlier tool schemas/results. No delta/cache discount.
+The conservative estimate combines rendered-template tokens, full-wire tokens (at least one unit
+per four UTF-8 bytes), 256 fixed guard units, 16 per message and 32 per tool. This is a measured
+estimate, not exact backend parity or an unqualified universal upper bound.
+
+Accept at most 32 strict system/user/assistant/tool messages, correlated complete tool-result
+groups, the pinned tool inventory, optional exact structured finish format, reasoning/streaming off,
+and original 24k context/deterministic options within a 1 MiB wire bound. Reject duplicate/nonfinite
+JSON, extra fields, unescaped control delimiters and altered schemas/options before admission.
+Token counting/asset validation are local reads; import/doctor stay passive.
+
+T009's explicit `agent-counter-smoke --qualify` runs four predeclared public counting shapes in one
+isolated original-ceiling root: simple tool inventory, one tool result, parallel results and repeated
+Unicode context with finish format. These are not the ten T010 capability decisions. Reserve before
+identity/chat, inspect raw usage before public-channel checks, reconcile known/unknown usage in
+finally, persist every planned/passed/failed/cancelled/not-started case, stop at the first failure,
+and never execute a proposed tool. An underestimate, overrun, unknown usage or incompatible identity
+prevents qualification. Save a separate versioned qualification receipt plus explicit active pointer;
+never overwrite fixed qualification or original source/model/tokenizer assets.
+
+Supporting T009 edits: a passive schema-only binding in `langchain_tools.py`, explicit counter smoke
+driver in `agent_readiness.py`, CLI/default-profile lookup and packaging entries for the new profile,
+and focused driver tests. Compare actual wrapper schema conversion in tests; future finish-schema or
+serialization changes require a matching new qualification. No adaptive runtime is introduced.
+
 Only after separate history/tool counter qualification and all ten public native-tool probes may
 `create_agent` execute `single` mode. Add tested `single-v1` recovery/ledger/provenance allowlists.
 `run --mode single`, UI selection and existing status/cancel/resume/trace/export routes then retain

@@ -58,3 +58,10 @@ def default_model_profile() -> Path:
     if source.is_file():
         return source
     return Path(sys.prefix) / "share" / "research-discovery-assistant" / "model-profile.json"
+
+
+def default_agent_profile() -> Path:
+    source = Path(__file__).resolve().parent.parent.parent / "configs" / "agent-profile.json"
+    if source.is_file():
+        return source
+    return Path(sys.prefix) / "share" / "research-discovery-assistant" / "agent-profile.json"

@@ -1,6 +1,6 @@
 # Investigate validation guide
 
-Discover remains the default. Investigate T001–T008 are implemented and verified. Shared frozen tools and typed framework wrappers
+Discover remains the default. Investigate T001–T009 are implemented and verified. Shared frozen tools and typed framework wrappers
 pass their contract checks, and real private stdio MCP passes protocol parity checks.
 Native-tool capability and adaptive orchestration remain planned
 until their task evidence exists.
@@ -51,3 +51,11 @@ usage. No native-tool/research-quality pass follows from its success.
 
 See [contracts](contracts/interfaces.md), [data model](data-model.md), [plan](plan.md) and tasks for
 exact scope and implemented commands. Public probe success does not establish learner mastery.
+
+## Full-history counter qualification
+
+`uv run --locked research-discovery-assistant agent-counter-smoke --qualify` explicitly runs four
+public counting shapes on the existing local model under one isolated root. It executes no tools
+and does not test native decision adequacy. See [actual results](../../docs/evidence/investigate/counter.md).
+Changed package/profile/schema/lock or model identity invalidates the separate saved qualification;
+imports and doctor never refresh it. A failed explicit qualification saves a failed active receipt.

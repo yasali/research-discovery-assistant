@@ -21,10 +21,10 @@ from research_assistant.research_tools import (
 
 
 class _ResearchTool(BaseTool):
-    _service: ResearchTools = PrivateAttr()
+    _service: ResearchTools | None = PrivateAttr()
     _bound_name: str = PrivateAttr()
 
-    def __init__(self, service: ResearchTools, name: str):
+    def __init__(self, service: ResearchTools | None, name: str):
         super().__init__(
             name=name,
             description=TOOL_DESCRIPTIONS[name],
@@ -77,6 +77,9 @@ class _ResearchTool(BaseTool):
     async def _call(
         self, arguments: object, *, correlation: str | None = None, wrong_name: bool = False
     ) -> Any:
+        service = self._service
+        if service is None:
+            raise RuntimeError("unbound_tool_schema_only")
         if correlation is not None and (
             not isinstance(correlation, str) or not 1 <= len(correlation) <= 128
         ):
@@ -86,7 +89,7 @@ class _ResearchTool(BaseTool):
         # One host operation per invocation; no wrapper reservation or automatic retry.
         async def execute() -> dict[str, object]:
             with tracing_context(enabled=False):
-                frame = await self._service.execute(
+                frame = await service.execute(
                     "unknown_tool" if wrong_name else self._bound_name,
                     arguments,
                     operation_id="tool:" + uuid.uuid4().hex,
@@ -107,3 +110,10 @@ class _ResearchTool(BaseTool):
 def build_langchain_tools(service: ResearchTools) -> tuple[BaseTool, ...]:
     """Construct five passive tool objects; each actual async call enters the shared service."""
     return tuple(_ResearchTool(service, name) for name in ARGUMENT_SCHEMAS)
+
+
+def research_tool_definitions() -> list[dict[str, Any]]:
+    """Actual installed framework schemas, with no runtime authority or execution binding."""
+    from langchain_core.utils.function_calling import convert_to_openai_tool
+
+    return [convert_to_openai_tool(_ResearchTool(None, name)) for name in ARGUMENT_SCHEMAS]

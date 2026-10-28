@@ -9,6 +9,7 @@
 !src/research_assistant/**
 !configs/
 !configs/model-profile.json
+!configs/agent-profile.json
 **/__pycache__/
 **/*.pyc
 **/*.egg-info/
