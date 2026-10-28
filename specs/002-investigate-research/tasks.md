@@ -1,0 +1,87 @@
+# Tasks: one bounded Investigate agent
+
+Status: the user explicitly approved Investigate engineering on 27 October 2026. Fixed remains
+supported/default; Discover scientific review, human learning, held-out and release gates stay open.
+Tests are required by INV-012 and precede implementation at each boundary. IDs are feature-local.
+
+## Phase 1: Scope and boundary foundation
+
+- [X] T001 Record the approved feature transition, real fixed boundary map and eight separate pending human learning records in `AGENTS.md`, `.specify/feature.json`, `docs/evidence/investigate/boundaries.md`, `docs/learning/investigate/progress.md` and `docs/feature-register.md`. [INV-001–002, INV-014–015]
+
+## Phase 2: User Story 1 — verified integration and trusted tools
+
+Independent first increment: an actually tested two-message integration under the existing root
+ledger; later tool/MCP/capability increments retain their own gates.
+
+- [X] T002 [US1] Resolve/pin the selected LangChain/Ollama packages in `pyproject.toml` and `uv.lock`, preserve existing versions unless technically required, inspect installed serializer/client/tracing/retry sources, and record the actual graph/diff in `docs/evidence/investigate/integration.md`. Defer MCP installation. [INV-003, INV-007, INV-015]
+- [X] T003 [US1] Write and observe failing guard/admission/serialization/usage/cancellation tests in `tests/integration/test_langchain_model.py`, including ambient credentials/tracing, denied sync/stream/routes/options/history, duplicate forwards, SDK failure after usage capture, hidden channels and known/unknown consumption. [INV-003, INV-007–008, INV-012]
+- [X] T004 [US1] Implement the guarded two-message integration in `src/research_assistant/adapters/langchain_model.py` and a narrow shared dispatch-result hook in `src/research_assistant/adapters/model.py`. Preserve exact fixed wire/counter/qualification, one root reservation/one chat, bounded 1 MiB input/256 KiB response, safe normalization/headers, disabled tracing/context/cache/callbacks, raw usage and final reconciliation. [INV-001, INV-003, INV-007–008, INV-012]
+- [X] T005 [US1] Add an explicit public direct/framework protocol check in `src/research_assistant/integration_readiness.py` and `src/research_assistant/cli.py`; use the same packet/model/settings under one isolated root, retain both outcomes/errors/versions/wire differences/usage and execute it separately from pytest. Record results without qualifying native tools, research quality or learner mastery in `docs/evidence/investigate/integration.md`. [INV-003, INV-007–008, INV-014–015]
+- [ ] T006 [US1] Test strict arguments/results, host context, unknown/wrong-corpus IDs, frozen missing text and single-charge ownership in `tests/contracts/test_research_tools.py`, then implement the common five-tool service in `src/research_assistant/research_tools.py`; keep <=10 papers, 1–5 selected paper IDs and <=20 passages. [INV-004, INV-007–008, INV-012]
+- [ ] T007 [US1] Add typed LangChain wrappers in `src/research_assistant/langchain_tools.py` and `tests/contracts/test_langchain_tools.py`, preserving exact normalized service outcomes and authority outside public arguments. [INV-004, INV-012]
+- [ ] T008 [US1] Resolve/inspect the separate MCP graph, implement private stdio startup and server-owned admission in `src/research_assistant/mcp_tools.py`, then test actual negotiated discovery/calls and normalized direct/wrapped/protocol parity in `tests/integration/test_mcp_tools.py`; deny unsupported callbacks, hidden continuations/retries and model-selected ownership. [INV-004, INV-007–008, INV-012]
+- [ ] T009 [US1] Implement and qualify a distinct full-history/tool-schema counter/profile in `src/research_assistant/agent_tokens.py`, `configs/agent-profile.json` and `tests/unit/test_agent_tokens.py`; retain conservative estimates, repeated context and failure/unknown usage honestly. [INV-005, INV-007–008, INV-012]
+- [ ] T010 [US1] Declare ten public native-tool/finish/unknown-tool capability prompts in `configs/agent-capability-probes.json`, implement explicit bounded probes and save every actual outcome in `docs/evidence/investigate/capability.md`. A failed native gate stops orchestration; no automatic model switch/download or JSON fallback pass. [INV-005, INV-012, INV-014–015]
+
+## Phase 3: User Story 2 — bounded adaptive investigation
+
+Independent outcome: controlled action/finish decisions, supplied evidence and a separately marked
+real bounded agent trace, after T006–T010 gates.
+
+- [ ] T011 [US2] Test explicit `single`/`single-v1` request, ledger, recovery and provenance allowlists and unchanged fixed behavior in `tests/contracts/test_investigation_records.py`; implement only the matching additions in `src/research_assistant/{contracts,budgets,storage,tracing}.py`. [INV-001, INV-006–009, INV-011–012]
+- [ ] T012 [US2] Test pre-dispatch middleware/transport ordering, multiple tool permits, exhausted synthesis reserve and source injection in `tests/integration/test_investigate.py`, then implement `src/research_assistant/investigate.py` using required `create_agent`, host context and validated structured finish. No hidden repair/retry path or fresh budget. [INV-006–008, INV-010, INV-012]
+- [ ] T013 [US2] Bind exact per-producing-call supplied evidence and validate final report/partial fallback in `src/research_assistant/investigate.py` and `tests/contracts/test_agent_evidence.py`, retaining conditions, units, denominator, gaps and incomparability. [INV-010, INV-012]
+- [ ] T014 [US2] Execute one explicit bounded actual-agent check after capability/admission gates; retain the complete safe trace and all consumption/outcomes in `docs/evidence/investigate/agent.md`. Separate fixture/protocol/source/human evidence. [INV-005–008, INV-010–012, INV-014–015]
+
+## Phase 4: User Story 3 — inspection, cancellation and durable recovery
+
+Independent outcome: same root/usage/deadline after interruption, with no uncertain resend or late
+cancelled publication.
+
+- [ ] T015 [US3] Write uncertain-dispatch/result-persistence/compatible-incompatible restart tests in `tests/recovery/test_investigate.py`, then add explicit task-only persistence and replay fences in `src/research_assistant/agent_state.py` and required versioned migrations; a reservation without verified durable output cannot silently execute again. [INV-007–009, INV-012]
+- [ ] T016 [US3] Verify in-flight cancellation, late output, last-unit races and every actual retry/repair allowance in `tests/recovery/test_investigate.py` and `tests/unit/test_agent_admission.py`; implement any remaining host guards in `src/research_assistant/investigate.py`. [INV-007–009, INV-012]
+- [ ] T017 [US3] Expose supported single-mode CLI/API/UI selection and passive status/trace/export in `src/research_assistant/{cli,api}.py`, `templates/index.html` and `static/app.js`, with focused tests in `tests/integration/test_investigate_api.py` and `tests/ui/`; retain fixed defaults and historical artifacts. [INV-001, INV-011–012, INV-015]
+
+## Phase 5: User Story 4 — measured comparison and actual learning
+
+Independent outcome: reproducible reviewed five-question/one-variable records, with pending human
+fields left pending until supplied.
+
+- [ ] T018 [US4] Prepare eight bounded learning exercises and safe trace-inspection prompts in `docs/learning/investigate/progress.md`; store actual supplied human predictions/executions/explanations separately from authored code and agent checks. Do not generate a learner's answer first. [INV-002, INV-014–015]
+- [ ] T019 [US4] Define the reviewed five-question fixed/single comparison and one-variable repeat in `configs/investigate-development.json` and `docs/evidence/investigate/comparison-plan.md`, retaining original model/corpus/tool/packet-policy/root identities, all outcomes and independent review denominators. [INV-013–015]
+- [ ] T020 [US4] Execute the controlled exercise only after source/task/capability gates and actual human inputs, retain failures/partials/empty claims, restore or explicitly approve the one changed setting and record results in `docs/evidence/investigate/comparison.md`. No held-out or final architecture/release pass. [INV-013–015]
+
+## Phase 6: Verification and convergence
+
+- [ ] T021 Run locked standard checks, fixed regression/historical inspection, installed-wheel/container reproduction and relevant passive browser checks; record exact results/skips in `docs/evidence/investigate/acceptance.md`. [INV-001, INV-011–012, INV-015]
+- [ ] T022 Update actual CLI/runbook/architecture readiness and perform Spec Kit convergence in `README.md`, `docs/{runbook,architecture,feature-register}.md` and `docs/evidence/investigate/convergence.md`, appending remaining work without weakening scientific/learning/source/release gates. [INV-001–015]
+
+## Dependencies and execution
+
+T001 → T002 → T003 → T004 → T005 is the first bounded checkpoint. Then T006 → T007/T008 →
+T009 → T010 precede T011–T014. Recovery T015–T017 follows the host/runtime contracts. T018 preparation
+can proceed after T001, but actual human markers stay pending. T019/T020 require reviewed inputs and
+capability/agent readiness. T021/T022 retain all actual failures and unfinished human work.
+
+No parallel coding-agent exercise is required. The planning skill's read-only research is separate.
+Once shared contracts are frozen, distinct test/scenario preparation for T007 and T008 may be reviewed
+independently, while source/lock/schema edits remain sequential. This task list starts with US1 as
+its MVP; it does not claim the whole native-agent milestone is complete after a protocol call.
+
+## First checkpoint contract: INV-T001–T005
+
+Read: approved scope, constitution, this design, current fixed packet/model/counter/ledger and pinned
+provider sources. Write: listed integration/test/CLI/probe/evidence files and justified minimal
+lock additions. Protected: original source/model/tokenizer assets, old reports/qualifications,
+held-out material, sibling repositories and release gates. No acquisition, paid provider, model
+switch, MCP installation, adaptive query or human semantic/learning claim in this checkpoint.
+
+Verify current bounded task before advancing; use labelled fixture HTTP responses before actual
+public protocol calls. Commit coherent verified checkpoints. Actual integration success, native
+capability, research quality and learner mastery are distinct outcomes.
+
+First checkpoint T001–T005 evidence: `docs/evidence/investigate/integration.{md,json}`. The
+actual constrained graph preserves all 49 old package versions and adds 25 dependencies. Two
+separate actual public direct/framework calls passed under one root with identical admitted
+wire bytes, 1,460 input / 54 output tokens and zero unresolved usage. Native-tool/MCP/agent
+capability, source quality and all human learning gates remain open. Next task: T006.

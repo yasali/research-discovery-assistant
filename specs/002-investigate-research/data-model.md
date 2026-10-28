@@ -1,0 +1,51 @@
+# Investigate data and trust boundaries
+
+Design status: engineering scope authorized 27 October 2026. These entities are planned until their
+tasks have evidence. Discover v2/v3 history and its open scientific/learning gates are retained.
+
+## First integration checkpoint
+
+`PackedEvidence`: reuse the current host-created v3, exactly two system/user messages, supplied
+source IDs, output schema, prompt hash, full-request counter and limits. No tool/history extension
+is accepted by this checkpoint. The model-facing output schema remains `ModelComparison`.
+
+`ModelDispatch`: transient internal raw bounded provider JSON plus an optional safe integration
+error. It is not a persisted public response. The common model adapter reads raw usage before
+raising a driver error, so SDK parsing/rejection cannot turn known consumption into zero. Raw
+thinking/tool channels are withheld from framework normalization and excluded from public artifacts.
+
+`IntegrationObservation`: safe driver/package versions, actual SDK request hash, admitted host wire
+hash, allowed serialization normalization, public content/usage agreement and safe error code.
+Never store authorization/cookies, ambient tracing credentials or private reasoning. Input/output
+responses are bounded to 1 MiB/256 KiB respectively. One operation permits exactly one chat forward.
+
+`IntegrationProbeRecord`: declared public synthetic prompt, identical fixed packet/model/settings,
+separate direct/framework operation IDs under one isolated root, both outcomes/errors/usage,
+identity/schema/counter/lock/code hashes and explicit protocol-only purpose. No research label,
+claim-quality judgement, agent adequacy or human learning completion is produced.
+
+## Agent entities, in later dependent tasks
+
+- `InvestigationRoot`: reuse authoritative task/owner/corpus/limits/deadline and reservations; add
+  explicit `single` / `single-v1` only after tested allowlist changes. Fixed remains default.
+- `ToolInvocation`: registered allowlisted tool, strict bounded arguments, host-injected root/owner/
+  corpus/mode and unique operation ID. Public arguments cannot supply authority or permit IDs.
+- `ToolResult`: typed ok/empty/unavailable/error/budget outcome, normalized bounded payload and exact
+  source evidence IDs. The execution service owns one reservation per actual execution; wrappers
+  do not add a duplicate charge or grant reusable permits.
+- `AgentDecision`: bounded public tool proposal or finish with supplied-evidence references.
+  Proposals are data, not execution authority. No private reasoning is persisted.
+- `AgentCounterProfile` / `CapabilityProbeRecord`: separately qualified full history/schema/result
+  counter and ten declared public native-tool prompts. Fixed two-message qualification is insufficient.
+- `InvestigationCheckpoint`: task/code/config/schema/workflow identity, next step, last public
+  decision, evidence IDs and durable operation intents/results. Original unknown usage/deadline
+  survives; missing durable output after possible dispatch stops replay rather than silently resending.
+- `LearningExerciseRecord`: eight guide steps, agent-authored artifacts/checks and separate nullable
+  human prediction/execution/explanation evidence. Null human fields mean pending.
+- `DevelopmentComparison`: reviewed task/split hashes, all planned outcomes and one declared variable,
+  with unchanged corpus/model/tools/root ceilings and independent task/claim audit denominators.
+
+Limits are inherited: 12 tools, 10 model calls, 20,000 cumulative input, 4,000 output, 120 seconds,
+10-second tool timeout, at most one eligible explicitly admitted retry. Final orchestration adds no
+fresh budget. Cancellation prevents dispatch/publication and reconciliation preserves consumed usage.
+Framework checkpoints and protocol request IDs are never permission grants.

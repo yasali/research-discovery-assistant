@@ -1,0 +1,32 @@
+# Cross-artifact analysis record — Investigate
+
+This records the read-only analysis performed after task generation and before runtime edits.
+The analysis itself changed no artifacts. Subsequent implementation records results in task evidence.
+
+| Measure | Result |
+| --- | --- |
+| Functional requirements | 15, all mapped to tasks |
+| Success criteria | 6, all mapped to tasks/scenarios |
+| User stories | 4, each has independent verification criteria |
+| Constitutional principles | 5 checked; no exception |
+| Tasks | 22, dependency ordered |
+| Blocking findings | 0 critical / 0 high |
+| Unmapped tasks | 0 |
+
+Coverage: INV-001/002 → T001/T004/T011/T017/T018/T021/T022; INV-003 → T002–T005;
+INV-004 → T006–T008; INV-005 → T009/T010/T014; INV-006 → T011/T012/T014;
+INV-007/008 → first integration and all later execution/recovery tasks;
+INV-009 → T011/T015/T016; INV-010 → T012–T014; INV-011 → T011/T014/T017/T021;
+INV-012 → contract/admission/parity/recovery tasks; INV-013 → T019/T020;
+INV-014 → T001/T005/T010/T014/T018–T020; INV-015 → evidence/help/convergence tasks.
+SC-001 → T006–T008; SC-002 → T005/T010/T014; SC-003 → T011–T016;
+SC-004 → T017/T021; SC-005 → T019/T020; SC-006 → T001/T018–T020.
+
+The first checkpoint is intentionally a two-message protocol integration, not agent orchestration.
+Model/tool capability and installed serializer behavior are explicit measured tasks, not unresolved
+product choices. Existing fixed-only recovery guards require later tested allowlists. Scientific,
+source, human learning and release obligations retain separate tasks and cannot pass from fixtures,
+imports, a partial report or this author review. No reviewer-owned checklist was modified.
+
+Proceed with T002–T005 under the user's explicit engineering authorization. No optional extension
+hooks were registered; `.specify/extensions.yml` was absent at planning/task/analysis checks.

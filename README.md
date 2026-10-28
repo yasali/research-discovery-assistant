@@ -86,7 +86,7 @@ uv run mypy src/research_assistant
 uv run pytest -q
 ```
 
-The current checkpoint has **220 passing checks**, including read-only diagnostics, evidence/record
+The current checkpoint has **252 passing checks**, including read-only diagnostics, evidence/record
 integrity, ownership, migrations, reservation races, retries, cancellation and actual child-process
 exit recovery. See [model transport verification](docs/evidence/discover/model-transport.md)
 and the [original foundation checkpoint](docs/evidence/discover/foundation.md).
@@ -95,7 +95,7 @@ Actual-model and live-source tests are separately marked and excluded by default
 ## Specification and progress
 
 Use the installed Spec Kit 1.1.3 Codex skills. The local active feature is
-`specs/001-discover-research`; Discover remains the implemented baseline and its human review is open; its selection is independent of Git branch names.
+`specs/002-investigate-research`, explicitly activated by the user on 27 October 2026. Discover remains the default implemented baseline with human review open; feature selection is independent of Git branch names.
 
 - [Feature register](docs/feature-register.md)
 - [Ordered tasks and T001 contract](specs/001-discover-research/tasks.md)
@@ -188,9 +188,9 @@ The [development review handoff](docs/development-review-handoff.md) includes a 
 worksheet for the existing 15 proposals and 50/5 pilot; human judgements remain blank. Deferred live
 trace and bundle controls now have [browser verification](docs/evidence/discover/browser-verification.md).
 
-An inactive [Investigate draft](specs/002-investigate-research/spec.md) preserves the interrupted
-planning work. Discover remains active under the latest project instructions; no framework has been
-installed. See [sequencing status](docs/engineering-sequencing.md).
+[Investigate](specs/002-investigate-research/spec.md) is now the active engineering scope under explicit
+user approval. Its [ordered tasks](specs/002-investigate-research/tasks.md) preserve Discover as the
+default and retain separate native-tool, source, quality and learning gates. See [sequencing status](docs/engineering-sequencing.md).
 
 The [dev-01/PICV decision](docs/evidence/discover/dev-01-review-decision.md) and
 [subsequent batch approval](docs/evidence/discover/development-batch-review.md) record all 29 accepted
@@ -212,3 +212,8 @@ New comparisons use the [v3 context guard](docs/evidence/discover/abstract-conte
 explicit abstract inside a full-text file cannot establish non-abstract context. Historical v2 runs
 remain inspectable, while model readiness and recorded comparisons distinguish packet versions.
 The two bounded v3 protocol probes passed; scientific acceptance remains separate.
+
+Investigate’s first [guarded LangChain integration](docs/evidence/investigate/integration.md) is
+implemented. `uv run research-discovery-assistant integration-smoke --backend langchain` explicitly
+compares two public protocol calls through the direct and framework adapters under one root. Fixed
+mode remains default; this command does not qualify tools, MCP, an agent loop or scientific quality.

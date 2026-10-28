@@ -2,7 +2,7 @@
 
 **Feature Branch**: Not created; proposed name `codex/discover-research`.
 
-**Feature Directory**: `specs/001-discover-research` (active through `.specify/feature.json`).
+**Feature Directory**: `specs/001-discover-research` (implemented fixed baseline; active engineering is now Investigate).
 
 **Created**: 2026-10-26
 

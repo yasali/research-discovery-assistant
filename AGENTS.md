@@ -1,13 +1,18 @@
 # Research Discovery Assistant
 
 Use the project guide, `.specify/memory/constitution.md` and active feature
-`specs/001-discover-research/`. Explicit user instructions take precedence.
+`specs/002-investigate-research/`. Explicit user instructions take precedence.
+
+- The user explicitly approved moving engineering to Investigate on 27 October 2026.
+  Keep Discover supported as the default fixed mode, with its scientific/source/learning gates
+  open. This scope transition does not accept research results or authorize model downloads,
+  provider switches, paid services, pushing or release.
 
 - The user assigned implementation and authorized continuation on 26 October 2026. Proceed under
   that authorization; do not invent repeated approval steps for routine implementation choices.
 - Follow dependency-ordered bounded tasks and verify the current task before broadening scope.
-  Record completion in `tasks.md` only with actual evidence. The T001 contract defines the first
-  package-foundation checkpoint.
+  Record completion in the active feature's `tasks.md` only with actual evidence. Its first bounded
+  contract governs the next checkpoint; Discover's T001 package foundation is already recorded.
 - The user explicitly approved the constitution and all pending draft documents on 26 October
   2026. Design checklist markers record that blanket document approval, not a claim of individual
   review, application acceptance, source audit, model quality or learner mastery.

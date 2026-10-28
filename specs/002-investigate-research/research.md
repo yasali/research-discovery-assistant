@@ -1,7 +1,8 @@
-# Inactive Investigate design research — 27 October 2026
+# Investigate design research — 27 October 2026
 
-Preserved for future planning after the interruption. Discover remains active. Candidate versions
-and proposed APIs below require fresh compatibility verification when this feature begins.
+Investigate is active following explicit user scope approval on 27 October 2026. The interrupted
+research is retained below, followed by fresh review findings. Candidate versions still require
+actual locked resolution and installed-source verification before implementation relies on them.
 
 Read-only research was performed by two agents as required by the planning skill. No dependency
 installation, model inference, asset change or protected evaluation inspection occurred in that
@@ -96,3 +97,33 @@ Decision: follow the working fixed-baseline entry gate for bounded engineering w
 open human gates. See [sequencing](../../docs/engineering-sequencing.md). Five-question tuning/quality
 experiments require reviewed inputs; actual explanations/predictions cannot be authored as learner
 mastery. No plan choice resolves those missing human inputs by changing an acceptance threshold.
+
+## Resumed planning after explicit scope approval
+
+The user approved activation on 27 October 2026 after the concrete readiness handoff. The two fresh
+read-only planning reviews reconfirmed the first integration and later MCP boundaries. New details:
+
+- Ollama SDK 0.6.3 emits top-level empty `tools: []`; installed-wire fixtures must identify the exact
+  minimal normalization. Forward the original admitted host bytes only after validating SDK intent.
+- Explicit `stream=False` is required even for `ainvoke`; raw thinking can disappear during SDK/
+  framework normalization. Capture/validate raw channels and usage before it, preserving known usage
+  if normalization fails.
+- Empty callbacks alone do not disable environment-enabled tracing. Explicitly disable LangSmith
+  tracing and isolate inherited runnable context; test synthetic ambient credentials/tracing flags
+  with all alternate network paths denied. No hosted tracing is required.
+- Middleware may call a handler zero/one/multiple times. The authoritative permit is at actual IO,
+  not callback invocation count. A single-call guard rejects an SDK retry without another reservation.
+- MCP 2.3.0 declares a separate `httpx2` dependency and high-level continuation/relist behavior.
+  Defer it to the parity task; pre-negotiate/discover, disable unsupported continuations and admit
+  server executions independently. Existing fixed-only version checks require explicit tested
+  single-mode allowlists later.
+
+Fresh primary sources: [ChatOllama tagged source](https://github.com/langchain-ai/langchain/blob/langchain-ollama%3D%3D1.1.0/libs/partners/ollama/langchain_ollama/chat_models.py),
+[SDK source](https://github.com/ollama/ollama-python/blob/v0.6.3/ollama/_client.py),
+[tracing context](https://docs.langchain.com/langsmith/trace-without-env-vars),
+[custom middleware](https://docs.langchain.com/oss/python/langchain/middleware/custom),
+[MCP tagged dependencies](https://raw.githubusercontent.com/modelcontextprotocol/python-sdk/v2.3.0/pyproject.toml).
+
+Post-design constitution check: no principle exception. All authority remains host-owned; fixed
+history and original limits remain unchanged. Unknown actual dependency/serializer behavior is an
+explicit first-task verification, not an unresolved product choice or a reason for a silent upgrade.

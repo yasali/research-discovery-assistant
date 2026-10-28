@@ -178,3 +178,19 @@ An explicit ABSTRACT paragraph inside a full-text source remains an abstract for
 completeness. Missing non-abstract context is sent in the counted prompt and retained in partial
 fallback gaps. A broad INTRO label alone does not prove methods are absent. The `compare` command
 includes packet version among controlled conditions; do not treat v2/v3 policies as equivalent.
+
+## Guarded LangChain protocol integration
+
+```bash
+uv sync --locked
+uv run --locked pytest tests/integration/test_langchain_model.py -q
+uv run --locked research-discovery-assistant integration-smoke --backend langchain
+```
+
+The explicit smoke performs one direct and one LangChain public two-message model call using
+the same admitted packet/model/settings and one isolated two-call root. Existing local assets and
+v3 qualification are required. It writes under ignored `experiments/integration-smoke/`, preserves
+all passed/failed/cancelled/not-started outcomes and records raw/normalized usage. Imports, doctor
+and command help do not invoke it. See [actual evidence and limits](evidence/investigate/integration.md).
+The result is protocol-only; shared tools, real MCP, ten native-tool probes and bounded agent runs
+remain later dependent tasks. No automatic source/model acquisition or hosted tracing is enabled.

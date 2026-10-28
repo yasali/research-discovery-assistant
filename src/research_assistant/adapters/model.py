@@ -4,13 +4,15 @@ import asyncio
 import hashlib
 import json
 import time
+from collections.abc import Callable
+from dataclasses import dataclass
 from typing import Any, Protocol, Self
 
 import httpx
 from pydantic import AwareDatetime, Field, ValidationError, model_validator
 
 from research_assistant.acquisition import _json_object, _reject_constant, read_regular
-from research_assistant.budgets import BudgetLedger, Outcome
+from research_assistant.budgets import BudgetError, BudgetLedger, Outcome
 from research_assistant.config import Settings
 from research_assistant.contracts import ModelIdentity as ModelIdentity
 from research_assistant.contracts import NonBlank, Record, Sha256, text_sha256
@@ -61,6 +63,7 @@ class ModelCallResult(Record):
     actual_output: int = Field(ge=0)
     duration_seconds: float = Field(ge=0)
     response_json: str = Field(max_length=262_144)
+    integration_observation: dict[str, Any] | None = None
 
     @model_validator(mode="after")
     def public_response_only(self) -> Self:
@@ -81,6 +84,13 @@ def _count(value: object) -> int | None:
     if type(value) is not int or value < 0:
         raise ModelError("invalid_model_usage")
     return value
+
+
+@dataclass(frozen=True)
+class ModelDispatch:
+    payload: dict[str, Any]
+    error: ModelError | BudgetError | asyncio.CancelledError | None = None
+    observation: dict[str, Any] | None = None
 
 
 class ModelAdapter:
@@ -226,6 +236,7 @@ class ModelAdapter:
         owner_id: str,
         *,
         retry_of: str | None = None,
+        operation_id: str | None = None,
     ) -> ModelCallResult:
         packet = PackedEvidence.model_validate(packet)
         if packet.packing_version != CURRENT_PACKING_VERSION:
@@ -241,10 +252,11 @@ class ModelAdapter:
         task = ledger.store.get_task(task_id, owner_id)
         if task.request != packet.request:
             raise ModelError("task_packet_mismatch")
+        operation = packet.producer_id if operation_id is None else operation_id
         ledger.reserve(
             task_id,
             owner_id,
-            packet.producer_id,
+            operation,
             "model",
             input_tokens=packet.input_tokens,
             output_tokens=packet.output_limit,
@@ -260,14 +272,19 @@ class ModelAdapter:
                 identity = await self.inspect_identity(client)
                 if admission is not None and identity != admission.identity:
                     raise ModelError("model_not_qualified")
-                ledger.observe_model_identity(task_id, owner_id, packet.producer_id, identity)
+                ledger.observe_model_identity(task_id, owner_id, operation, identity)
                 ledger.remaining_seconds(task_id, owner_id)  # No late/cancelled dispatch.
                 actual_input = actual_output = (
                     None  # Once IO may start, missing usage stays charged.
                 )
-                response = await self._json(client, "POST", "/api/chat", wire=packet.wire_json)
+                dispatch = await self._dispatch_chat(
+                    client, packet, lambda: ledger.remaining_seconds(task_id, owner_id)
+                )
+                response = dispatch.payload
                 actual_input = _count(response.get("prompt_eval_count"))
                 actual_output = _count(response.get("eval_count"))
+                if dispatch.error is not None:
+                    raise dispatch.error
                 if actual_input is None or actual_output is None:
                     raise ModelError("model_usage_unavailable")
                 if (
@@ -300,6 +317,7 @@ class ModelAdapter:
                     actual_output=actual_output,
                     duration_seconds=time.monotonic() - start,
                     response_json=text,
+                    integration_observation=dispatch.observation,
                 )
                 outcome = "ok"
         except TimeoutError:
@@ -313,10 +331,16 @@ class ModelAdapter:
             ledger.reconcile(
                 task_id,
                 owner_id,
-                packet.producer_id,
+                operation,
                 actual_input=actual_input,
                 actual_output=actual_output,
                 outcome=outcome,
             )
         ledger.remaining_seconds(task_id, owner_id)
         return result
+
+    async def _dispatch_chat(
+        self, client: httpx.AsyncClient, packet: PackedEvidence, check_active: Callable[[], float]
+    ) -> ModelDispatch:
+        check_active()
+        return ModelDispatch(await self._json(client, "POST", "/api/chat", wire=packet.wire_json))

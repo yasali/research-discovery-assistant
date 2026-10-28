@@ -1,0 +1,51 @@
+# Investigate validation guide
+
+Discover remains the default. Investigate T001–T005 are implemented and verified; shared tools,
+MCP, native-tool capability and adaptive orchestration remain planned until their task evidence exists.
+Use Python 3.12.14, uv and the committed lock; no Spec Kit or sibling upgrades.
+
+## Existing checks
+
+```bash
+uv run --locked research-discovery-assistant doctor --json
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked mypy src/research_assistant
+uv run --locked pytest -q
+node --test tests/ui/saved_reviews.test.cjs
+```
+
+Doctor/import checks must create no data, migrate nothing and perform no provider/source request.
+The two-message integration must preserve all fixed-mode regressions and historical bundle reads.
+
+## First integration checkpoint available now
+
+The selected packages are locked and installed. After `uv sync --locked`, run:
+
+```bash
+uv run --locked pytest tests/integration/test_langchain_model.py -q
+uv run --locked research-discovery-assistant integration-smoke --backend langchain
+```
+
+The second command explicitly performs two local-model calls, requiring existing model assets and
+v3 fixed qualification. See [actual integration evidence](../../docs/evidence/investigate/integration.md).
+The latter uses public synthetic metadata, the same fixed packet/settings through both adapters and
+one isolated root. Inspect exact forwarded messages/options, both public responses and raw/normalized
+usage. No native-tool/research-quality pass follows from its success.
+
+## Subsequent checkpoints
+
+1. Inspect the five strict tool schemas. Call valid, unknown and wrong-corpus IDs directly, through
+   wrappers and a real initialized private stdio MCP client; compare normalized payload/error behavior.
+2. Qualify a new full-history/tool-schema counter and run all ten predeclared public capability prompts.
+   Retain invalid/finish/unknown-tool/failed outcomes. Native inadequacy is an explicit stop.
+3. Only then run a bounded real `create_agent` task; inspect tool proposals, actual dispatch permits,
+   final evidence membership and missing-source gaps under the original root ceilings.
+4. Exercise last-unit races, repeated unavailable text, in-flight cancellation, uncertain crash/replay
+   and incompatible recovery. Confirm no denied dispatch, fresh budget or late cancelled finding.
+5. Use five reviewed development questions for the controlled comparison and one-variable repeat,
+   retaining all outcomes. Keep independent task/claim reviews and eight human learning records open
+   until actually supplied. Never inspect held-out material during these engineering checks.
+
+See [contracts](contracts/interfaces.md), [data model](data-model.md), [plan](plan.md) and tasks for
+exact scope and implemented commands. Public probe success does not establish learner mastery.

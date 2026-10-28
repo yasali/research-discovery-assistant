@@ -1,6 +1,8 @@
 # Investigate engineering readiness — 27 October 2026
 
-This is a preparation snapshot, not an active-feature change or an implementation pass.
+This records the pre-activation preparation snapshot. The subsequent explicit user approval
+activated Investigate; see [the transition](engineering-sequencing.md). This snapshot is not an
+implementation or native-tool pass.
 `specs/001-discover-research` remains active under [AGENTS.md](../AGENTS.md). The separate
 [Investigate specification](../specs/002-investigate-research/spec.md) and incomplete plan remain
 inactive. The user's latest “approve and continue” authorizes continued work; it does not supply

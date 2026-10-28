@@ -1,10 +1,14 @@
-# Interrupted sequencing proposal — 27 October 2026
+# Investigate engineering transition — 27 October 2026
 
-**Current state**: The user restated project instructions after the interruption, explicitly naming
-`specs/001-discover-research/` as active. Discover has been restored in local Spec Kit selection.
-Investigate specification/research/partial-plan files are preserved as inactive future drafts; no
-framework was installed and no Investigate implementation task was executed. The proposal below
-does not override the current active-feature instruction or mark any acceptance gate passed.
+The user explicitly approved switching the active feature to `specs/002-investigate-research`
+after the concrete readiness/first-task handoff. Investigate design/contracts/tasks precede its
+bounded implementation. Discover remains the supported default fixed mode; its scientific/source/
+learning gates remain open. No final architecture, corpus expansion, held-out access or release
+is approved by this transition.
+
+The earlier interrupted proposal was deferred while Discover remained active. That historical
+state has now been superseded by this explicit scope decision. The distinction between engineering
+and human acceptance below remains in force.
 
 The user assigned the whole guide, repeatedly authorized continuation and approved proceeding.
 Discover's working fixed baseline is implemented; its scientific acceptance and human learning
@@ -24,7 +28,7 @@ returned partial with no material claims, so it cannot supply a successful compa
 claim score or scientific acceptance. Its limited integration evidence is recorded explicitly.
 
 The interrupted proposal was to proceed with Investigate's specification/design and bounded work,
-keeping fixed mode supported. It is now deferred. Any future open-ended agent run still requires the compatibility,
+keeping fixed mode supported. It is now authorized as engineering scope, with its technical gates intact. Any future open-ended agent run still requires the compatibility,
 real integration, ten public capability probes and pre-dispatch boundary tests required by Section
 9. Native tool inadequacy remains a technical stop; a mock or JSON-action fallback cannot complete
 its framework requirement. No automatic model switch/download or paid provider is authorized.

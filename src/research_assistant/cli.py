@@ -21,6 +21,10 @@ DEPENDENCIES = (
     "fastapi",
     "httpx",
     "jinja2",
+    "langchain",
+    "langchain-core",
+    "langchain-ollama",
+    "ollama",
     "pydantic",
     "tokenizers",
     "sqlalchemy",
@@ -79,6 +83,7 @@ def doctor(settings: Settings) -> dict[str, Any]:
             "citation_validation": "implemented",
             "search": "implemented",
             "fixed_comparison": "implemented",
+            "langchain_integration": "two_message_protocol_only",
             "single_agent": "not_implemented",
             "coordinated": "not_implemented",
             "preferences": "not_implemented",
@@ -150,6 +155,11 @@ def parser() -> argparse.ArgumentParser:
     )
     for command in (model_check, model_smoke):
         command.add_argument("--profile", type=Path, default=default_model_profile())
+    integration = commands.add_parser(
+        "integration-smoke", help="Explicit bounded public direct/LangChain protocol comparison"
+    )
+    integration.add_argument("--backend", choices=("langchain",), required=True)
+    integration.add_argument("--profile", type=Path, default=default_model_profile())
     run = commands.add_parser("run", help="Run one recorded fixed comparison")
     run.add_argument("--query", required=True)
     run.add_argument("--corpus", required=True)
@@ -199,6 +209,7 @@ def parser() -> argparse.ArgumentParser:
         evaluate,
         compare,
         *task_commands,
+        integration,
     ):
         command.add_argument("--settings", type=Path, help="Optional application TOML settings")
     return result
@@ -220,6 +231,7 @@ def main(argv: list[str] | None = None) -> int:
         "curate-pilot",
         "model-check",
         "model-smoke",
+        "integration-smoke",
         "run",
         "status",
         "trace",
@@ -362,6 +374,12 @@ def _library_command(arguments: argparse.Namespace) -> int:
             )
             print(json.dumps(result, sort_keys=True))
             return 1 if result.get("status") == "failed" else 0
+        if arguments.command == "integration-smoke":
+            from research_assistant.integration_readiness import smoke_integration
+
+            result = asyncio.run(smoke_integration(settings, arguments.profile))
+            print(json.dumps(result, sort_keys=True))
+            return 0 if result.get("status") == "passed" else 1
         if arguments.command == "curate-pilot":
             from research_assistant.curation import curate_collections, load_curation
 

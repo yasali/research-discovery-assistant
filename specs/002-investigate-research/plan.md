@@ -1,13 +1,13 @@
-# Draft Implementation Plan: one bounded Investigate agent
+# Implementation Plan: one bounded Investigate agent
 
-**Inactive and incomplete**: Preserved from the interrupted turn. Discover is active under the
-latest user instructions. Supporting data-model/contracts/quickstart/tasks and cross-artifact
-analysis are not yet produced. This document does not authorize a framework installation or
-claim that any planned component exists.
+**Active engineering scope**: The user explicitly approved the Investigate transition on
+27 October 2026 after the concrete readiness/first-task handoff. Complete design/contracts/tasks
+and analysis precede implementation. Discover remains the default supported mode and its research
+acceptance remains open. Planned components below are not claimed as implemented.
 
 The [post-Discover readiness snapshot](../../docs/investigate-readiness.md) records the current
-v3 baseline, unchanged environment, declared local-model capabilities and concrete first runtime
-contract. It does not activate this feature or complete this draft's missing design artifacts.
+v3 baseline, declared local-model capabilities and concrete first runtime contract. The subsequent
+user approval activates this feature; the snapshot itself is historical preparation evidence.
 
 **Branch**: No new Git branch created; setup reports logical feature `002-investigate-research`.
 **Date**: 2026-10-27 | **Spec**: [spec.md](spec.md)
@@ -24,9 +24,8 @@ later tasks. Every stage is independently checked before the next dependent stag
 ## Technical Context
 
 **Language/Version**: Existing CPython 3.12.14, uv 0.12.5, Spec Kit 1.1.3 unchanged.
-**Primary Dependencies**: Existing locked FastAPI/Pydantic/HTTPX/Jinja2/SQLite services. Verified
-metadata candidates: LangChain 1.4.7, langchain-ollama 1.1.0; resolve/pin compatible actual versions
-without opportunistic upgrades. MCP 2.3.0 is a later parity-task candidate. LangChain's transitive
+**Primary Dependencies**: Existing locked FastAPI/Pydantic/HTTPX/Jinja2/SQLite services. Actual T002 resolution: LangChain 1.4.7, langchain-ollama 1.1.0, langchain-core 1.7.0 and
+Ollama SDK 0.6.3, preserving all existing locked versions. MCP 2.3.0 remains a later parity-task candidate. LangChain's transitive
 LangGraph runtime is distinct from the later custom Coordinate topology.
 **Storage**: Existing Store/BudgetLedger/CAS artifacts; explicit persistent task-only framework
 checkpointer setup after its installed-version compatibility review. No preference/feedback store.
@@ -87,6 +86,10 @@ for source and ledger behavior; single mode receives an explicit compatible vers
    SDK traffic crosses route/body/header/size/time/admission controls. Deny synchronous inference;
    explicitly disable streaming, validate actual serialized packet, reserve before IO and reconcile
    raw counters even on failures/cancellation. Preserve safe public response only.
+   The common adapter owns reservation, identity checks and reconciliation. A narrow dispatch-result
+   hook retains known raw counters when the SDK rejects/changes a response. The framework validates
+   installed serializer differences then forwards the admitted host bytes, strips ambient headers,
+   isolates inherited runnable context and explicitly disables tracing/cache/callbacks.
 3. Shared five-tool service with host context; exact direct/framework/real stdio MCP parity. Server
    independently admits execution; disallow hidden SDK continuation/retry paths. No arbitrary tools.
 4. Tool/history request counter and qualification, then ten public actual-model capability probes.

@@ -6,10 +6,10 @@
 
 **Created**: 2026-10-27
 
-**Status**: Inactive future draft preserved after interruption. The latest project instructions keep
-`specs/001-discover-research/` active. This specification has author quality checks only; its plan is
-partial and implementation tasks have not been generated. No dependency installation, single-agent
-implementation, capability pass, scientific acceptance or learner evidence is claimed.
+**Status**: Active engineering scope, explicitly approved by the user on 27 October 2026 after the
+Investigate readiness/first-task handoff. Discover remains the supported default fixed mode and its
+scientific/source/learning gates remain open. Author quality checks are separate from human evidence;
+no native-tool, single-agent, scientific-acceptance or learner-completion pass is claimed.
 
 **Input**: Implement Investigate from guide Section 9, preserving Discover and its host-owned limits,
 source permissions and evidence validation. Follow all eight required framework learning steps.
