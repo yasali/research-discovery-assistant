@@ -1,0 +1,48 @@
+{
+  "preserved_packages": 74,
+  "added_packages": {
+    "attrs": "26.1.0",
+    "cffi": "2.1.1",
+    "cryptography": "50.0.2",
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1",
+    "mcp": "2.3.0",
+    "mcp-types": "2.3.0",
+    "pycparser": "3.12",
+    "pyjwt": "2.15.1",
+    "python-multipart": "0.0.32",
+    "pywin32": "312",
+    "referencing": "0.37.0",
+    "rpds-py": "2026.9.1",
+    "sse-starlette": "3.6.0"
+  },
+  "lock_sha256": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "schema_version": "investigate-mcp-checkpoint-v1",
+  "date": "2026-10-28",
+  "installed_source_sha256": {
+    "client/session.py": "17895bd7fc0b98fd78f1ec48be89a3f27dca483f587cb32a4298ad9a6ba347eb",
+    "client/client.py": "36c91f9dcfff52dcf2a4736db6d570f874d7958806f68331ff2bae3b29639031",
+    "client/stdio.py": "c4a9de7119f35366037dbf8d51ab5cb6438e15e120730f65f32cdacdeea9328a",
+    "server/lowlevel/server.py": "9436877f4fb6c9696ae96ee9f2483a701b084062d15b7d72fe8737dd772e8e2a",
+    "server/runner.py": "be55cb42cbca261c2997bb4f54e2ac892fbb5c35935409ef951ac9f73b527b29",
+    "server/stdio.py": "2a3e73aee57056a05def81cbad210458437de97b4da0c9993325b19636bca9ec"
+  },
+  "verification": {
+    "focused_mcp_tests": 22,
+    "python_tests_passed": 324,
+    "actual_model_tests_deselected": 1,
+    "mypy_modules": 38,
+    "ui_fixture_tests": 3,
+    "historical_bundles": 15,
+    "review_packet_hashes": 127,
+    "installed_protocol_version": "2025-11-25",
+    "installed_smoke_tool_attempts": 2,
+    "installed_smoke_model_calls": 0,
+    "installed_smoke_unresolved": 0,
+    "human_learning": "pending",
+    "scientific_acceptance": "open",
+    "browser": "not_run",
+    "container": "not_run",
+    "remote_ci": "not_run"
+  }
+}

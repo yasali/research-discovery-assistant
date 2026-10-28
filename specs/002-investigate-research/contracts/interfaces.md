@@ -1,8 +1,8 @@
 # Investigate interface contracts
 
 The first two-message integration and explicit smoke CLI are implemented through T001–T005.
-Shared tools and typed framework wrappers are implemented through T006–T007; MCP and adaptive runtime
-remain planned until their separate task evidence passes.
+Shared tools and typed framework wrappers are implemented through T006–T007; private stdio MCP is verified through T008. Adaptive runtime
+remains planned until its separate task evidence passes.
 Fixed CLI/API/UI and historical artifacts remain supported. Imports, doctor and read endpoints do not provision or invoke inference.
 
 ## First model integration
@@ -34,7 +34,7 @@ actual execution is explicit, never an import/doctor side effect. The command re
 version/identity, safe serialization differences, timing and known/unknown usage. It does not change
 fixed qualification or qualify tools, an agent loop or research quality.
 
-## Shared tools implemented; real MCP is the next task
+## Shared tools and real MCP implemented
 
 The common execution service owns admission and validates returned evidence. Framework/MCP wrappers
 share these contracts without policy copies:
@@ -80,6 +80,28 @@ server authority at trusted startup; protocol IDs/headers are not ownership. Bou
 discovery, publish output schemas, disable unsupported continuation/claim/sampling/elicitation paths
 and independently admit each server execution. Compare direct/framework/real-client payloads and
 errors. MCP installation/transport details require their own actual pinned-source review.
+
+T008 detail: pin MCP 2.3.0 while preserving existing locked versions. Use its low-level Server and
+ClientSession with explicit initialize plus one tools/list, then a single send_request per call;
+avoid high-level auto-negotiation/relisting/continuation. A host-started Python subprocess accepts
+context only at startup, with isolated import mode, a minimal environment, no listener and no
+provisioning. Disable server telemetry middleware and advertise only tools. Unsupported protocol
+metadata, task augmentation, continuations, sampling, roots and elicitation grant no execution.
+
+Bound the JSON-RPC pipe frame before parsing (1 MiB), total messages (64 per direction), control
+traffic (8 inbound server messages), initialization/discovery (10 seconds) and entire server
+lifetime by the original root deadline. The common service retains its smaller argument/result
+bounds and tool timeout. Client outputs must match the published common schemas and canonical text/
+structured payload, with no external schema resolution. No retry or resend after transport failure.
+Cancellation closes the private session/process; server-owned reservations remain in the original
+journal even when no response reaches the parent. Graceful cleanup then termination/kill applies
+only to that owned child and is bounded. Imports/construction start no process or storage.
+
+Reuse the unchanged synthetic `tool_service` fixture through `tests/conftest.py` for actual subprocess
+parity; remove its former explicit import from the framework contract test. This supporting test
+refactor and the move of shared tool descriptions into `research_tools.py` add no live-source or model
+check. MCP installation and runtime lock changes do not rewrite
+older qualification or report identities.
 
 ## Later runtime and user controls
 

@@ -220,5 +220,6 @@ mode remains default; this command does not qualify tools, MCP, an agent loop or
 
 The [shared frozen research tools and typed LangChain wrappers](docs/evidence/investigate/tools.md)
 are also implemented. They enforce the same host context, source verification and single root charge
-through direct and framework calls. Real MCP parity and native-agent capability remain subsequent
-gates; single mode is not yet exposed.
+through direct and framework calls. [Private stdio MCP](docs/evidence/investigate/mcp.md) now passes
+real initialization, discovery and parity checks using the same service. Full-history token counting
+and native-agent capability remain subsequent gates; single mode is not yet exposed.

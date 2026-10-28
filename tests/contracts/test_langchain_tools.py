@@ -7,7 +7,6 @@ from langchain_core.callbacks import AsyncCallbackHandler
 from langchain_core.messages import ToolMessage
 from langchain_core.tools import BaseTool
 from langchain_core.utils.function_calling import convert_to_openai_tool
-from test_research_tools import tool_service as tool_service
 
 from research_assistant.langchain_tools import build_langchain_tools
 from research_assistant.research_tools import ARGUMENT_SCHEMAS, normalized_result

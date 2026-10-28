@@ -195,5 +195,10 @@ and command help do not invoke it. See [actual evidence and limits](evidence/inv
 The result is protocol-only. The separately verified internal shared tools and typed wrappers now
 have their own [boundary evidence](evidence/investigate/tools.md). Run their deterministic checks with
 `uv run --locked pytest tests/contracts/test_research_tools.py tests/contracts/test_langchain_tools.py -q`.
-These checks use synthetic frozen sources and no model. Real MCP, ten native-tool probes and bounded
-agent runs remain later dependent tasks. No automatic source/model acquisition or hosted tracing is enabled.
+These checks use synthetic frozen sources and no model. The [private MCP boundary](evidence/investigate/mcp.md)
+is also implemented. `uv run --locked pytest tests/integration/test_mcp_tools.py -q` performs real
+stdio initialization/discovery/calls against temporary synthetic sources, with zero model calls.
+Imports and construction start no subprocess; entering `private_mcp(service)` explicitly starts
+one private child under a host-owned existing task. No standalone public MCP listener is exposed.
+Full-history counting, ten native-tool probes and bounded agent runs remain later dependent tasks.
+No automatic source/model acquisition or hosted tracing is enabled.

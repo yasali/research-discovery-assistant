@@ -76,6 +76,18 @@ ARGUMENT_SCHEMAS: dict[str, type[Record]] = {
 }
 
 
+TOOL_DESCRIPTIONS = {
+    "search_papers": "Search the frozen corpus for up to ten matching paper metadata records.",
+    "get_paper": "Read one registered paper's metadata, version and source access status.",
+    "search_passages": "Find up to twenty exact passages from one to five registered papers.",
+    "read_passage": "Read one registered passage with its exact text, source, hash and locator.",
+    "fetch_permitted_text": (
+        "Check registered stored full-text access. Returns source references or unavailable; "
+        "does not download or supply a complete paper's text. Use passage tools to read evidence."
+    ),
+}
+
+
 class PaperSearchPayload(Record):
     papers: tuple[PaperHit, ...] = Field(min_length=1, max_length=10)
 

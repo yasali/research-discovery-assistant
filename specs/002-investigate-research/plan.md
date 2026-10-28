@@ -25,7 +25,7 @@ later tasks. Every stage is independently checked before the next dependent stag
 
 **Language/Version**: Existing CPython 3.12.14, uv 0.12.5, Spec Kit 1.1.3 unchanged.
 **Primary Dependencies**: Existing locked FastAPI/Pydantic/HTTPX/Jinja2/SQLite services. Actual T002 resolution: LangChain 1.4.7, langchain-ollama 1.1.0, langchain-core 1.7.0 and
-Ollama SDK 0.6.3, preserving all existing locked versions. MCP 2.3.0 remains a later parity-task candidate. LangChain's transitive
+Ollama SDK 0.6.3, preserving all existing locked versions. MCP 2.3.0 is now pinned and verified through T008 private stdio parity. LangChain's transitive
 LangGraph runtime is distinct from the later custom Coordinate topology.
 **Storage**: Existing Store/BudgetLedger/CAS artifacts; explicit persistent task-only framework
 checkpointer setup after its installed-version compatibility review. No preference/feedback store.
