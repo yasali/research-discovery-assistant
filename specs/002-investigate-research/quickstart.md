@@ -1,7 +1,8 @@
 # Investigate validation guide
 
-Discover remains the default. Investigate T001–T005 are implemented and verified; shared tools,
-MCP, native-tool capability and adaptive orchestration remain planned until their task evidence exists.
+Discover remains the default. Investigate T001–T007 are implemented and verified. Shared frozen tools and typed framework wrappers
+pass their contract checks. Real MCP, native-tool capability and adaptive orchestration remain planned
+until their task evidence exists.
 Use Python 3.12.14, uv and the committed lock; no Spec Kit or sibling upgrades.
 
 ## Existing checks

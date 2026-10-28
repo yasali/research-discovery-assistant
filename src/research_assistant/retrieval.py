@@ -6,6 +6,7 @@ import sqlite3
 import tempfile
 import time
 import unicodedata
+from collections.abc import Callable
 from pathlib import Path
 
 from pydantic import Field
@@ -13,6 +14,7 @@ from pydantic import Field
 from research_assistant.acquisition import _write_atomic, read_regular
 from research_assistant.adapters.sources import SourceError
 from research_assistant.contracts import (
+    CorpusManifest,
     Identifier,
     PaperRecord,
     Passage,
@@ -23,7 +25,7 @@ from research_assistant.contracts import (
     text_sha256,
 )
 from research_assistant.corpus import corpus_path, source_reader
-from research_assistant.storage import Store
+from research_assistant.storage import SourceReader, Store
 
 PROFILE = "lexical-v1"
 
@@ -124,9 +126,22 @@ def _checked_index(data_dir: Path, corpus_id: str) -> IndexManifest:
 
 
 class Retriever:
-    def __init__(self, data_dir: Path) -> None:
+    def __init__(
+        self,
+        data_dir: Path,
+        *,
+        reader_factory: Callable[[CorpusManifest], SourceReader] | None = None,
+    ) -> None:
         self.data_dir = data_dir
         self.store = Store(data_dir / "state.sqlite3")
+        self.reader_factory = reader_factory
+
+    def _reader(self, manifest: CorpusManifest) -> SourceReader:
+        return (
+            self.reader_factory(manifest)
+            if self.reader_factory
+            else source_reader(self.data_dir, manifest)
+        )
 
     def _query(
         self, corpus_id: str, sql: str, params: tuple[object, ...]
@@ -160,7 +175,7 @@ class Retriever:
             return ()
         papers = {item.paper_id: item for item in manifest.papers}
         sources = {item.source_id: item for item in manifest.sources}
-        reader = source_reader(self.data_dir, manifest)
+        reader = self._reader(manifest)
         filters = filters or ResearchFilters()
         rows = self._query(
             corpus_id,
@@ -220,12 +235,12 @@ class Retriever:
             f"AND paper_id IN ({slots}) ORDER BY bm25(passages_fts),passage_id LIMIT ?",
             (query, *paper_ids, limit),
         )
-        reader = source_reader(self.data_dir, manifest)
+        reader = self._reader(manifest)
         return tuple(self.store.get_passage(corpus_id, str(row[0]), reader) for row in rows)
 
     def paper_passages(self, corpus_id: str, paper_id: str) -> tuple[Passage, ...]:
         manifest = self.store.get_manifest(corpus_id)
         if paper_id not in {paper.paper_id for paper in manifest.papers}:
             raise SourceError("unregistered_paper")
-        reader = source_reader(self.data_dir, manifest)
+        reader = self._reader(manifest)
         return self.store.list_passages(corpus_id, reader, paper_id=paper_id)

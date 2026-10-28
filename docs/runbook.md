@@ -192,5 +192,8 @@ the same admitted packet/model/settings and one isolated two-call root. Existing
 v3 qualification are required. It writes under ignored `experiments/integration-smoke/`, preserves
 all passed/failed/cancelled/not-started outcomes and records raw/normalized usage. Imports, doctor
 and command help do not invoke it. See [actual evidence and limits](evidence/investigate/integration.md).
-The result is protocol-only; shared tools, real MCP, ten native-tool probes and bounded agent runs
-remain later dependent tasks. No automatic source/model acquisition or hosted tracing is enabled.
+The result is protocol-only. The separately verified internal shared tools and typed wrappers now
+have their own [boundary evidence](evidence/investigate/tools.md). Run their deterministic checks with
+`uv run --locked pytest tests/contracts/test_research_tools.py tests/contracts/test_langchain_tools.py -q`.
+These checks use synthetic frozen sources and no model. Real MCP, ten native-tool probes and bounded
+agent runs remain later dependent tasks. No automatic source/model acquisition or hosted tracing is enabled.

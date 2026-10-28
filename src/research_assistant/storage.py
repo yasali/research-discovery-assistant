@@ -303,6 +303,18 @@ class Store:
                 result.append(item)
             return tuple(result)
 
+    def has_registered_passage(self, corpus_id: str, passage_id: str) -> bool:
+        """Presence only, before tool admission; never evidence of source integrity."""
+        with self.transaction() as connection:
+            self._manifest(connection, corpus_id)
+            return (
+                connection.execute(
+                    text("SELECT 1 FROM passages WHERE corpus_id=:corpus AND passage_id=:id"),
+                    {"corpus": corpus_id, "id": passage_id},
+                ).scalar_one_or_none()
+                is not None
+            )
+
     def get_passage(self, corpus_id: str, passage_id: str, source_reader: SourceReader) -> Passage:
         with self.transaction() as connection:
             manifest = self._manifest(connection, corpus_id)

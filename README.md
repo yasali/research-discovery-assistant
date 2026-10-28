@@ -217,3 +217,8 @@ Investigate’s first [guarded LangChain integration](docs/evidence/investigate/
 implemented. `uv run research-discovery-assistant integration-smoke --backend langchain` explicitly
 compares two public protocol calls through the direct and framework adapters under one root. Fixed
 mode remains default; this command does not qualify tools, MCP, an agent loop or scientific quality.
+
+The [shared frozen research tools and typed LangChain wrappers](docs/evidence/investigate/tools.md)
+are also implemented. They enforce the same host context, source verification and single root charge
+through direct and framework calls. Real MCP parity and native-agent capability remain subsequent
+gates; single mode is not yet exposed.
