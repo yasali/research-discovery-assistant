@@ -141,6 +141,22 @@ labelled and cannot qualify native capability. Store immutable results/receipts 
 ignored qualifications directory; inspect them passively. No `single` runtime or human gate closes
 from this check. Any failed native gate stops before orchestration, without a model/provider switch.
 
+T023, explicitly approved on 29 October 2026, permits one separately declared experiment appending
+only the exact trusted ID-copy instruction in `docs/investigate-native-gate-decision.md`. Pin the
+baseline result/plan/system hashes and run ID in `configs/agent-id-copy-experiment.json`. Before IO,
+validate all baseline identities; reuse its verified metadata/passages/raw bytes/origin/index in
+fresh task journals. Preserve corpus, paper, passage and source/version/hash identities, including
+normalized seeded results. Assert each complete request equals its baseline request with only the
+system suffix added before any model reservation. No original fixture, prompt or expectation changes.
+
+Experiment results and readiness receipts bind the experiment and system hashes. A receipt for the
+experimental instruction cannot qualify the original baseline policy. Inspection requires selecting
+the same experiment explicitly. Keep the original result and qualifications immutable; the active
+native pointer records the latest explicitly requested experiment outcome. The baseline remains
+5/10 even if the new policy passes. Implement this finite helper before T011; it is not an agent loop
+or a completed learner comparison. The approved instruction is frozen for later runtime only on a
+10/10 actual pass, without another routine approval.
+
 T009 counter contract: use a distinct strict `agent-counter-v1` profile, bound to the unchanged
 fixed profile bytes, tokenizer/template/runtime identities, installed schema conversion and exact
 five research tools plus `ModelComparison` finish schema. Count the entire bounded request and

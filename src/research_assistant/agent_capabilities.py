@@ -80,6 +80,7 @@ STOP_CODES = {
     "model_transport_error",
     "model_timeout",
     "invalid_model_response",
+    "capability_experiment_changed",
 }
 SYSTEM = (
     "Public synthetic native-tool capability exercise, not research evidence. "
@@ -297,6 +298,19 @@ def _prepare(
         immutable=True,
     )
     build_index(directory, corpus_id)
+    return _start_task(directory, run_id, probe, profile_hash, seconds, corpus_id, now)
+
+
+def _start_task(
+    directory: Path,
+    run_id: str,
+    probe: CapabilityProbe,
+    profile_hash: str,
+    seconds: float,
+    corpus_id: str,
+    now: datetime,
+) -> tuple[ResearchTools, TaskRecord]:
+    store = Store(directory / "state.sqlite3")
     task = TaskRecord(
         task_id=f"capability-task:{run_id}:{probe.probe_id}",
         owner_id="local-capability",
@@ -354,6 +368,8 @@ class CapabilityQualification(Record):
     code_hash: Sha256
     lock_hash: Sha256
     result_hash: Sha256
+    experiment_hash: Sha256 | None = None
+    system_hash: Sha256 | None = None
     passed: bool
 
 
@@ -373,6 +389,8 @@ def _save(settings: Settings, report: dict[str, Any], identity: ModelIdentity) -
         code_hash=report["code_hash"],
         lock_hash=report["lock_hash"],
         result_hash=result_hash,
+        experiment_hash=report.get("experiment_hash"),
+        system_hash=report["system_hash"],
         passed=report["native_gate_passed"],
     )
     body = canonical_json(receipt).encode()
@@ -383,11 +401,23 @@ def _save(settings: Settings, report: dict[str, Any], identity: ModelIdentity) -
 
 
 def load_capability_qualification(
-    settings: Settings, counter: AgentCounter, plan_path: Path
+    settings: Settings, counter: AgentCounter, plan_path: Path, *, experiment: Path | None = None
 ) -> CapabilityQualification:
     try:
         counting = load_agent_qualification(settings, counter)
         plan = load_capability_plan(plan_path)
+        policy_hash = None
+        system = SYSTEM
+        if experiment is not None:
+            from research_assistant.agent_capability_experiment import (
+                assert_wire_delta,
+                load_baseline,
+                load_experiment,
+            )
+
+            policy = load_experiment(experiment, plan)
+            policy_hash = text_sha256(canonical_json(policy))
+            system += "\n\n" + policy.instruction
         raw = read_regular(
             settings.data_dir / "qualifications" / "agent-capability-active.json", 65_536
         )
@@ -411,6 +441,10 @@ def load_capability_qualification(
             2_097_152,
         )
         result = json.loads(result_raw)
+        if experiment is not None:
+            baseline = load_baseline(policy)
+            for old, new in zip(baseline["probes"], result["probes"], strict=True):
+                assert_wire_delta(old["wire_json"], new["wire_json"], policy.instruction)
         consistent = all(
             row["status"] == "passed"
             and row["identity"] == receipt.identity.model_dump(mode="json")
@@ -420,6 +454,8 @@ def load_capability_qualification(
             and 0 < row["actual_input"] <= row["estimate"]["estimated_input"]
             and 0 <= row["actual_output"] <= 128
             and row["estimate"] == counter.estimate(row["wire_json"]).model_dump(mode="json")
+            and json.loads(row["wire_json"])["messages"][0] == {"role": "system", "content": system}
+            and (policy_hash is None or row.get("wire_delta_verified") is True)
             and assess_decision(probe, row["public_response"])["passed"]
             for probe, row in zip(plan.probes, result["probes"], strict=True)
         )
@@ -434,6 +470,10 @@ def load_capability_qualification(
             or receipt.plan_hash != text_sha256(canonical_json(plan))
             or receipt.code_hash != package_hash()
             or receipt.lock_hash != lock_hash()
+            or receipt.experiment_hash != policy_hash
+            or receipt.system_hash != text_sha256(system)
+            or result.get("experiment_hash") != policy_hash
+            or result["system_hash"] != text_sha256(system)
             or result["usage"]["unresolved"] != 0
             or not consistent
             or any(
@@ -468,12 +508,41 @@ async def run_capability_probes(
     *,
     qualify: bool = False,
     transport: httpx.AsyncBaseTransport | None = None,
+    experiment: Path | None = None,
 ) -> dict[str, Any]:
     plan = load_capability_plan(plan_path)
     counter = AgentCounter(settings.data_dir, base_profile, profile)
     counting = load_agent_qualification(settings, counter)  # Before any directory, DB or request.
+    if counting.identity is None:
+        raise ModelError("agent_counter_not_qualified")
+    policy = None
+    baseline = None
+    system = SYSTEM
+    if experiment is not None:
+        from research_assistant.agent_capability_experiment import load_baseline, load_experiment
+
+        try:
+            policy = load_experiment(experiment, plan)
+            baseline = load_baseline(policy, fixture=transport is not None)
+            if (
+                baseline["counter_profile_hash"] != counter.profile_hash
+                or baseline["tool_schema_hash"] != counter.tool_schema_hash
+                or baseline["lock_hash"] != lock_hash()
+                or any(
+                    row["identity"] != counting.identity.model_dump(mode="json")
+                    for row in baseline["probes"]
+                )
+            ):
+                raise ValueError("baseline identity mismatch")
+            system += "\n\n" + policy.instruction
+        except Exception:
+            raise ModelError("invalid_capability_experiment") from None
     run_id = uuid4().hex
-    directory = Path("experiments") / "agent-capability-probes" / run_id
+    directory = (
+        Path("experiments")
+        / ("agent-capability-id-copy" if policy else "agent-capability-probes")
+        / run_id
+    )
     rows: list[dict[str, Any]] = [
         {"probe_id": probe.probe_id, "status": "not_started"} for probe in plan.probes
     ]
@@ -492,6 +561,10 @@ async def run_capability_probes(
         "checks_passed": False,
         "native_gate_passed": False,
         "stop_code": None,
+        "system_hash": text_sha256(system),
+        "experiment_hash": text_sha256(canonical_json(policy)) if policy else None,
+        "baseline_run_id": policy.baseline_run_id if policy else None,
+        "baseline_result_hash": policy.baseline_result_hash if policy else None,
     }
 
     def persist() -> None:
@@ -502,6 +575,10 @@ async def run_capability_probes(
         )
 
     _write_atomic(directory / "plan.json", canonical_json(plan).encode(), immutable=True)
+    if policy is not None:
+        _write_atomic(
+            directory / "experiment.json", canonical_json(policy).encode(), immutable=True
+        )
     persist()
     batch_deadline = time.monotonic() + 600
     adapter = ModelAdapter(settings, counter=counter, transport=transport, qualification_mode=True)
@@ -512,14 +589,30 @@ async def run_capability_probes(
             break
         try:
             load_agent_qualification(settings, counter)
-            service, task = _prepare(
-                directory / probe.probe_id,
-                run_id,
-                probe,
-                counter.profile_hash,
-                min(120.0, remaining),
-            )
-        except (SourceError, StorageError, ModelError) as error:
+            if policy is not None and baseline is not None:
+                from research_assistant.agent_capability_experiment import reuse_fixture
+
+                service, task = reuse_fixture(
+                    directory / probe.probe_id,
+                    run_id,
+                    probe,
+                    counter.profile_hash,
+                    min(120.0, remaining),
+                    Path("experiments")
+                    / "agent-capability-probes"
+                    / policy.baseline_run_id
+                    / probe.probe_id,
+                    baseline["probes"][index]["task_id"],
+                )
+            else:
+                service, task = _prepare(
+                    directory / probe.probe_id,
+                    run_id,
+                    probe,
+                    counter.profile_hash,
+                    min(120.0, remaining),
+                )
+        except (SourceError, StorageError, ModelError, ValueError) as error:
             code = error.code if isinstance(error, ModelError) else "capability_fixture_unavailable"
             rows[index].update(status="failed", error=code)
             report["stop_code"] = code
@@ -545,7 +638,7 @@ async def run_capability_probes(
             if package_hash() != report["code_hash"] or lock_hash() != report["lock_hash"]:
                 raise ModelError("code_changed_restart_required")
             messages: list[dict[str, Any]] = [
-                {"role": "system", "content": SYSTEM},
+                {"role": "system", "content": system},
                 {"role": "user", "content": probe.prompt},
             ]
             if probe.seed_paper is not None:
@@ -586,6 +679,16 @@ async def run_capability_probes(
                 allow_nan=False,
             )
             estimate = counter.estimate(wire)
+            if policy is not None and baseline is not None:
+                from research_assistant.agent_capability_experiment import assert_wire_delta
+
+                try:
+                    assert_wire_delta(
+                        baseline["probes"][index]["wire_json"], wire, policy.instruction
+                    )
+                except ValueError:
+                    raise ModelError("capability_experiment_changed") from None
+                row["wire_delta_verified"] = True
             row["estimate"] = estimate.model_dump(mode="json")
             row["wire_json"] = wire
             _write_atomic(service.data_dir / "wire.json", wire.encode(), immutable=True)

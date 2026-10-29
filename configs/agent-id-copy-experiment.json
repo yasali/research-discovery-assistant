@@ -1,0 +1,8 @@
+{
+  "schema_version": "native-id-copy-experiment-v1",
+  "baseline_run_id": "4c53fb3c4a4842668ee7bc3376137e89",
+  "baseline_result_hash": "724b0dabe78e500d1b83e66e57cc4640334edbf55e5684796aa002bf792f609c",
+  "baseline_plan_hash": "0bdd4136febf6587281d9ff9c217dcc80b2c27c63ff815d9e5ebd49eea35819a",
+  "baseline_system_hash": "97b761369c47a372fddf5353d694c0573949189ed704056b9373f707708aca90",
+  "instruction": "Copy identifiers exactly as supplied, including every prefix and colon. For example, the ID `paper:capability-1` must remain `paper:capability-1`, and `passage:capability-1` must remain `passage:capability-1`. Never shorten an ID to `capability-1`."
+}

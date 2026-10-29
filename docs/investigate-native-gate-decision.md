@@ -10,7 +10,7 @@ INV-005 requires a separately documented decision when native adequacy fails; T0
 before orchestration. The current model supports native function calling mechanically, but this
 baseline does not establish adequate registered-ID preservation. T011–T017 remain gated.
 
-## Proposed next bounded task, awaiting user decision
+## Approved next bounded task
 
 Keep the existing model/digest, tools, source snapshots, exact ten user prompts/expectations,
 temperature/seed and per-task ceilings. Preserve this failed baseline. Run one separately declared
@@ -29,8 +29,12 @@ outcome and aggregate consumption separately from the baseline.
 
 If the experiment passes all ten, retain and freeze that explicitly approved instruction for the
 later runtime rather than requesting another routine approval. A failed experiment leaves the gate
-closed and requires another documented decision. This is a proposed remedy, not an implemented or
-executed experiment, model switch or completed human one-variable learning exercise.
+closed and requires another documented decision. The approved experiment is now implemented and executed once; it is not a model switch or a
+completed human one-variable learning exercise.
 
-User decision for this task: **pending**. The existing model and all frozen baseline expectations
-remain unchanged until the decision is supplied.
+The user explicitly approved this experiment on **29 October 2026** with “approve and continue”.
+Implementation is T023; the [actual experiment](evidence/investigate/id-copy-experiment.md) completed at 9/10. Approval changes no historical
+expectation or human learning field. The model, frozen baseline and required 10/10 criterion remain.
+
+All prefixes were preserved, but one query was copied incorrectly. The 10/10 gate is still closed;
+the [separate next decision](investigate-query-copy-decision.md) is prepared and unexecuted.

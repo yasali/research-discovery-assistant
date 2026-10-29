@@ -209,6 +209,11 @@ The [ten native-tool probes](evidence/investigate/capability.md) now have an exp
 `agent-capability-probes --qualify` command. It runs ten separate bounded synthetic tasks with
 inference and preserves all failures. The first batch passed 5/10; five tasks dropped ID prefixes.
 The failed active native receipt correctly blocks readiness. The [next decision](investigate-native-gate-decision.md)
-is prepared; do not repeat probes or start orchestration to bypass this failure. No single-agent
+was approved and its one-run [ID-copy experiment](evidence/investigate/id-copy-experiment.md) reached
+9/10. The remaining query-copy failure keeps the gate closed; the [next decision](investigate-query-copy-decision.md)
+is pending. The experiment command is `agent-capability-probes --experiment
+configs/agent-id-copy-experiment.json --qualify`; it requires the pinned baseline artifacts and current
+counter qualification. The baseline and experimental policies have separate readiness identities.
+No single-agent
 runtime is available yet. For passive inspection, open the saved capability JSON and learning guide.
 No automatic source/model acquisition or hosted tracing is enabled.

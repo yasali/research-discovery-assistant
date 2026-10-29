@@ -225,5 +225,6 @@ real initialization, discovery and parity checks using the same service. The sep
 [full-history counter](docs/evidence/investigate/counter.md) also passed four actual counting shapes.
 The first [ten native capability probes](docs/evidence/investigate/capability.md) completed with
 5/10 passes: the model shortened registered IDs in five tasks, and the host rejected those lookups.
-The native gate is failed; orchestration remains stopped pending a
-[separate model/prompt decision](docs/investigate-native-gate-decision.md). Single mode is unavailable.
+The approved [ID-copy experiment](docs/evidence/investigate/id-copy-experiment.md) reached 9/10,
+but a wrong query value still leaves the 10/10 gate unmet. The [next decision](docs/investigate-query-copy-decision.md)
+is prepared; orchestration remains stopped and single mode is unavailable.

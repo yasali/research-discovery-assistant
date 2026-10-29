@@ -69,3 +69,14 @@ completed with 5/10 passes; registered-ID prefixes were dropped. Do not rerun or
 to bypass that failure. See [actual outcomes](../../docs/evidence/investigate/capability.md) and the
 [pending next decision](../../docs/investigate-native-gate-decision.md). The failed native receipt
 is correctly rejected by readiness checks. The default remains fixed; single mode is unavailable.
+
+## Approved ID-copy experiment
+
+The user approved one separately versioned system-instruction append. Its explicit command is
+`uv run --locked research-discovery-assistant agent-capability-probes --experiment
+configs/agent-id-copy-experiment.json --qualify`. It requires the hash-pinned baseline artifacts and
+copies their frozen fixtures into new task journals. The actual run completed at 9/10; only the
+system suffix changed, and original files are intact. See [comparison evidence](../../docs/evidence/investigate/id-copy-experiment.md).
+The wrong passage query keeps the 10/10 gate closed; the [next decision](../../docs/investigate-query-copy-decision.md)
+is pending. Readiness inspection selects an experiment explicitly and cannot transfer its result
+to the original policy. Neither current policy qualifies orchestration.

@@ -58,6 +58,15 @@ fields left pending until supplied.
 
 ## Dependencies and execution
 
+- [X] T023 Approved on 29 October 2026: run the separately versioned ID-copy experiment from
+  `docs/investigate-native-gate-decision.md`. Test exact wire delta and reuse of frozen baseline
+  corpus/source identities in `tests/unit/test_agent_capability_experiment.py`; implement only the
+  experiment plan/helper, narrow capability-runner/receipt/CLI integration and packaging. Refresh
+  counter qualification after code verification, run the ten experimental tasks once, retain the
+  original 5/10 baseline and record all outcomes. Keep the same model, expectations, registry policy,
+  native calls and ceilings. A 10/10 pass freezes the approved instruction for later runtime;
+  otherwise the native gate stays closed. [INV-005, INV-007–008, INV-012, INV-014–015]
+
 T001 → T002 → T003 → T004 → T005 is the first bounded checkpoint. Then T006 → T007/T008 →
 T009 → T010 precede T011–T014. Recovery T015–T017 follows the host/runtime contracts. T018 preparation
 can proceed after T001, but actual human markers stay pending. T019/T020 require reviewed inputs and
@@ -85,3 +94,8 @@ actual constrained graph preserves all 49 old package versions and adds 25 depen
 separate actual public direct/framework calls passed under one root with identical admitted
 wire bytes, 1,460 input / 54 output tokens and zero unresolved usage. Native-tool/MCP/agent
 capability, source quality and all human learning gates remain open. T006–T007 evidence: `docs/evidence/investigate/tools.md`; 50 focused checks and 302 full-suite tests pass. T008 evidence: `docs/evidence/investigate/mcp.{md,json}`; 22 real-protocol/boundary checks and 324 full-suite tests pass. T009 evidence: `docs/evidence/investigate/counter.{md,json}`; 32 new fixture checks and four separately invoked actual counting shapes passed. Full suite: 356 tests. T010 assessment evidence: `docs/evidence/investigate/capability.{md,json}`. All ten tasks ran; native adequacy FAILED at 5/10 because IDs were shortened. T018 exercises are prepared with all human fields pending. Full suite: 371 tests. T011–T017 stop at the failed native gate; the separately documented next model/prompt decision is pending in `docs/investigate-native-gate-decision.md`.
+
+T023 assessment: `docs/evidence/investigate/id-copy-experiment.{md,json}`. The single approved run
+passed 9/10, with 10/10 exact wire deltas and all 82 baseline hashes intact. The remaining query
+was `exact` instead of `evaluation`; the original 10/10 gate remains unmet. Full suite: 381 tests.
+T011–T017 stay gated; the separately proposed next decision is `docs/investigate-query-copy-decision.md`.

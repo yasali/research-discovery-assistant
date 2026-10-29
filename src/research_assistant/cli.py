@@ -190,6 +190,9 @@ def parser() -> argparse.ArgumentParser:
     capability.add_argument("--base-profile", type=Path, default=default_model_profile())
     capability.add_argument("--plan", type=Path, default=default_capability_plan())
     capability.add_argument(
+        "--experiment", type=Path, help="Explicit approved one-instruction experiment JSON"
+    )
+    capability.add_argument(
         "--qualify",
         action="store_true",
         help="Save actual capability readiness or a failed receipt",
@@ -438,6 +441,7 @@ def _library_command(arguments: argparse.Namespace) -> int:
                     arguments.profile,
                     arguments.plan,
                     qualify=arguments.qualify,
+                    experiment=arguments.experiment,
                 )
             )
             print(json.dumps(result, sort_keys=True))
