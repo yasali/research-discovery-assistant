@@ -113,8 +113,8 @@ class StageEvent(Record):
 
 
 class RunProvenance(Record):
-    schema_version: Literal["fixed-run-v1", "fixed-run-v2"] = "fixed-run-v2"
-    workflow_version: Literal["fixed-v1"] = "fixed-v1"
+    schema_version: Literal["fixed-run-v1", "fixed-run-v2", "single-run-v1"] = "fixed-run-v2"
+    workflow_version: Literal["fixed-v1", "single-v1"] = "fixed-v1"
     task_id: Identifier
     trace_id: Identifier
     request_hash: Sha256
@@ -155,6 +155,12 @@ class RunProvenance(Record):
     published_at: AwareDatetime | None = None
     host_runtime: dict[str, str | None] = Field(default_factory=dict)
     execution_context: ExecutionContext | None = None
+
+    @model_validator(mode="after")
+    def workflow_schema(self) -> "RunProvenance":
+        if (self.schema_version == "single-run-v1") != (self.workflow_version == "single-v1"):
+            raise ValueError("provenance schema and workflow differ")
+        return self
 
 
 class TaskDiagnostic(Record):
@@ -216,6 +222,7 @@ def verify_bundle(bundle: PortableRunBundle) -> ResearchReport:
         provenance = RunProvenance.model_validate_json(objects[task.manifest_hash])
         if (
             report.task_id != task.task_id
+            or provenance.workflow_version != task.workflow_version
             or report.status != task.status
             or report.run_manifest_hash != task.manifest_hash
             or report.corpus_id != task.request.corpus_id

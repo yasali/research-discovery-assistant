@@ -402,7 +402,7 @@ class Store:
             task = self._task(connection, task_id, owner_id)
             if task.status not in ACTIVE or task.status == "queued":
                 raise StorageError("task_inactive")
-            if task.workflow_version != "fixed-v1":
+            if not task.workflow_supported:
                 raise StorageError("checkpoint_incompatible")
             if datetime.now(UTC) >= task.deadline_at:
                 raise StorageError("deadline_exhausted")

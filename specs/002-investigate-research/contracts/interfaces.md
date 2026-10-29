@@ -204,3 +204,19 @@ is rewritten; failed and successful records remain immutable. Receipts bind the 
 selected experiment. The old scope cannot inherit the new policy's qualification. Only an actual
 10/10 pass freezes the approved combined instruction for later runtime; no additional routine
 approval is needed for that freeze. Fixture results cannot qualify native readiness.
+
+T011 record boundary, after the actual T024 native pass: accept an explicit `mode="single"` request
+and pair it only with `workflow_version="single-v1"`. The default remains fixed/fixed-v1, with
+identical canonical fixed request bytes. Keep unknown historical fixed workflow strings readable for
+diagnostics, but deny their ledger/recovery execution. A single record with a mismatched workflow
+is invalid. The ledger and generic post-compatibility recovery gate admit only the two exact pairs;
+recovery retains root IDs, original deadline/ceilings and all settled/unresolved reservations.
+The fixed runner must reject a single request before storage and an already stored single task
+before claim/lock creation/dispatch; these minimal supporting guards in
+`workflow.py` prevents accidental execution through existing CLI/API before T017. No single-mode
+runtime or dispatch route is enabled by accepting the record type.
+
+Extend provenance with a distinct `single-run-v1` schema paired only with single-v1. Fixed-run-v1/v2
+remain paired with fixed-v1. Portable verification checks the task/provenance workflow equality.
+Per-producing-call evidence, framework execution and durable adaptive checkpoints remain T012–T016;
+this record change does not claim those capabilities. No migration is needed for JSON records.

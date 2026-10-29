@@ -130,7 +130,7 @@ class BudgetLedger:
     def _active(self, task: TaskRecord) -> None:
         if task.status not in ACTIVE or task.status == "queued":
             raise BudgetError("task_inactive")
-        if task.workflow_version != "fixed-v1":
+        if not task.workflow_supported:
             raise BudgetError("workflow_incompatible")
         if self._now() >= task.deadline_at:
             raise BudgetError("deadline_exhausted")

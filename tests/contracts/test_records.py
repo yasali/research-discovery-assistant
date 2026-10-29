@@ -132,7 +132,7 @@ def test_records_round_trip_as_json_without_changing_exact_text() -> None:
 
 
 @pytest.mark.parametrize(
-    "changes", [{"owner_id": "other"}, {"ledger_id": "other"}, {"mode": "single"}]
+    "changes", [{"owner_id": "other"}, {"ledger_id": "other"}, {"mode": "coordinate"}]
 )
 def test_public_request_cannot_choose_host_identity_or_future_modes(
     changes: dict[str, Any],

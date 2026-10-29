@@ -189,6 +189,8 @@ class FixedWorkflow:
     ) -> TaskRecord:
         self._assert_code()
         request = ResearchRequest.model_validate(request)
+        if request.mode != "fixed":
+            raise StorageError("mode_not_available")
         now = datetime.now(UTC)
         ceilings = limits or RootLimits()
         manifest = self.store.get_manifest(request.corpus_id)
@@ -332,7 +334,9 @@ class FixedWorkflow:
 
     async def execute(self, task_id: str, owner_id: str) -> ResearchReport:
         self._assert_code()
-        self.store.get_task(task_id, owner_id)
+        task = self.store.get_task(task_id, owner_id)
+        if task.request.mode != "fixed":
+            raise StorageError("mode_not_available")
         with _exclusive_task(self.directory(task_id) / "execution.lock"):
             task = self.store.claim_task(task_id, owner_id)
             return await self._guarded_execute(task, None)

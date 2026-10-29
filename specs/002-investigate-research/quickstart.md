@@ -83,3 +83,10 @@ is `agent-capability-probes --experiment configs/agent-query-copy-experiment.jso
 The combined trusted instruction is frozen; T011 may proceed. Passive readiness inspection must
 select that exact experiment and compatible code/model identities. Earlier policies retain their
 failures. Adaptive runtime and single-mode CLI/API/UI selection are still unavailable.
+
+## Single-mode record foundation
+
+T011 [record/ledger/recovery/provenance checks](../../docs/evidence/investigate/single-records.md)
+pass. This boundary preserves fixed defaults and rejects single in the existing fixed executor/API.
+T012 framework runtime is next; there is no supported single-mode run command yet. New runtime code
+must receive explicit matching qualification before actual inference.

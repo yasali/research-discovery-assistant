@@ -9,7 +9,7 @@ import pytest
 from research_assistant.acquisition import TopicConfig, collect_metadata
 from research_assistant.adapters.sources import SafeFetcher
 from research_assistant.config import Settings
-from research_assistant.contracts import ResearchRequest, RootLimits
+from research_assistant.contracts import ResearchRequest, RootLimits, TaskRecord
 from research_assistant.corpus import freeze_collection
 from research_assistant.retrieval import build_index
 from research_assistant.storage import StorageError
@@ -47,6 +47,15 @@ async def test_bundle_survives_without_database_but_detects_tampering(tmp_path, 
     bundle = service.export_bundle(task.task_id, "local-user")
     portable = PortableRunBundle.model_validate_json(bundle.model_dump_json())
     assert verify_bundle(portable) == report
+    incompatible = portable.model_copy(
+        update={
+            "task": TaskRecord.model_validate(
+                portable.task.model_dump() | {"workflow_version": "future-v2"}
+            )
+        }
+    )
+    with pytest.raises(StorageError, match="bundle_integrity"):
+        verify_bundle(incompatible)
     assert portable.source_verification == "original_assets_required_for_raw_source_recheck"
     assert portable.journal_usage.model_calls == 0
     manifest = json.loads(

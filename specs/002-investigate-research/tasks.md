@@ -28,7 +28,7 @@ ledger; later tool/MCP/capability increments retain their own gates.
 Independent outcome: controlled action/finish decisions, supplied evidence and a separately marked
 real bounded agent trace, after T006–T010 gates.
 
-- [ ] T011 [US2] Test explicit `single`/`single-v1` request, ledger, recovery and provenance allowlists and unchanged fixed behavior in `tests/contracts/test_investigation_records.py`; implement only the matching additions in `src/research_assistant/{contracts,budgets,storage,tracing}.py`. [INV-001, INV-006–009, INV-011–012]
+- [X] T011 [US2] Test explicit `single`/`single-v1` request, ledger, recovery and provenance allowlists and unchanged fixed behavior in `tests/contracts/test_investigation_records.py`; implement only the matching additions in `src/research_assistant/{contracts,budgets,storage,tracing}.py`. [INV-001, INV-006–009, INV-011–012]
 - [ ] T012 [US2] Test pre-dispatch middleware/transport ordering, multiple tool permits, exhausted synthesis reserve and source injection in `tests/integration/test_investigate.py`, then implement `src/research_assistant/investigate.py` using required `create_agent`, host context and validated structured finish. No hidden repair/retry path or fresh budget. [INV-006–008, INV-010, INV-012]
 - [ ] T013 [US2] Bind exact per-producing-call supplied evidence and validate final report/partial fallback in `src/research_assistant/investigate.py` and `tests/contracts/test_agent_evidence.py`, retaining conditions, units, denominator, gaps and incomparability. [INV-010, INV-012]
 - [ ] T014 [US2] Execute one explicit bounded actual-agent check after capability/admission gates; retain the complete safe trace and all consumption/outcomes in `docs/evidence/investigate/agent.md`. Separate fixture/protocol/source/human evidence. [INV-005–008, INV-010–012, INV-014–015]
@@ -101,14 +101,21 @@ First checkpoint T001–T005 evidence: `docs/evidence/investigate/integration.{m
 actual constrained graph preserves all 49 old package versions and adds 25 dependencies. Two
 separate actual public direct/framework calls passed under one root with identical admitted
 wire bytes, 1,460 input / 54 output tokens and zero unresolved usage. Native-tool/MCP/agent
-capability, source quality and all human learning gates remain open. T006–T007 evidence: `docs/evidence/investigate/tools.md`; 50 focused checks and 302 full-suite tests pass. T008 evidence: `docs/evidence/investigate/mcp.{md,json}`; 22 real-protocol/boundary checks and 324 full-suite tests pass. T009 evidence: `docs/evidence/investigate/counter.{md,json}`; 32 new fixture checks and four separately invoked actual counting shapes passed. Full suite: 356 tests. T010 assessment evidence: `docs/evidence/investigate/capability.{md,json}`. All ten tasks ran; native adequacy FAILED at 5/10 because IDs were shortened. T018 exercises are prepared with all human fields pending. Full suite: 371 tests. T011–T017 stop at the failed native gate; the separately documented next model/prompt decision is pending in `docs/investigate-native-gate-decision.md`.
+capability, source quality and all human learning gates remain open. T006–T007 evidence: `docs/evidence/investigate/tools.md`; 50 focused checks and 302 full-suite tests pass. T008 evidence: `docs/evidence/investigate/mcp.{md,json}`; 22 real-protocol/boundary checks and 324 full-suite tests pass. T009 evidence: `docs/evidence/investigate/counter.{md,json}`; 32 new fixture checks and four separately invoked actual counting shapes passed. Full suite: 356 tests. T010 assessment evidence: `docs/evidence/investigate/capability.{md,json}`. All ten tasks ran; native adequacy FAILED at 5/10 because IDs were shortened. T018 exercises are prepared with all human fields pending. Full suite: 371 tests. At T010, T011–T017 stopped at the failed native gate; the subsequent separately approved decisions are recorded below.
 
 T023 assessment: `docs/evidence/investigate/id-copy-experiment.{md,json}`. The single approved run
 passed 9/10, with 10/10 exact wire deltas and all 82 baseline hashes intact. The remaining query
 was `exact` instead of `evaluation`; the original 10/10 gate remains unmet. Full suite: 381 tests.
-T011–T017 stay gated; the separately proposed next decision is `docs/investigate-query-copy-decision.md`.
+At T023, T011–T017 remained gated; the subsequent approved query-copy decision is recorded below.
 
 T024 assessment: `docs/evidence/investigate/query-copy-experiment.{md,json}`. The single actual
 batch passed 10/10 with exact wire deltas and all 165 earlier files intact. The approved combined
 policy is frozen for later runtime; T011 may proceed. Full suite: 389 tests. All human/source/quality
 and release gates remain separate and open.
+
+T011 evidence: `docs/evidence/investigate/single-records.md`. Explicit single/single-v1 records,
+shared ledger/recovery allowlists and paired provenance are implemented. Minimal fixed-runner
+creation/execution guards prevent routing single into fixed; 19 new contract checks and 408 full-suite
+tests pass. Installed-wheel passive checks pass with zero added inference. Historical native 10/10
+evidence is intact; code-bound qualification must be refreshed before later runtime inference.
+T012 framework admission/runtime work is next; single CLI/API/UI support remains unavailable.

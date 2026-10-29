@@ -309,7 +309,7 @@ class ResearchRequest(Record):
         str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)
     ]
     corpus_id: Identifier
-    mode: Literal["fixed"] = "fixed"
+    mode: Literal["fixed", "single"] = "fixed"
     filters: ResearchFilters = Field(default_factory=ResearchFilters)
 
 
@@ -380,6 +380,13 @@ class TaskRecord(Record):
     checkpoint_hash: Sha256 | None = None
     execution_context: ExecutionContext | None = None
 
+    @property
+    def workflow_supported(self) -> bool:
+        return (self.request.mode, self.workflow_version) in {
+            ("fixed", "fixed-v1"),
+            ("single", "single-v1"),
+        }
+
     @field_validator("created_at", "deadline_at")
     @classmethod
     def aware_task_time(cls, value: datetime) -> datetime:
@@ -387,6 +394,10 @@ class TaskRecord(Record):
 
     @model_validator(mode="after")
     def original_deadline(self) -> Self:
+        if (
+            self.request.mode == "single" or self.workflow_version == "single-v1"
+        ) and not self.workflow_supported:
+            raise ValueError("request mode and workflow differ")
         duration = (self.deadline_at - self.created_at).total_seconds()
         if not 0 < duration <= self.limits.deadline_seconds + 0.000001:
             raise ValueError("deadline differs from root allowance")

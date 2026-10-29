@@ -229,3 +229,9 @@ The approved [ID-copy experiment](docs/evidence/investigate/id-copy-experiment.m
 followed by the approved [query-copy experiment](docs/evidence/investigate/query-copy-experiment.md)
 at **10/10**. The combined instruction is frozen and single-mode contract work may proceed.
 Adaptive runtime and single-mode CLI/API/UI selection remain unavailable.
+
+The [single-mode record foundation](docs/evidence/investigate/single-records.md) is now implemented:
+explicit single/single-v1 records preserve the same root ledger and recovery limits, with paired
+provenance and fixed-runner guards. **408 software tests pass.** Framework runtime is the next task;
+the existing CLI/API/UI still run fixed mode only. Later inference requires qualification matching
+the completed runtime code.
