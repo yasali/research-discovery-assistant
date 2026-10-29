@@ -51,7 +51,7 @@ research_assistant = ["templates/*.html", "static/*.css", "static/*.js"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "tests/unit"]
 addopts = "--strict-config --strict-markers -m 'not real_model and not live_source'"
 asyncio_mode = "strict"
 markers = [

@@ -88,5 +88,7 @@ failures. Adaptive runtime and single-mode CLI/API/UI selection are still unavai
 
 T011 [record/ledger/recovery/provenance checks](../../docs/evidence/investigate/single-records.md)
 pass. This boundary preserves fixed defaults and rejects single in the existing fixed executor/API.
-T012 framework runtime is next; there is no supported single-mode run command yet. New runtime code
-must receive explicit matching qualification before actual inference.
+T012 [internal framework proposal runtime](../../docs/evidence/investigate/runtime.md) is implemented
+with 32 controlled HTTP checks. T013 citation validation/publication is next; there is no supported
+single-mode run command yet. New runtime code must receive explicit matching qualification before
+actual inference. GitHub Actions workflows are prohibited; verification stays local.

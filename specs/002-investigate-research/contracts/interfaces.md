@@ -220,3 +220,42 @@ Extend provenance with a distinct `single-run-v1` schema paired only with single
 remain paired with fixed-v1. Portable verification checks the task/provenance workflow equality.
 Per-producing-call evidence, framework execution and durable adaptive checkpoints remain T012–T016;
 this record change does not claim those capabilities. No migration is needed for JSON records.
+
+T012 bounded runtime contract: `InvestigationRunner.propose(task_id, owner_id)` consumes an already
+running, host-configured single/single-v1 root and returns an unpublished, structurally validated
+proposal plus safe model/tool observations and original-ledger usage. T013 owns evidence validation
+and report publication; T015 owns durable adaptive checkpoints. No CLI/API/UI single entry point or
+actual-model runtime exercise is added here. Reject spent/uncertain roots until checkpoint recovery
+exists; use the existing exclusive task execution lock and original deadline.
+
+Use installed `create_agent` with five existing typed wrappers, explicit host context, and
+`ToolStrategy(ModelComparison.model_json_schema(), handle_errors=False)`. Its finish schema matches the qualified six-
+tool inventory. No auto strategy, retry middleware, repair, cache, hosted tracing or inherited
+callbacks. The Ollama tool-choice hint is ignored by the installed adapter and grants no authority.
+Async middleware validates each complete history and builds a host wire ticket; a private HTTP
+transport requires that ticket, checks the SDK intent and admits at most one actual chat. Reserve
+before identity/chat, recheck active/deadline/code/config/counter/native-policy gates at dispatch,
+capture raw usage before SDK parsing, and settle in finally, retaining unknown consumption.
+
+Validate full pre-SDK intent, including complete schema constraints and tool-call correlation.
+Then compare actual SDK bytes with the installed typed Message/ChatRequest projection: it drops
+empty values, tool-call correlation and some JSON-schema constraints. Only the already checked
+full host request is forwarded, retaining all qualified constraints and tool-name history. Numeric
+temperature and empty images are the other verified representation differences. Forward safe host
+headers only. Native finish uses JSON-schema binding to preserve strict JSON array/tuple semantics,
+then the host validates the unchanged arguments with ModelComparison; no repair/inference fallback.
+Reject altered routes/stream/options/schema/messages, malformed/unknown/mixed native calls, hidden
+channels and SDK argument rewriting before research dispatch. Bind each framework tool call once to
+a host permit; serialize the bounded group, use the existing service's sole reservation, retain safe
+results and stop on fatal/timeout/budget outcomes. Framework IDs are correlation, never permission.
+
+Preserve one synthesis model call, 8,000 input and 512 output tokens while exploring. Each actual
+request is fully counted and reserved within the original root; this eligibility reserve does not
+charge fake usage or enlarge limits. When exploration would consume the reserve, make the next
+eligible call synthesis-only with the same tool inventory and a trusted finish directive; reject
+research proposals in that phase. If the actual full history cannot fit, stop with an unpublished
+partial outcome for T013's deterministic report fallback. Bound wire/history/output by the existing
+counter profile and provider limits. Escape JSON source/result delimiters as data without changing
+parsed text or tool arguments. The two approved copy suffixes are fixed; the synthetic capability
+base prompt is not the research system prompt. Tests use real installed framework execution and
+controlled HTTP fixtures; mocked readiness is explicitly fixture-only and cannot qualify a model.

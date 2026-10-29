@@ -1,0 +1,60 @@
+{
+  "schema_version": "investigate-runtime-software-checkpoint-v1",
+  "date": "2026-10-30",
+  "scope": "T012_unpublished_framework_proposals",
+  "evidence_kind": "controlled_http_fixture",
+  "code_hash": "35eacc39075138f9d90ac55536902673443f3cacb5d249138b3874e67ed64f8d",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "versions": {
+    "langchain": "1.4.7",
+    "langchain-core": "1.7.0",
+    "langchain-ollama": "1.1.0",
+    "ollama": "0.6.3"
+  },
+  "installed_source_sha256": {
+    "langchain/agents/factory.py": "cc4a7d9a620224558c4eddd4e13edc988a9ac9e328b7a67deeb71ed2c5ec5174",
+    "langchain/agents/structured_output.py": "e3d5032f156d07531da71620710f0bb0231b3ba8ab241a5417759ebb810b71cf",
+    "langchain/agents/middleware/types.py": "56688206dce0334e7ca82125d7b809c23427890c234dfd69123dad038a387f31",
+    "langchain_ollama/chat_models.py": "49d4519970c35d6f34153077fa1709cde4a0069640ade1320ec1ccd1f6b4d7aa",
+    "ollama/_client.py": "0fc253f255e2ffb9f6e7135848abef48593d53318d84fae4b65d9da2237f7065",
+    "ollama/_types.py": "d6bfdbf5c2185e7523f97d820d6e96695b25b69e1d54ffe30069f0ceaa4d90d9",
+    "langgraph/prebuilt/tool_node.py": "433aecca1f020addea7425196443d1c4185f328ba2ceeda94f48fb625b496ab3"
+  },
+  "verification": {
+    "runtime_fixture_checks": 32,
+    "python_tests_passed": 440,
+    "actual_model_tests_deselected": 1,
+    "mypy_modules": 43,
+    "ui_fixture_checks": 3,
+    "ruff": "passed",
+    "installed_wheel": "passed",
+    "source_wheel_identity": "equal",
+    "imports_construction": "passive",
+    "prior_code_qualification": "blocked",
+    "historical_bundles": 15,
+    "review_packet_hashes": 127,
+    "prior_capability_files_unchanged": 165,
+    "historical_query_copy_receipt": "intact"
+  },
+  "actual_runtime_model_calls": 0,
+  "live_source_requests": 0,
+  "synthesis_reserve": {
+    "model_calls": 1,
+    "input_tokens": 8000,
+    "output_tokens": 512,
+    "accounting": "eligibility_only_not_fake_consumption"
+  },
+  "remaining": {
+    "T013_evidence_publication": "not_implemented",
+    "T014_actual_agent": "not_run",
+    "T015_adaptive_recovery": "not_implemented",
+    "T017_public_single_controls": "unavailable",
+    "human_learning": "pending",
+    "scientific_acceptance": "open",
+    "release": "open"
+  },
+  "github_actions_workflows_added": 0,
+  "browser": "not_run",
+  "container": "not_run",
+  "remote_ci": "not_run"
+}

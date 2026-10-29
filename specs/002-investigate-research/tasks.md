@@ -29,7 +29,7 @@ Independent outcome: controlled action/finish decisions, supplied evidence and a
 real bounded agent trace, after T006–T010 gates.
 
 - [X] T011 [US2] Test explicit `single`/`single-v1` request, ledger, recovery and provenance allowlists and unchanged fixed behavior in `tests/contracts/test_investigation_records.py`; implement only the matching additions in `src/research_assistant/{contracts,budgets,storage,tracing}.py`. [INV-001, INV-006–009, INV-011–012]
-- [ ] T012 [US2] Test pre-dispatch middleware/transport ordering, multiple tool permits, exhausted synthesis reserve and source injection in `tests/integration/test_investigate.py`, then implement `src/research_assistant/investigate.py` using required `create_agent`, host context and validated structured finish. No hidden repair/retry path or fresh budget. [INV-006–008, INV-010, INV-012]
+- [X] T012 [US2] Test pre-dispatch middleware/transport ordering, multiple tool permits, exhausted synthesis reserve and source injection in `tests/integration/test_investigate.py`, then implement `src/research_assistant/investigate.py` using required `create_agent`, host context and validated structured finish. No hidden repair/retry path or fresh budget. [INV-006–008, INV-010, INV-012]
 - [ ] T013 [US2] Bind exact per-producing-call supplied evidence and validate final report/partial fallback in `src/research_assistant/investigate.py` and `tests/contracts/test_agent_evidence.py`, retaining conditions, units, denominator, gaps and incomparability. [INV-010, INV-012]
 - [ ] T014 [US2] Execute one explicit bounded actual-agent check after capability/admission gates; retain the complete safe trace and all consumption/outcomes in `docs/evidence/investigate/agent.md`. Separate fixture/protocol/source/human evidence. [INV-005–008, INV-010–012, INV-014–015]
 
@@ -119,3 +119,10 @@ creation/execution guards prevent routing single into fixed; 19 new contract che
 tests pass. Installed-wheel passive checks pass with zero added inference. Historical native 10/10
 evidence is intact; code-bound qualification must be refreshed before later runtime inference.
 T012 framework admission/runtime work is next; single CLI/API/UI support remains unavailable.
+
+T012 evidence: `docs/evidence/investigate/runtime.md`. The internal installed-framework proposal
+runtime uses create_agent, two-layer SDK/transport admission, separate tool permits/charges and
+synthesis reserve. All 32 HTTP-fixture boundary checks and 440 Python tests pass; installed-wheel
+passivity/identity checks pass. No actual-model runtime inference or GitHub workflow was added.
+T013 evidence validation/publication is next; T014 actual-agent qualification/execution and T015–T017
+durable adaptive recovery/user controls remain separate. Human/source/quality/release gates stay open.

@@ -33,5 +33,7 @@ Use the project guide, `.specify/memory/constitution.md` and active feature
   Never claim a model-quality pass from fixtures or imports.
 - Check `git rev-parse --show-toplevel` before Git mutations. Keep work in this repository;
   commits, push and release follow the user's specific authorization.
+- Do not create GitHub Actions workflows or files under `.github/workflows/`. The user reiterated
+  this restriction on 29 October 2026. Run verification locally.
 - The user requested checkpoint commits and continued implementation on 26 October 2026.
   Commit coherent verified checkpoints and report hashes; pushing/releasing remains separate.
