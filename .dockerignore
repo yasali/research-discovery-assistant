@@ -10,6 +10,7 @@
 !configs/
 !configs/model-profile.json
 !configs/agent-profile.json
+!configs/agent-capability-probes.json
 **/__pycache__/
 **/*.pyc
 **/*.egg-info/

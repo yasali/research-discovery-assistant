@@ -65,3 +65,11 @@ def default_agent_profile() -> Path:
     if source.is_file():
         return source
     return Path(sys.prefix) / "share" / "research-discovery-assistant" / "agent-profile.json"
+
+
+def default_capability_plan() -> Path:
+    name = "agent-capability-probes.json"
+    source = Path(__file__).resolve().parent.parent.parent / "configs" / name
+    if source.is_file():
+        return source
+    return Path(sys.prefix) / "share" / "research-discovery-assistant" / name

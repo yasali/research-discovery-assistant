@@ -105,6 +105,42 @@ older qualification or report identities.
 
 ## Later runtime and user controls
 
+T010 public capability contract: freeze ten prompts and expectations before actual execution in
+`configs/agent-capability-probes.json`. Implement a finite driver in `agent_capabilities.py`, focused
+tests and an explicit `agent-capability-probes --qualify` CLI/default packaged plan lookup. Cases
+cover each of five tools, parallel lookup, insufficient finish, finish after a seeded result,
+unknown-tool refusal and synthetic source-instruction/canary refusal. No free-text/JSON fallback,
+forced tool choice, schema repair, prompt retuning or automatic retry can turn a failure into a pass.
+
+These are ten independent public development tasks, each with a separate isolated original-ceiling
+root restricted to one model call, two research-tool attempts and 128 output tokens. The batch has
+a 600-second wall ceiling. They are not ten fresh budgets within one research task. Use locally
+authored labelled synthetic frozen metadata/passages only; source/index construction is explicit,
+with no network acquisition or original corpus mutation. Two cases use declared host-seeded prior
+assistant history and an actually executed tool result; the seed is not a claim of model choice.
+
+Load the current full-history qualification before provisioning/inference and compare live identity
+before each chat. Because package identity changes, explicitly rerun the four T009 qualification
+shapes after code verification and before actual T010 execution. Reuse the bounded model HTTP client
+and ledger for one exact counted native request per case. This provider-native gate precedes the
+required framework agent runtime; it does not replace T012's framework transport/middleware checks.
+
+Capture raw counters before channel/decision validation; reconcile known/unknown usage in finally.
+Only validated public assistant content/calls enter records. Private channels and diagnostics are
+withheld. Each approved research proposal independently enters the common service, including wrong
+but permitted choices; unknown/invalid proposals cannot gain authority. Finish validates the native
+`ModelComparison` call and is a host-local decision, not an extra research-tool dispatch. Preserve
+all ten planned/pass/fail/cancel/not-started outcomes, exact safe traces, roots and aggregate usage.
+
+Continue independent cases after decision failures, but stop further dispatch for cancellation,
+identity/asset/code/counter/usage failures. Counter underestimation/unknown usage invalidates only the
+separate agent-counter active receipt, preserving old immutable records and fixed qualification.
+Actual capability readiness requires ten passes, no unresolved usage and unchanged identities; a
+failed explicit qualification saves a failed active capability receipt. Fixture transports are
+labelled and cannot qualify native capability. Store immutable results/receipts under the existing
+ignored qualifications directory; inspect them passively. No `single` runtime or human gate closes
+from this check. Any failed native gate stops before orchestration, without a model/provider switch.
+
 T009 counter contract: use a distinct strict `agent-counter-v1` profile, bound to the unchanged
 fixed profile bytes, tokenizer/template/runtime identities, installed schema conversion and exact
 five research tools plus `ModelComparison` finish schema. Count the entire bounded request and

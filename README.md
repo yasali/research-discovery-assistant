@@ -223,4 +223,7 @@ are also implemented. They enforce the same host context, source verification an
 through direct and framework calls. [Private stdio MCP](docs/evidence/investigate/mcp.md) now passes
 real initialization, discovery and parity checks using the same service. The separate
 [full-history counter](docs/evidence/investigate/counter.md) also passed four actual counting shapes.
-Native-agent capability remains the next gate; single mode is not yet exposed.
+The first [ten native capability probes](docs/evidence/investigate/capability.md) completed with
+5/10 passes: the model shortened registered IDs in five tasks, and the host rejected those lookups.
+The native gate is failed; orchestration remains stopped pending a
+[separate model/prompt decision](docs/investigate-native-gate-decision.md). Single mode is unavailable.

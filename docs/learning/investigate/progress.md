@@ -18,3 +18,64 @@ inferred from scope approval. Entries below await actual user evidence; no learn
 Record actual supplied observations with date and artifact/run identities. Keep absent human
 fields pending even when engineering checks pass. Scientific/source reviews are independently
 attributed records and do not establish learning completion.
+
+## Prepared bounded exercises — 29 October 2026
+
+These are agent-authored instructions, not learner answers. The ten native probes currently pass
+5/10; orchestration exercises remain blocked by that gate. Mark a prediction as retrospective if
+you already saw the result. Record your actual command, artifact identity, observation and explanation
+in your own words. No human entries have been supplied for any of the eight rows above.
+
+1. **Map the boundaries.** Before opening `docs/architecture.md` and
+   `docs/evidence/investigate/boundaries.md`, predict which component owns task authority, source
+   permission, token counting and model IO. Run `uv run --locked research-discovery-assistant doctor
+   --json`; inspect the diagram and draw your own question-to-result path. Explain one boundary a
+   framework cannot replace. Save the prediction and drawing as attributed human evidence.
+
+2. **Inspect the integration.** Predict which request/usage fields might differ between the direct
+   and framework driver. Inspect the already saved public integration record
+   `experiments/integration-smoke/b59abe925e594d08b8c7c4b1ebd0ce00/result.json` and the linked
+   [integration evidence](../../evidence/investigate/integration.md). Compare admitted wire hashes,
+   usage and public outcomes. Record observed differences without inferring output-quality or speed
+   superiority. Inspection requires no new model call.
+
+3. **Trace a tool boundary.** Predict the rejection point and resource charge for an unknown paper
+   and for an extra `owner_id` argument. Run `uv run --locked pytest tests/contracts/test_research_tools.py
+   tests/contracts/test_langchain_tools.py tests/integration/test_mcp_tools.py -q`. Inspect one exposed
+   schema, one actual private stdio trace and the service's registered-ID check. Explain how protocol
+   correlation differs from ownership. These fixtures do not measure model quality.
+
+4. **Predict a native decision, then a bounded agent.** Inspect the declared prompts in
+   `configs/agent-capability-probes.json`; predict an individual native call's exact name/arguments
+   before opening its saved result. Use the [actual capability record](../../evidence/investigate/capability.md)
+   to compare your prediction and the host's decision. The actual `create_agent` exercise is blocked
+   until capability and T011–T014 pass; no single-agent CLI command is advertised here. Once available,
+   predict the first action and stop condition before running the bounded task.
+
+5. **Predict admission.** Predict which caller obtains the last allowance and what happens after
+   cancellation or unknown usage. Run `uv run --locked pytest tests/unit/test_budgets.py
+   tests/unit/test_agent_readiness.py tests/contracts/test_research_tools.py -q`. Inspect a reservation
+   and its reconciliation. Explain why a failed or uncertain call cannot create a fresh allowance.
+   Future framework middleware execution remains subject to its own tests and gate.
+
+6. **Read a complete safe trace.** For one saved capability row, predict its model/tool usage from
+   the public actions. Inspect `public_response`, `tool_trace`, `estimate`, `usage`, `task_id` and the
+   row's isolated `state.sqlite3` through the read-only Store methods. Include seeded history in
+   your accounting. Explain the distinction between a proposed action, an admitted read and a finish
+   decision. A complete adaptive-agent trace is still blocked; this finite trace is preparation.
+
+7. **Plan one controlled change.** Read guide Section 9 and the frozen native baseline before
+   proposing a single variable and predicting its effect. Record the original model, schemas,
+   corpus, prompt/plan identity and ceilings. The reviewed five-question fixed/single exercise is
+   blocked until the native/runtime/review gates and actual human inputs are present. Do not execute
+   it or treat the separate proposed ID-copying experiment as that comparison.
+
+8. **Explain and transfer.** Choose one rejected native lookup; explain your original expectation,
+   actual result and correction. Propose a small schema/description change and predict its effect
+   before implementation. Explain what evidence would be needed to transfer the behavior to another
+   source. No source expansion, schema change, learner answer or mastery is supplied by this exercise.
+
+For each step, the human record fields remain: `date`, `artifact/task identity`, `prediction`,
+`actual command`, `observations`, `explanation`, `prediction was retrospective`, and `remaining gap`.
+All are **pending** until supplied by the user. T018's exercise preparation is complete; the eight
+human learning outcomes and the overall Investigate learning gate remain open.

@@ -12,7 +12,11 @@ from pathlib import Path
 from typing import Any
 
 from research_assistant import __version__
-from research_assistant.code_identity import default_agent_profile, default_model_profile
+from research_assistant.code_identity import (
+    default_agent_profile,
+    default_capability_plan,
+    default_model_profile,
+)
 from research_assistant.config import ConfigurationError, Settings, load_settings
 
 DEPENDENCIES = (
@@ -174,6 +178,22 @@ def parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Save a separate counter qualification or failed receipt",
     )
+    capability = commands.add_parser(
+        "agent-capability-probes",
+        help="Run ten public native-tool capability tasks",
+        description=(
+            "Explicitly run ten independent bounded public native-tool tasks "
+            "on the existing local model."
+        ),
+    )
+    capability.add_argument("--profile", type=Path, default=default_agent_profile())
+    capability.add_argument("--base-profile", type=Path, default=default_model_profile())
+    capability.add_argument("--plan", type=Path, default=default_capability_plan())
+    capability.add_argument(
+        "--qualify",
+        action="store_true",
+        help="Save actual capability readiness or a failed receipt",
+    )
     run = commands.add_parser("run", help="Run one recorded fixed comparison")
     run.add_argument("--query", required=True)
     run.add_argument("--corpus", required=True)
@@ -225,6 +245,7 @@ def parser() -> argparse.ArgumentParser:
         *task_commands,
         integration,
         counter_smoke,
+        capability,
     ):
         command.add_argument("--settings", type=Path, help="Optional application TOML settings")
     return result
@@ -248,6 +269,7 @@ def main(argv: list[str] | None = None) -> int:
         "model-smoke",
         "integration-smoke",
         "agent-counter-smoke",
+        "agent-capability-probes",
         "run",
         "status",
         "trace",
@@ -406,6 +428,20 @@ def _library_command(arguments: argparse.Namespace) -> int:
             )
             print(json.dumps(result, sort_keys=True))
             return 0 if result.get("status") == "passed" else 1
+        if arguments.command == "agent-capability-probes":
+            from research_assistant.agent_capabilities import run_capability_probes
+
+            result = asyncio.run(
+                run_capability_probes(
+                    settings,
+                    arguments.base_profile,
+                    arguments.profile,
+                    arguments.plan,
+                    qualify=arguments.qualify,
+                )
+            )
+            print(json.dumps(result, sort_keys=True))
+            return 0 if result["native_gate_passed"] else 1
         if arguments.command == "curate-pilot":
             from research_assistant.curation import curate_collections, load_curation
 

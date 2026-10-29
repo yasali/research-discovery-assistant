@@ -1,6 +1,6 @@
 # Investigate validation guide
 
-Discover remains the default. Investigate T001–T009 are implemented and verified. Shared frozen tools and typed framework wrappers
+Discover remains the default. Investigate T001–T010 are implemented and verified. Shared frozen tools and typed framework wrappers
 pass their contract checks, and real private stdio MCP passes protocol parity checks.
 Native-tool capability and adaptive orchestration remain planned
 until their task evidence exists.
@@ -59,3 +59,13 @@ public counting shapes on the existing local model under one isolated root. It e
 and does not test native decision adequacy. See [actual results](../../docs/evidence/investigate/counter.md).
 Changed package/profile/schema/lock or model identity invalidates the separate saved qualification;
 imports and doctor never refresh it. A failed explicit qualification saves a failed active receipt.
+
+## Native capability assessment
+
+`uv run --locked research-discovery-assistant agent-capability-probes --qualify` explicitly runs ten
+independent public native-tool tasks after current counter qualification, using only isolated
+synthetic fixtures. This is inference, not a passive inspection command. The first frozen batch
+completed with 5/10 passes; registered-ID prefixes were dropped. Do not rerun or start orchestration
+to bypass that failure. See [actual outcomes](../../docs/evidence/investigate/capability.md) and the
+[pending next decision](../../docs/investigate-native-gate-decision.md). The failed native receipt
+is correctly rejected by readiness checks. The default remains fixed; single mode is unavailable.

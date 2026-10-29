@@ -205,5 +205,10 @@ The [full-history counter](evidence/investigate/counter.md) has a separate profi
 public model counting checks, with no tool execution or automatic retry. It saves a separate
 passed/failed active qualification, leaving fixed qualification unchanged. Changed code, schemas,
 profile, lock or model identity invalidates its readiness; imports/doctor never run these probes.
-The ten native-tool probes and bounded agent runs remain later dependent tasks.
+The [ten native-tool probes](evidence/investigate/capability.md) now have an explicit
+`agent-capability-probes --qualify` command. It runs ten separate bounded synthetic tasks with
+inference and preserves all failures. The first batch passed 5/10; five tasks dropped ID prefixes.
+The failed active native receipt correctly blocks readiness. The [next decision](investigate-native-gate-decision.md)
+is prepared; do not repeat probes or start orchestration to bypass this failure. No single-agent
+runtime is available yet. For passive inspection, open the saved capability JSON and learning guide.
 No automatic source/model acquisition or hosted tracing is enabled.
