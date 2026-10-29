@@ -5,7 +5,7 @@ All ID prefixes were preserved. The remaining passage search supplied `query="ex
 the requested `query="evaluation"`; the host correctly returned an empty search result. The gate
 still requires 10/10. See [actual evidence](evidence/investigate/id-copy-experiment.md).
 
-## Proposed next bounded experiment, awaiting decision
+## Approved next bounded experiment
 
 Use the 9/10 experiment as the comparison parent and hold its ID-copy instruction fixed. Append
 only this additional trusted instruction:
@@ -24,4 +24,4 @@ search multiple prompts. If all ten pass, freeze the explicitly approved combine
 later runtime without another routine approval. Otherwise keep the gate closed and record another
 decision. This is not a proposed model switch or a completed human learning exercise.
 
-User decision: **pending**. This proposal has not been implemented or executed.
+User decision: **approved on 29 October 2026**, by “approve snd continue”. The one actual batch completed at **10/10**; see [evidence](evidence/investigate/query-copy-experiment.md). The approved combined instruction is frozen for later runtime. T011 may proceed without another routine approval.

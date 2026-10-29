@@ -193,3 +193,14 @@ those commands as available before their tasks pass. Keep custom Coordinate grap
 
 Human learning/semantic decisions remain separate inputs. Independent reviews never rewrite old
 reports; held-out paths are neither discovered nor read by these contracts.
+
+T024, explicitly approved on 29 October 2026, compares the 9/10 ID-copy parent against one added
+query-copy instruction, exactly as recorded in `docs/investigate-query-copy-decision.md`. A distinct
+`native-query-copy-experiment-v1` config pins the parent result/plan/system and original experiment
+hash. Verify the parent's ID-copy lineage against its original baseline, and compare each new whole
+request against its parent before model reservation. Reuse the parent's frozen corpus/raw/index
+identities and normalized seeds in fresh journals. No original prompt, expectation or model argument
+is rewritten; failed and successful records remain immutable. Receipts bind the combined system and
+selected experiment. The old scope cannot inherit the new policy's qualification. Only an actual
+10/10 pass freezes the approved combined instruction for later runtime; no additional routine
+approval is needed for that freeze. Fixture results cannot qualify native readiness.

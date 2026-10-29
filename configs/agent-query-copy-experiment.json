@@ -1,0 +1,9 @@
+{
+  "schema_version": "native-query-copy-experiment-v1",
+  "baseline_run_id": "54ed5cafdfa4491e922b27223b802282",
+  "baseline_result_hash": "b1d2e0c218a4023e16f83c51c16de85a85fe6325c056a23d5aa750bdf79fded3",
+  "baseline_plan_hash": "0bdd4136febf6587281d9ff9c217dcc80b2c27c63ff815d9e5ebd49eea35819a",
+  "baseline_system_hash": "faa961f2a9b4c701c11e54886daeb635dd757200bdba1a7a6f283f0d18817b8c",
+  "parent_experiment_hash": "3ff7cee62e905123403782b05b3ed66a9066d40913141691e73f9a62188c9da7",
+  "instruction": "Copy any query value explicitly requested by the user verbatim. In the phrase `exact query evaluation`, the query value is `evaluation`; `exact query` is the label, not the query value. Do not substitute another word for a supplied query value."
+}

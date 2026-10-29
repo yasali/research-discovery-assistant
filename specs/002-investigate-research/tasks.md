@@ -58,6 +58,14 @@ fields left pending until supplied.
 
 ## Dependencies and execution
 
+- [X] T024 Approved on 29 October 2026: implement and run once the separately pinned query-copy
+  experiment from `docs/investigate-query-copy-decision.md`, comparing against the 9/10 ID-copy
+  parent. Test parent lineage, exact complete wire delta, frozen snapshot/seed reuse and zero-dispatch
+  rejection before implementation. Keep the ID instruction, original ten prompts/expectations,
+  model/tools/options and ceilings unchanged. Refresh the counter after code verification; preserve
+  both earlier results and all outcomes. Freeze the combined trusted policy only on an actual 10/10
+  pass; otherwise keep orchestration gated. [INV-005, INV-007–008, INV-012, INV-014–015]
+
 - [X] T023 Approved on 29 October 2026: run the separately versioned ID-copy experiment from
   `docs/investigate-native-gate-decision.md`. Test exact wire delta and reuse of frozen baseline
   corpus/source identities in `tests/unit/test_agent_capability_experiment.py`; implement only the
@@ -99,3 +107,8 @@ T023 assessment: `docs/evidence/investigate/id-copy-experiment.{md,json}`. The s
 passed 9/10, with 10/10 exact wire deltas and all 82 baseline hashes intact. The remaining query
 was `exact` instead of `evaluation`; the original 10/10 gate remains unmet. Full suite: 381 tests.
 T011–T017 stay gated; the separately proposed next decision is `docs/investigate-query-copy-decision.md`.
+
+T024 assessment: `docs/evidence/investigate/query-copy-experiment.{md,json}`. The single actual
+batch passed 10/10 with exact wire deltas and all 165 earlier files intact. The approved combined
+policy is frozen for later runtime; T011 may proceed. Full suite: 389 tests. All human/source/quality
+and release gates remain separate and open.

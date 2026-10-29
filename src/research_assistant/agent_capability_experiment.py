@@ -3,9 +3,9 @@
 import json
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, ClassVar, Literal, Self
 
-from pydantic import Field, model_validator
+from pydantic import Field, TypeAdapter, model_validator
 
 from research_assistant.acquisition import _write_atomic, read_regular, write_raw
 from research_assistant.agent_capabilities import (
@@ -33,53 +33,108 @@ ID_COPY_INSTRUCTION = (
 )
 
 
-class IDCopyExperiment(Record):
-    schema_version: Literal["native-id-copy-experiment-v1"]
+QUERY_COPY_INSTRUCTION = (
+    "Copy any query value explicitly requested by the user verbatim. In the phrase `exact query "
+    "evaluation`, the query value is `evaluation`; `exact query` is the label, not the query "
+    "value. "
+    "Do not substitute another word for a supplied query value."
+)
+
+
+class _Experiment(Record):
     baseline_run_id: str = Field(pattern=r"^[0-9a-f]{32}$")
     baseline_result_hash: Sha256
     baseline_plan_hash: Sha256
     baseline_system_hash: Sha256
     instruction: str
+    approved_suffix: ClassVar[str] = ID_COPY_INSTRUCTION
+    parent_system: ClassVar[str] = SYSTEM
+    baseline_namespace: ClassVar[str] = "agent-capability-probes"
+    output_namespace: ClassVar[str] = "agent-capability-id-copy"
 
     @model_validator(mode="after")
-    def approved_instruction(self) -> "IDCopyExperiment":
-        if self.instruction != ID_COPY_INSTRUCTION or self.baseline_system_hash != text_sha256(
-            SYSTEM
+    def approved_instruction(self) -> Self:
+        if self.instruction != self.approved_suffix or self.baseline_system_hash != text_sha256(
+            self.parent_system
         ):
             raise ValueError("unapproved experiment variable")
         return self
 
+    @property
+    def system(self) -> str:
+        return self.parent_system + "\n\n" + self.instruction
 
-def load_experiment(path: Path, plan: CapabilityPlan) -> IDCopyExperiment:
-    experiment = IDCopyExperiment.model_validate_json(read_regular(path, 65_536))
+    @property
+    def baseline_directory(self) -> Path:
+        return Path("experiments") / self.baseline_namespace / self.baseline_run_id
+
+
+class IDCopyExperiment(_Experiment):
+    schema_version: Literal["native-id-copy-experiment-v1"]
+
+
+class QueryCopyExperiment(_Experiment):
+    schema_version: Literal["native-query-copy-experiment-v1"]
+    parent_experiment_hash: Sha256
+    approved_suffix: ClassVar[str] = QUERY_COPY_INSTRUCTION
+    parent_system: ClassVar[str] = SYSTEM + "\n\n" + ID_COPY_INSTRUCTION
+    baseline_namespace: ClassVar[str] = "agent-capability-id-copy"
+    output_namespace: ClassVar[str] = "agent-capability-query-copy"
+
+
+Experiment = IDCopyExperiment | QueryCopyExperiment
+
+
+def load_experiment(path: Path, plan: CapabilityPlan) -> Experiment:
+    experiment = TypeAdapter(Experiment).validate_json(read_regular(path, 65_536))
     if experiment.baseline_plan_hash != text_sha256(canonical_json(plan)):
         raise ValueError("baseline expectations changed")
     return experiment
 
 
-def load_baseline(experiment: IDCopyExperiment, *, fixture: bool = False) -> dict[str, Any]:
-    path = (
-        Path("experiments") / "agent-capability-probes" / experiment.baseline_run_id / "result.json"
-    )
-    raw = read_regular(path, 2_097_152)
+def load_baseline(experiment: Experiment, *, fixture: bool = False) -> dict[str, Any]:
+    raw = read_regular(experiment.baseline_directory / "result.json", 2_097_152)
     if text_sha256(raw.decode()) != experiment.baseline_result_hash:
         raise ValueError("baseline result changed")
     result: dict[str, Any] = json.loads(raw)
     if (
         result["plan_hash"] != experiment.baseline_plan_hash
+        or result.get("system_hash", experiment.baseline_system_hash)
+        != experiment.baseline_system_hash
+        or any(
+            json.loads(row["wire_json"])["messages"][0]
+            != {"role": "system", "content": experiment.parent_system}
+            for row in result["probes"]
+        )
         or result["usage"]["unresolved"] != 0
         or result["evidence_kind"]
         not in ({"fixture", "actual_local_model"} if fixture else {"actual_local_model"})
     ):
         raise ValueError("unverified baseline")
+    if isinstance(experiment, QueryCopyExperiment):
+        parent = IDCopyExperiment.model_validate_json(
+            read_regular(experiment.baseline_directory / "experiment.json", 65_536)
+        )
+        if (
+            text_sha256(canonical_json(parent)) != experiment.parent_experiment_hash
+            or result["experiment_hash"] != experiment.parent_experiment_hash
+            or parent.baseline_plan_hash != experiment.baseline_plan_hash
+        ):
+            raise ValueError("parent experiment changed")
+        original = load_baseline(parent, fixture=fixture)
+        for old, new in zip(original["probes"], result["probes"], strict=True):
+            assert_wire_delta(old["wire_json"], new["wire_json"], parent.instruction)
     return result
 
 
 def assert_wire_delta(baseline: str, candidate: str, instruction: str) -> None:
+    parent_system = (
+        SYSTEM if instruction == ID_COPY_INSTRUCTION else SYSTEM + "\n\n" + ID_COPY_INSTRUCTION
+    )
     old = json.loads(baseline)
-    if instruction != ID_COPY_INSTRUCTION or old["messages"][0] != {
+    if instruction not in {ID_COPY_INSTRUCTION, QUERY_COPY_INSTRUCTION} or old["messages"][0] != {
         "role": "system",
-        "content": SYSTEM,
+        "content": parent_system,
     }:
         raise ValueError("unapproved system delta")
     old["messages"][0]["content"] += "\n\n" + instruction

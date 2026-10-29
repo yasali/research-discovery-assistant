@@ -208,12 +208,13 @@ profile, lock or model identity invalidates its readiness; imports/doctor never 
 The [ten native-tool probes](evidence/investigate/capability.md) now have an explicit
 `agent-capability-probes --qualify` command. It runs ten separate bounded synthetic tasks with
 inference and preserves all failures. The first batch passed 5/10; five tasks dropped ID prefixes.
-The failed active native receipt correctly blocks readiness. The [next decision](investigate-native-gate-decision.md)
+The original failed native receipt remains historical. The [ID-copy decision](investigate-native-gate-decision.md)
 was approved and its one-run [ID-copy experiment](evidence/investigate/id-copy-experiment.md) reached
-9/10. The remaining query-copy failure keeps the gate closed; the [next decision](investigate-query-copy-decision.md)
-is pending. The experiment command is `agent-capability-probes --experiment
-configs/agent-id-copy-experiment.json --qualify`; it requires the pinned baseline artifacts and current
-counter qualification. The baseline and experimental policies have separate readiness identities.
+9/10. The subsequently approved [query-copy experiment](evidence/investigate/query-copy-experiment.md)
+passed 10/10 and froze the combined instruction. Its explicit inference command is
+`agent-capability-probes --experiment configs/agent-query-copy-experiment.json --qualify`; it requires
+the pinned parent/original artifacts and current counter qualification. Earlier policy scopes cannot
+inherit its pass. Single-mode contract work can proceed; changed code requires matching qualification.
 No single-agent
 runtime is available yet. For passive inspection, open the saved capability JSON and learning guide.
 No automatic source/model acquisition or hosted tracing is enabled.

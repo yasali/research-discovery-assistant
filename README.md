@@ -226,5 +226,6 @@ real initialization, discovery and parity checks using the same service. The sep
 The first [ten native capability probes](docs/evidence/investigate/capability.md) completed with
 5/10 passes: the model shortened registered IDs in five tasks, and the host rejected those lookups.
 The approved [ID-copy experiment](docs/evidence/investigate/id-copy-experiment.md) reached 9/10,
-but a wrong query value still leaves the 10/10 gate unmet. The [next decision](docs/investigate-query-copy-decision.md)
-is prepared; orchestration remains stopped and single mode is unavailable.
+followed by the approved [query-copy experiment](docs/evidence/investigate/query-copy-experiment.md)
+at **10/10**. The combined instruction is frozen and single-mode contract work may proceed.
+Adaptive runtime and single-mode CLI/API/UI selection remain unavailable.

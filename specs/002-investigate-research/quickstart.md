@@ -67,7 +67,7 @@ independent public native-tool tasks after current counter qualification, using 
 synthetic fixtures. This is inference, not a passive inspection command. The first frozen batch
 completed with 5/10 passes; registered-ID prefixes were dropped. Do not rerun or start orchestration
 to bypass that failure. See [actual outcomes](../../docs/evidence/investigate/capability.md) and the
-[pending next decision](../../docs/investigate-native-gate-decision.md). The failed native receipt
+[approved ID-copy decision](../../docs/investigate-native-gate-decision.md). The failed native receipt
 is correctly rejected by readiness checks. The default remains fixed; single mode is unavailable.
 
 ## Approved ID-copy experiment
@@ -77,6 +77,9 @@ The user approved one separately versioned system-instruction append. Its explic
 configs/agent-id-copy-experiment.json --qualify`. It requires the hash-pinned baseline artifacts and
 copies their frozen fixtures into new task journals. The actual run completed at 9/10; only the
 system suffix changed, and original files are intact. See [comparison evidence](../../docs/evidence/investigate/id-copy-experiment.md).
-The wrong passage query keeps the 10/10 gate closed; the [next decision](../../docs/investigate-query-copy-decision.md)
-is pending. Readiness inspection selects an experiment explicitly and cannot transfer its result
-to the original policy. Neither current policy qualifies orchestration.
+The approved [query-copy experiment](../../docs/evidence/investigate/query-copy-experiment.md)
+subsequently passed 10/10 with the same controls. Its separately versioned explicit inference command
+is `agent-capability-probes --experiment configs/agent-query-copy-experiment.json --qualify`.
+The combined trusted instruction is frozen; T011 may proceed. Passive readiness inspection must
+select that exact experiment and compatible code/model identities. Earlier policies retain their
+failures. Adaptive runtime and single-mode CLI/API/UI selection are still unavailable.

@@ -417,7 +417,7 @@ def load_capability_qualification(
 
             policy = load_experiment(experiment, plan)
             policy_hash = text_sha256(canonical_json(policy))
-            system += "\n\n" + policy.instruction
+            system = policy.system
         raw = read_regular(
             settings.data_dir / "qualifications" / "agent-capability-active.json", 65_536
         )
@@ -534,13 +534,13 @@ async def run_capability_probes(
                 )
             ):
                 raise ValueError("baseline identity mismatch")
-            system += "\n\n" + policy.instruction
+            system = policy.system
         except Exception:
             raise ModelError("invalid_capability_experiment") from None
     run_id = uuid4().hex
     directory = (
         Path("experiments")
-        / ("agent-capability-id-copy" if policy else "agent-capability-probes")
+        / (policy.output_namespace if policy else "agent-capability-probes")
         / run_id
     )
     rows: list[dict[str, Any]] = [
@@ -598,10 +598,7 @@ async def run_capability_probes(
                     probe,
                     counter.profile_hash,
                     min(120.0, remaining),
-                    Path("experiments")
-                    / "agent-capability-probes"
-                    / policy.baseline_run_id
-                    / probe.probe_id,
+                    policy.baseline_directory / probe.probe_id,
                     baseline["probes"][index]["task_id"],
                 )
             else:
