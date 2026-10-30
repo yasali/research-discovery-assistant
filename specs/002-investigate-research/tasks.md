@@ -39,7 +39,7 @@ Independent outcome: same root/usage/deadline after interruption, with no uncert
 cancelled publication.
 
 - [X] T015 [US3] Write uncertain-dispatch/result-persistence/compatible-incompatible restart tests in `tests/recovery/test_investigate.py`, then add explicit task-only persistence and replay fences in `src/research_assistant/agent_state.py` and required versioned migrations; a reservation without verified durable output cannot silently execute again. Existing CAS/journal schema suffices; no migration required. [INV-007–009, INV-012]
-- [ ] T016 [US3] Verify in-flight cancellation, late output, last-unit races and every actual retry/repair allowance in `tests/recovery/test_investigate.py` and `tests/unit/test_agent_admission.py`; implement any remaining host guards in `src/research_assistant/investigate.py`. [INV-007–009, INV-012]
+- [X] T016 [US3] Verify in-flight cancellation, late output, last-unit races and every actual retry/repair allowance in `tests/recovery/test_investigate.py` and `tests/unit/test_agent_admission.py`; implement any remaining host guards in `src/research_assistant/investigate.py`. Existing runtime guards pass; the shared `budgets.py` retry guard now requires settled, non-overrun usage. [INV-007–009, INV-012]
 - [ ] T017 [US3] Expose supported single-mode CLI/API/UI selection and passive status/trace/export in `src/research_assistant/{cli,api}.py`, `templates/index.html` and `static/app.js`, with focused tests in `tests/integration/test_investigate_api.py` and `tests/ui/`; retain fixed defaults and historical artifacts. [INV-001, INV-011–012, INV-015]
 
 ## Phase 5: User Story 4 — measured comparison and actual learning
@@ -193,3 +193,12 @@ uncertain actual bundle. All 440 pinned prior files and active receipts remain i
 provider requests/generations or qualification refreshes occurred. T016 additional cancellation,
 late-output, race and retry drills are next. Public controls and actual-agent/source/human/release
 gates remain open.
+
+T016 evidence: `docs/evidence/investigate/admission.{md,json}`. All 31 new offline cases, 63 focused
+checks and 573 Python tests pass. Persisted cancellation excludes late model/tool output; atomic
+admissions and retry children retain one root and original ceilings. Two initially failing checks
+exposed uncertain retry parents; explicit retries now require settled, non-overrun usage. Single
+mode performs no automatic retry or schema repair. Installed passive checks and historical bundles
+verify; all 440 pinned files/active receipts remain unchanged. No actual provider calls, generation,
+qualification refresh, acquisition, migration or dependency change occurred. T017 public controls
+are next; actual-agent readiness and scientific/source/human/release gates remain open.

@@ -355,3 +355,17 @@ settled usage alone is not a replay permit. No automatic resend, retry, deadline
 private reasoning, public CLI/API/UI selection or actual provider call is introduced here. Finished
 durable results may publish without further inference; they still obey cancellation, original
 source verification and deadline fallback. Historical observations are not promoted to checkpoints.
+
+T016 verifies cooperative and cancellation-resistant in-flight model/tool work using offline
+barriers. Cancellation is committed to the original owned root before signalling its execution
+task; already consumed/reported usage still reconciles, while missing counters stay reserved.
+No cancelled result becomes a checkpointed accepted decision or report, and no later model/tool
+operation is scheduled. A late thread result is discarded even when the thread ignores stopping.
+Original task deadlines, tool timeouts, synthesis reserve and exclusive execution locks remain.
+
+Exercise atomic last-unit model/tool/input/output admission and cancellation ordering using
+independent journal connections. Every explicit eligible ledger retry consumes a new operation
+within the same root and at most one child may win. A retry requires a settled, non-overrun parent
+with retryable outcome; uncertainty is not a retry permit. The current single runtime exposes zero
+automatic retries or schema repairs, rejects caller-supplied retry permits, and retains failures.
+No new retry path, public mode, provider call, migration, dependency or larger ceiling is introduced.

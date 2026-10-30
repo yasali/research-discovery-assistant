@@ -116,4 +116,10 @@ internal library. `InvestigationRunner.resume(task_id, owner_id)` preserves the 
 uses verified saved results without replaying spent/uncertain operations. It revalidates exact
 identities, source bytes, reservation snapshot and the original deadline. Existing schema/CAS
 transactions suffice; no migration or generic object serializer is added. All 542 software tests
-pass, with zero actual provider calls. Additional T016 drills and public T017 controls remain pending.
+pass, with zero actual provider calls.
+
+T016 [cancellation/admission drills](../../docs/evidence/investigate/admission.md) add 31 offline
+checks for in-flight cancellation, late output, contention and retry/repair boundaries. Unknown
+consumption cannot authorize an explicit retry; single mode still performs no automatic retry or
+schema repair. All 573 software tests pass. T017 public controls remain pending, and actual-agent
+readiness stays blocked without further provider calls or qualification refreshes.

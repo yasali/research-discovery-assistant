@@ -238,7 +238,7 @@ report publication](docs/evidence/investigate/evidence-publication.md) now pass 
 checks. The [one actual-agent assessment](docs/evidence/investigate/agent.md) ran after refreshed
 4/4 counter and 10/10 native qualification, and **failed (0/1)**: the model requested another
 research tool during forced synthesis. The host blocked it and published a claim-free partial.
-**542 software tests pass** overall. `uv run --locked research-discovery-assistant agent-smoke`
+**573 software tests pass** overall. `uv run --locked research-discovery-assistant agent-smoke`
 is an explicit inference diagnostic, with every outcome retained; it does not enable general
 single-mode runs. The [finish-only binding fix and separate trial](docs/evidence/investigate/synthesis-only.md)
 passed counter 5/5 and native 10/10 first, but the actual trial failed with provider HTTP 500 and
@@ -247,6 +247,7 @@ one uncertain reservation. Agent readiness is blocked; no retry or retuning foll
 bounded status/phase/category and valid usage without raw provider text. It made no actual model
 calls and does not establish the historical cause. [Durable recovery](docs/evidence/investigate/recovery.md)
 is now implemented internally: verified output is reused, while unmatched spent/unknown operations
-cannot be resent. Additional cancellation/race drills are next; further actual inference and public
-controls remain gated. Fixed remains the default. GitHub Actions workflows are
+cannot be resent. [Cancellation and admission checks](docs/evidence/investigate/admission.md) now
+pass 31 additional cases; unknown consumption cannot authorize an explicit retry. Public controls
+are next; further actual inference remains gated. Fixed remains the default. GitHub Actions workflows are
 prohibited; verification stays local.

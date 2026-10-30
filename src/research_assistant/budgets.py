@@ -201,6 +201,8 @@ class BudgetLedger:
                 if (
                     parent is None
                     or parent.kind != kind
+                    or parent.state != "settled"
+                    or parent.overrun
                     or parent.outcome != "retryable_error"
                     or parent.attempt >= task.limits.max_retries_per_operation
                     or any(item.retry_of == retry_of for item in previous)

@@ -252,8 +252,11 @@ identities, source bytes and exact reservation snapshot under the existing exclu
 results are reused; reserved or settled operations without matching durable output block recovery.
 Even empty checkpoints require explicit compatible resume. Strict public checkpoints use existing
 CAS/Store transactions, with no schema migration or generic object serializer. New portable single
-bundles include the terminal checkpoint. No public single-mode resume/run route is enabled; T016
-additional race/cancellation drills and T017 controls remain unfinished. No actual inference occurred.
+bundles include the terminal checkpoint. T016 [cancellation/admission drills](evidence/investigate/admission.md)
+verify late-output exclusion, atomic last-unit races and explicit retry restrictions. A retry requires
+a settled, non-overrun parent with a retryable outcome; uncertain usage is not permission to resend.
+Single mode has no automatic retries or schema repairs. All 573 software tests pass. T017 public
+controls remain pending; no public single-mode resume/run route is enabled. No actual inference occurred.
 No general single-mode CLI/API/UI run command is available; fixed remains default. Code changes
 invalidate qualification until explicitly refreshed. Scientific/source and human gates remain open.
 

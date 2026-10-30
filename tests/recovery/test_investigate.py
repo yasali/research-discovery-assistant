@@ -1,15 +1,19 @@
 """Offline restart drills; fixture decisions never establish actual-agent readiness."""
 
+import asyncio
 import json
 import subprocess
 import sys
+import threading
 from datetime import timedelta
 from pathlib import Path
 
+import httpx
 import pytest
 import pytest_asyncio
 from integration.test_investigate import call, finish
 from integration.test_investigate import setup as setup
+from test_agent_readiness import response_for
 from test_agent_tokens import agent_files as agent_files
 from test_tokenizer import counter_files as counter_files
 
@@ -21,6 +25,218 @@ from research_assistant.storage import StorageError
 
 class Crash(BaseException):
     pass
+
+
+@pytest.mark.asyncio
+async def test_runtime_caller_cannot_inject_an_explicit_tool_retry(setup):
+    from research_assistant.adapters.model import ModelError
+    from research_assistant.investigate import _arguments, _Permit, _Tools
+
+    runner, service, _, captured, _, _, _ = setup
+    paper = service.store.get_manifest(service.context.corpus_id).papers[0].paper_id
+    tool = _Tools(service.data_dir, service.context, ledger=service.ledger)
+    args = {"paper_id": paper}
+    tool.permit = _Permit("get_paper", _arguments("get_paper", args))
+    with pytest.raises(ModelError, match="agent_tool_not_admitted"):
+        await tool.execute("get_paper", args, operation_id="tool:resend", retry_of="tool:parent")
+    assert not captured and service.ledger.usage("task:tools", "owner:tools").tool_attempts == 0
+
+
+@pytest.mark.asyncio
+async def test_cancellation_after_admission_prevents_even_identity_or_chat_io(setup, monkeypatch):
+    runner, service, _, _, _, _, _ = setup
+    paths = []
+    runner.transport = httpx.MockTransport(lambda request: paths.append(request.url.path))
+    original = BudgetLedger.reserve
+
+    def cancel(book, *args, **kwargs):
+        value = original(book, *args, **kwargs)
+        if value.kind == "model":
+            service.store.transition_task("task:tools", "owner:tools", "cancelled")
+        return value
+
+    monkeypatch.setattr(BudgetLedger, "reserve", cancel)
+    result = await runner.propose("task:tools", "owner:tools")
+    assert not paths and result.stop_code == "task_inactive"
+    assert (
+        result.usage.model_calls == 1
+        and result.usage.input_tokens == 0
+        and result.usage.unresolved == 0
+    )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("behavior", ["cooperative", "late"])
+async def test_inflight_model_cancellation_preserves_usage_and_discards_late_finish(
+    setup, behavior
+):
+    runner, service, _, _, _, _, _ = setup
+    entered, cancel_seen, release = asyncio.Event(), asyncio.Event(), asyncio.Event()
+    chats = []
+
+    async def serve(request):
+        raw = response_for(request.url.path)
+        if request.url.path == "/api/chat":
+            chats.append(True)
+            entered.set()
+            try:
+                await release.wait()
+            except asyncio.CancelledError:
+                cancel_seen.set()
+                if behavior == "cooperative":
+                    raise
+                await release.wait()
+            raw.update(prompt_eval_count=100, eval_count=20)
+            raw["message"] = {"role": "assistant", "content": "", "tool_calls": [finish()]}
+        return httpx.Response(200, json=raw)
+
+    runner.transport = httpx.MockTransport(serve)
+    job = asyncio.create_task(runner.execute("task:tools", "owner:tools"))
+    try:
+        await asyncio.wait_for(entered.wait(), 3)
+        service.store.transition_task("task:tools", "owner:tools", "cancelled")
+        job.cancel()
+        await asyncio.wait_for(cancel_seen.wait(), 3)
+        release.set()
+        with pytest.raises((asyncio.CancelledError, StorageError)):
+            await asyncio.wait_for(job, 3)
+    finally:
+        release.set()
+        if not job.done():
+            job.cancel()
+    task = service.store.get_task("task:tools", "owner:tools")
+    usage = service.ledger.usage(task.task_id, task.owner_id)
+    assert task.status == "cancelled" and task.report_hash is None and len(chats) == 1
+    assert usage.tool_attempts == 0 and usage.model_calls == 1
+    assert usage.unresolved == (1 if behavior == "cooperative" else 0)
+    assert usage.output_tokens == (512 if behavior == "cooperative" else 20)
+    checkpoint = json.loads(runner._read_object(task.task_id, task.checkpoint_hash))
+    assert not checkpoint["result"]["calls"] and checkpoint["result"]["finish"] is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("behavior", ["cancel", "timeout"])
+async def test_inflight_tool_late_thread_result_cannot_publish_or_schedule_followup(
+    setup, monkeypatch, behavior
+):
+    from research_assistant.contracts import RootLimits
+    from research_assistant.research_tools import ResearchTools
+
+    runner, service, replies, captured, configure, _, _ = setup
+    if behavior == "timeout":
+        configure(RootLimits(tool_timeout_seconds=0.5))
+    paper = service.store.get_manifest(service.context.corpus_id).papers[0].paper_id
+    replies.extend([[call("get_paper", {"paper_id": paper})], [finish()]])
+    entered, release, finished = threading.Event(), threading.Event(), threading.Event()
+    original = ResearchTools._run
+
+    def work(self, *args):
+        value = original(self, *args)
+        entered.set()
+        try:
+            assert release.wait(timeout=5)
+            return value
+        finally:
+            finished.set()
+
+    monkeypatch.setattr(ResearchTools, "_run", work)
+    job = asyncio.create_task(runner.execute("task:tools", "owner:tools"))
+    try:
+        assert await asyncio.to_thread(entered.wait, 3)
+        if behavior == "cancel":
+            service.store.transition_task("task:tools", "owner:tools", "cancelled")
+            job.cancel()
+            with pytest.raises(asyncio.CancelledError):
+                await asyncio.wait_for(job, 3)
+            assert service.store.get_task("task:tools", "owner:tools").report_hash is None
+        else:
+            report = await asyncio.wait_for(job, 3)
+            assert (
+                report.error_code == "tool_timeout" and not report.findings and not report.citations
+            )
+        usage = service.ledger.usage("task:tools", "owner:tools")
+        assert (
+            len(captured) == 1
+            and usage.model_calls == 1
+            and usage.tool_attempts == 1
+            and usage.unresolved == 0
+        )
+        stopped = service.store.get_task("task:tools", "owner:tools")
+    finally:
+        release.set()
+        assert await asyncio.to_thread(finished.wait, 3)
+        if not job.done():
+            job.cancel()
+
+    assert service.store.get_task("task:tools", "owner:tools") == stopped
+    assert service.ledger.usage("task:tools", "owner:tools") == usage and len(captured) == 1
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("second", ["execute", "resume"])
+async def test_concurrent_execution_attempt_cannot_enter_owned_inflight_root(setup, second):
+    runner, service, _, _, _, _, _ = setup
+    entered, release = asyncio.Event(), asyncio.Event()
+    chats = []
+
+    async def serve(request):
+        raw = response_for(request.url.path)
+        if request.url.path == "/api/chat":
+            chats.append(True)
+            entered.set()
+            await release.wait()
+            raw.update(prompt_eval_count=100, eval_count=20)
+            raw["message"] = {"role": "assistant", "content": "", "tool_calls": [finish()]}
+        return httpx.Response(200, json=raw)
+
+    runner.transport = httpx.MockTransport(serve)
+    job = asyncio.create_task(runner.execute("task:tools", "owner:tools"))
+    try:
+        await asyncio.wait_for(entered.wait(), 3)
+        before = service.ledger.usage("task:tools", "owner:tools")
+        with pytest.raises(StorageError, match="task_busy"):
+            await getattr(reopened(runner), second)("task:tools", "owner:tools")
+        assert service.ledger.usage("task:tools", "owner:tools") == before
+        release.set()
+        report = await asyncio.wait_for(job, 3)
+        assert report.error_code is None and len(chats) == 1
+    finally:
+        release.set()
+        if not job.done():
+            job.cancel()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("fault", ["http", "schema"])
+@pytest.mark.parametrize("retry_limit", [0, 1])
+async def test_runtime_retryable_failure_or_invalid_finish_never_auto_retries(
+    setup, fault, retry_limit
+):
+    from research_assistant.contracts import RootLimits
+
+    runner, service, _, _, configure, _, _ = setup
+    configure(RootLimits(max_retries_per_operation=retry_limit))
+    chats = []
+
+    def serve(request):
+        raw = response_for(request.url.path)
+        if request.url.path == "/api/chat":
+            chats.append(True)
+            if fault == "http":
+                return httpx.Response(503, json={"error": "synthetic retryable failure"})
+            raw.update(prompt_eval_count=100, eval_count=20)
+            raw["message"] = {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [call("ModelComparison", {"completeness": "invalid"})],
+            }
+        return httpx.Response(200, json=raw)
+
+    runner.transport = httpx.MockTransport(serve)
+    result = await runner.propose("task:tools", "owner:tools")
+    assert result.finish is None and result.stop_code is not None and len(chats) == 1
+    assert result.usage.model_calls == 1 and result.usage.tool_attempts == 0
+    assert result.usage.unresolved == (1 if fault == "http" else 0)
 
 
 @pytest.mark.asyncio
