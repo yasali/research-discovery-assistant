@@ -19,6 +19,7 @@ from research_assistant.agent_evidence import (
     verify_trace,
 )
 from research_assistant.agent_tokens import CountEstimate
+from research_assistant.agent_variants import DescriptionVariantRecord
 from research_assistant.budgets import BudgetLedger, Reservation
 from research_assistant.contracts import (
     Identifier,
@@ -59,6 +60,7 @@ class SavedCall(Record):
     public_response: _Assistant | None
     provider_failure: ProviderFailure | None = None
     decision: tuple[Decision, ...] | None = Field(default=None, max_length=6)
+    description_variant: DescriptionVariantRecord | None = None
 
 
 class InvestigationCheckpoint(Record):
@@ -210,7 +212,14 @@ class AgentState:
             raise StorageError("agent_checkpoint_unmatched_usage")
         try:
             for call in checkpoint.result.calls:
-                SavedCall.model_validate_json(json.dumps(call))
+                saved = SavedCall.model_validate_json(json.dumps(call))
+                expected_variant = (
+                    runner.counter.description_variant.record
+                    if runner.counter.description_variant
+                    else None
+                )
+                if saved.description_variant != expected_variant:
+                    raise ValueError("description binding differs")
                 if call.get("sdk_matches"):
                     reserved = next(
                         (r for r in records if r.operation_id == call.get("operation_id")), None

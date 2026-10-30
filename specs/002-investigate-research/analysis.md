@@ -1,5 +1,17 @@
 # Cross-artifact analysis record — Investigate
 
+## T028 bounded variant review — 31 October 2026
+
+The trusted parent-file binding permits exactly one declared description leaf and a derived
+profile, with unchanged service schemas, source authority, prompts, guards and root ceilings.
+Per-instance counter/wrapper/SDK selection avoids baseline mutation. Scoped qualification and
+captured failure directories prevent cross-parent receipt reuse or wrong-scope invalidation.
+Safe call declarations bind portable registry/profile/parent metadata and recovery; no local path
+is exported. Existing checkpoint schema identity and default counting wires are preserved, and
+historical bundles remain readable. These satisfy the buildable T028 portions of INV-005–008 and
+INV-013; fixture checks do not supply actual native/agent readiness, scientific review or learning.
+No qualification refresh, public variant selector, new dependency or migration is introduced.
+
 ## T027 bounded shared-cap review — 30 October 2026
 
 A trusted comparison-only fixed cap closes the declared 4000/512 per-call mismatch without

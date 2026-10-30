@@ -434,3 +434,27 @@ generation and publication: host configuration drift cannot dispatch new work or
 result; consumed/reported usage stays recorded. Passive historical reads need no cap selection.
 This engineering control neither executes the T019 comparison nor closes its variant, executor,
 qualification, actual-agent, source or human gates.
+
+## T028 isolated description binding
+
+A trusted plan-file binding may select only T019's declared `search_passages` description leaf.
+Bind the unchanged parent-file hash, original/changed registry hashes, exact old/new text and
+derived profile hashes in a strict public declaration; keep its local file path outside traces.
+Re-read the parent/profile identities on admission. Framework wrappers, full-history counting,
+probe wires and actual guarded dispatch must use the same per-instance registry, with unchanged
+arguments/results, final schema, prompts, permissions, guards and limits. Default instances and
+MCP remain byte-identical; never mutate a module global or the active baseline profile.
+
+Variant counting/native qualification and failure invalidation use a separate namespace below
+`qualifications/comparison-variants/<parent-hash>/<binding-hash>/`. Baseline receipts never qualify
+the variant and variant writes never activate or invalidate the baseline. Load paths remain
+passive; explicit protocol helpers may support the scoped binding but this task runs fixtures only.
+Native lineage checks allow exactly the declared description delta plus the already frozen copy
+policy; no other schema/message/option drift is accepted.
+
+Include the safe declaration in variant model-call observations and their strict saved-call record.
+Bind its identity into root configuration and verify consistency across calls, SDK tools, counter
+profile, portable trace and recovery. Preserve the existing checkpoint schema identity and passive
+historical bundles; an empty checkpoint is bound through its root/profile/configuration identities.
+No comparison execution, actual qualification/inference, public selection override or acceptance
+pass is introduced. Restoration means proving default definitions/profiles/receipts stayed intact.

@@ -143,3 +143,8 @@ T027 [shared-cap controls](../../docs/evidence/investigate/comparison-cap.md) ar
 trusted library construction only. Default fixed wires/configuration and root ceilings are unchanged;
 wrong-cap recovery and configuration drift cannot dispatch or publish. All 607 Python tests and
 seven UI fixtures pass. T028/T029 remain; no comparison was executed or qualification refreshed.
+
+T028 [description bindings](../../docs/evidence/investigate/description-variant.md) now isolate
+one planned tool-description leaf across counting, SDK tools, qualification and recovery. Default
+wires/checkpoint identities and active baseline profiles/receipts stay intact. All 629 Python tests
+and seven UI fixtures pass; actual qualification and comparison execution remain gated. T029 is next.

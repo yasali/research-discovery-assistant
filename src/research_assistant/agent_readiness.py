@@ -13,6 +13,7 @@ from pydantic import AwareDatetime, Field
 from research_assistant.acquisition import _write_atomic, read_regular
 from research_assistant.adapters.model import ModelAdapter, ModelError
 from research_assistant.agent_tokens import AgentCounter, counter_probe_wires
+from research_assistant.agent_variants import BoundDescriptionVariant
 from research_assistant.budgets import BudgetError, BudgetLedger, Outcome
 from research_assistant.code_identity import lock_hash, package_hash
 from research_assistant.config import Settings
@@ -47,41 +48,56 @@ class CounterQualification(Record):
     result_hash: Sha256
 
 
-def qualification_path(settings: Settings) -> Path:
-    return settings.data_dir / "qualifications" / "agent-counter-active.json"
+def qualification_directory(settings: Settings, counter: AgentCounter | None = None) -> Path:
+    directory = settings.data_dir / "qualifications"
+    variant = counter.description_variant if counter is not None else None
+    if variant is not None:
+        directory = (
+            directory
+            / "comparison-variants"
+            / variant.record.parent_plan_hash
+            / variant.identity_hash
+        )
+    return directory
+
+
+def qualification_path(settings: Settings, counter: AgentCounter | None = None) -> Path:
+    return qualification_directory(settings, counter) / "agent-counter-active.json"
 
 
 def load_agent_qualification(settings: Settings, counter: AgentCounter) -> CounterQualification:
     try:
         counter.validate_assets()
-        raw = read_regular(qualification_path(settings), 65_536)
+        directory = qualification_directory(settings, counter)
+        raw = read_regular(qualification_path(settings, counter), 65_536)
         receipt = CounterQualification.model_validate_json(raw)
         if receipt.identity is None:
             raise ValueError("missing identity")
         if (
             read_regular(
-                settings.data_dir
-                / "qualifications"
-                / "agent-counter"
-                / f"{text_sha256(raw.decode())}.json",
+                directory / "agent-counter" / f"{text_sha256(raw.decode())}.json",
                 65_536,
             )
             != raw
         ):
             raise ValueError("receipt differs")
         result_raw = read_regular(
-            settings.data_dir
-            / "qualifications"
-            / "agent-counter-results"
-            / f"{receipt.result_hash}.json",
+            directory / "agent-counter-results" / f"{receipt.result_hash}.json",
             65_536,
         )
         if text_sha256(result_raw.decode()) != receipt.result_hash:
             raise ValueError("result differs")
         result = json.loads(result_raw)
-        wires = counter_probe_wires(counter.model_tag)
+        wires = counter_probe_wires(
+            counter.model_tag,
+            description_variant=counter.description_variant.record
+            if counter.description_variant
+            else None,
+        )
         if (
             result["status"] != "passed"
+            or result.get("description_variant_hash")
+            != (counter.description_variant.identity_hash if counter.description_variant else None)
             or len(result["probes"]) != len(wires)
             or [row["name"] for row in result["probes"]] != list(wires)
             or any(
@@ -115,8 +131,7 @@ def load_agent_qualification(settings: Settings, counter: AgentCounter) -> Count
             or receipt.schema_version != "agent-counter-qualification-v2"
             or receipt.counter_profile_hash != counter.profile_hash
             or receipt.tool_schema_hash != counter.tool_schema_hash
-            or receipt.probe_plan_hash
-            != text_sha256(json.dumps(counter_probe_wires(counter.model_tag), sort_keys=True))
+            or receipt.probe_plan_hash != text_sha256(json.dumps(wires, sort_keys=True))
             or receipt.code_hash != package_hash()
             or receipt.lock_hash != lock_hash()
             or receipt.identity is None
@@ -148,14 +163,21 @@ async def smoke_agent_counter(
     *,
     qualify: bool = False,
     transport: httpx.AsyncBaseTransport | None = None,
+    description_variant: BoundDescriptionVariant | None = None,
 ) -> dict[str, object]:
-    counter = AgentCounter(settings.data_dir, base_profile, profile)
+    counter = AgentCounter(
+        settings.data_dir, base_profile, profile, description_variant=description_variant
+    )
+    qualified_directory = qualification_directory(settings, counter)
     if (counter.model_tag, counter.expected_digest) != (
         settings.model_tag,
         settings.expected_model_digest,
     ):
         raise ModelError("model_profile_mismatch")
-    wires = counter_probe_wires(counter.model_tag)
+    wires = counter_probe_wires(
+        counter.model_tag,
+        description_variant=description_variant.record if description_variant else None,
+    )
     estimates = {name: counter.estimate(wire) for name, wire in wires.items()}
     now = datetime.now(UTC)
     run_id = uuid4().hex
@@ -226,6 +248,9 @@ async def smoke_agent_counter(
         "counting_exact": False,
         "qualification_saved": False,
     }
+
+    if description_variant is not None:
+        report["description_variant_hash"] = description_variant.identity_hash
 
     def persist() -> None:
         report["usage"] = ledger.usage(task.task_id, task.owner_id).model_dump(mode="json")
@@ -373,7 +398,7 @@ async def smoke_agent_counter(
         result_bytes = (directory / "result.json").read_bytes()
         result_hash = text_sha256(result_bytes.decode())
         _write_atomic(
-            settings.data_dir / "qualifications" / "agent-counter-results" / f"{result_hash}.json",
+            qualified_directory / "agent-counter-results" / f"{result_hash}.json",
             result_bytes,
             immutable=True,
         )
@@ -391,12 +416,9 @@ async def smoke_agent_counter(
         )
         body = canonical_json(receipt).encode()
         _write_atomic(
-            settings.data_dir
-            / "qualifications"
-            / "agent-counter"
-            / f"{text_sha256(body.decode())}.json",
+            qualified_directory / "agent-counter" / f"{text_sha256(body.decode())}.json",
             body,
             immutable=True,
         )
-        _write_atomic(qualification_path(settings), body)
+        _write_atomic(qualified_directory / "agent-counter-active.json", body)
     return report

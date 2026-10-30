@@ -231,7 +231,7 @@ They may proceed offline under engineering authorization; they grant no model ge
 qualification refresh or public single-mode acceptance.
 
 - [X] T027 [US4] Add an explicitly host-selected comparison-only 512-token fixed-call cap in `src/research_assistant/workflow.py` and `tests/contracts/test_comparison_controls.py`, retaining default fixed wire/configuration identities and all original root ceilings. Bind the cap into new root/checkpoint configuration, reject mismatched recovery before dispatch and retain the actual cap in packet/provenance. No public request/settings bypass. [INV-001, INV-007–009, INV-013]
-- [ ] T028 [US4] Implement isolated plan-bound `search_passages` description variants in `src/research_assistant/{agent_tokens,investigate}.py` and relevant contract tests, with exact one-leaf registry deltas, derived counter/qualification/root identities, no active baseline mutation and baseline restoration checks. Keep native schema, prompts, permissions and ceilings fixed; no actual qualification or inference in this engineering task. [INV-005–008, INV-013]
+- [X] T028 [US4] Implement isolated plan-bound `search_passages` description variants in `src/research_assistant/{agent_tokens,investigate}.py` and relevant contract tests, with exact one-leaf registry deltas, derived counter/qualification/root identities, no active baseline mutation and baseline restoration checks. Keep native schema, prompts, permissions and ceilings fixed; no actual qualification or inference in this engineering task. [INV-005–008, INV-013]
 - [ ] T029 [US4] Implement a plan-bound comparison validator/executor in `src/research_assistant/investigate_comparison.py`, explicit CLI controls and offline integration tests. Require final execution code/lock, compatible receipts, actual-agent/source/human/cache evidence before any root/output provisioning; retain all fifteen slots, independent review denominators, original usage and every failure. Bind a separate execution manifest to T019's unchanged parent plan. T027/T028 precede this task; T020 actual runs remain separately gated. [INV-011–015]
 
 T027 evidence: `docs/evidence/investigate/comparison-cap.{md,json}`. Eighteen new boundary cases,
@@ -242,3 +242,12 @@ configuration drift cannot dispatch/publish. Consumed usage remains charged. All
 and receipts, including T019's parent definition, remain intact. No actual provider call, generation,
 qualification refresh, acquisition, dependency change or migration occurred. T028/T029 and actual
 agent/source/human/comparison/release gates remain open.
+
+T028 evidence: `docs/evidence/investigate/description-variant.{md,json}`. The per-instance exact
+one-description binding, strict profile/parent identity, scoped qualification/failure writers and
+SDK/trace/recovery checks are implemented without active baseline mutation. All 22 new cases and
+629 Python tests pass; seven UI fixtures and installed passive checks pass. Default registry,
+counting wires and checkpoint schema identity are unchanged, including old recovered bundles.
+All 450 pinned files and receipts remain intact. No actual provider call, generation, qualification
+refresh, acquisition, dependency change or migration occurred. T029 remains before T020; actual
+agent/source/cache/human/comparison/release gates stay open.

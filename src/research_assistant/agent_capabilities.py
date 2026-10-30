@@ -18,9 +18,10 @@ from research_assistant.adapters.sources import SourceError
 from research_assistant.agent_readiness import (
     CounterQualification,
     load_agent_qualification,
-    qualification_path,
+    qualification_directory,
 )
 from research_assistant.agent_tokens import AgentCounter
+from research_assistant.agent_variants import BoundDescriptionVariant
 from research_assistant.budgets import BudgetError, Outcome
 from research_assistant.code_identity import lock_hash, package_hash
 from research_assistant.config import Settings
@@ -333,20 +334,20 @@ def _start_task(
     ), task
 
 
-def _blocked_counter(settings: Settings, prior: CounterQualification) -> None:
+def _blocked_counter(
+    settings: Settings, prior: CounterQualification, directory: Path | None = None
+) -> None:
     receipt = CounterQualification.model_validate(
         prior.model_dump() | {"checked_at": datetime.now(UTC), "passed": False, "probe_count": 0}
     )
     raw = canonical_json(receipt).encode()
+    directory = directory if directory is not None else qualification_directory(settings)
     _write_atomic(
-        settings.data_dir
-        / "qualifications"
-        / "agent-counter"
-        / f"{text_sha256(raw.decode())}.json",
+        directory / "agent-counter" / f"{text_sha256(raw.decode())}.json",
         raw,
         immutable=True,
     )
-    _write_atomic(qualification_path(settings), raw)
+    _write_atomic(directory / "agent-counter-active.json", raw)
 
 
 def _sum_usage(rows: list[dict[str, Any]]) -> dict[str, int]:
@@ -373,10 +374,15 @@ class CapabilityQualification(Record):
     passed: bool
 
 
-def _save(settings: Settings, report: dict[str, Any], identity: ModelIdentity) -> None:
+def _save(
+    settings: Settings,
+    report: dict[str, Any],
+    identity: ModelIdentity,
+    directory: Path | None = None,
+) -> None:
     raw = json.dumps(report, sort_keys=True, ensure_ascii=False, allow_nan=False).encode()
     result_hash = text_sha256(raw.decode())
-    directory = settings.data_dir / "qualifications"
+    directory = directory if directory is not None else qualification_directory(settings)
     _write_atomic(
         directory / "agent-capability-results" / f"{result_hash}.json", raw, immutable=True
     )
@@ -405,6 +411,7 @@ def load_capability_qualification(
 ) -> CapabilityQualification:
     try:
         counting = load_agent_qualification(settings, counter)
+        directory = qualification_directory(settings, counter)
         plan = load_capability_plan(plan_path)
         policy_hash = None
         system = SYSTEM
@@ -418,33 +425,30 @@ def load_capability_qualification(
             policy = load_experiment(experiment, plan)
             policy_hash = text_sha256(canonical_json(policy))
             system = policy.system
-        raw = read_regular(
-            settings.data_dir / "qualifications" / "agent-capability-active.json", 65_536
-        )
+        raw = read_regular(directory / "agent-capability-active.json", 65_536)
         receipt = CapabilityQualification.model_validate_json(raw)
         if (
             read_regular(
-                settings.data_dir
-                / "qualifications"
-                / "agent-capability"
-                / f"{text_sha256(raw.decode())}.json",
+                directory / "agent-capability" / f"{text_sha256(raw.decode())}.json",
                 65_536,
             )
             != raw
         ):
             raise ValueError("receipt hash")
         result_raw = read_regular(
-            settings.data_dir
-            / "qualifications"
-            / "agent-capability-results"
-            / f"{receipt.result_hash}.json",
+            directory / "agent-capability-results" / f"{receipt.result_hash}.json",
             2_097_152,
         )
         result = json.loads(result_raw)
         if experiment is not None:
             baseline = load_baseline(policy)
             for old, new in zip(baseline["probes"], result["probes"], strict=True):
-                assert_wire_delta(old["wire_json"], new["wire_json"], policy.instruction)
+                wire = (
+                    counter.description_variant.record.restore_wire(new["wire_json"])
+                    if counter.description_variant
+                    else new["wire_json"]
+                )
+                assert_wire_delta(old["wire_json"], wire, policy.instruction)
         consistent = all(
             row["status"] == "passed"
             and row["identity"] == receipt.identity.model_dump(mode="json")
@@ -461,6 +465,8 @@ def load_capability_qualification(
         )
         if (
             not receipt.passed
+            or result.get("description_variant_hash")
+            != (counter.description_variant.identity_hash if counter.description_variant else None)
             or not result["native_gate_passed"]
             or result["evidence_kind"] != "actual_local_model"
             or text_sha256(result_raw.decode()) != receipt.result_hash
@@ -509,9 +515,13 @@ async def run_capability_probes(
     qualify: bool = False,
     transport: httpx.AsyncBaseTransport | None = None,
     experiment: Path | None = None,
+    description_variant: BoundDescriptionVariant | None = None,
 ) -> dict[str, Any]:
     plan = load_capability_plan(plan_path)
-    counter = AgentCounter(settings.data_dir, base_profile, profile)
+    counter = AgentCounter(
+        settings.data_dir, base_profile, profile, description_variant=description_variant
+    )
+    qualified_directory = qualification_directory(settings, counter)
     counting = load_agent_qualification(settings, counter)  # Before any directory, DB or request.
     if counting.identity is None:
         raise ModelError("agent_counter_not_qualified")
@@ -525,8 +535,18 @@ async def run_capability_probes(
             policy = load_experiment(experiment, plan)
             baseline = load_baseline(policy, fixture=transport is not None)
             if (
-                baseline["counter_profile_hash"] != counter.profile_hash
-                or baseline["tool_schema_hash"] != counter.tool_schema_hash
+                baseline["counter_profile_hash"]
+                != (
+                    description_variant.record.baseline_profile_hash
+                    if description_variant
+                    else counter.profile_hash
+                )
+                or baseline["tool_schema_hash"]
+                != (
+                    description_variant.record.baseline_registry_hash
+                    if description_variant
+                    else counter.tool_schema_hash
+                )
                 or baseline["lock_hash"] != lock_hash()
                 or any(
                     row["identity"] != counting.identity.model_dump(mode="json")
@@ -566,6 +586,9 @@ async def run_capability_probes(
         "baseline_run_id": policy.baseline_run_id if policy else None,
         "baseline_result_hash": policy.baseline_result_hash if policy else None,
     }
+
+    if description_variant is not None:
+        report["description_variant_hash"] = description_variant.identity_hash
 
     def persist() -> None:
         report["usage"] = _sum_usage(rows)
@@ -681,7 +704,11 @@ async def run_capability_probes(
 
                 try:
                     assert_wire_delta(
-                        baseline["probes"][index]["wire_json"], wire, policy.instruction
+                        baseline["probes"][index]["wire_json"],
+                        description_variant.record.restore_wire(wire)
+                        if description_variant
+                        else wire,
+                        policy.instruction,
                     )
                 except ValueError:
                     raise ModelError("capability_experiment_changed") from None
@@ -827,7 +854,10 @@ async def run_capability_probes(
                 }
                 or row.get("reconciliation_error") == "usage_overrun"
             ):
-                _blocked_counter(settings, counting)
+                if description_variant is not None:
+                    _blocked_counter(settings, counting, qualified_directory)
+                else:
+                    _blocked_counter(settings, counting)
             break
     report["checks_passed"] = (
         all(row["status"] == "passed" for row in rows) and report["usage"]["unresolved"] == 0
@@ -838,5 +868,8 @@ async def run_capability_probes(
     persist()
     if qualify:
         assert counting.identity is not None
-        _save(settings, report, counting.identity)
+        if description_variant is not None:
+            _save(settings, report, counting.identity, qualified_directory)
+        else:
+            _save(settings, report, counting.identity)
     return report

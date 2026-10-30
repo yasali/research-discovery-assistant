@@ -2,6 +2,7 @@
 
 import asyncio
 import contextvars
+import copy
 import json
 import math
 from collections.abc import Awaitable, Callable, Sequence
@@ -41,9 +42,14 @@ from research_assistant.agent_evidence import (
     bind_agent_evidence,
     user_content,
 )
-from research_assistant.agent_readiness import CounterQualification, load_agent_qualification
+from research_assistant.agent_readiness import (
+    CounterQualification,
+    load_agent_qualification,
+    qualification_directory,
+)
 from research_assistant.agent_state import AgentState, InvestigationCheckpoint, history
 from research_assistant.agent_tokens import AgentCounter, CountEstimate
+from research_assistant.agent_variants import DescriptionVariantRecord
 from research_assistant.budgets import BudgetError, BudgetLedger, Outcome
 from research_assistant.code_identity import lock_hash, package_hash
 from research_assistant.config import Settings
@@ -122,6 +128,7 @@ class _Ticket:
     packet: AgentEvidencePacket | None = None
     failure: ProviderFailure | None = None
     decision: list[dict[str, Any]] | None = None
+    description_variant: DescriptionVariantRecord | None = None
 
 
 @dataclass
@@ -245,7 +252,16 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
             )
         except ValueError:
             raise ModelError("agent_evidence_capacity") from None
-        ticket = _Ticket(wire, estimate, synthesis, operation_id=operation, packet=packet)
+        ticket = _Ticket(
+            wire,
+            estimate,
+            synthesis,
+            operation_id=operation,
+            packet=packet,
+            description_variant=session.description_variant.record
+            if session.description_variant
+            else None,
+        )
         session.ticket = ticket
         try:
             response = await handler(
@@ -341,6 +357,11 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
                     if ticket.failure
                     else None,
                     "decision": ticket.decision,
+                    **(
+                        {"description_variant": ticket.description_variant.model_dump(mode="json")}
+                        if ticket.description_variant is not None
+                        else {}
+                    ),
                 }
             )
 
@@ -405,6 +426,8 @@ class _Session:
         checkpoint: InvestigationCheckpoint | None = None,
     ):
         self.runner, self.task, self.counting = runner, task, counting
+        self.description_variant = copy.deepcopy(runner.counter.description_variant)
+        self.qualification_directory = qualification_directory(runner.settings, runner.counter)
         self.book = BudgetLedger(runner.store)
         self.context = ToolContext(
             task_id=task.task_id, owner_id=task.owner_id, corpus_id=task.request.corpus_id
@@ -712,7 +735,15 @@ class _Session:
                 from types import SimpleNamespace
 
                 _, pending = history(self.observation(), self.task)
-                wrappers = {t.name: t for t in build_langchain_tools(self.service)}
+                wrappers = {
+                    t.name: t
+                    for t in build_langchain_tools(
+                        self.service,
+                        description_variant=self.description_variant.record
+                        if self.description_variant
+                        else None,
+                    )
+                }
                 for call in pending:
                     self.pending[call["id"]] = _Permit(
                         call["name"], _arguments(call["name"], call["args"])
@@ -733,7 +764,14 @@ class _Session:
                 raise ModelError("agent_checkpoint_incomplete_history")
             agent = create_agent(
                 model,
-                tools=list(build_langchain_tools(self.service)),
+                tools=list(
+                    build_langchain_tools(
+                        self.service,
+                        description_variant=self.description_variant.record
+                        if self.description_variant
+                        else None,
+                    )
+                ),
                 system_prompt=SYSTEM,
                 middleware=[middleware],
                 context_schema=ToolContext,
@@ -787,7 +825,12 @@ class _Session:
                     "model_usage_unavailable",
                     "usage_overrun",
                 }:
-                    _blocked_counter(self.runner.settings, self.counting)
+                    if self.description_variant is not None:
+                        _blocked_counter(
+                            self.runner.settings, self.counting, self.qualification_directory
+                        )
+                    else:
+                        _blocked_counter(self.runner.settings, self.counting)
         self.finish = finish
         result = self.observation()
         if self.runner.store.get_task(self.task.task_id, self.task.owner_id).status in ACTIVE:
@@ -821,13 +864,16 @@ class InvestigationRunner:
         self.policy_hash = text_sha256(canonical_json(selected))
 
     def configuration_hash(self, limits: RootLimits) -> str:
-        return text_sha256(
+        body = (
             self.settings.model_dump_json()
             + canonical_json(limits)
             + self.counter.profile_hash
             + self.policy_hash
             + text_sha256(SYSTEM)
         )
+        if self.counter.description_variant is not None:
+            body += self.counter.description_variant.identity_hash
+        return text_sha256(body)
 
     def qualify(self) -> CounterQualification:
         if package_hash() != self.code_hash or lock_hash() != self.lock_hash:
@@ -974,7 +1020,11 @@ class InvestigationRunner:
         current = self.store.get_task(task.task_id, task.owner_id)
         if current.status not in ACTIVE:
             raise StorageError("task_inactive")
-        if current.request != task.request or current.configuration_hash != task.configuration_hash:
+        if (
+            current.request != task.request
+            or current.configuration_hash != task.configuration_hash
+            or current.configuration_hash != self.configuration_hash(current.limits)
+        ):
             raise StorageError("agent_root_incompatible")
         manifest = self.store.get_manifest(task.request.corpus_id)
         book = BudgetLedger(self.store)
@@ -1069,7 +1119,13 @@ class InvestigationRunner:
             counter_method=self.counter.name,
             counter_exact=False,
             published_at=datetime.now(UTC),
-            host_runtime=host_runtime() | {"agent_evidence_kind": result.evidence_kind},
+            host_runtime=host_runtime()
+            | {"agent_evidence_kind": result.evidence_kind}
+            | (
+                {"description_variant_hash": self.counter.description_variant.identity_hash}
+                if self.counter.description_variant is not None
+                else {}
+            ),
             execution_context=task.execution_context,
         )
         prov = canonical_json(provenance)

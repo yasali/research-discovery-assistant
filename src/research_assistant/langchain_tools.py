@@ -12,6 +12,7 @@ from langchain_core.tools import BaseTool
 from langsmith import tracing_context
 from pydantic import PrivateAttr
 
+from research_assistant.agent_variants import DescriptionVariantRecord
 from research_assistant.research_tools import (
     ARGUMENT_SCHEMAS,
     TOOL_DESCRIPTIONS,
@@ -24,10 +25,17 @@ class _ResearchTool(BaseTool):
     _service: ResearchTools | None = PrivateAttr()
     _bound_name: str = PrivateAttr()
 
-    def __init__(self, service: ResearchTools | None, name: str):
+    def __init__(
+        self,
+        service: ResearchTools | None,
+        name: str,
+        description_variant: DescriptionVariantRecord | None = None,
+    ):
         super().__init__(
             name=name,
-            description=TOOL_DESCRIPTIONS[name],
+            description=description_variant.description
+            if description_variant is not None and name == description_variant.tool
+            else TOOL_DESCRIPTIONS[name],
             args_schema=ARGUMENT_SCHEMAS[name],
             callbacks=None,
             verbose=False,
@@ -107,13 +115,20 @@ class _ResearchTool(BaseTool):
         )
 
 
-def build_langchain_tools(service: ResearchTools) -> tuple[BaseTool, ...]:
+def build_langchain_tools(
+    service: ResearchTools, *, description_variant: DescriptionVariantRecord | None = None
+) -> tuple[BaseTool, ...]:
     """Construct five passive tool objects; each actual async call enters the shared service."""
-    return tuple(_ResearchTool(service, name) for name in ARGUMENT_SCHEMAS)
+    return tuple(_ResearchTool(service, name, description_variant) for name in ARGUMENT_SCHEMAS)
 
 
-def research_tool_definitions() -> list[dict[str, Any]]:
+def research_tool_definitions(
+    *, description_variant: DescriptionVariantRecord | None = None
+) -> list[dict[str, Any]]:
     """Actual installed framework schemas, with no runtime authority or execution binding."""
     from langchain_core.utils.function_calling import convert_to_openai_tool
 
-    return [convert_to_openai_tool(_ResearchTool(None, name)) for name in ARGUMENT_SCHEMAS]
+    return [
+        convert_to_openai_tool(_ResearchTool(None, name, description_variant))
+        for name in ARGUMENT_SCHEMAS
+    ]

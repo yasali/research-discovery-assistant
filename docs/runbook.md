@@ -260,7 +260,7 @@ now route CLI/API requests and saved reads by the recorded mode, with fixed as t
 and single API creation/resume return `single_mode_not_ready` before scheduling or provisioning.
 The UI disables single with an explanation; saved single status/trace/exports remain passive and
 do not require current model assets. Enabling execution requires a later evidence-backed acceptance
-change, as well as compatible qualification; there is no settings bypass. All 607 software tests
+change, as well as compatible qualification; there is no settings bypass. All 629 software tests
 and seven UI fixtures pass. No actual inference occurred. Code changes invalidate qualification
 until explicitly refreshed. Scientific/source and human gates remain open.
 
@@ -275,3 +275,9 @@ with unchanged defaults and cumulative limits. T028/T029 still add the isolated 
 executor before T020 can run. Original root
 ceilings, failed outcomes, unknown usage and review denominators remain unchanged. The requested
 human prediction is separate from document approval and is not supplied by the agent.
+
+T028 [isolated variants](evidence/investigate/description-variant.md) bind a trusted parent plan,
+one exact description leaf and a derived profile without changing defaults. Qualification/failure
+records use their own parent/binding directory; they never fall back to baseline active files.
+No public variant option is exposed. T029's guarded executor is still required; the definition
+is not runnable through `eval`. All actual-agent/source/cache/human gates remain open.

@@ -416,6 +416,22 @@ def verify_trace(
 ) -> None:
     if result.task_id != task.task_id:
         raise EvidenceError("agent_trace_integrity")
+    from research_assistant.agent_tokens import agent_tool_definitions
+    from research_assistant.agent_variants import DescriptionVariantRecord
+
+    try:
+        declarations = [
+            DescriptionVariantRecord.model_validate_json(json.dumps(c["description_variant"]))
+            if c.get("description_variant") is not None
+            else None
+            for c in result.calls
+        ]
+        variant = declarations[0] if declarations else None
+        if any(v != variant for v in declarations):
+            raise ValueError("mixed description bindings")
+        registry = agent_tool_definitions(description_variant=variant)
+    except (ValueError, TypeError, KeyError):
+        raise EvidenceError("agent_trace_integrity") from None
     by_id = {r.operation_id: r for r in reservations}
     by_packet = {p.operation_id: p for p in result.evidence_packets}
     if len(by_packet) != len(result.evidence_packets):
@@ -443,7 +459,12 @@ def verify_trace(
         wire = call["wire_json"]
         body = json.loads(wire)
         if (
-            estimate.request_hash != text_sha256(wire)
+            body["tools"] not in (registry, registry[-1:])
+            or (
+                variant is not None
+                and estimate.counter_profile_hash != variant.variant_profile_hash
+            )
+            or estimate.request_hash != text_sha256(wire)
             or estimate.wire_bytes != len(wire.encode())
             or estimate.message_count != len(body["messages"])
             or estimate.tool_schema_hash
@@ -520,6 +541,19 @@ def verify_agent_bundle(
         raise EvidenceError("agent_trace_integrity")
     result = InvestigationResult.model_validate_json(objects[provenance.agent_trace_hash])
     verify_trace(result, bundle.task, bundle.corpus, bundle.reservations)
+    if result.calls:
+        from research_assistant.agent_variants import DescriptionVariantRecord
+
+        declared = result.calls[0].get("description_variant")
+        variant = (
+            DescriptionVariantRecord.model_validate_json(json.dumps(declared)) if declared else None
+        )
+        if provenance.host_runtime.get("description_variant_hash") != (
+            variant.identity_hash if variant else None
+        ) or (
+            variant is not None and provenance.counter_profile_hash != variant.variant_profile_hash
+        ):
+            raise EvidenceError("agent_trace_integrity")
     if result.usage != bundle.journal_usage or provenance.usage != bundle.journal_usage:
         raise EvidenceError("agent_trace_integrity")
     natural, _, _ = report_content(result, bundle.corpus)
@@ -573,6 +607,7 @@ def verify_agent_bundle(
             or checkpoint.root_hash != text_sha256(_root(bundle.task))
             or checkpoint.code_hash != provenance.code_hash
             or checkpoint.lock_hash != provenance.lock_hash
+            or checkpoint.profile_hash != provenance.counter_profile_hash
             or checkpoint.corpus_hash != provenance.corpus_hash
             or checkpoint.schema_hash != record_schema_hash(InvestigationCheckpoint)
             or checkpoint.reservations_hash != reservation_hash(bundle.reservations)

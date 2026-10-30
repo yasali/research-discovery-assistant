@@ -238,7 +238,7 @@ report publication](docs/evidence/investigate/evidence-publication.md) now pass 
 checks. The [one actual-agent assessment](docs/evidence/investigate/agent.md) ran after refreshed
 4/4 counter and 10/10 native qualification, and **failed (0/1)**: the model requested another
 research tool during forced synthesis. The host blocked it and published a claim-free partial.
-**607 software tests pass** overall. `uv run --locked research-discovery-assistant agent-smoke`
+**629 software tests pass** overall. `uv run --locked research-discovery-assistant agent-smoke`
 is an explicit inference diagnostic, with every outcome retained; it does not enable general
 single-mode runs. The [finish-only binding fix and separate trial](docs/evidence/investigate/synthesis-only.md)
 passed counter 5/5 and native 10/10 first, but the actual trial failed with provider HTTP 500 and
@@ -260,5 +260,7 @@ from the existing reviewed public subset. Its fifteen new slots are not started.
 fixed/single per-call output mismatch and declares common comparison-only settings plus one isolated
 tool-description change. The [shared fixed-call cap](docs/evidence/investigate/comparison-cap.md)
 is implemented through trusted library construction, with unchanged public defaults and root ceilings.
-The isolated variant and executor still need implementation; actual execution also requires readiness
-and genuine human inputs. No comparison or model call was performed in these checkpoints.
+The [isolated description variant](docs/evidence/investigate/description-variant.md) is also implemented,
+with separate qualification scopes and verified baseline preservation. The guarded executor remains
+T029; actual execution also requires readiness and genuine human inputs. No comparison or actual
+model call was performed in these checkpoints.

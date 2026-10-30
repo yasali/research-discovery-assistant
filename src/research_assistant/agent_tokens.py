@@ -12,6 +12,7 @@ from pydantic import Field
 from research_assistant.acquisition import _json_object, _reject_constant, read_regular
 from research_assistant.adapters.model import ModelError
 from research_assistant.adapters.tokenizer import QwenCounter
+from research_assistant.agent_variants import BoundDescriptionVariant, DescriptionVariantRecord
 from research_assistant.contracts import Identifier, Record, Sha256, text_sha256
 from research_assistant.evidence import ModelComparison
 
@@ -33,12 +34,16 @@ def _json(value: object) -> str:
     )
 
 
-def agent_tool_definitions() -> list[dict[str, Any]]:
+def agent_tool_definitions(
+    *, description_variant: DescriptionVariantRecord | None = None
+) -> list[dict[str, Any]]:
     from langchain_core.utils.function_calling import convert_to_openai_tool
 
     from research_assistant.langchain_tools import research_tool_definitions
 
-    return research_tool_definitions() + [convert_to_openai_tool(ModelComparison)]
+    return research_tool_definitions(description_variant=description_variant) + [
+        convert_to_openai_tool(ModelComparison)
+    ]
 
 
 class AgentCounterProfile(Record):
@@ -103,10 +108,26 @@ class CountEstimate(Record):
 class AgentCounter:
     exact = False
 
-    def __init__(self, data_dir: Path, base_profile: Path, profile: Path):
+    def __init__(
+        self,
+        data_dir: Path,
+        base_profile: Path,
+        profile: Path,
+        *,
+        description_variant: BoundDescriptionVariant | None = None,
+    ):
         try:
+            self.description_variant = description_variant
+            if description_variant is not None:
+                description_variant.validate_source()
             raw = read_regular(profile, 65_536)
             self.profile = AgentCounterProfile.model_validate_json(raw)
+            if (
+                description_variant is not None
+                and self.profile.model_dump(mode="json")
+                != description_variant.record.variant_profile
+            ):
+                raise ValueError("variant profile identity")
             base_raw = read_regular(base_profile, 65_536)
             if (
                 hashlib.sha256(base_raw).hexdigest() != self.profile.base_profile_sha256
@@ -114,7 +135,11 @@ class AgentCounter:
                 or version("jinja2") != self.profile.jinja2_version
             ):
                 raise ValueError("profile identity")
-            self._tools_json = _json(agent_tool_definitions())
+            self._tools_json = _json(
+                agent_tool_definitions(
+                    description_variant=description_variant.record if description_variant else None
+                )
+            )
             self.tool_schema_hash = text_sha256(self._tools_json)
             if self.tool_schema_hash != self.profile.tool_schema_sha256:
                 raise ValueError("tool identity")
@@ -143,7 +168,20 @@ class AgentCounter:
             for path, digest in self._profile_paths:
                 if hashlib.sha256(read_regular(path, 65_536)).hexdigest() != digest:
                     raise ValueError("profile changed")
-            if text_sha256(_json(agent_tool_definitions())) != self.tool_schema_hash:
+            if self.description_variant is not None:
+                self.description_variant.validate_source()
+            if (
+                text_sha256(
+                    _json(
+                        agent_tool_definitions(
+                            description_variant=self.description_variant.record
+                            if self.description_variant
+                            else None
+                        )
+                    )
+                )
+                != self.tool_schema_hash
+            ):
                 raise ValueError("schema changed")
         except Exception:
             raise ModelError("agent_counter_unavailable_or_changed") from None
@@ -236,7 +274,9 @@ class AgentCounter:
         return self.estimate(wire).estimated_input
 
 
-def counter_probe_wires(model_tag: str) -> dict[str, str]:
+def counter_probe_wires(
+    model_tag: str, *, description_variant: DescriptionVariantRecord | None = None
+) -> dict[str, str]:
     """Five declared public counting shapes; synthetic past calls never execute tools."""
     system = {
         "role": "system",
@@ -312,7 +352,7 @@ def counter_probe_wires(model_tag: str) -> dict[str, str]:
         body = {
             "model": model_tag,
             "messages": messages,
-            "tools": agent_tool_definitions(),
+            "tools": agent_tool_definitions(description_variant=description_variant),
             "stream": False,
             "think": False,
             "options": {"temperature": 0, "seed": 0, "num_ctx": 24000, "num_predict": 128},
@@ -325,6 +365,6 @@ def counter_probe_wires(model_tag: str) -> dict[str, str]:
     final["messages"][1]["content"] = "OK"
     final["messages"][2]["tool_calls"][0]["function"]["arguments"]["paper_id"] = "paper:p"
     final["messages"][-1]["content"] = '{"status":"unavailable"}'
-    final["tools"] = agent_tool_definitions()[-1:]
+    final["tools"] = agent_tool_definitions(description_variant=description_variant)[-1:]
     result["finish_only_history"] = _json(final)
     return result
