@@ -38,7 +38,7 @@ real bounded agent trace, after T006–T010 gates.
 Independent outcome: same root/usage/deadline after interruption, with no uncertain resend or late
 cancelled publication.
 
-- [ ] T015 [US3] Write uncertain-dispatch/result-persistence/compatible-incompatible restart tests in `tests/recovery/test_investigate.py`, then add explicit task-only persistence and replay fences in `src/research_assistant/agent_state.py` and required versioned migrations; a reservation without verified durable output cannot silently execute again. [INV-007–009, INV-012]
+- [X] T015 [US3] Write uncertain-dispatch/result-persistence/compatible-incompatible restart tests in `tests/recovery/test_investigate.py`, then add explicit task-only persistence and replay fences in `src/research_assistant/agent_state.py` and required versioned migrations; a reservation without verified durable output cannot silently execute again. Existing CAS/journal schema suffices; no migration required. [INV-007–009, INV-012]
 - [ ] T016 [US3] Verify in-flight cancellation, late output, last-unit races and every actual retry/repair allowance in `tests/recovery/test_investigate.py` and `tests/unit/test_agent_admission.py`; implement any remaining host guards in `src/research_assistant/investigate.py`. [INV-007–009, INV-012]
 - [ ] T017 [US3] Expose supported single-mode CLI/API/UI selection and passive status/trace/export in `src/research_assistant/{cli,api}.py`, `templates/index.html` and `static/app.js`, with focused tests in `tests/integration/test_investigate_api.py` and `tests/ui/`; retain fixed defaults and historical artifacts. [INV-001, INV-011–012, INV-015]
 
@@ -182,4 +182,14 @@ No actual provider requests, generations, qualification refreshes or source acqu
 All 440 pinned prior files and active receipts remain unchanged. The old HTTP 500's specific cause
 is not recoverable from its saved evidence and is not claimed resolved. T015 offline recovery is the
 next implementation boundary; further inference/public single readiness and source/human/release
+gates remain open.
+
+T015 evidence: `docs/evidence/investigate/recovery.{md,json}`. Strict task-only public checkpoints,
+typed framework history reconstruction, explicit internal resume and exact reservation replay fences
+are implemented using existing CAS/Store transactions. No generic graph serializer, migration or
+new dependency was needed. All 32 new checks, including five hard process-exit boundaries, and 542
+Python tests pass. Installed-wheel checks verify both a new recovered fixture bundle and the old
+uncertain actual bundle. All 440 pinned prior files and active receipts remain intact; zero actual
+provider requests/generations or qualification refreshes occurred. T016 additional cancellation,
+late-output, race and retry drills are next. Public controls and actual-agent/source/human/release
 gates remain open.

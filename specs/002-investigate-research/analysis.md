@@ -1,5 +1,16 @@
 # Cross-artifact analysis record — Investigate
 
+## T015 bounded recovery review — 30 October 2026
+
+Installed checkpoint/serializer inspection supports strict host-owned public snapshots and typed
+message rehydration into `create_agent`. Existing schema 0002 checkpoint pointers and reservations
+provide the required atomicity; no migration or added serializer/dependency is justified. Root,
+code/config/schema/runtime/policy/corpus/source and exact reservation checks preserve INV-007–009
+and INV-012. Unknown or settled usage without durable output cannot grant replay permission; orphan
+CAS objects have no authority. Fixture/process checks establish recovery mechanics only. No actual
+provider call or new readiness/scientific/source/human/release claim is introduced. T016/T017 remain
+unfinished; requirements checklist markers are unchanged.
+
 ## T026 bounded diagnostic review — 30 October 2026
 
 Safe error metadata and independent usage preservation support INV-007–008, INV-010–012 and the

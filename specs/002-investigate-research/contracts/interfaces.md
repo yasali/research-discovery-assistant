@@ -331,3 +331,27 @@ or missing counters and later validation failures; identity/post-identity errors
 usage. Unknown reservations remain charged, cancellation blocks publication and no retry/repair or
 new actual generation is introduced. Historical traces without diagnostics remain readable; newly
 present records must validate their allowlisted schema during passive verification.
+
+T015 durable recovery uses an explicit `single-checkpoint-v1` host record at initial, validated model
+decision, verified tool-result and terminal boundaries. Bind the immutable root (owner/request/
+configuration/context/limits/original times), code/lock, schema, installed runtime, profile/policy,
+corpus and exact complete reservation records. Store strict public decisions/results/packets using
+existing immutable CAS and `Store.save_checkpoint` publication. Constructors/imports/doctor never
+provision or migrate. Existing schema 0002 already supplies all required atomic pointers/ledger;
+no migration or new dependency is needed.
+
+Installed framework serializers permit arbitrary object reconstruction by default. Avoid opaque
+graph serialization: persist only allowlisted public records, reconstruct typed framework messages
+and invoke installed `create_agent` with completed history. Resume remaining model-selected tool
+calls through the same guarded wrapper/middleware; verified durable results are reused without
+charging or executing them again. Save a model's normalized SDK correlation IDs alongside its raw
+safe response, since the installed SDK may generate IDs absent from the provider response.
+
+Explicit internal resume holds the same exclusive task lock and owner/root. Before recovery,
+verify CAS/root/code/config/schema/runtime/corpus/profile/policy and exact reservation snapshot,
+revalidate supplied source bytes and require the original active deadline. Any reserved/uncertain
+operation or ledger change without a matching verified durable result stops before dispatch;
+settled usage alone is not a replay permit. No automatic resend, retry, deadline reset, new root,
+private reasoning, public CLI/API/UI selection or actual provider call is introduced here. Finished
+durable results may publish without further inference; they still obey cancellation, original
+source verification and deadline fallback. Historical observations are not promoted to checkpoints.

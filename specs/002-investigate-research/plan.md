@@ -27,8 +27,10 @@ later tasks. Every stage is independently checked before the next dependent stag
 **Primary Dependencies**: Existing locked FastAPI/Pydantic/HTTPX/Jinja2/SQLite services. Actual T002 resolution: LangChain 1.4.7, langchain-ollama 1.1.0, langchain-core 1.7.0 and
 Ollama SDK 0.6.3, preserving all existing locked versions. MCP 2.3.0 is now pinned and verified through T008 private stdio parity. LangChain's transitive
 LangGraph runtime is distinct from the later custom Coordinate topology.
-**Storage**: Existing Store/BudgetLedger/CAS artifacts; explicit persistent task-only framework
-checkpointer setup after its installed-version compatibility review. No preference/feedback store.
+**Storage**: Existing Store/BudgetLedger/CAS artifacts. T015's installed-version review selects
+strict host-owned public-boundary checkpoints and reconstruction of `create_agent` message state,
+instead of serializing opaque framework objects. Existing atomic checkpoint pointers and reservation
+records suffice; no new database schema or migration is required. No preference/feedback store.
 **Testing**: Existing Ruff/format/mypy/pytest and new contract/admission/parity/replay cases. Actual
 integration/capability/agent checks are explicit, separately marked and not default pytest work.
 **Target Platform**: Local macOS/Python first; existing installed-wheel/container checks preserved.

@@ -77,3 +77,13 @@ route/category/payload state, HTTP status and independent optional nonnegative r
 No free-form provider error/message/header field exists. Passive validation binds chat/validation
 counts to the call's recorded actual counters; historical calls without the field remain readable.
 No stored object is rewritten and no migration or new root is needed.
+
+## T015 durable checkpoint
+
+`single-checkpoint-v1` records task/owner/root hash, code/lock/schema/runtime/profile/policy/corpus
+identities, exact reservation snapshot hash, terminal flag and bounded public `InvestigationResult`.
+Strict `SavedCall`/`Decision` records preserve accepted SDK call IDs without persisting arbitrary
+framework objects. Existing immutable CAS and atomic task checkpoint pointer provide durability;
+reservations remain the authoritative spent/unknown ledger. Verified output can be reused; missing
+or unmatched output cannot authorize a resend. Portable single bundles include and validate the
+terminal checkpoint; historical bundles without it remain readable. No migration is introduced.

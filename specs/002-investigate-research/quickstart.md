@@ -105,8 +105,15 @@ and [separate trial](../../docs/evidence/investigate/synthesis-only.md) passed c
 and blocks agent readiness; no further generation followed. The
 [diagnostic decision](../../docs/investigate-provider-failure-decision.md) uses saved evidence
 and fixtures. [T026 diagnostics](../../docs/evidence/investigate/provider-diagnostics.md)
-now preserve bounded safe provider metadata and valid counters; 510 software tests pass with zero
-new actual provider requests. The historical cause remains undetermined and uncertainty stays
-charged. Offline recovery fixtures can proceed; further inference/public acceptance remains gated.
+preserve bounded safe provider metadata and valid counters; that checkpoint passed 510 software tests
+with zero actual provider requests. The historical cause remains undetermined and uncertainty stays
+charged. Further inference/public acceptance remains gated.
 There is no general single-mode run command yet. New runtime code must receive matching qualification before
 actual inference. GitHub Actions workflows are prohibited; verification stays local.
+
+T015 [task-only durable recovery](../../docs/evidence/investigate/recovery.md) is implemented in the
+internal library. `InvestigationRunner.resume(task_id, owner_id)` preserves the original root and
+uses verified saved results without replaying spent/uncertain operations. It revalidates exact
+identities, source bytes, reservation snapshot and the original deadline. Existing schema/CAS
+transactions suffice; no migration or generic object serializer is added. All 542 software tests
+pass, with zero actual provider calls. Additional T016 drills and public T017 controls remain pending.

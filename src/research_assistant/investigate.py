@@ -12,6 +12,7 @@ from uuid import uuid4
 
 import httpx
 from langchain.agents.middleware import AgentMiddleware, ModelRequest, ModelResponse
+from langchain.agents.middleware.types import InputAgentState
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage, ToolMessage
 
 from research_assistant.adapters.langchain_model import _canonical, _decode, _DenySync
@@ -41,6 +42,7 @@ from research_assistant.agent_evidence import (
     user_content,
 )
 from research_assistant.agent_readiness import CounterQualification, load_agent_qualification
+from research_assistant.agent_state import AgentState, InvestigationCheckpoint, history
 from research_assistant.agent_tokens import AgentCounter, CountEstimate
 from research_assistant.budgets import BudgetError, BudgetLedger, Outcome
 from research_assistant.code_identity import lock_hash, package_hash
@@ -119,6 +121,7 @@ class _Ticket:
     sdk_expected: dict[str, Any] | None = None
     packet: AgentEvidencePacket | None = None
     failure: ProviderFailure | None = None
+    decision: list[dict[str, Any]] | None = None
 
 
 @dataclass
@@ -293,6 +296,7 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
                 ):
                     raise ModelError("framework_response_mismatch")
                 response.structured_response = finish
+                session.finish = finish
             else:
                 if synthesis:
                     raise ModelError("agent_synthesis_only")
@@ -306,6 +310,7 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
                     )
             session.check()
             ticket.sdk_matches = True
+            ticket.decision = [dict(t) for t in message.tool_calls]
             return response
         except (ModelError, BudgetError):
             raise
@@ -335,8 +340,12 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
                     "provider_failure": ticket.failure.model_dump(mode="json")
                     if ticket.failure
                     else None,
+                    "decision": ticket.decision,
                 }
             )
+
+            if ticket.sdk_matches:
+                session.persist(terminal=session.finish is not None)
 
     async def awrap_tool_call(self, request: Any, handler: Callable[[Any], Awaitable[Any]]) -> Any:
         session = self.session
@@ -375,6 +384,7 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
                 session.check()
                 if frame.status in {"fatal_error", "retryable_error", "budget_exhausted"}:
                     raise ModelError(frame.code or "agent_tool_failed")
+                session.persist()
                 return response.model_copy(update={"content": _escape(response.content)})
             except asyncio.CancelledError:
                 session.cancelled = True
@@ -388,7 +398,11 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
 
 class _Session:
     def __init__(
-        self, runner: "InvestigationRunner", task: TaskRecord, counting: CounterQualification
+        self,
+        runner: "InvestigationRunner",
+        task: TaskRecord,
+        counting: CounterQualification,
+        checkpoint: InvestigationCheckpoint | None = None,
     ):
         self.runner, self.task, self.counting = runner, task, counting
         self.book = BudgetLedger(runner.store)
@@ -406,12 +420,35 @@ class _Session:
         self.stop_code: str | None = None
         self.closed = False
         self.cancelled = False
+        self.finish: ModelComparison | None = None
+        self.state = AgentState(runner)
+        self.checkpoint = checkpoint
+        if checkpoint is not None:
+            self.calls = list(checkpoint.result.calls)
+            self.tools = list(checkpoint.result.tools)
+            self.evidence_packets = list(checkpoint.result.evidence_packets)
+            self.seen = {d["id"] for c in self.calls for d in c.get("decision") or ()}
         self.adapter = ModelAdapter(
             runner.settings,
             counter=runner.counter,
             transport=runner.transport,
             qualification_mode=True,
         )
+
+    def observation(self) -> InvestigationResult:
+        return InvestigationResult(
+            evidence_kind="fixture" if self.runner.transport is not None else "actual_local_model",
+            task_id=self.task.task_id,
+            finish=self.finish if self.stop_code is None else None,
+            stop_code=self.stop_code,
+            calls=tuple(self.calls),
+            tools=tuple(self.tools),
+            evidence_packets=tuple(self.evidence_packets),
+            usage=self.book.usage(self.task.task_id, self.task.owner_id),
+        )
+
+    def persist(self, *, terminal: bool = False) -> None:
+        self.state.save(self.task, self.observation(), terminal=terminal)
 
     def cancel(self) -> None:
         self.cancelled = True
@@ -668,11 +705,37 @@ class _Session:
         )
         finish = None
         try:
+            middleware = _Middleware(self)
+            if self.checkpoint is None:
+                self.persist()
+            else:
+                from types import SimpleNamespace
+
+                _, pending = history(self.observation(), self.task)
+                wrappers = {t.name: t for t in build_langchain_tools(self.service)}
+                for call in pending:
+                    self.pending[call["id"]] = _Permit(
+                        call["name"], _arguments(call["name"], call["args"])
+                    )
+
+                async def invoke_tool(request: Any) -> Any:
+                    return await wrappers[request.tool_call["name"]].ainvoke(request.tool_call)
+
+                for call in pending:
+                    await middleware.awrap_tool_call(
+                        SimpleNamespace(
+                            tool_call=call, runtime=SimpleNamespace(context=self.context)
+                        ),
+                        invoke_tool,
+                    )
+            messages, pending = history(self.observation(), self.task)
+            if pending:
+                raise ModelError("agent_checkpoint_incomplete_history")
             agent = create_agent(
                 model,
                 tools=list(build_langchain_tools(self.service)),
                 system_prompt=SYSTEM,
-                middleware=[_Middleware(self)],
+                middleware=[middleware],
                 context_schema=ToolContext,
                 response_format=ToolStrategy(
                     ModelComparison.model_json_schema(), handle_errors=False
@@ -680,9 +743,10 @@ class _Session:
             )
 
             async def invoke() -> Any:
+                inputs: InputAgentState = {"messages": [m for m in messages]}
                 with tracing_context(enabled=False):
                     return await agent.ainvoke(
-                        {"messages": [HumanMessage(content=user_content(self.task.request))]},
+                        inputs,
                         config={"callbacks": [], "recursion_limit": 40, "max_concurrency": 1},
                         context=self.context,
                     )
@@ -724,20 +788,15 @@ class _Session:
                     "usage_overrun",
                 }:
                     _blocked_counter(self.runner.settings, self.counting)
-        return InvestigationResult(
-            evidence_kind="fixture" if self.runner.transport is not None else "actual_local_model",
-            task_id=self.task.task_id,
-            finish=finish if self.stop_code is None else None,
-            stop_code=self.stop_code,
-            calls=tuple(self.calls),
-            tools=tuple(self.tools),
-            evidence_packets=tuple(self.evidence_packets),
-            usage=usage,
-        )
+        self.finish = finish
+        result = self.observation()
+        if self.runner.store.get_task(self.task.task_id, self.task.owner_id).status in ACTIVE:
+            self.state.save(self.task, result, terminal=True)
+        return result
 
 
 class InvestigationRunner:
-    """Internal fresh-root proposal runner. No provisioning, public run route or recovery yet."""
+    """Internal guarded execution and explicit compatible recovery; no public run route."""
 
     def __init__(
         self,
@@ -806,7 +865,12 @@ class InvestigationRunner:
         ):
             self.check(task)
             usage = BudgetLedger(self.store).usage(task_id, owner_id)
-            if usage.model_calls or usage.tool_attempts or usage.unresolved:
+            if (
+                usage.model_calls
+                or usage.tool_attempts
+                or usage.unresolved
+                or self.store.get_task(task_id, owner_id).checkpoint_hash is not None
+            ):
                 raise ModelError("agent_replay_requires_checkpoint")
             return await _Session(self, task, counting).run()
 
@@ -819,9 +883,37 @@ class InvestigationRunner:
         ):
             self.check(task)
             usage = BudgetLedger(self.store).usage(task_id, owner_id)
-            if usage.model_calls or usage.tool_attempts or usage.unresolved:
+            if (
+                usage.model_calls
+                or usage.tool_attempts
+                or usage.unresolved
+                or self.store.get_task(task_id, owner_id).checkpoint_hash is not None
+            ):
                 raise ModelError("agent_replay_requires_checkpoint")
             result = await _Session(self, task, counting).run()
+            try:
+                return self._publish(task, result)
+            except StorageError as error:
+                if error.code != "deadline_exhausted":
+                    raise
+                return self._publish(task, result, error_override="deadline_exhausted")
+
+    async def resume(self, task_id: str, owner_id: str) -> ResearchReport:
+        """Reuse only verified durable output; an unmatched dispatch is never resent."""
+        task = self.store.get_task(task_id, owner_id)
+        if package_hash() != self.code_hash or lock_hash() != self.lock_hash:
+            raise StorageError("code_changed_restart_required")
+        with _exclusive_task(
+            self.settings.data_dir / "runs" / text_sha256(task_id) / "execution.lock"
+        ):
+            task = self.store.get_task(task_id, owner_id)
+            checkpoint = AgentState(self).load(task)
+            if checkpoint.terminal:
+                result = checkpoint.result
+            else:
+                counting = self.check(task)
+                task = self.store.recover_task(task_id, owner_id)
+                result = await _Session(self, task, counting, checkpoint).run()
             try:
                 return self._publish(task, result)
             except StorageError as error:
@@ -1030,6 +1122,8 @@ class InvestigationRunner:
             if k is not None
         ]
         objects = {task.report_hash: report_body, task.manifest_hash: prov_body}
+        if task.checkpoint_hash is not None:
+            keys.append(task.checkpoint_hash)
         for key in keys:
             objects[key] = self._read_object(task_id, key)
         manifest = self.store.get_manifest(task.request.corpus_id)

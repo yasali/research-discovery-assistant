@@ -548,6 +548,37 @@ def verify_agent_bundle(
     if report != expected_report:
         raise EvidenceError("agent_trace_integrity")
     required = {bundle.task.report_hash, bundle.task.manifest_hash, provenance.agent_trace_hash}
+    if bundle.task.checkpoint_hash is not None:
+        from research_assistant.agent_state import (
+            InvestigationCheckpoint,
+            SavedCall,
+            reservation_hash,
+        )
+        from research_assistant.storage import _root
+        from research_assistant.tracing import record_schema_hash
+
+        checkpoint = InvestigationCheckpoint.model_validate_json(
+            objects[bundle.task.checkpoint_hash]
+        )
+        try:
+            for call in checkpoint.result.calls:
+                SavedCall.model_validate_json(json.dumps(call))
+        except ValueError:
+            raise EvidenceError("agent_trace_integrity") from None
+        if (
+            checkpoint.result != result
+            or not checkpoint.terminal
+            or checkpoint.task_id != bundle.task.task_id
+            or checkpoint.owner_id != bundle.task.owner_id
+            or checkpoint.root_hash != text_sha256(_root(bundle.task))
+            or checkpoint.code_hash != provenance.code_hash
+            or checkpoint.lock_hash != provenance.lock_hash
+            or checkpoint.corpus_hash != provenance.corpus_hash
+            or checkpoint.schema_hash != record_schema_hash(InvestigationCheckpoint)
+            or checkpoint.reservations_hash != reservation_hash(bundle.reservations)
+        ):
+            raise EvidenceError("agent_trace_integrity")
+        required.add(bundle.task.checkpoint_hash)
     if packet is not None:
         digest = text_sha256(canonical_json(packet))
         if (

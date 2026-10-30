@@ -75,6 +75,15 @@ Alternative rejected: copying legacy v1 examples or assuming one high-level call
 
 ## Host context, persistence and replay
 
+T015 implementation review (30 October 2026): installed `BaseCheckpointSaver` persists generic
+channel values/pending writes; `JsonPlusSerializer` defaults to permissive object reconstruction
+unless restricted. The current application already owns an atomic CAS checkpoint pointer and exact
+reservation journal. Select a strict public-boundary host checkpoint with typed message rehydration
+into `create_agent`, rather than adding a generic saver or serializing opaque runtime/exception
+objects. This updates the earlier candidate below without weakening durable replay requirements.
+Save accepted SDK call IDs explicitly, reuse only verified outputs and stop on unmatched reservations.
+No new package, database table or automatic migration is justified for this checkpoint.
+
 Decision: bind trusted context through framework runtime/closures and a host-selected thread ID.
 Use task-scoped persistent checkpoints, explicitly initialized; the existing Store/BudgetLedger stays
 authoritative for ownership, budgets and transitions. A framework checkpoint is not a resource grant.

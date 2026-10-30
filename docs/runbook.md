@@ -243,8 +243,17 @@ uses existing evidence and fixtures before any new generation. Its
 trace records retain host phase/route/status/category, payload state and valid counters without
 provider error text. Matching-model error envelopes obey the existing JSON/encoding/256-KiB bounds;
 unknown counters stay charged independently. The old HTTP 500 cause remains undetermined. This
-checkpoint performs no actual provider calls or qualification refresh. Offline recovery fixtures
-are next; no retry/resend or public single-mode readiness is granted.
+diagnostic checkpoint made no actual provider calls or qualification refresh. Recovery support is
+recorded below; no retry/resend or public single-mode readiness is granted by diagnostics.
+
+T015 [durable recovery](evidence/investigate/recovery.md) now exposes internal
+`InvestigationRunner.resume(task_id, owner_id)` only. It verifies the original root, deadline,
+identities, source bytes and exact reservation snapshot under the existing exclusive lock. Saved
+results are reused; reserved or settled operations without matching durable output block recovery.
+Even empty checkpoints require explicit compatible resume. Strict public checkpoints use existing
+CAS/Store transactions, with no schema migration or generic object serializer. New portable single
+bundles include the terminal checkpoint. No public single-mode resume/run route is enabled; T016
+additional race/cancellation drills and T017 controls remain unfinished. No actual inference occurred.
 No general single-mode CLI/API/UI run command is available; fixed remains default. Code changes
 invalidate qualification until explicitly refreshed. Scientific/source and human gates remain open.
 
