@@ -118,7 +118,10 @@ docker run --rm --read-only --network none research-discovery-assistant:local do
 The image pins Python/uv manifests and locked runtime packages and contains no research/model bytes.
 It defaults to read-only diagnostics. Use native local serving for the verified UI/model deployment;
 the loopback model policy is unchanged and no public/container listener exception is included.
-GitHub quality/container jobs are defined but are only triggered by a separately authorized push.
+The image includes all six model/agent profile, probe and policy configuration files required by
+the package. GitHub Actions workflows are prohibited; run verification locally. Current Investigate
+software reproduction and its separate open model/research gates are recorded in
+[Investigate acceptance](evidence/investigate/acceptance.md).
 
 Actual results and limitations: [fault drills](evidence/discover/fault-drills.md),
 [reproduction evidence](evidence/discover/reproduction.md), [provenance](evidence/discover/run-provenance.md).

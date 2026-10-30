@@ -53,7 +53,7 @@ fields left pending until supplied.
 
 ## Phase 6: Verification and convergence
 
-- [ ] T021 Run locked standard checks, fixed regression/historical inspection, installed-wheel/container reproduction and relevant passive browser checks; record exact results/skips in `docs/evidence/investigate/acceptance.md`. [INV-001, INV-011–012, INV-015]
+- [X] T021 Run locked standard checks, fixed regression/historical inspection, installed-wheel/container reproduction and relevant passive browser checks; record exact results/skips in `docs/evidence/investigate/acceptance.md`. [INV-001, INV-011–012, INV-015]
 - [ ] T022 Update actual CLI/runbook/architecture readiness and perform Spec Kit convergence in `README.md`, `docs/{runbook,architecture,feature-register}.md` and `docs/evidence/investigate/convergence.md`, appending remaining work without weakening scientific/learning/source/release gates. [INV-001–015]
 
 ## Dependencies and execution
@@ -259,3 +259,12 @@ Ruff/mypy and installed-wheel passive/historical checks pass. All 450 pinned fil
 remain unchanged. No actual provider call, generation, qualification refresh, acquisition or active
 application migration occurred. T020 remains blocked by actual-agent/source/cache/human inputs;
 T021 reproduction and T022 convergence remain separate. No quality, learning or release pass.
+
+T021 evidence: `docs/evidence/investigate/acceptance.{md,json}`. The current package passes 688
+Python tests, seven UI fixtures, Ruff/mypy, installed-wheel and historical checks. The container
+now copies all six required configuration files; a fresh locked linux/arm64 build, read-only/no-
+network diagnostics/UI/profile/bundle checks and tmpfs-only explicit migration pass. Passive
+current-server browser inspection verifies fixed default, single disabled, historical partial/trace
+and separate attributed reviews. All 450 pinned files remain intact. No actual model/source call,
+qualification refresh, application migration, push or release occurred. This completes software
+reproduction only: actual-agent, T020, human/scientific/source and release gates remain open.

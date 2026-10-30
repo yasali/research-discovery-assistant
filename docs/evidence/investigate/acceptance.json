@@ -1,0 +1,48 @@
+{
+  "checkpoint": "T021",
+  "date": "2026-10-31",
+  "software_reproduction": "passed",
+  "feature_acceptance": "open",
+  "code_hash": "b5fd819a65b46623de9ac685625774ec0e271a64587b9660071cad285f12d711",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "python": "3.12.14",
+  "uv": "0.12.5",
+  "python_passed": 688,
+  "python_deselected": 1,
+  "ui_passed": 7,
+  "typed_modules": 50,
+  "pinned_prior_files_unchanged": 450,
+  "container": {
+    "engine": "29.8.0",
+    "platform": "linux/arm64",
+    "image": "research-discovery-assistant:verify-20261031",
+    "image_id": "sha256:56da5ada7727a1558261204eeffe16d9b4d0fcf8ac1c42c42e5704233a9f779b",
+    "configuration_hashes_verified": 6,
+    "read_only": true,
+    "runtime_network": "none",
+    "temporary_migration": "passed_tmpfs_only",
+    "historical_bundles_verified": 2
+  },
+  "browser": {
+    "fixed_default": "verified",
+    "single_disabled": "verified",
+    "historical_partial_trace_reviews": "verified",
+    "new_roots": 0
+  },
+  "actual_provider_requests": 0,
+  "model_generations": 0,
+  "source_requests": 0,
+  "qualification_refreshes": 0,
+  "active_application_migrations": 0,
+  "github_workflows": 0,
+  "pushes": 0,
+  "releases": 0,
+  "open_gates": [
+    "actual_agent_acceptance",
+    "T020_comparison",
+    "human_prediction_and_learning",
+    "exercise_source_and_cache_records",
+    "semantic_quality",
+    "release"
+  ]
+}
