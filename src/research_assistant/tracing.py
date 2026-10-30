@@ -151,6 +151,7 @@ class RunProvenance(Record):
     counter_method: str | None = None
     counter_exact: bool | None = None
     response_object_hash: Sha256 | None = None
+    agent_trace_hash: Sha256 | None = None
     model_options: dict[str, Any] | None = None
     published_at: AwareDatetime | None = None
     host_runtime: dict[str, str | None] = Field(default_factory=dict)
@@ -160,6 +161,8 @@ class RunProvenance(Record):
     def workflow_schema(self) -> "RunProvenance":
         if (self.schema_version == "single-run-v1") != (self.workflow_version == "single-v1"):
             raise ValueError("provenance schema and workflow differ")
+        if self.workflow_version == "fixed-v1" and self.agent_trace_hash is not None:
+            raise ValueError("fixed provenance cannot carry agent trace")
         return self
 
 
@@ -248,6 +251,10 @@ def verify_bundle(bundle: PortableRunBundle) -> ResearchReport:
             or task.execution_context.expected_model_digest != provenance.expected_model_digest
         ):
             raise ValueError()
+        if task.workflow_version == "single-v1":
+            from research_assistant.agent_evidence import verify_agent_bundle
+
+            return verify_agent_bundle(bundle, report, provenance, objects)
         required = {task.report_hash, task.manifest_hash}
         if task.checkpoint_hash:
             required.add(task.checkpoint_hash)

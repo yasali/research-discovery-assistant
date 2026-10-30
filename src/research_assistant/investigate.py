@@ -7,7 +7,7 @@ import math
 from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Literal
+from typing import TYPE_CHECKING, Any
 from uuid import uuid4
 
 import httpx
@@ -28,14 +28,21 @@ from research_assistant.agent_capability_experiment import (
     QueryCopyExperiment,
     load_experiment,
 )
+from research_assistant.agent_evidence import (
+    AgentEvidencePacket,
+    InvestigationResult,
+    bind_agent_evidence,
+    user_content,
+)
 from research_assistant.agent_readiness import CounterQualification, load_agent_qualification
 from research_assistant.agent_tokens import AgentCounter, CountEstimate
-from research_assistant.budgets import BudgetError, BudgetLedger, BudgetUsage, Outcome
+from research_assistant.budgets import BudgetError, BudgetLedger, Outcome
 from research_assistant.code_identity import lock_hash, package_hash
 from research_assistant.config import Settings
 from research_assistant.contracts import (
-    Record,
+    ResearchReport,
     RootLimits,
+    SourceSnapshot,
     TaskRecord,
     canonical_json,
     text_sha256,
@@ -51,6 +58,9 @@ from research_assistant.research_tools import (
 )
 from research_assistant.storage import ACTIVE, StorageError, Store
 from research_assistant.workflow import _exclusive_task
+
+if TYPE_CHECKING:
+    from research_assistant.tracing import PortableRunBundle
 
 OUTPUT = 512
 SYNTHESIS_INPUT = 8000
@@ -70,18 +80,6 @@ FINAL = (
     "\n\nThe host has reserved this call for final synthesis. "
     "Call ModelComparison now; do not propose research tools."
 )
-
-
-class InvestigationResult(Record):
-    schema_version: Literal["investigation-proposal-v1"] = "investigation-proposal-v1"
-    purpose: Literal["unpublished_structural_proposal"] = "unpublished_structural_proposal"
-    evidence_kind: Literal["fixture", "actual_local_model"]
-    task_id: str
-    finish: ModelComparison | None
-    stop_code: str | None
-    calls: tuple[dict[str, Any], ...]
-    tools: tuple[dict[str, Any], ...]
-    usage: BudgetUsage
 
 
 def _arguments(name: str, arguments: object) -> str:
@@ -113,6 +111,7 @@ class _Ticket:
     sdk_matches: bool = False
     operation_id: str | None = None
     sdk_expected: dict[str, Any] | None = None
+    packet: AgentEvidencePacket | None = None
 
 
 @dataclass
@@ -224,7 +223,19 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
             estimate = session.runner.counter.estimate(wire)
         if estimate.estimated_input > limits.max_input_tokens - usage.input_tokens:
             raise ModelError("agent_synthesis_exhausted")
-        ticket = _Ticket(wire, estimate, synthesis)
+        operation = "agent:model:" + uuid4().hex
+        try:
+            packet = bind_agent_evidence(
+                session.task.task_id,
+                operation,
+                session.task.request,
+                session.runner.store.get_manifest(session.task.request.corpus_id),
+                wire,
+                session.tools,
+            )
+        except ValueError:
+            raise ModelError("agent_evidence_capacity") from None
+        ticket = _Ticket(wire, estimate, synthesis, operation_id=operation, packet=packet)
         session.ticket = ticket
         try:
             response = await handler(
@@ -298,9 +309,12 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
             raise ticket.error or ModelError("agent_framework_failed") from None
         finally:
             session.ticket = None
+            if ticket.chat_started and ticket.packet is not None:
+                session.evidence_packets.append(ticket.packet)
             session.calls.append(
                 {
                     "operation_id": ticket.operation_id,
+                    "chat_started": ticket.chat_started,
                     "wire_json": ticket.wire,
                     "estimate": ticket.estimate.model_dump(mode="json"),
                     "synthesis_only": synthesis,
@@ -329,6 +343,15 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
                 session.service.permit = permit
                 response = await handler(request)
                 frame = permit.result
+                if frame is not None:
+                    session.tools.append(
+                        {
+                            "call_id": call["id"],
+                            "name": permit.name,
+                            "arguments": call["args"],
+                            "result": frame.model_dump(mode="json"),
+                        }
+                    )
                 if (
                     not isinstance(response, ToolMessage)
                     or not isinstance(response.content, str)
@@ -337,14 +360,6 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
                     or json.loads(response.content) != normalized_result(frame)
                 ):
                     raise ModelError("framework_tool_mismatch")
-                session.tools.append(
-                    {
-                        "call_id": call["id"],
-                        "name": permit.name,
-                        "arguments": call["args"],
-                        "result": frame.model_dump(mode="json"),
-                    }
-                )
                 session.check()
                 if frame.status in {"fatal_error", "retryable_error", "budget_exhausted"}:
                     raise ModelError(frame.code or "agent_tool_failed")
@@ -374,6 +389,7 @@ class _Session:
         self.seen: set[str] = set()
         self.tool_lock = asyncio.Lock()
         self.calls: list[dict[str, Any]] = []
+        self.evidence_packets: list[AgentEvidencePacket] = []
         self.tools: list[dict[str, Any]] = []
         self.stop_code: str | None = None
         self.closed = False
@@ -406,7 +422,7 @@ class _Session:
             if not isinstance(message.content, str) or message.additional_kwargs:
                 raise ModelError("agent_history_rejected")
             if isinstance(message, HumanMessage):
-                if len(history) != 1 or message.content != self.task.request.question:
+                if len(history) != 1 or message.content != user_content(self.task.request):
                     raise ModelError("agent_history_rejected")
                 history.append({"role": "user", "content": message.content})
             elif isinstance(message, AIMessage):
@@ -491,7 +507,9 @@ class _Session:
 
     async def dispatch(self, ticket: _Ticket) -> dict[str, Any]:
         self.check()
-        operation = "agent:model:" + uuid4().hex
+        operation = ticket.operation_id
+        if operation is None:
+            raise ModelError("agent_model_not_admitted")
         self.book.reserve(
             self.task.task_id,
             self.task.owner_id,
@@ -620,7 +638,7 @@ class _Session:
             async def invoke() -> Any:
                 with tracing_context(enabled=False):
                     return await agent.ainvoke(
-                        {"messages": [HumanMessage(content=self.task.request.question)]},
+                        {"messages": [HumanMessage(content=user_content(self.task.request))]},
                         config={"callbacks": [], "recursion_limit": 40, "max_concurrency": 1},
                         context=self.context,
                     )
@@ -669,6 +687,7 @@ class _Session:
             stop_code=self.stop_code,
             calls=tuple(self.calls),
             tools=tuple(self.tools),
+            evidence_packets=tuple(self.evidence_packets),
             usage=usage,
         )
 
@@ -746,3 +765,250 @@ class InvestigationRunner:
             if usage.model_calls or usage.tool_attempts or usage.unresolved:
                 raise ModelError("agent_replay_requires_checkpoint")
             return await _Session(self, task, counting).run()
+
+    async def execute(self, task_id: str, owner_id: str) -> ResearchReport:
+        """Run and publish under one lock; callers cannot supply publication proposals."""
+        task = self.store.get_task(task_id, owner_id)
+        counting = self.check(task)
+        with _exclusive_task(
+            self.settings.data_dir / "runs" / text_sha256(task_id) / "execution.lock"
+        ):
+            self.check(task)
+            usage = BudgetLedger(self.store).usage(task_id, owner_id)
+            if usage.model_calls or usage.tool_attempts or usage.unresolved:
+                raise ModelError("agent_replay_requires_checkpoint")
+            result = await _Session(self, task, counting).run()
+            try:
+                return self._publish(task, result)
+            except StorageError as error:
+                if error.code != "deadline_exhausted":
+                    raise
+                return self._publish(task, result, error_override="deadline_exhausted")
+
+    def _object(self, task_id: str, digest: str) -> Path:
+        if len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
+            raise StorageError("artifact_integrity")
+        return (
+            self.settings.data_dir / "runs" / text_sha256(task_id) / "objects" / (digest + ".json")
+        )
+
+    def _read_object(self, task_id: str, digest: str) -> str:
+        from research_assistant.acquisition import read_regular
+
+        raw = read_regular(self._object(task_id, digest), 8 * 1024 * 1024).decode()
+        if text_sha256(raw) != digest:
+            raise StorageError("artifact_integrity")
+        return raw
+
+    def _publish(
+        self, task: TaskRecord, result: InvestigationResult, *, error_override: str | None = None
+    ) -> ResearchReport:
+        from datetime import UTC, datetime
+
+        from research_assistant.acquisition import _write_atomic
+        from research_assistant.adapters.sources import SourceError
+        from research_assistant.agent_evidence import (
+            all_tools,
+            report_content,
+            verify_trace,
+        )
+        from research_assistant.contracts import ResearchReport
+        from research_assistant.corpus import source_reader
+        from research_assistant.tracing import RunProvenance, host_runtime, software_identity
+
+        if package_hash() != self.code_hash or lock_hash() != self.lock_hash:
+            raise StorageError("code_changed_restart_required")
+        current = self.store.get_task(task.task_id, task.owner_id)
+        if current.status not in ACTIVE:
+            raise StorageError("task_inactive")
+        if current.request != task.request or current.configuration_hash != task.configuration_hash:
+            raise StorageError("agent_root_incompatible")
+        manifest = self.store.get_manifest(task.request.corpus_id)
+        book = BudgetLedger(self.store)
+        with self.store.transaction() as connection:
+            reservations = book._reservations(connection, task.task_id)
+        verify_trace(result, task, manifest, reservations)
+        if result.usage != book.usage(task.task_id, task.owner_id):
+            raise StorageError("agent_trace_integrity")
+        original = source_reader(self.settings.data_dir, manifest)
+        cache: dict[str, bytes] = {}
+
+        def reader(source: SourceSnapshot) -> bytes:
+            if source.source_id not in cache:
+                cache[source.source_id] = original(source)
+            return cache[source.source_id]
+
+        try:
+            for tool in all_tools(result):
+                payload = tool.result.payload
+                from research_assistant.research_tools import PassagePayload, PassageSearchPayload
+
+                candidates = (
+                    payload.passages
+                    if isinstance(payload, PassageSearchPayload)
+                    else (payload.passage,)
+                    if isinstance(payload, PassagePayload)
+                    else ()
+                )
+                for p in candidates:
+                    if self.store.get_passage(manifest.corpus_id, p.passage_id, reader) != p:
+                        raise SourceError("cache_integrity")
+        except (SourceError, StorageError) as error:
+            error_override = (
+                "source_unavailable"
+                if error.code in {"cache_unavailable", "source_unavailable"}
+                else "source_integrity"
+            )
+        fields, producer, packet = report_content(result, manifest, error_override)
+        trace = canonical_json(result)
+        if len(trace.encode()) > 8 * 1024 * 1024:
+            raise StorageError("agent_trace_capacity")
+        bodies = {text_sha256(trace): trace}
+        if packet is not None:
+            bodies[text_sha256(canonical_json(packet))] = canonical_json(packet)
+        if result.finish is not None:
+            bodies[text_sha256(canonical_json(result.finish))] = canonical_json(result.finish)
+        code, revision, saved_lock, dirty = software_identity()
+        observed = next(
+            (r.model_identity for r in reversed(reservations) if r.model_identity is not None), None
+        )
+        provenance = RunProvenance(
+            schema_version="single-run-v1",
+            workflow_version="single-v1",
+            task_id=task.task_id,
+            trace_id="trace:" + text_sha256(task.task_id)[:32],
+            request_hash=text_sha256(canonical_json(task.request)),
+            corpus_id=manifest.corpus_id,
+            corpus_hash=text_sha256(canonical_json(manifest)),
+            index_hash=None,
+            code_hash=code,
+            code_revision=revision,
+            lock_hash=saved_lock,
+            configuration_hash=task.configuration_hash,
+            prompt_hash=packet.prompt_hash if packet else None,
+            packet_object_hash=text_sha256(canonical_json(packet)) if packet else None,
+            model_response_hash=text_sha256(canonical_json(result.finish))
+            if result.finish
+            else None,
+            response_object_hash=text_sha256(canonical_json(result.finish))
+            if result.finish
+            else None,
+            agent_trace_hash=text_sha256(trace),
+            model_identity=observed.model_dump(mode="json") if observed else None,
+            producer_id=producer,
+            supplied_evidence_ids=tuple(p.passage_id for p in packet.passages)
+            if packet and not producer.startswith("host:")
+            else tuple(c.passage_id for c in fields["citations"]),
+            status=fields["status"],
+            usage=result.usage,
+            events=(),
+            errors=(fields["error_code"],) if fields["error_code"] else (),
+            code_capture="package_import_source_snapshot",
+            code_dirty=dirty,
+            system_hash=text_sha256(json.loads(packet.wire_json)["messages"][0]["content"])
+            if packet
+            else None,
+            tools_version="frozen-search-v1",
+            parser_versions=manifest.parser_versions,
+            expected_model_tag=self.settings.model_tag,
+            expected_model_digest=self.settings.expected_model_digest,
+            counter_profile_hash=self.counter.profile_hash,
+            counter_method=self.counter.name,
+            counter_exact=False,
+            published_at=datetime.now(UTC),
+            host_runtime=host_runtime() | {"agent_evidence_kind": result.evidence_kind},
+            execution_context=task.execution_context,
+        )
+        prov = canonical_json(provenance)
+        manifest_hash = text_sha256(prov)
+        bodies[manifest_hash] = prov
+        report = ResearchReport(
+            task_id=task.task_id,
+            corpus_id=manifest.corpus_id,
+            trace_id=provenance.trace_id,
+            corpus_date=manifest.created_at.date(),
+            run_manifest_hash=manifest_hash,
+            **fields,
+        )
+        body = canonical_json(report)
+        digest = text_sha256(body)
+        bodies[digest] = body
+
+        def publish() -> None:
+            if package_hash() != self.code_hash:
+                raise StorageError("code_changed_restart_required")
+            for key, value in bodies.items():
+                _write_atomic(self._object(task.task_id, key), value.encode(), immutable=True)
+
+        if not producer.startswith("host:"):
+            current = self.store.get_task(task.task_id, task.owner_id)
+            if current.status != "synthesizing":
+                self.store.transition_task(task.task_id, task.owner_id, "synthesizing")
+        self.store.publish_task_result(
+            task.task_id,
+            task.owner_id,
+            status=report.status,
+            report_hash=digest,
+            manifest_hash=manifest_hash,
+            evidence_ids=tuple(c.passage_id for c in report.citations),
+            publish=publish,
+            code=report.error_code,
+            requires_active_deadline=not producer.startswith("host:"),
+        )
+        return report
+
+    def export_bundle(self, task_id: str, owner_id: str) -> "PortableRunBundle":
+        from research_assistant.contracts import ResearchReport
+        from research_assistant.corpus import source_reader
+        from research_assistant.tracing import (
+            PortableObject,
+            PortableRunBundle,
+            RunProvenance,
+            verify_bundle,
+        )
+
+        task = self.store.get_task(task_id, owner_id)
+        if (
+            task.workflow_version != "single-v1"
+            or task.report_hash is None
+            or task.manifest_hash is None
+            or task.status in ACTIVE
+            or task.status == "cancelled"
+        ):
+            raise StorageError("report_unavailable")
+        report_body = self._read_object(task_id, task.report_hash)
+        prov_body = self._read_object(task_id, task.manifest_hash)
+        report = ResearchReport.model_validate_json(report_body)
+        prov = RunProvenance.model_validate_json(prov_body)
+        keys = [
+            k
+            for k in (prov.agent_trace_hash, prov.packet_object_hash, prov.response_object_hash)
+            if k is not None
+        ]
+        objects = {task.report_hash: report_body, task.manifest_hash: prov_body}
+        for key in keys:
+            objects[key] = self._read_object(task_id, key)
+        manifest = self.store.get_manifest(task.request.corpus_id)
+        reader = source_reader(self.settings.data_dir, manifest)
+        passages = tuple(
+            self.store.get_passage(manifest.corpus_id, c.passage_id, reader)
+            for c in report.citations
+        )
+        book = BudgetLedger(self.store)
+        with self.store.transaction() as connection:
+            reservations = book._reservations(connection, task_id)
+        bundle = PortableRunBundle(
+            task=task,
+            corpus=manifest,
+            passages=passages,
+            reservations=reservations,
+            journal_usage=book.usage(task_id, owner_id),
+            objects=tuple(PortableObject(digest=k, text=v) for k, v in objects.items()),
+        )
+        verify_bundle(bundle)
+        return bundle
+
+    def read_report(self, task_id: str, owner_id: str) -> ResearchReport:
+        from research_assistant.tracing import verify_bundle
+
+        return verify_bundle(self.export_bundle(task_id, owner_id))

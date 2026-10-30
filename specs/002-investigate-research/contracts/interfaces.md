@@ -259,3 +259,33 @@ counter profile and provider limits. Escape JSON source/result delimiters as dat
 parsed text or tool arguments. The two approved copy suffixes are fixed; the synthetic capability
 base prompt is not the research system prompt. Tests use real installed framework execution and
 controlled HTTP fixtures; mocked readiness is explicitly fixture-only and cannot qualify a model.
+
+T013 evidence/publication boundary: capture a typed per-model-operation packet from the exact counted
+wire before dispatch. Only matching host tool results actually present in that request contribute
+passages. Paper metadata and stored-text access references do not become passage citations. Bind
+packet/task/request/corpus/producer/operation/prompt hashes and exact tool correlation/results; a
+later task-wide union cannot qualify an earlier producer. Bound context to ten papers/100 passages;
+if it cannot fit, stop before the next model reservation and retain an explicit partial outcome.
+
+Use a small passive `agent_evidence.py` helper for these records and pure validation so portable
+inspection does not import the runtime. Factor the existing comparison validator's supplied-evidence
+core without changing fixed packing/wire semantics. Preserve row conditions, units/denominators,
+uncertainty and gaps. Permit the already supported conservative abstract label only for an explicitly
+located ABSTRACT full-text passage, retaining its actual source type; other evidence levels stay
+strict. A valid citation remains a structural check, not proof of scientific support.
+
+`InvestigationRunner.execute` performs run, validation and publication under the same owned execution
+lock. It never accepts a caller-supplied proposal as publication authority. Validate the final native
+finish only against its own packet and recheck original stored passage/source bytes before publishing.
+Invalid finish evidence yields a claim-free host partial with a reason; source corruption yields a
+claim-free failure without contaminated excerpts. Exhausted synthesis produces a deterministic host
+partial evidence inventory with explicit gaps and no generated conclusions. Cancellation prevents
+publication; model-derived output requires the original active deadline. Store trace/packet/response/
+provenance/report as immutable CAS objects and use existing atomic journal publication.
+
+Add a narrow optional agent-trace hash to single provenance and a passive single-bundle verification
+branch; fixed artifacts retain their existing validation path. Trace observations must match the
+root reservations and per-call packet/wire; report claims cannot be revalidated against a broader
+scope during read/export. Public CLI/API/UI selection remains T017, adaptive resume remains T015,
+and actual-model runtime execution remains T014 after explicit compatible qualification. No GitHub
+Actions workflow or remote CI is added.

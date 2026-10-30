@@ -222,8 +222,9 @@ No automatic source/model acquisition or hosted tracing is enabled.
 T011 [single-mode records and recovery allowlists](evidence/investigate/single-records.md) are
 implemented. Existing fixed task creation/execution rejects single with `mode_not_available`;
 accepting the record schema does not enable public single execution. T012 [internal framework proposal
-runtime](evidence/investigate/runtime.md) now passes 32 controlled HTTP checks; T013 citation validation
-and publication are next. No single-mode CLI/API/UI run command is available. The historical 10/10
+runtime](evidence/investigate/runtime.md) passes 32 controlled HTTP checks. T013 [producer-bound
+validation and publication](evidence/investigate/evidence-publication.md) pass 21 additional boundary
+checks; T014 bounded actual-agent verification is next. No single-mode CLI/API/UI run command is available. The historical 10/10
 policy result remains intact, but later inference needs qualification for the finished runtime code.
 
 GitHub Actions workflows must not be created. Run verification locally; no remote CI is part of this checkpoint.

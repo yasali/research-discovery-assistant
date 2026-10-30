@@ -49,3 +49,14 @@ Limits are inherited: 12 tools, 10 model calls, 20,000 cumulative input, 4,000 o
 10-second tool timeout, at most one eligible explicitly admitted retry. Final orchestration adds no
 fresh budget. Cancellation prevents dispatch/publication and reconciliation preserves consumed usage.
 Framework checkpoints and protocol request IDs are never permission grants.
+
+## T013 implemented evidence boundary
+
+`AgentEvidencePacket` binds one host model operation/producer to its exact native wire and the
+correlated tool results actually present there, with derived paper IDs and passages. Metadata and
+access references do not donate passages. `InvestigationResult` retains those packets alongside
+safe observations and original-ledger usage. Single provenance's optional `agent_trace_hash` is
+required for published single bundles; fixed provenance cannot carry it. Model and host-inventory
+producers remain distinct. Immutable CAS publication uses the existing journal transaction and
+original deadline; no schema migration or new root budget is introduced. Adaptive checkpoints and
+public single-mode controls remain later tasks.

@@ -30,7 +30,7 @@ real bounded agent trace, after T006–T010 gates.
 
 - [X] T011 [US2] Test explicit `single`/`single-v1` request, ledger, recovery and provenance allowlists and unchanged fixed behavior in `tests/contracts/test_investigation_records.py`; implement only the matching additions in `src/research_assistant/{contracts,budgets,storage,tracing}.py`. [INV-001, INV-006–009, INV-011–012]
 - [X] T012 [US2] Test pre-dispatch middleware/transport ordering, multiple tool permits, exhausted synthesis reserve and source injection in `tests/integration/test_investigate.py`, then implement `src/research_assistant/investigate.py` using required `create_agent`, host context and validated structured finish. No hidden repair/retry path or fresh budget. [INV-006–008, INV-010, INV-012]
-- [ ] T013 [US2] Bind exact per-producing-call supplied evidence and validate final report/partial fallback in `src/research_assistant/investigate.py` and `tests/contracts/test_agent_evidence.py`, retaining conditions, units, denominator, gaps and incomparability. [INV-010, INV-012]
+- [X] T013 [US2] Bind exact per-producing-call supplied evidence and validate final report/partial fallback in `src/research_assistant/investigate.py` and `tests/contracts/test_agent_evidence.py`, retaining conditions, units, denominator, gaps and incomparability. [INV-010, INV-012]
 - [ ] T014 [US2] Execute one explicit bounded actual-agent check after capability/admission gates; retain the complete safe trace and all consumption/outcomes in `docs/evidence/investigate/agent.md`. Separate fixture/protocol/source/human evidence. [INV-005–008, INV-010–012, INV-014–015]
 
 ## Phase 4: User Story 3 — inspection, cancellation and durable recovery
@@ -126,3 +126,11 @@ synthesis reserve. All 32 HTTP-fixture boundary checks and 440 Python tests pass
 passivity/identity checks pass. No actual-model runtime inference or GitHub workflow was added.
 T013 evidence validation/publication is next; T014 actual-agent qualification/execution and T015–T017
 durable adaptive recovery/user controls remain separate. Human/source/quality/release gates stay open.
+
+T013 evidence: `docs/evidence/investigate/evidence-publication.{md,json}`. Exact per-producing-call
+packets, shared supplied-evidence validation, source rechecks, atomic single report publication and
+claim-free host fallback are implemented. The passive helper and single portable-bundle branch keep
+validation separate from dispatch. All 21 new boundary checks and 461 Python tests pass; installed
+wheel/passive/source-identity checks pass. No actual-model runtime or GitHub workflow was added.
+T014's bounded actual-agent check is next after compatible qualification; T015–T017 and all human,
+scientific/source and release gates remain separate.

@@ -348,9 +348,24 @@ def validate_comparison(
         canonical_json(manifest)
     ):
         raise EvidenceError("wrong_corpus")
-    selected = {paper.paper_id: paper for paper in packet.papers}
-    passages = {item.passage_id: item for item in packet.passages}
-    for supplied in packet.passages:
+    return validate_supplied_comparison(
+        comparison, packet.papers, packet.passages, packet.gaps, packet.producer_id, manifest
+    )
+
+
+def validate_supplied_comparison(
+    comparison: ModelComparison,
+    papers: tuple[PaperRecord, ...],
+    supplied_passages: tuple[Passage, ...],
+    context_gaps: tuple[str, ...],
+    producer_id: str,
+    manifest: CorpusManifest,
+) -> ValidatedComparison:
+    """Shared structural rules; callers establish the producing request's exact supplied scope."""
+    comparison = ModelComparison.model_validate(comparison)
+    selected = {paper.paper_id: paper for paper in papers}
+    passages = {item.passage_id: item for item in supplied_passages}
+    for supplied in supplied_passages:
         _member(supplied, manifest, set(selected))
     claims = list(comparison.findings + comparison.disagreements)
     for row in comparison.comparison_rows:
@@ -381,7 +396,7 @@ def validate_comparison(
             ):
                 raise EvidenceError("evidence_level_mismatch")
             used.add(key)
-    if packet.gaps and comparison.completeness == "complete":
+    if context_gaps and comparison.completeness == "complete":
         raise EvidenceError("incomplete_context")
     sources = {item.source_id: item for item in manifest.sources}
     citations = tuple(
@@ -395,14 +410,14 @@ def validate_comparison(
             locator=item.locator,
             text_hash=item.text_hash,
             excerpt=item.text,
-            producer_id=packet.producer_id,
+            producer_id=producer_id,
             source_url=sources[item.source_id].origin_url,
         )
-        for item in packet.passages
+        for item in supplied_passages
         if item.passage_id in used
     )
     return ValidatedComparison(
         comparison=comparison,
         citations=citations,
-        gaps=tuple(dict.fromkeys((*packet.gaps, *comparison.gaps))),
+        gaps=tuple(dict.fromkeys((*context_gaps, *comparison.gaps))),
     )

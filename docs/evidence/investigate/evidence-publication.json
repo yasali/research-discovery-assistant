@@ -1,0 +1,38 @@
+{
+  "schema_version": "investigate-evidence-checkpoint-v1",
+  "date": "2026-10-30",
+  "scope": "T013_per_producer_evidence_and_publication",
+  "evidence_kind": "controlled_http_fixture",
+  "code_hash": "954e32a62238bdb79832357ec3be2391c6b2ba5bb8eab577004af83b2be47549",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "verification": {
+    "new_boundary_checks": 21,
+    "python_tests_passed": 461,
+    "actual_model_tests_deselected": 1,
+    "mypy_modules": 44,
+    "ruff": "passed",
+    "ui_fixture_checks": 3,
+    "installed_wheel": "passed",
+    "source_wheel_identity": "equal",
+    "imports_construction": "passive",
+    "prior_code_qualification": "blocked",
+    "historical_bundles": 15,
+    "review_packet_hashes": 127,
+    "prior_capability_files_unchanged": 165,
+    "historical_query_copy_receipt": "intact"
+  },
+  "actual_runtime_model_calls": 0,
+  "live_source_requests": 0,
+  "github_actions_workflows_added": 0,
+  "remaining": {
+    "T014_actual_agent": "not_run",
+    "T015_adaptive_recovery": "not_implemented",
+    "T017_public_single_controls": "unavailable",
+    "scientific_acceptance": "open",
+    "human_learning": "pending",
+    "release": "open"
+  },
+  "browser": "not_run",
+  "container": "not_run",
+  "remote_ci": "not_run"
+}

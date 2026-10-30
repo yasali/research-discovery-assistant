@@ -233,7 +233,9 @@ Adaptive runtime and single-mode CLI/API/UI selection remain unavailable.
 The [single-mode record foundation](docs/evidence/investigate/single-records.md) is now implemented:
 explicit single/single-v1 records preserve the same root ledger and recovery limits, with paired
 provenance and fixed-runner guards. The [internal bounded framework proposal runtime](docs/evidence/investigate/runtime.md)
-is implemented and passes 32 controlled HTTP checks; **440 software tests pass** overall. Citation
-validation and publication are next. The existing CLI/API/UI still run fixed mode only. Later
+is implemented and passes 32 controlled HTTP checks. [Producer-bound evidence validation and
+report publication](docs/evidence/investigate/evidence-publication.md) now pass 21 additional boundary
+checks; **461 software tests pass** overall. A bounded actual-agent check is next. The existing
+CLI/API/UI still run fixed mode only. Later
 inference requires qualification matching the completed runtime code. GitHub Actions workflows
 are prohibited; verification stays local.

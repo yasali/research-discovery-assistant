@@ -561,7 +561,17 @@ class ResearchReport(Record):
                 item = citations.get(key)
                 if item is None:
                     raise ValueError("claim citation missing")
-                if claim.level != "inference" and claim.level != item.source_type:
+                conservative_abstract = (
+                    claim.level == "abstract"
+                    and item.source_type == "full_text"
+                    and isinstance(item.locator, ParagraphLocator)
+                    and item.locator.section.casefold() == "abstract"
+                )
+                if (
+                    claim.level != "inference"
+                    and claim.level != item.source_type
+                    and not conservative_abstract
+                ):
                     raise ValueError("evidence level differs from cited source type")
         if self.status == "completed":
             if self.completeness != "complete" or not claims or self.error_code is not None:
