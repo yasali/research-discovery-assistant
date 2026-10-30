@@ -15,12 +15,14 @@ from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import Headers
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
+from research_assistant.adapters.model import ModelError
 from research_assistant.adapters.sources import SourceError
 from research_assistant.budgets import BudgetError
 from research_assistant.config import Settings
 from research_assistant.contracts import ResearchRequest
 from research_assistant.corpus import source_reader
 from research_assistant.evaluation import EvaluationError, read_recorded_reviews
+from research_assistant.execution import ResearchWorkflow, public_modes
 from research_assistant.export import markdown_report
 from research_assistant.retrieval import Retriever
 from research_assistant.storage import ACTIVE, StorageError, Store
@@ -111,7 +113,7 @@ def create_app(
     settings: Settings | None = None, *, workflow: FixedWorkflow | None = None
 ) -> FastAPI:
     settings = settings or Settings()
-    workflow = workflow or FixedWorkflow(settings)
+    workflow = workflow or ResearchWorkflow(settings)
     if workflow.settings != settings:
         raise ValueError("workflow_settings_mismatch")
     runner = workflow
@@ -168,6 +170,10 @@ def create_app(
     async def source_failure(request: Request, error: SourceError) -> JSONResponse:
         return JSONResponse({"error": error.code}, status_code=409)
 
+    @application.exception_handler(ModelError)
+    async def model_failure(request: Request, error: ModelError) -> JSONResponse:
+        return JSONResponse({"error": error.code}, status_code=409)
+
     @application.exception_handler(EvaluationError)
     async def review_failure(request: Request, error: EvaluationError) -> JSONResponse:
         return JSONResponse({"error": error.code}, status_code=409)
@@ -187,6 +193,7 @@ def create_app(
                     "task_busy",
                     "checkpoint_incompatible",
                     "deadline_exhausted",
+                    "single_mode_not_ready",
                 }
                 else 503
             )
@@ -298,6 +305,10 @@ def create_app(
                 for item in store.list_manifests()
             ]
         }
+
+    @application.get("/api/modes")
+    def modes() -> dict[str, object]:
+        return public_modes()
 
     @application.post("/api/search")
     async def search(request: Request) -> JSONResponse:

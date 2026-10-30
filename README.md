@@ -227,8 +227,8 @@ The first [ten native capability probes](docs/evidence/investigate/capability.md
 5/10 passes: the model shortened registered IDs in five tasks, and the host rejected those lookups.
 The approved [ID-copy experiment](docs/evidence/investigate/id-copy-experiment.md) reached 9/10,
 followed by the approved [query-copy experiment](docs/evidence/investigate/query-copy-experiment.md)
-at **10/10**. The combined instruction is frozen. General single-mode CLI/API/UI selection remains
-unavailable; the diagnostic assessment below records actual runtime readiness.
+at **10/10**. The combined instruction is frozen. General single-mode execution remains disabled;
+the diagnostic assessment below records actual runtime readiness.
 
 The [single-mode record foundation](docs/evidence/investigate/single-records.md) is now implemented:
 explicit single/single-v1 records preserve the same root ledger and recovery limits, with paired
@@ -238,7 +238,7 @@ report publication](docs/evidence/investigate/evidence-publication.md) now pass 
 checks. The [one actual-agent assessment](docs/evidence/investigate/agent.md) ran after refreshed
 4/4 counter and 10/10 native qualification, and **failed (0/1)**: the model requested another
 research tool during forced synthesis. The host blocked it and published a claim-free partial.
-**573 software tests pass** overall. `uv run --locked research-discovery-assistant agent-smoke`
+**589 software tests pass** overall. `uv run --locked research-discovery-assistant agent-smoke`
 is an explicit inference diagnostic, with every outcome retained; it does not enable general
 single-mode runs. The [finish-only binding fix and separate trial](docs/evidence/investigate/synthesis-only.md)
 passed counter 5/5 and native 10/10 first, but the actual trial failed with provider HTTP 500 and
@@ -248,6 +248,9 @@ bounded status/phase/category and valid usage without raw provider text. It made
 calls and does not establish the historical cause. [Durable recovery](docs/evidence/investigate/recovery.md)
 is now implemented internally: verified output is reused, while unmatched spent/unknown operations
 cannot be resent. [Cancellation and admission checks](docs/evidence/investigate/admission.md) now
-pass 31 additional cases; unknown consumption cannot authorize an explicit retry. Public controls
-are next; further actual inference remains gated. Fixed remains the default. GitHub Actions workflows are
-prohibited; verification stays local.
+pass 31 additional cases; unknown consumption cannot authorize an explicit retry.
+[Local mode controls](docs/evidence/investigate/controls.md) now accept `run --mode fixed|single`
+and API mode selection, and passively inspect saved single traces/reports/bundles. The interface
+defaults to fixed and shows single as unavailable. Single creation/resume returns
+`single_mode_not_ready` before scheduling or provisioning; actual-agent acceptance remains blocked.
+No setting or request bypasses that gate. GitHub Actions workflows are prohibited; verification stays local.

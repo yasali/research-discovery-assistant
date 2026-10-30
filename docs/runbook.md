@@ -255,9 +255,13 @@ CAS/Store transactions, with no schema migration or generic object serializer. N
 bundles include the terminal checkpoint. T016 [cancellation/admission drills](evidence/investigate/admission.md)
 verify late-output exclusion, atomic last-unit races and explicit retry restrictions. A retry requires
 a settled, non-overrun parent with a retryable outcome; uncertain usage is not permission to resend.
-Single mode has no automatic retries or schema repairs. All 573 software tests pass. T017 public
-controls remain pending; no public single-mode resume/run route is enabled. No actual inference occurred.
-No general single-mode CLI/API/UI run command is available; fixed remains default. Code changes
-invalidate qualification until explicitly refreshed. Scientific/source and human gates remain open.
+Single mode has no automatic retries or schema repairs. T017 [local controls](evidence/investigate/controls.md)
+now route CLI/API requests and saved reads by the recorded mode, with fixed as the default. `run --mode single`
+and single API creation/resume return `single_mode_not_ready` before scheduling or provisioning.
+The UI disables single with an explanation; saved single status/trace/exports remain passive and
+do not require current model assets. Enabling execution requires a later evidence-backed acceptance
+change, as well as compatible qualification; there is no settings bypass. All 589 software tests
+and seven UI fixtures pass. No actual inference occurred. Code changes invalidate qualification
+until explicitly refreshed. Scientific/source and human gates remain open.
 
 GitHub Actions workflows must not be created. Run verification locally; no remote CI is part of this checkpoint.

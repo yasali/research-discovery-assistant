@@ -89,8 +89,8 @@ def doctor(settings: Settings) -> dict[str, Any]:
             "citation_validation": "implemented",
             "search": "implemented",
             "fixed_comparison": "implemented",
-            "langchain_integration": "two_message_protocol_only",
-            "single_agent": "not_implemented",
+            "langchain_integration": "bounded_agent_implemented",
+            "single_agent": "implemented_public_execution_blocked",
             "coordinated": "not_implemented",
             "preferences": "not_implemented",
         },
@@ -207,10 +207,15 @@ def parser() -> argparse.ArgumentParser:
     agent_smoke.add_argument("--base-profile", type=Path, default=default_model_profile())
     agent_smoke.add_argument("--capability-plan", type=Path, default=default_capability_plan())
     agent_smoke.add_argument("--policy", type=Path, default=default_agent_policy())
-    run = commands.add_parser("run", help="Run one recorded fixed comparison")
+    run = commands.add_parser("run", help="Run one recorded comparison in an available mode")
     run.add_argument("--query", required=True)
     run.add_argument("--corpus", required=True)
-    run.add_argument("--mode", choices=("fixed",), default="fixed")
+    run.add_argument(
+        "--mode",
+        choices=("fixed", "single"),
+        default="fixed",
+        help="Single execution remains blocked pending actual-agent acceptance",
+    )
     run.add_argument("--full-text-only", action="store_true")
     run.add_argument("--year-from", type=int)
     run.add_argument("--year-to", type=int)
@@ -587,10 +592,11 @@ def _task_command(arguments: argparse.Namespace, settings: Settings) -> int:
     from research_assistant.evidence import EvidenceError
     from research_assistant.export import markdown_report
     from research_assistant.storage import StorageError
-    from research_assistant.workflow import FixedWorkflow
 
     owner = "local-user"
-    runner = FixedWorkflow(settings)
+    from research_assistant.execution import ResearchWorkflow
+
+    runner = ResearchWorkflow(settings)
     task_id = None
     try:
         if arguments.command == "compare":

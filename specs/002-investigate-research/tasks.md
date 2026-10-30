@@ -40,7 +40,7 @@ cancelled publication.
 
 - [X] T015 [US3] Write uncertain-dispatch/result-persistence/compatible-incompatible restart tests in `tests/recovery/test_investigate.py`, then add explicit task-only persistence and replay fences in `src/research_assistant/agent_state.py` and required versioned migrations; a reservation without verified durable output cannot silently execute again. Existing CAS/journal schema suffices; no migration required. [INV-007–009, INV-012]
 - [X] T016 [US3] Verify in-flight cancellation, late output, last-unit races and every actual retry/repair allowance in `tests/recovery/test_investigate.py` and `tests/unit/test_agent_admission.py`; implement any remaining host guards in `src/research_assistant/investigate.py`. Existing runtime guards pass; the shared `budgets.py` retry guard now requires settled, non-overrun usage. [INV-007–009, INV-012]
-- [ ] T017 [US3] Expose supported single-mode CLI/API/UI selection and passive status/trace/export in `src/research_assistant/{cli,api}.py`, `templates/index.html` and `static/app.js`, with focused tests in `tests/integration/test_investigate_api.py` and `tests/ui/`; retain fixed defaults and historical artifacts. [INV-001, INV-011–012, INV-015]
+- [X] T017 [US3] Expose supported single-mode CLI/API/UI selection and passive status/trace/export in `src/research_assistant/{cli,api}.py`, `templates/index.html` and `static/app.js`, with focused tests in `tests/integration/test_investigate_api.py` and `tests/ui/`; retain fixed defaults and historical artifacts. Controls are implemented; public single creation/resume remains explicitly disabled by the failed actual-agent acceptance gate. [INV-001, INV-011–012, INV-015]
 
 ## Phase 5: User Story 4 — measured comparison and actual learning
 
@@ -202,3 +202,14 @@ mode performs no automatic retry or schema repair. Installed passive checks and 
 verify; all 440 pinned files/active receipts remain unchanged. No actual provider calls, generation,
 qualification refresh, acquisition, migration or dependency change occurred. T017 public controls
 are next; actual-agent readiness and scientific/source/human/release gates remain open.
+
+T017 evidence: `docs/evidence/investigate/controls.{md,json}`. Explicit CLI/API mode selection and
+passive saved single reads are implemented through shared routing/artifact readers. Fixed defaults,
+fixed-only injection and historical diagnostics remain supported. Sixteen new Python cases, 35
+targeted regressions and all 589 Python tests pass; seven UI fixtures and a passive browser read
+confirm the mode controls. Single creation/resume stays disabled (`single_mode_not_ready`) before
+scheduling/provisioning; there is no user bypass or actual-model acceptance claim. Installed checks
+and historical verification preserve all 440 pinned files/receipts and uncertain usage. No actual
+provider call, generation, refresh, acquisition, dependency change or migration occurred. T019/T020
+still require reviewed source/task inputs and actual-agent readiness; other research/human/release
+gates remain open.

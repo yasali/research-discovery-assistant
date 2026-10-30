@@ -2,9 +2,12 @@
 
 Discover's fixed baseline is implemented. The local interface searches the frozen 50-record,
 five-text pilot, produces bounded cited comparisons, and preserves status, usage, recovery and
-provenance. The software suite has 184 passing tests; actual research-quality acceptance remains
-[open](evidence/discover/acceptance.md). LangChain, LangGraph workers, MCP and saved preferences
-remain later milestones.
+provenance. Investigate adds a bounded LangChain agent, shared direct/wrapped/private-MCP tools,
+strict task checkpoints and passive single-run inspection. Public single execution remains blocked
+by the recorded failed actual-agent/provider checks; fixed is the default. Actual research-quality
+acceptance remains [open](evidence/discover/acceptance.md). Custom LangGraph workers and saved
+preferences remain later milestones. See [local controls](evidence/investigate/controls.md) for the
+current software checks and execution gate.
 
 ![Implemented fixed workflow: explicit registered-source ingestion creates a frozen corpus; local UI or CLI requests drive bounded retrieval, synthesis admission, evidence packing, Ollama generation, application checks and saved reports. Insufficient capacity bypasses the model.](diagrams/discover-flow.svg)
 
@@ -36,6 +39,7 @@ denominators, gaps and evidence levels; human source/claim review is a separate 
 | Frozen corpus and verified passages | `corpus.py`, `contracts.py`, `storage.py` |
 | Separate paper/passage ranking | `retrieval.py` — literal lexical FTS5 baseline |
 | UI/API/CLI | `templates/index.html`, `static/`, `api.py`, `cli.py` |
+| Mode routing and passive single artifacts | `execution.py`, `single_artifacts.py` |
 | Fixed stages and evidence validation | `workflow.py`, `evidence.py` |
 | Token accounting and model transport | `adapters/tokenizer.py`, `adapters/model.py`; pinned local model/profile |
 | Durable host control | `budgets.py`, `storage.py`, packaged explicit migrations |
@@ -53,11 +57,13 @@ starts work, migrates storage or downloads assets. See the [runbook](runbook.md)
 
 [Open the full-size roadmap SVG](diagrams/research-modes.svg).
 
-The three routes are alternatives per request in the planned product. Today only `fixed` is
-accepted. Investigate will introduce one bounded LangChain agent and MCP wrappers around the same
-services; Coordinate will introduce explicit LangGraph coordination of tested workers. These are
-separately specified after the recorded entry gates. The roadmap shows shared policies, not an
-implemented framework call graph or an extra synthesis call.
+The diagram above preserves the original roadmap. Fixed is still the available public execution
+route. Single selection and saved-run controls are implemented, with execution disabled until an
+evidence-backed acceptance change resolves its gate. Internally, `investigate.py` uses installed
+`create_agent` with guarded middleware, native tool calls and structured finish. `agent_state.py`
+reconstructs typed public history from task-only checkpoints. `research_tools.py` owns the common
+frozen services, with LangChain wrappers and a private stdio MCP boundary. Coordinate remains a
+later explicit LangGraph worker topology. The roadmap is not the current agent call graph.
 
 Task checkpoints, explicitly saved preferences and reviewed feedback have different lifecycles.
 Only task state and evaluation records exist now. Preferences cannot be inferred from task text,

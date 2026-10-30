@@ -108,8 +108,9 @@ and fixtures. [T026 diagnostics](../../docs/evidence/investigate/provider-diagno
 preserve bounded safe provider metadata and valid counters; that checkpoint passed 510 software tests
 with zero actual provider requests. The historical cause remains undetermined and uncertainty stays
 charged. Further inference/public acceptance remains gated.
-There is no general single-mode run command yet. New runtime code must receive matching qualification before
-actual inference. GitHub Actions workflows are prohibited; verification stays local.
+Single selection is implemented through T017 below, with execution still blocked. New runtime code
+must receive matching qualification before actual inference. GitHub Actions workflows are prohibited;
+verification stays local.
 
 T015 [task-only durable recovery](../../docs/evidence/investigate/recovery.md) is implemented in the
 internal library. `InvestigationRunner.resume(task_id, owner_id)` preserves the original root and
@@ -121,5 +122,13 @@ pass, with zero actual provider calls.
 T016 [cancellation/admission drills](../../docs/evidence/investigate/admission.md) add 31 offline
 checks for in-flight cancellation, late output, contention and retry/repair boundaries. Unknown
 consumption cannot authorize an explicit retry; single mode still performs no automatic retry or
-schema repair. All 573 software tests pass. T017 public controls remain pending, and actual-agent
-readiness stays blocked without further provider calls or qualification refreshes.
+schema repair. At that checkpoint 573 software tests passed, with no provider calls or qualification refreshes.
+
+T017 [local mode controls](../../docs/evidence/investigate/controls.md) add explicit CLI/API selection
+and saved single status/trace/Markdown/bundle inspection. Fixed remains default. `GET /api/modes`
+passively reports single as disabled; the UI shows its unavailable reason. `run --mode single` and
+single API creation/resume return `single_mode_not_ready` without creating a root or dispatching.
+There is no user setting to bypass actual-agent acceptance. Sixteen new Python cases and four new
+UI fixtures pass; the full suite has 589 Python tests and seven UI fixtures. The browser's passive
+accessibility read confirms the fixed default and disabled single choice. Actual-agent, scientific,
+source, human and release gates remain open.

@@ -14,6 +14,24 @@ let activeTaskId = null;
 let runGeneration = 0;
 let runBusy = false;
 let pollTimer;
+let singleEnabled = false;
+const modeName = (mode) => mode === "single" ? "Single agent" : "Fixed comparison";
+async function loadModes() {
+  try {
+    const data = await jsonRequest("/api/modes");
+    singleEnabled = data.single?.enabled === true;
+    byId("single-option").disabled = !singleEnabled;
+    byId("single-option").textContent = singleEnabled ? "Single agent" : "Single agent · unavailable";
+    byId("mode-info").textContent = singleEnabled
+      ? "Choose a fixed comparison or let a single agent choose approved searches and reads."
+      : "Single agent is unavailable while its model execution checks remain unresolved. Saved runs can still be inspected. Fixed comparison remains available.";
+  } catch (error) {
+    singleEnabled = false;
+    byId("single-option").disabled = true;
+    byId("mode-info").textContent = "Cannot verify single-agent availability. Fixed comparison remains available; refresh the page to retry.";
+  }
+  describeCollection();
+}
 async function jsonRequest(url, options) {
   const response = await fetch(url, options);
   const data = await response.json();
@@ -26,7 +44,7 @@ function describeCollection() {
     ? `${selected.papers} papers · ${selected.abstracts} abstracts · ${fullTextCount(selected.full_texts)} · ${selected.date}. Unreviewed development snapshot.`
     : "No local collection is ready yet.";
   byId("search-button").disabled = !selected;
-  byId("compare-button").disabled = !selected || runBusy;
+  byId("compare-button").disabled = !selected || runBusy || (byId("mode").value === "single" && !singleEnabled);
 }
 async function loadCollections() {
   try {
@@ -168,13 +186,15 @@ byId("close-evidence").addEventListener("click", () => {
 byId("search-button").disabled = true;
 byId("compare-button").disabled = true;
 loadCollections();
+loadModes();
+byId("mode").addEventListener("change", describeCollection);
 
 function currentRequest() {
   if (!byId("search-form").reportValidity()) return null;
   const filters = { full_text_only: byId("full-text").checked };
   if (byId("year-from").value) filters.year_from = Number(byId("year-from").value);
   if (byId("year-to").value) filters.year_to = Number(byId("year-to").value);
-  return { question: byId("question").value.trim(), corpus_id: byId("corpus").value, filters };
+  return { question: byId("question").value.trim(), corpus_id: byId("corpus").value, filters, mode: byId("mode").value || "fixed" };
 }
 function locationText(locator) {
   if (locator.kind === "paragraph") return `${locator.section} · paragraph ${locator.paragraph_id}`;
@@ -350,12 +370,14 @@ async function refreshRun(taskId = activeTaskId, generation = runGeneration) {
     byId("comparison").hidden = false;
     byId("inspect-trace").hidden = false;
     byId("run-question").textContent = data.request.question;
+    byId("run-mode").textContent = modeName(data.request.mode);
     byId("run-badge").textContent = data.status.replaceAll("_", " ");
     const terminal = ["completed", "partial", "failed", "cancelled"].includes(data.status);
     runBusy = data.execution_active;
     byId("cancel-run").hidden = terminal;
     byId("resume-run").hidden = terminal || data.execution_active || !data.checkpoint_available;
-    byId("resume-run").disabled = false;
+    byId("resume-run").disabled = data.request.mode === "single" && !singleEnabled;
+    byId("resume-run").title = data.request.mode === "single" && !singleEnabled ? "Single-agent execution is currently unavailable." : "";
     byId("cancel-run").disabled = false;
     byId("run-usage").textContent = `${data.usage.tool_attempts}/${data.limits.max_tool_attempts} tool attempts · ${data.usage.model_calls}/${data.limits.max_model_calls} model calls · ${data.usage.input_tokens}/${data.limits.max_input_tokens} input tokens · ${data.usage.output_tokens}/${data.limits.max_output_tokens} output tokens · ${data.usage.unresolved} unresolved reservations`;
     const statusMessages = { queued: "Waiting to start…", running: "Retrieving evidence from the frozen collection…", waiting_for_tool: "Searching archived papers and passages…", synthesizing: "Your local model is comparing the supplied evidence…", completed: "Comparison ready. Inspect the evidence before drawing conclusions.", partial: "Partial result: the available evidence or capacity did not support a complete comparison.", failed: "This run failed. Verified diagnostics are shown when available.", cancelled: "Cancelled. Late model findings will not be published. Usage remains recorded." };
@@ -384,6 +406,11 @@ async function refreshRun(taskId = activeTaskId, generation = runGeneration) {
 byId("compare-button").addEventListener("click", async () => {
   const request = currentRequest();
   if (!request) return;
+  if (request.mode === "single" && !singleEnabled) {
+    byId("comparison").hidden = false;
+    byId("run-status").textContent = "Single agent is currently unavailable. Choose Fixed comparison to start a new run.";
+    return;
+  }
   clearTimeout(pollTimer);
   const generation = ++runGeneration;
   activeTaskId = null;
@@ -391,7 +418,8 @@ byId("compare-button").addEventListener("click", async () => {
   byId("comparison").hidden = false;
   byId("run-question").textContent = request.question;
   byId("run-badge").textContent = "starting";
-  byId("run-status").textContent = "Creating a recorded fixed comparison…";
+  byId("run-mode").textContent = modeName(request.mode);
+  byId("run-status").textContent = `Creating a recorded ${request.mode === "single" ? "single-agent investigation" : "fixed comparison"}…`;
   byId("run-report").replaceChildren(); byId("run-usage").textContent = "";
   byId("run-trace").hidden = true; byId("run-trace").textContent = "";
   byId("inspect-trace").hidden = true;

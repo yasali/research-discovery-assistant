@@ -18,14 +18,17 @@
         <p id="collection-info" class="hint"></p>
         <div class="years"><div><label for="year-from">From year</label><input id="year-from" type="number" min="1000" max="9999" placeholder="Any"></div><div><label for="year-to">To year</label><input id="year-to" type="number" min="1000" max="9999" placeholder="Any"></div></div>
         <label class="check"><input id="full-text" type="checkbox"> Stored full text only</label>
+        <label for="mode">Comparison mode</label><select id="mode" aria-describedby="mode-info"><option value="fixed" selected>Fixed comparison</option><option id="single-option" value="single" disabled>Single agent · unavailable</option></select>
+        <p id="mode-info" class="hint" role="status">Fixed comparison is available. Checking single-agent availability…</p>
         <button class="primary" id="search-button" type="submit">Find papers <span aria-hidden="true">→</span></button>
         <button class="secondary compare-button" id="compare-button" type="button">Compare papers with citations</button>
-        <p class="hint">A fixed comparison uses your local model and up to five papers from this frozen collection.</p>
+        <p class="hint">Comparisons use your local model and evidence from this frozen collection. Fixed mode uses up to five papers; single mode chooses approved searches and reads.</p>
       </form><div class="note"><strong>Availability is part of the answer.</strong><p>Metadata, abstracts and full text are labelled separately. Inspecting one passage does not mean the entire paper has been reviewed.</p></div></aside>
       <section class="results" aria-labelledby="results-heading">
         <section id="comparison" class="comparison" hidden aria-labelledby="comparison-title">
           <div class="results-top"><h2 id="comparison-title">Evidence comparison</h2><span id="run-badge" class="badge"></span></div>
           <p id="run-question" class="run-question"></p>
+          <p id="run-mode" class="hint"></p>
           <p id="run-status" role="status" aria-live="polite"></p>
           <p id="run-usage" class="hint"></p>
           <div class="run-actions"><button id="cancel-run" class="secondary" type="button" hidden>Cancel run</button><button id="resume-run" class="secondary" type="button" hidden>Resume interrupted run</button><button id="refresh-run" class="secondary" type="button">Refresh status</button><button id="inspect-trace" class="secondary" type="button" hidden>Inspect trace</button><a id="export-run" class="secondary" hidden>Download Markdown</a><a id="export-bundle" class="secondary" hidden>Download run bundle</a></div>

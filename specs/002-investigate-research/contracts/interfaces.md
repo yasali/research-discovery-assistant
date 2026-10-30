@@ -369,3 +369,23 @@ within the same root and at most one child may win. A retry requires a settled, 
 with retryable outcome; uncertainty is not a retry permit. The current single runtime exposes zero
 automatic retries or schema repairs, rejects caller-supplied retry permits, and retains failures.
 No new retry path, public mode, provider call, migration, dependency or larger ceiling is introduced.
+
+## T017 local controls
+
+`run --mode fixed|single` and `POST /api/tasks` select mode explicitly; omitted mode remains fixed.
+A shared public workflow dispatches by the saved request/version, never by a caller's resume mode.
+Single creation/resume requires the public acceptance gate plus compatible counter/native receipts,
+before creating a root or scheduling work. The recorded failed actual-agent/provider gate keeps
+public single execution disabled (`single_mode_not_ready`); no setting, environment variable or
+request field bypasses it. Offline tests explicitly stub that gate and qualification. Enabling real
+public single execution requires a later evidence-backed acceptance change; this task does not
+perform qualification, inference or claim successful-agent readiness.
+
+`GET /api/modes` is passive, reports fixed as the default and single as blocked with a reason.
+The UI displays both modes and explains disabled single execution. Status, cancellation and verified
+trace/report/bundle inspection work for saved single and fixed tasks without loading current model
+assets or granting inference permission. Completed single traces expose only their validated public
+agent record. Interrupted tasks expose journal diagnostics, without treating a checkpoint as an
+accepted report. Resume is explicit, validates compatibility before scheduling, preserves root,
+deadline and usage, and repeats validation under the execution lock. Cancellation commits the
+original root before signalling the in-process job. Foreign-owner reads/writes have no effects.

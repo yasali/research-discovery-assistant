@@ -796,7 +796,7 @@ class _Session:
 
 
 class InvestigationRunner:
-    """Internal guarded execution and explicit compatible recovery; no public run route."""
+    """Guarded execution and explicit compatible recovery under public admission policy."""
 
     def __init__(
         self,
@@ -829,9 +829,20 @@ class InvestigationRunner:
             + text_sha256(SYSTEM)
         )
 
-    def check(self, task: TaskRecord) -> CounterQualification:
+    def qualify(self) -> CounterQualification:
         if package_hash() != self.code_hash or lock_hash() != self.lock_hash:
             raise ModelError("code_changed_restart_required")
+        self.counter.validate_assets()
+        counting = load_agent_qualification(self.settings, self.counter)
+        native = load_capability_qualification(
+            self.settings, self.counter, self.capability_plan, experiment=self.policy_path
+        )
+        if counting.identity != native.identity or native.experiment_hash != self.policy_hash:
+            raise ModelError("agent_qualification_mismatch")
+        return counting
+
+    def check(self, task: TaskRecord, *, starting: bool = False) -> CounterQualification:
+        counting = self.qualify()
         current = self.store.get_task(task.task_id, task.owner_id)
         if (
             current.request.mode != "single"
@@ -842,19 +853,18 @@ class InvestigationRunner:
             or current.deadline_at != task.deadline_at
         ):
             raise ModelError("agent_root_incompatible")
-        self.counter.validate_assets()
-        counting = load_agent_qualification(self.settings, self.counter)
-        native = load_capability_qualification(
-            self.settings, self.counter, self.capability_plan, experiment=self.policy_path
-        )
-        if counting.identity != native.identity or native.experiment_hash != self.policy_hash:
-            raise ModelError("agent_qualification_mismatch")
         if current.execution_context is not None and (
             current.execution_context.code_hash != self.code_hash
             or current.execution_context.lock_hash != self.lock_hash
         ):
             raise ModelError("agent_root_incompatible")
-        BudgetLedger(self.store).remaining_seconds(task.task_id, task.owner_id)
+        if current.status == "queued" and starting:
+            from datetime import UTC, datetime
+
+            if datetime.now(UTC) >= current.deadline_at:
+                raise BudgetError("deadline_exhausted")
+        else:
+            BudgetLedger(self.store).remaining_seconds(task.task_id, task.owner_id)
         return counting
 
     async def propose(self, task_id: str, owner_id: str) -> InvestigationResult:
@@ -877,11 +887,11 @@ class InvestigationRunner:
     async def execute(self, task_id: str, owner_id: str) -> ResearchReport:
         """Run and publish under one lock; callers cannot supply publication proposals."""
         task = self.store.get_task(task_id, owner_id)
-        counting = self.check(task)
+        counting = self.check(task, starting=True)
         with _exclusive_task(
             self.settings.data_dir / "runs" / text_sha256(task_id) / "execution.lock"
         ):
-            self.check(task)
+            self.check(task, starting=True)
             usage = BudgetLedger(self.store).usage(task_id, owner_id)
             if (
                 usage.model_calls
@@ -890,13 +900,20 @@ class InvestigationRunner:
                 or self.store.get_task(task_id, owner_id).checkpoint_hash is not None
             ):
                 raise ModelError("agent_replay_requires_checkpoint")
-            result = await _Session(self, task, counting).run()
+            if task.status == "queued":
+                task = self.store.claim_task(task_id, owner_id)
             try:
-                return self._publish(task, result)
-            except StorageError as error:
-                if error.code != "deadline_exhausted":
-                    raise
-                return self._publish(task, result, error_override="deadline_exhausted")
+                result = await _Session(self, task, counting).run()
+                try:
+                    return self._publish(task, result)
+                except StorageError as error:
+                    if error.code != "deadline_exhausted":
+                        raise
+                    return self._publish(task, result, error_override="deadline_exhausted")
+            except asyncio.CancelledError:
+                if self.store.get_task(task_id, owner_id).status in ACTIVE:
+                    self.store.transition_task(task_id, owner_id, "cancelled")
+                raise
 
     async def resume(self, task_id: str, owner_id: str) -> ResearchReport:
         """Reuse only verified durable output; an unmatched dispatch is never resent."""
@@ -1094,57 +1111,9 @@ class InvestigationRunner:
         return report
 
     def export_bundle(self, task_id: str, owner_id: str) -> "PortableRunBundle":
-        from research_assistant.contracts import ResearchReport
-        from research_assistant.corpus import source_reader
-        from research_assistant.tracing import (
-            PortableObject,
-            PortableRunBundle,
-            RunProvenance,
-            verify_bundle,
-        )
+        from research_assistant.single_artifacts import export_bundle
 
-        task = self.store.get_task(task_id, owner_id)
-        if (
-            task.workflow_version != "single-v1"
-            or task.report_hash is None
-            or task.manifest_hash is None
-            or task.status in ACTIVE
-            or task.status == "cancelled"
-        ):
-            raise StorageError("report_unavailable")
-        report_body = self._read_object(task_id, task.report_hash)
-        prov_body = self._read_object(task_id, task.manifest_hash)
-        report = ResearchReport.model_validate_json(report_body)
-        prov = RunProvenance.model_validate_json(prov_body)
-        keys = [
-            k
-            for k in (prov.agent_trace_hash, prov.packet_object_hash, prov.response_object_hash)
-            if k is not None
-        ]
-        objects = {task.report_hash: report_body, task.manifest_hash: prov_body}
-        if task.checkpoint_hash is not None:
-            keys.append(task.checkpoint_hash)
-        for key in keys:
-            objects[key] = self._read_object(task_id, key)
-        manifest = self.store.get_manifest(task.request.corpus_id)
-        reader = source_reader(self.settings.data_dir, manifest)
-        passages = tuple(
-            self.store.get_passage(manifest.corpus_id, c.passage_id, reader)
-            for c in report.citations
-        )
-        book = BudgetLedger(self.store)
-        with self.store.transaction() as connection:
-            reservations = book._reservations(connection, task_id)
-        bundle = PortableRunBundle(
-            task=task,
-            corpus=manifest,
-            passages=passages,
-            reservations=reservations,
-            journal_usage=book.usage(task_id, owner_id),
-            objects=tuple(PortableObject(digest=k, text=v) for k, v in objects.items()),
-        )
-        verify_bundle(bundle)
-        return bundle
+        return export_bundle(self.settings.data_dir, task_id, owner_id)
 
     def read_report(self, task_id: str, owner_id: str) -> ResearchReport:
         from research_assistant.tracing import verify_bundle

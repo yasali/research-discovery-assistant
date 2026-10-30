@@ -195,14 +195,15 @@ def test_provenance_schema_and_workflow_pairs_are_explicit(schema, workflow, val
 
 
 @pytest.mark.asyncio
-async def test_existing_api_cannot_schedule_single_before_runtime_exists(tmp_path):
+async def test_explicit_fixed_only_api_cannot_schedule_single(tmp_path):
     import httpx
 
     from research_assistant.api import create_app
 
     data = tmp_path / "absent"
+    settings = Settings(data_dir=data)
     async with httpx.AsyncClient(
-        transport=httpx.ASGITransport(app=create_app(Settings(data_dir=data))),
+        transport=httpx.ASGITransport(app=create_app(settings, workflow=FixedWorkflow(settings))),
         base_url="http://127.0.0.1:8002",
     ) as client:
         response = await client.post(
