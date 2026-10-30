@@ -261,6 +261,11 @@ fixed/single per-call output mismatch and declares common comparison-only settin
 tool-description change. The [shared fixed-call cap](docs/evidence/investigate/comparison-cap.md)
 is implemented through trusted library construction, with unchanged public defaults and root ceilings.
 The [isolated description variant](docs/evidence/investigate/description-variant.md) is also implemented,
-with separate qualification scopes and verified baseline preservation. The guarded executor remains
-T029; actual execution also requires readiness and genuine human inputs. No comparison or actual
-model call was performed in these checkpoints.
+with separate qualification scopes and verified baseline preservation. The
+[guarded comparison controls](docs/evidence/investigate/comparison-controls.md) provide a passive
+`comparison-check --plan configs/investigate-development.json` and an explicit one-shot
+`comparison-run --plan ... --manifest ...`. Execution requires a separate frozen manifest,
+compatible current receipts, actual-agent acceptance and attributed prediction/source/cache records.
+The checker cannot grant those gates. All fifteen slots, interrupted creation intent and original
+usage remain visible; review denominators stay separate. No comparison or actual model call was
+performed in these checkpoints.

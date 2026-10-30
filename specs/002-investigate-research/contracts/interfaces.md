@@ -458,3 +458,30 @@ profile, portable trace and recovery. Preserve the existing checkpoint schema id
 historical bundles; an empty checkpoint is bound through its root/profile/configuration identities.
 No comparison execution, actual qualification/inference, public selection override or acceptance
 pass is introduced. Restoration means proving default definitions/profiles/receipts stayed intact.
+
+## T029 guarded comparison control
+
+Provide explicit `comparison-check --plan ... [--manifest ...]` (passive) and `comparison-run
+--plan ... --manifest ...` controls. Support the one immutable T019 parent definition, not arbitrary
+evaluation paths. Reject changed parent bytes before reading dependent files; read only its known
+public development task/receipt/configuration/history bindings. A separate strict execution manifest
+binds current code/lock/settings, derived variant-profile bytes, five qualification hashes and
+user-attributed prediction/source/cache records. References must stay below the parent's ignored
+`experiments/investigate-comparison-inputs/` directory; no model-selected path or fixture override.
+
+Check actual-agent acceptance, exact file/code/receipt/model identity, the shared 512-token cap,
+unchanged limits/policy/source, and substantive non-retrospective prediction/source/cache inputs
+before creating any research root or execution output. Checks never invoke a provider, warm a model,
+migrate storage or create directories. Draft/missing evidence is blocked, not accepted by document
+approval. Inputs establish attributed consistency, not independently observed human/source truth.
+
+Execute the declared fifteen slots serially: alternating fixed/single baseline order per task, then
+the five isolated variants. Each root receives original limits and an evaluation binding. Persist
+all slots before starting and an intent before root creation; retain every partial/failed/cancelled/
+not-started result. One output directory per parent refuses repeat execution or automatic recovery,
+including interrupted root-creation intent; unknown links/usage are explicit, never free or resent.
+Recheck pinned inputs before each new root. Cancellation, uncertainty, source/identity/code drift
+or overrun stop subsequent scheduling. Preserve reported/reserved usage and independent claim/task
+review denominators; empty support precision and absent task-success judgements stay unmeasured.
+Do not claim latency causality from user-attested cache conditions alone. T020 actual execution
+remains separate and blocked by the existing acceptance gate.

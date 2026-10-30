@@ -147,4 +147,45 @@ seven UI fixtures pass. T028/T029 remain; no comparison was executed or qualific
 T028 [description bindings](../../docs/evidence/investigate/description-variant.md) now isolate
 one planned tool-description leaf across counting, SDK tools, qualification and recovery. Default
 wires/checkpoint identities and active baseline profiles/receipts stay intact. All 629 Python tests
-and seven UI fixtures pass; actual qualification and comparison execution remain gated. T029 is next.
+and seven UI fixtures pass; actual qualification and comparison execution remain gated.
+
+T029 adds [guarded comparison controls](../../docs/evidence/investigate/comparison-controls.md).
+The passive check is safe before local model/source provisioning:
+
+```sh
+uv run research-discovery-assistant comparison-check --plan configs/investigate-development.json
+```
+
+Without a final manifest it returns `comparison_manifest_required`, exit 1, with current code/lock
+hashes and zero provider requests. It authenticates the unchanged parent before following any
+reference. It does not migrate storage, create directories, acquire sources or warm the model.
+
+Future execution requires a strict `investigate-comparison-execution-v1` manifest under
+`experiments/investigate-comparison-inputs/`. Its fields are `parent_plan_hash`, `frozen_at`,
+`code_hash`, `lock_hash`, `settings_hash`, `variant_profile`, `prediction`, `source_review`,
+`cache_backend`, and `qualifications`. Settings are canonical JSON with an absolute resolved data
+directory. File references contain `path` relative to that inputs directory and `sha256` of exact
+bytes; symlinks, traversal, changed files, duplicate keys and unknown fields are rejected.
+`qualifications` pins `fixed`, `baseline_counter`, `baseline_native`, `variant_counter`, and
+`variant_native` active receipt bytes; their existing immutable result checks still apply.
+
+The prediction record requires three substantive fields (`tool_use`, `cited_evidence`, `latency`)
+and `retrospective: false`. Source readiness requires the exact five task IDs, corpus hash,
+`scope_and_limitations` and `ready_for_development_exercise: true`. Cache/backend records require
+that corpus hash, `conditions`, `same_resident_model: true`, `frozen_source_cache: true`,
+`concurrent_requests: 1`, and `implicit_warmup: false`. Every record includes its `kind`, parent
+hash, `recorded_at` no later than the manifest freeze, and `attributed_to`. These are attributed
+inputs, not independent proof of human judgement or cache state. Blanket document approval does
+not supply a prediction or source review. Do not generate those answers on the user's behalf.
+
+`comparison-check --plan ... --manifest ...` checks these inputs and current admission gates without
+inference. `comparison-run` requires both explicit paths and passes those same checks before any
+root/output provisioning. It refuses any already claimed parent execution directory, even after
+an incomplete creation intent. There is no comparison resume, fixture flag, gate override, hidden
+warmup or automatic replacement. Later slots remain unstarted after interruption, cancellation,
+uncertain usage, overrun or admission failure. Original roots retain their existing inspection,
+trace/export and cancellation controls. Task success and claim support require separate review;
+empty claims never imply perfect precision and cache attribution never implies latency causality.
+
+Actual-agent acceptance is still blocked by T014/T025. No T020 comparison, provider generation,
+qualification refresh or source acquisition follows from this engineering checkpoint.

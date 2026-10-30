@@ -247,6 +247,17 @@ def parser() -> argparse.ArgumentParser:
     )
     compare = commands.add_parser("compare", help="Compare registered runs under recorded controls")
     compare.add_argument("--runs", nargs="+", required=True)
+    comparison_commands = []
+    for name in ("comparison-check", "comparison-run"):
+        command = commands.add_parser(
+            name,
+            help="Check the frozen comparison passively"
+            if name.endswith("check")
+            else "Explicitly execute the qualified frozen comparison once",
+        )
+        command.add_argument("--plan", type=Path, required=True)
+        command.add_argument("--manifest", type=Path, required=name.endswith("run"))
+        comparison_commands.append(command)
     for command in (
         freeze,
         index,
@@ -265,6 +276,7 @@ def parser() -> argparse.ArgumentParser:
         counter_smoke,
         agent_smoke,
         capability,
+        *comparison_commands,
     ):
         command.add_argument("--settings", type=Path, help="Optional application TOML settings")
     return result
@@ -301,6 +313,8 @@ def main(argv: list[str] | None = None) -> int:
         "reviews",
         "eval",
         "compare",
+        "comparison-check",
+        "comparison-run",
     }:
         return _library_command(arguments)
     try:
@@ -384,6 +398,24 @@ def _library_command(arguments: argparse.Namespace) -> int:
 
     try:
         settings = load_settings(arguments.settings)
+        if arguments.command in {"comparison-check", "comparison-run"}:
+            from research_assistant.investigate_comparison import (
+                ComparisonError,
+                check_comparison,
+                run_comparison,
+            )
+
+            checked = check_comparison(settings, arguments.plan, arguments.manifest)
+            if arguments.command == "comparison-check" or checked["status"] != "ready":
+                print(json.dumps(checked, sort_keys=True))
+                return 0 if checked["status"] == "ready" else 1
+            try:
+                result = asyncio.run(run_comparison(settings, arguments.plan, arguments.manifest))
+                print(json.dumps(result, sort_keys=True))
+                return 0 if result["status"] == "completed" else 1
+            except ComparisonError as error:
+                print(json.dumps({"error": error.code}), file=sys.stderr)
+                return 1
         if arguments.command == "eval":
             from research_assistant.evaluation import (
                 EvaluationError,
