@@ -238,8 +238,11 @@ report publication](docs/evidence/investigate/evidence-publication.md) now pass 
 checks. The [one actual-agent assessment](docs/evidence/investigate/agent.md) ran after refreshed
 4/4 counter and 10/10 native qualification, and **failed (0/1)**: the model requested another
 research tool during forced synthesis. The host blocked it and published a claim-free partial.
-**469 software tests pass** overall. `uv run --locked research-discovery-assistant agent-smoke`
+**481 software tests pass** overall. `uv run --locked research-discovery-assistant agent-smoke`
 is an explicit inference diagnostic, with every outcome retained; it does not enable general
-single-mode runs. [Synthesis-only remediation](docs/investigate-synthesis-decision.md) precedes
-adaptive recovery and public controls. Fixed remains the default. GitHub Actions workflows are
+single-mode runs. The [finish-only binding fix and separate trial](docs/evidence/investigate/synthesis-only.md)
+passed counter 5/5 and native 10/10 first, but the actual trial failed with provider HTTP 500 and
+one uncertain reservation. Agent readiness is blocked; no retry or retuning followed. The
+[next diagnostic boundary](docs/investigate-provider-failure-decision.md) precedes further actual
+work, adaptive recovery and public controls. Fixed remains the default. GitHub Actions workflows are
 prohibited; verification stays local.

@@ -306,3 +306,19 @@ transports are labelled and cannot pass the actual-agent gate. Scientific/semant
 human prediction/explanation and the five-question comparison remain separate. No retries, prompt
 retuning, model/provider changes or public `run --mode single` entry point are introduced. Refresh
 current-code qualification explicitly before the actual run; preserve all earlier results.
+
+T025 synthesis-only binding: before SDK invocation, forced synthesis narrows middleware research
+tools to an empty list; the existing ToolStrategy still supplies the exact `ModelComparison` tool.
+Count and forward that exact final-only wire, with unchanged system text, guard constants, original
+root ceilings and host response denial. Research history may refer to the full registry, while the
+current tool list must equal either the full registry or its exact final entry. The estimate's
+tool-schema hash binds the supplied list; the profile binds the registry. Reject all other subsets
+or mutated SDK tool lists before reservation/dispatch. A native research choice during final
+synthesis still consumes its actual model usage and cannot dispatch a tool.
+
+Counter qualification v2 requires the original four unchanged counting wires plus one declared
+finish-only wire with correlated synthetic research history, all within one original-ceiling root.
+Old receipts stay historical and cannot qualify the new shape. After fixture/package verification,
+the separately declared one-run trial in `docs/investigate-synthesis-decision.md` preserves the failed
+T014 parent and all agent criteria. No repair, prompt retuning, new evidence acquisition or general
+single-mode execution is introduced.

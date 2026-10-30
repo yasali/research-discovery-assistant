@@ -160,7 +160,10 @@ class AgentCounter:
             body = json.loads(wire, object_pairs_hook=_json_object, parse_constant=_reject_constant)
             request = _Request.model_validate_json(_json(body))
             # Literal validation can conflate JSON booleans and numeric literals; bind exact JSON.
-            if request.model != self.model_tag or _json(request.tools) != _json(self.tools):
+            if request.model != self.model_tag or _json(request.tools) not in (
+                self._tools_json,
+                _json(self.tools[-1:]),
+            ):
                 raise ValueError("request identity")
             if (
                 body["stream"] is not False
@@ -200,7 +203,7 @@ class AgentCounter:
                 raise ValueError("incomplete tool group")
             rendered = self.template.render(
                 messages=body["messages"],
-                tools=self.tools,
+                tools=request.tools,
                 add_generation_prompt=True,
                 enable_thinking=False,
             )
@@ -219,7 +222,7 @@ class AgentCounter:
                 request_hash=text_sha256(wire),
                 frame_hash=text_sha256(rendered),
                 counter_profile_hash=self.profile_hash,
-                tool_schema_hash=self.tool_schema_hash,
+                tool_schema_hash=text_sha256(_json(request.tools)),
                 message_count=len(request.messages),
                 wire_bytes=len(wire.encode()),
                 wire_tokens=wire_tokens,
@@ -234,7 +237,7 @@ class AgentCounter:
 
 
 def counter_probe_wires(model_tag: str) -> dict[str, str]:
-    """Four declared public counting shapes; synthetic past calls never execute tools."""
+    """Five declared public counting shapes; synthetic past calls never execute tools."""
     system = {
         "role": "system",
         "content": (
@@ -317,4 +320,11 @@ def counter_probe_wires(model_tag: str) -> dict[str, str]:
         if name == "repeated_context_format":
             body["format"] = ModelComparison.model_json_schema()
         result[name] = _json(body)
+    final = json.loads(result["one_result"])
+    final["messages"][0]["content"] = "Public synthetic counting fixture. Reply OK."
+    final["messages"][1]["content"] = "OK"
+    final["messages"][2]["tool_calls"][0]["function"]["arguments"]["paper_id"] = "paper:p"
+    final["messages"][-1]["content"] = '{"status":"unavailable"}'
+    final["tools"] = agent_tool_definitions()[-1:]
+    result["finish_only_history"] = _json(final)
     return result

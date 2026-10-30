@@ -430,6 +430,10 @@ def verify_trace(
             estimate.request_hash != text_sha256(wire)
             or estimate.wire_bytes != len(wire.encode())
             or estimate.message_count != len(body["messages"])
+            or estimate.tool_schema_hash
+            != text_sha256(
+                json.dumps(body["tools"], sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+            )
         ):
             raise EvidenceError("agent_trace_integrity")
         if reserved is not None and (

@@ -168,9 +168,9 @@ def parser() -> argparse.ArgumentParser:
     integration.add_argument("--profile", type=Path, default=default_model_profile())
     counter_smoke = commands.add_parser(
         "agent-counter-smoke",
-        help="Explicitly run four public full-history counting probes",
+        help="Explicitly run five public full-history counting probes",
         description=(
-            "Run four public counting probes on the existing local model, with no tool execution."
+            "Run five public counting probes on the existing local model, with no tool execution."
         ),
     )
     counter_smoke.add_argument("--profile", type=Path, default=default_agent_profile())

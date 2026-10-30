@@ -60,3 +60,12 @@ required for published single bundles; fixed provenance cannot carry it. Model a
 producers remain distinct. Immutable CAS publication uses the existing journal transaction and
 original deadline; no schema migration or new root budget is introduced. Adaptive checkpoints and
 public single-mode controls remain later tasks.
+
+## T025 synthesis counting scope
+
+The counter profile continues to bind the unchanged full registry. `CountEstimate.tool_schema_hash`
+binds the actual tool list in its counted request: either that full registry or the exact finish
+entry only. Existing full-tool trace estimates retain their meaning and passive verification.
+Counter qualification v2 requires all five declared shapes, including finish-only research history;
+v1 receipts remain historical and cannot grant readiness for the new request shape. No database
+migration or new task/checkpoint state is introduced.

@@ -1,0 +1,59 @@
+{
+  "schema_version": "synthesis-tool-exposure-trial-v1",
+  "purpose": "public_development_engineering_only",
+  "planned_agent_runs": 1,
+  "automatic_retry": false,
+  "parent_record": "experiments/agent-smoke/41a88dc64fd8474191d8310c07d9c602/result.json",
+  "parent_result_hash": "bc1e22920bd0f987d4640e37ef076d4db0127a965c95f9b0f27583c3410f18b8",
+  "case_plan": "configs/agent-runtime-check.json",
+  "case_plan_hash": "47d74bd95542452e6716bf449f8475ebe0e6749c7eac91e41c1758f9d106ee8e",
+  "case_plan_file_hash": "fdfcbef6e9b49fefcc432f8f8402e4da6ee8e457135a9c3a4e4fd0db73b4d513",
+  "code_hash": "db6b85e4cb486d6a3d136a6a3618da8ac64af2889e0f1443811adb8237ae525c",
+  "changed_variable": "forced_synthesis_exposes_only_exact_ModelComparison_tool",
+  "unchanged": [
+    "research_question",
+    "corpus_manifest",
+    "model_and_digest",
+    "system_and_final_instructions",
+    "copy_policy",
+    "research_tool_definitions",
+    "source_payloads",
+    "root_limits",
+    "synthesis_reserve",
+    "guard_constants",
+    "agent_acceptance_criteria"
+  ],
+  "counter_receipt_version": "agent-counter-qualification-v2",
+  "counting_plan_hash": "04fc2dd3a0bf279b38837b9f7b4a0e5f5fafbab9e29c82674c1b0cd8ed27b155",
+  "fifth_counting_wire_hash": "fae805a011d4c73d342661d90662b4bee1050ebb82d26debcf47f719d63fc6ac",
+  "fifth_counting_guard": 5827,
+  "original_four_wires": "byte_identical",
+  "prerequisites": [
+    "software_and_installed_wheel_checks_pass",
+    "five_counter_shapes_pass",
+    "unchanged_ten_native_cases_pass"
+  ],
+  "agent_criteria": [
+    "bundle_verified",
+    "cited_model_report",
+    "known_usage",
+    "model_dispatch",
+    "model_selected_research",
+    "native_finish",
+    "no_report_error",
+    "partial_scope",
+    "supplied_passages"
+  ],
+  "pass_rule": "all_original_nine_criteria_true_with_actual_transport",
+  "limits": {
+    "deadline_seconds": 120.0,
+    "max_input_tokens": 20000,
+    "max_model_calls": 10,
+    "max_output_tokens": 4000,
+    "max_retries_per_operation": 1,
+    "max_tool_attempts": 12,
+    "tool_timeout_seconds": 10.0
+  },
+  "command": "uv run --locked --no-sync research-discovery-assistant agent-smoke --plan configs/agent-runtime-check.json",
+  "on_failure": "retain_all_outcomes_no_retry_or_retuning"
+}

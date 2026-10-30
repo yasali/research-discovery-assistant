@@ -1,5 +1,23 @@
 # Cross-artifact analysis record — Investigate
 
+## T025 bounded change review — 30 October 2026
+
+Synthesis-only tool narrowing preserves INV-005–008, INV-010 and INV-012: host admission, source
+authority, original budgets, final instructions and all nine actual-agent criteria stay fixed.
+Installed binding behavior is recorded in `docs/investigate-synthesis-decision.md`. The new fifth
+counting shape and v2 receipt explicitly supersede four-shape readiness for current code; original
+wires/results/profile and historical v1 receipts remain intact. Each request estimate hashes its
+actual tool list; the profile still pins the full registry. Old full-tool single traces remain
+passively verifiable. This is the implementation agent's bounded consistency review, not a human
+semantic/source or learning review.
+
+Fixture and installed-wheel checks precede the separately pinned one-run trial in
+`docs/evidence/investigate/synthesis-trial-plan.json`. A failed trial remains failed; no source,
+human, scientific or release gate closes from tool-schema or citation-resolution checks. No
+constitutional exception, dependency, public mode or GitHub workflow is introduced.
+
+## Original feature analysis
+
 This records the read-only analysis performed after task generation and before runtime edits.
 The analysis itself changed no artifacts. Subsequent implementation records results in task evidence.
 

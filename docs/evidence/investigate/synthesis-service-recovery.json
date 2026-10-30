@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-30",
+  "prior_counting_invocation": "experiments/agent-counter-smoke/ca915f12a9c240cfade5492ed565a26e/result.json",
+  "prior_result_hash": "55d5f451c18d580d2d7184b955c05b1b3f5242f23e24a66513366f59cf916f03",
+  "failure": "model_transport_error_before_chat",
+  "tokens_consumed": 0,
+  "native_probes_started": false,
+  "agent_trial_started": false,
+  "recovery": "start_existing_same_version_service_with_NO_CLOUD_and_NOPRUNE",
+  "additional_counting_invocations_allowed": 1,
+  "agent_trial_runs_allowed": 1,
+  "criteria_or_prompts_changed": false
+}

@@ -201,9 +201,11 @@ stdio initialization/discovery/calls against temporary synthetic sources, with z
 Imports and construction start no subprocess; entering `private_mcp(service)` explicitly starts
 one private child under a host-owned existing task. No standalone public MCP listener is exposed.
 The [full-history counter](evidence/investigate/counter.md) has a separate profile/qualification.
-`uv run --locked research-discovery-assistant agent-counter-smoke --qualify` explicitly runs four
+`uv run --locked research-discovery-assistant agent-counter-smoke --qualify` explicitly runs five
 public model counting checks, with no tool execution or automatic retry. It saves a separate
-passed/failed active qualification, leaving fixed qualification unchanged. Changed code, schemas,
+passed/failed v2 active qualification, leaving fixed qualification unchanged. T025 adds one
+finish-only/history shape after the four unchanged original wires. Historical v1 receipts cannot
+qualify the new shape. Changed code, schemas,
 profile, lock or model identity invalidates its readiness; imports/doctor never run these probes.
 The [ten native-tool probes](evidence/investigate/capability.md) now have an explicit
 `agent-capability-probes --qualify` command. It runs ten separate bounded synthetic tasks with
@@ -231,7 +233,12 @@ performs no migration/acquisition, and saves observation, usage and report/bundl
 `experiments/agent-smoke/`. Exit 0 requires an actual model-produced cited report meeting every
 structural criterion. The recorded exit was 1: a research-tool choice during forced synthesis was
 blocked, leaving a claim-free host partial. Do not rerun it to select a pass. T025's
-[fixture/design remediation](investigate-synthesis-decision.md) precedes further actual-agent work.
+[finish-only binding fix](evidence/investigate/synthesis-only.md) passes its fixture/package checks.
+After explicit service restoration and counter 5/5 / native 10/10 qualification, its separately
+declared one-run trial failed with HTTP 500 during the correctly narrowed final call. One uncertain
+reservation remains charged; agent counter readiness was invalidated. Do not refresh and retry
+that operation to clear uncertainty. The [next diagnostic boundary](investigate-provider-failure-decision.md)
+uses existing evidence and fixtures before any new generation.
 No general single-mode CLI/API/UI run command is available; fixed remains default. Code changes
 invalidate qualification until explicitly refreshed. Scientific/source and human gates remain open.
 

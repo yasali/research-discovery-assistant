@@ -58,13 +58,20 @@ fields left pending until supplied.
 
 ## Dependencies and execution
 
-- [ ] T025 After T014's recorded synthesis-only failure, reproduce full-tool exposure during forced
+- [X] T025 After T014's recorded synthesis-only failure, reproduce full-tool exposure during forced
   synthesis with fixtures, inspect the installed native binding path and design one bounded change
   in `docs/investigate-synthesis-decision.md` before further actual-agent inference. Preserve the
   failed trace, question/corpus/model/copy policy, original ceilings, conservative counting and all
   criteria. Any changed final-tool wire shape needs its own pinned counting/admission coverage and
   compatible qualification. Do not rerun the original check silently, weaken the guard or advance
   successful-agent claims. This remediation precedes T015–T017. [INV-005–008, INV-010–012, INV-015]
+
+- [ ] T026 Diagnose the separately recorded T025 final-call HTTP 500 without additional generation;
+  define a privacy-preserving status/phase/category record and provider boundary checks in
+  `docs/investigate-provider-failure-decision.md`. Retain the uncertain reservation, failed counter
+  readiness and both agent outcomes. Establish the cause and pin any subsequent single-variable
+  trial before inference; do not retry, raise limits, relax counting or expose raw/private provider
+  payloads to seek a pass. This precedes T015–T017 successful-agent readiness. [INV-005, INV-007–008, INV-010–012, INV-015]
 
 - [X] T024 Approved on 29 October 2026: implement and run once the separately pinned query-copy
   experiment from `docs/investigate-query-copy-decision.md`, comparing against the 9/10 ID-copy
@@ -151,3 +158,13 @@ denied dispatch and published a verified claim-free partial; two model calls use
 139 output tokens with zero unresolved usage. All 248 prior capability files remain intact. The
 original check was not retried or retuned. T025 fixture/design remediation is next before T015–T017;
 successful-agent, human, scientific/source and release readiness remain open.
+
+T025 evidence: `docs/evidence/investigate/synthesis-only.{md,json}`. Finish-only binding, exact
+wire/count/tool-list identity and v2 five-shape qualification are implemented. Twelve new boundary
+checks, 65 focused checks and 481 Python tests pass. A zero-chat endpoint failure was retained;
+after restoring the same existing service, counter 5/5 and unchanged native 10/10 passed. The one
+predeclared actual trial FAILED (0/1): first request byte-identical; second request narrowed correctly
+but received HTTP 500. Host partial retains no generated findings and one uncertain reservation
+charged at 8,572 input / 512 output. Agent readiness was invalidated; no further trial occurred.
+All 341 prior files and known historical immutable receipts remain intact. T026 diagnostic/design
+work is next; T015–T017 and human/scientific/source/release readiness remain unfinished.

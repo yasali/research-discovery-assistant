@@ -50,7 +50,7 @@ def test_profile_is_separate_and_reads_assets_without_writes(agent_files):
     assert counter.exact is False
     assert counter.profile_hash != counter.base.profile_hash
     wires = counter_probe_wires(counter.model_tag)
-    assert len(wires) == 4
+    assert len(wires) == 5
     estimates = [counter.estimate(wire) for wire in wires.values()]
     assert estimates[1].message_count > estimates[0].message_count
     assert estimates[2].message_count > estimates[1].message_count

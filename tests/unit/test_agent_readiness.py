@@ -106,15 +106,15 @@ async def test_probe_accounting_retains_all_outcomes_and_never_retries(
     result = await smoke_agent_counter(
         settings, base, profile, qualify=True, transport=httpx.MockTransport(respond)
     )
-    assert len(result["probes"]) == 4
-    assert len(chats) == (4 if fault == "passed" else 0 if fault == "identity" else 1)
-    assert result["usage"]["model_calls"] == (4 if fault == "passed" else 1)
+    assert len(result["probes"]) == 5
+    assert len(chats) == (5 if fault == "passed" else 0 if fault == "identity" else 1)
+    assert result["usage"]["model_calls"] == (5 if fault == "passed" else 1)
     assert result["usage"]["tool_attempts"] == 0
     text = Path(result["record"]).read_text()
     assert "private-canary" not in text and "secret-canary" not in text
     if fault == "passed":
         assert result["status"] == "passed" and result["qualification_saved"]
-        assert result["usage"]["input_tokens"] == 80
+        assert result["usage"]["input_tokens"] == 100
         receipt = load_agent_qualification(settings, counter)
         assert receipt.passed and receipt.counting_exact is False
         assert all(probe["status"] == "passed" for probe in result["probes"])
@@ -139,7 +139,7 @@ def test_counter_command_help_is_passive(tmp_path, monkeypatch, capsys):
         main(["agent-counter-smoke", "--help"])
     assert result.value.code == 0
     assert not list(tmp_path.iterdir())
-    assert "four" in capsys.readouterr().out
+    assert "five" in capsys.readouterr().out
 
 
 @pytest.mark.asyncio
@@ -182,8 +182,44 @@ async def test_last_moment_cancel_denies_chat_and_saved_results_are_hash_checked
     result = await smoke_agent_counter(
         settings, base, profile, qualify=True, transport=httpx.MockTransport(respond)
     )
-    assert result["status"] == "cancelled" and len(chats) == 4
+    assert result["status"] == "cancelled" and len(chats) == 5
     assert result["usage"]["input_tokens"] == result["usage"]["output_tokens"] == 0
     assert result["usage"]["model_calls"] == 1 and result["usage"]["unresolved"] == 0
     with pytest.raises(ModelError):
+        load_agent_qualification(settings, counter)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("fault", ["prior_version", "missing_fifth_shape"])
+async def test_old_or_incomplete_receipt_cannot_qualify_final_shape(
+    agent_files, tmp_path, monkeypatch, fault
+):
+    from research_assistant.contracts import canonical_json, text_sha256
+
+    data, base, profile = agent_files
+    monkeypatch.chdir(tmp_path)
+    counter = AgentCounter(data, base, profile)
+    settings = Settings(
+        data_dir=data, model_tag=counter.model_tag, expected_model_digest=counter.expected_digest
+    )
+    await smoke_agent_counter(
+        settings,
+        base,
+        profile,
+        qualify=True,
+        transport=httpx.MockTransport(
+            lambda request: httpx.Response(200, json=response_for(request.url.path))
+        ),
+    )
+    receipt = load_agent_qualification(settings, counter)
+    assert receipt.schema_version == "agent-counter-qualification-v2" and receipt.probe_count == 5
+    values = (
+        {"schema_version": "agent-counter-qualification-v1"}
+        if fault == "prior_version"
+        else {"probe_count": 4}
+    )
+    body = canonical_json(receipt.model_copy(update=values))
+    (data / "qualifications/agent-counter-active.json").write_text(body)
+    (data / "qualifications/agent-counter" / (text_sha256(body) + ".json")).write_text(body)
+    with pytest.raises(ModelError, match="agent_counter_not_qualified"):
         load_agent_qualification(settings, counter)

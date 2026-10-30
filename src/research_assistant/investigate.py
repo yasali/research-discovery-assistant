@@ -219,7 +219,7 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
         )
         system = SYSTEM + FINAL if synthesis else SYSTEM
         if synthesis:
-            wire = session.wire(request.messages, system)
+            wire = session.wire(request.messages, system, synthesis=True)
             estimate = session.runner.counter.estimate(wire)
         if estimate.estimated_input > limits.max_input_tokens - usage.input_tokens:
             raise ModelError("agent_synthesis_exhausted")
@@ -240,7 +240,9 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
         try:
             response = await handler(
                 request.override(
-                    system_message=SystemMessage(content=system), model_settings={"stream": False}
+                    system_message=SystemMessage(content=system),
+                    tools=[] if synthesis else request.tools,
+                    model_settings={"stream": False},
                 )
             )
             if ticket.error:
@@ -415,7 +417,7 @@ class _Session:
         self.runner.check(self.task)
         self.book.remaining_seconds(self.task.task_id, self.task.owner_id)
 
-    def wire(self, messages: Sequence[BaseMessage], system: str) -> str:
+    def wire(self, messages: Sequence[BaseMessage], system: str, *, synthesis: bool = False) -> str:
         history: list[dict[str, Any]] = [{"role": "system", "content": system}]
         pending: list[tuple[str, str]] = []
         for message in messages:
@@ -454,7 +456,7 @@ class _Session:
             {
                 "model": self.runner.counter.model_tag,
                 "messages": history,
-                "tools": self.runner.counter.tools,
+                "tools": self.runner.counter.tools[-1:] if synthesis else self.runner.counter.tools,
                 "stream": False,
                 "think": False,
                 "options": {"temperature": 0, "seed": 0, "num_ctx": 24000, "num_predict": OUTPUT},

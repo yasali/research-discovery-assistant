@@ -54,9 +54,12 @@ exact scope and implemented commands. Public probe success does not establish le
 
 ## Full-history counter qualification
 
-`uv run --locked research-discovery-assistant agent-counter-smoke --qualify` explicitly runs four
+`uv run --locked research-discovery-assistant agent-counter-smoke --qualify` explicitly runs five
 public counting shapes on the existing local model under one isolated root. It executes no tools
-and does not test native decision adequacy. See [actual results](../../docs/evidence/investigate/counter.md).
+and does not test native decision adequacy. The original four wires remain unchanged; T025 adds
+finish-only/history counting and requires a v2 receipt. Historical v1 receipts do not qualify that
+new shape. See [original results](../../docs/evidence/investigate/counter.md) and the
+[synthesis-only decision](../../docs/investigate-synthesis-decision.md).
 Changed package/profile/schema/lock or model identity invalidates the separate saved qualification;
 imports and doctor never refresh it. A failed explicit qualification saves a failed active receipt.
 
@@ -96,6 +99,11 @@ The model selected another research tool during forced synthesis; the host block
 a claim-free partial. `uv run --locked research-discovery-assistant agent-smoke` is the implemented
 explicit diagnostic for the pinned public plan, with no acquisition/migration. Its recorded exit
 was 1; preserve the failed run instead of retrying to select a pass. See the
-[next fixture/design boundary](../../docs/investigate-synthesis-decision.md). There is no general
+[synthesis-only decision](../../docs/investigate-synthesis-decision.md). Its implemented binding fix
+and [separate trial](../../docs/evidence/investigate/synthesis-only.md) passed counter 5/5 and native
+10/10, then failed at provider HTTP 500 on final synthesis. The host retains one uncertain reservation
+and blocks agent readiness; no further generation followed. The
+[next diagnostic boundary](../../docs/investigate-provider-failure-decision.md) uses saved evidence
+and fixtures. There is no general
 single-mode run command yet. New runtime code must receive explicit matching qualification before
 actual inference. GitHub Actions workflows are prohibited; verification stays local.

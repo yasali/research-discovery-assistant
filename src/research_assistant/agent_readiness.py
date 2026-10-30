@@ -33,7 +33,7 @@ from research_assistant.storage import ACTIVE, Store, migrate
 
 
 class CounterQualification(Record):
-    schema_version: str = "agent-counter-qualification-v1"
+    schema_version: str = "agent-counter-qualification-v2"
     checked_at: AwareDatetime
     identity: ModelIdentity | None
     counter_profile_hash: Sha256
@@ -41,7 +41,7 @@ class CounterQualification(Record):
     probe_plan_hash: Sha256
     code_hash: Sha256
     lock_hash: Sha256
-    probe_count: int = Field(ge=0, le=4)
+    probe_count: int = Field(ge=0, le=5)
     passed: bool
     counting_exact: bool = False
     result_hash: Sha256
@@ -82,7 +82,7 @@ def load_agent_qualification(settings: Settings, counter: AgentCounter) -> Count
         wires = counter_probe_wires(counter.model_tag)
         if (
             result["status"] != "passed"
-            or len(result["probes"]) != 4
+            or len(result["probes"]) != len(wires)
             or [row["name"] for row in result["probes"]] != list(wires)
             or any(
                 result[key] != getattr(receipt, key)
@@ -94,7 +94,7 @@ def load_agent_qualification(settings: Settings, counter: AgentCounter) -> Count
                     "lock_hash",
                 )
             )
-            or result["usage"]["model_calls"] != 4
+            or result["usage"]["model_calls"] != len(wires)
             or result["usage"]["tool_attempts"] != 0
             or result["usage"]["unresolved"] != 0
             or any(
@@ -111,8 +111,8 @@ def load_agent_qualification(settings: Settings, counter: AgentCounter) -> Count
         if (
             not receipt.passed
             or receipt.counting_exact
-            or receipt.probe_count != 4
-            or receipt.schema_version != "agent-counter-qualification-v1"
+            or receipt.probe_count != len(wires)
+            or receipt.schema_version != "agent-counter-qualification-v2"
             or receipt.counter_profile_hash != counter.profile_hash
             or receipt.tool_schema_hash != counter.tool_schema_hash
             or receipt.probe_plan_hash
@@ -198,7 +198,7 @@ async def smoke_agent_counter(
         task_id="counter-task:" + run_id,
         owner_id="local-agent-counter",
         request=ResearchRequest(question=text, corpus_id=corpus_id),
-        limits=RootLimits(max_model_calls=4, max_output_tokens=512),
+        limits=RootLimits(max_model_calls=len(wires), max_output_tokens=128 * len(wires)),
         created_at=now,
         deadline_at=now + timedelta(seconds=120),
         configuration_hash=counter.profile_hash,
