@@ -227,15 +227,19 @@ The first [ten native capability probes](docs/evidence/investigate/capability.md
 5/10 passes: the model shortened registered IDs in five tasks, and the host rejected those lookups.
 The approved [ID-copy experiment](docs/evidence/investigate/id-copy-experiment.md) reached 9/10,
 followed by the approved [query-copy experiment](docs/evidence/investigate/query-copy-experiment.md)
-at **10/10**. The combined instruction is frozen and single-mode contract work may proceed.
-Adaptive runtime and single-mode CLI/API/UI selection remain unavailable.
+at **10/10**. The combined instruction is frozen. General single-mode CLI/API/UI selection remains
+unavailable; the diagnostic assessment below records actual runtime readiness.
 
 The [single-mode record foundation](docs/evidence/investigate/single-records.md) is now implemented:
 explicit single/single-v1 records preserve the same root ledger and recovery limits, with paired
 provenance and fixed-runner guards. The [internal bounded framework proposal runtime](docs/evidence/investigate/runtime.md)
 is implemented and passes 32 controlled HTTP checks. [Producer-bound evidence validation and
 report publication](docs/evidence/investigate/evidence-publication.md) now pass 21 additional boundary
-checks; **461 software tests pass** overall. A bounded actual-agent check is next. The existing
-CLI/API/UI still run fixed mode only. Later
-inference requires qualification matching the completed runtime code. GitHub Actions workflows
-are prohibited; verification stays local.
+checks. The [one actual-agent assessment](docs/evidence/investigate/agent.md) ran after refreshed
+4/4 counter and 10/10 native qualification, and **failed (0/1)**: the model requested another
+research tool during forced synthesis. The host blocked it and published a claim-free partial.
+**469 software tests pass** overall. `uv run --locked research-discovery-assistant agent-smoke`
+is an explicit inference diagnostic, with every outcome retained; it does not enable general
+single-mode runs. [Synthesis-only remediation](docs/investigate-synthesis-decision.md) precedes
+adaptive recovery and public controls. Fixed remains the default. GitHub Actions workflows are
+prohibited; verification stays local.

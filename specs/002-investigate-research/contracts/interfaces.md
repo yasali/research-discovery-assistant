@@ -289,3 +289,20 @@ root reservations and per-call packet/wire; report claims cannot be revalidated 
 scope during read/export. Public CLI/API/UI selection remains T017, adaptive resume remains T015,
 and actual-model runtime execution remains T014 after explicit compatible qualification. No GitHub
 Actions workflow or remote CI is added.
+
+T014 explicit `agent-smoke` runs one predeclared public development case from
+`configs/agent-runtime-check.json`, using the hash-pinned existing frozen pilot and the unchanged
+model, copy policy, tools and original root ceilings. Load compatible counter/native qualification
+and verify the corpus hash before creating any run/task. Do not migrate, acquire sources or mutate
+existing corpus/index/model assets. Create one fresh host-owned root with full execution context;
+claim and run once under its exclusive lock, recording the safe observation before publication so
+publication failures cannot discard the trace. This final observation is not a resumable checkpoint.
+
+Retain plan, every outcome (including cancellation/error/partial), trace, original ledger usage,
+report/bundle hashes and elapsed time under an ignored experiment directory. A trace exercise passes
+only with known usage, actual model-selected research-tool execution, supplied passage context, a
+valid native finish and a model-produced cited partial report verified by read/export. Fixture
+transports are labelled and cannot pass the actual-agent gate. Scientific/semantic/source acceptance,
+human prediction/explanation and the five-question comparison remain separate. No retries, prompt
+retuning, model/provider changes or public `run --mode single` entry point are introduced. Refresh
+current-code qualification explicitly before the actual run; preserve all earlier results.

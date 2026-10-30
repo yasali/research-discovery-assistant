@@ -73,3 +73,23 @@ def default_capability_plan() -> Path:
     if source.is_file():
         return source
     return Path(sys.prefix) / "share" / "research-discovery-assistant" / name
+
+
+def default_agent_check_plan() -> Path:
+    name = "agent-runtime-check.json"
+    source = Path(__file__).resolve().parent.parent.parent / "configs" / name
+    return (
+        source
+        if source.is_file()
+        else Path(sys.prefix) / "share" / "research-discovery-assistant" / name
+    )
+
+
+def default_agent_policy() -> Path:
+    name = "agent-query-copy-experiment.json"
+    source = Path(__file__).resolve().parent.parent.parent / "configs" / name
+    return (
+        source
+        if source.is_file()
+        else Path(sys.prefix) / "share" / "research-discovery-assistant" / name
+    )

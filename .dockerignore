@@ -16,3 +16,4 @@
 **/*.pyc
 **/*.egg-info/
 !configs/agent-query-copy-experiment.json
+!configs/agent-runtime-check.json

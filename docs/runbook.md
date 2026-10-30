@@ -215,8 +215,7 @@ passed 10/10 and froze the combined instruction. Its explicit inference command 
 `agent-capability-probes --experiment configs/agent-query-copy-experiment.json --qualify`; it requires
 the pinned parent/original artifacts and current counter qualification. Earlier policy scopes cannot
 inherit its pass. Single-mode contract work can proceed; changed code requires matching qualification.
-No single-agent
-runtime is available yet. For passive inspection, open the saved capability JSON and learning guide.
+For passive inspection, open the saved capability JSON and learning guide.
 No automatic source/model acquisition or hosted tracing is enabled.
 
 T011 [single-mode records and recovery allowlists](evidence/investigate/single-records.md) are
@@ -224,7 +223,16 @@ implemented. Existing fixed task creation/execution rejects single with `mode_no
 accepting the record schema does not enable public single execution. T012 [internal framework proposal
 runtime](evidence/investigate/runtime.md) passes 32 controlled HTTP checks. T013 [producer-bound
 validation and publication](evidence/investigate/evidence-publication.md) pass 21 additional boundary
-checks; T014 bounded actual-agent verification is next. No single-mode CLI/API/UI run command is available. The historical 10/10
-policy result remains intact, but later inference needs qualification for the finished runtime code.
+checks. T014's [one actual-agent assessment](evidence/investigate/agent.md) **failed (0/1)** after
+current-code 4/4 counter and 10/10 native qualification. `uv run --locked
+research-discovery-assistant agent-smoke` explicitly runs the pinned public case in
+`configs/agent-runtime-check.json`; it requires an existing compatible corpus and qualifications,
+performs no migration/acquisition, and saves observation, usage and report/bundle hashes under
+`experiments/agent-smoke/`. Exit 0 requires an actual model-produced cited report meeting every
+structural criterion. The recorded exit was 1: a research-tool choice during forced synthesis was
+blocked, leaving a claim-free host partial. Do not rerun it to select a pass. T025's
+[fixture/design remediation](investigate-synthesis-decision.md) precedes further actual-agent work.
+No general single-mode CLI/API/UI run command is available; fixed remains default. Code changes
+invalidate qualification until explicitly refreshed. Scientific/source and human gates remain open.
 
 GitHub Actions workflows must not be created. Run verification locally; no remote CI is part of this checkpoint.

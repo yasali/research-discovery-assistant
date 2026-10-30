@@ -82,7 +82,7 @@ subsequently passed 10/10 with the same controls. Its separately versioned expli
 is `agent-capability-probes --experiment configs/agent-query-copy-experiment.json --qualify`.
 The combined trusted instruction is frozen; T011 may proceed. Passive readiness inspection must
 select that exact experiment and compatible code/model identities. Earlier policies retain their
-failures. Adaptive runtime and single-mode CLI/API/UI selection are still unavailable.
+failures. General single-mode CLI/API/UI selection is still unavailable.
 
 ## Single-mode record foundation
 
@@ -90,6 +90,12 @@ T011 [record/ledger/recovery/provenance checks](../../docs/evidence/investigate/
 pass. This boundary preserves fixed defaults and rejects single in the existing fixed executor/API.
 T012 [internal framework proposal runtime](../../docs/evidence/investigate/runtime.md) is implemented
 with 32 controlled HTTP checks. T013 [evidence validation/publication](../../docs/evidence/investigate/evidence-publication.md)
-passes 21 additional checks; T014 bounded actual-agent verification is next. There is no supported
+passes 21 additional checks. T014's [actual assessment](../../docs/evidence/investigate/agent.md)
+refreshed counter 4/4 and native qualification 10/10, then **failed the one agent case (0/1)**.
+The model selected another research tool during forced synthesis; the host blocked it and published
+a claim-free partial. `uv run --locked research-discovery-assistant agent-smoke` is the implemented
+explicit diagnostic for the pinned public plan, with no acquisition/migration. Its recorded exit
+was 1; preserve the failed run instead of retrying to select a pass. See the
+[next fixture/design boundary](../../docs/investigate-synthesis-decision.md). There is no general
 single-mode run command yet. New runtime code must receive explicit matching qualification before
 actual inference. GitHub Actions workflows are prohibited; verification stays local.

@@ -1,0 +1,16 @@
+{
+  "schema_version": "single-agent-check-v1",
+  "purpose": "public_development_actual_agent_check",
+  "corpus_id": "corpus:3b7b03c6d4bb188ae4eb13913dd0336a961f6adf9cb7f932f4d4b875706a98ac",
+  "corpus_hash": "6e9855136435eb2c39064767bb886135576178be668b8a8e33342cfdbde15f2a",
+  "question": "Inspect evaluation details for registered paper openalex:W2807111212 in this frozen corpus. Use search_passages for that paper ID with query evaluation and limit 2. Then report one finding supported by a returned passage ID, preserving its evidence level and any conditions actually stated. Finish with a partial comparison and explicit missing-context gaps. Do not infer whole-paper coverage or invent evaluation results.",
+  "limits": {
+    "max_tool_attempts": 12,
+    "max_model_calls": 10,
+    "max_input_tokens": 20000,
+    "max_output_tokens": 4000,
+    "deadline_seconds": 120.0,
+    "tool_timeout_seconds": 10.0,
+    "max_retries_per_operation": 1
+  }
+}

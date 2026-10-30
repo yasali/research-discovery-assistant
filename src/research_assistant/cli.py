@@ -13,6 +13,8 @@ from typing import Any
 
 from research_assistant import __version__
 from research_assistant.code_identity import (
+    default_agent_check_plan,
+    default_agent_policy,
     default_agent_profile,
     default_capability_plan,
     default_model_profile,
@@ -197,6 +199,14 @@ def parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Save actual capability readiness or a failed receipt",
     )
+    agent_smoke = commands.add_parser(
+        "agent-smoke", help="Explicitly run one bounded frozen-corpus agent check"
+    )
+    agent_smoke.add_argument("--plan", type=Path, default=default_agent_check_plan())
+    agent_smoke.add_argument("--profile", type=Path, default=default_agent_profile())
+    agent_smoke.add_argument("--base-profile", type=Path, default=default_model_profile())
+    agent_smoke.add_argument("--capability-plan", type=Path, default=default_capability_plan())
+    agent_smoke.add_argument("--policy", type=Path, default=default_agent_policy())
     run = commands.add_parser("run", help="Run one recorded fixed comparison")
     run.add_argument("--query", required=True)
     run.add_argument("--corpus", required=True)
@@ -248,6 +258,7 @@ def parser() -> argparse.ArgumentParser:
         *task_commands,
         integration,
         counter_smoke,
+        agent_smoke,
         capability,
     ):
         command.add_argument("--settings", type=Path, help="Optional application TOML settings")
@@ -273,6 +284,7 @@ def main(argv: list[str] | None = None) -> int:
         "integration-smoke",
         "agent-counter-smoke",
         "agent-capability-probes",
+        "agent-smoke",
         "run",
         "status",
         "trace",
@@ -446,6 +458,21 @@ def _library_command(arguments: argparse.Namespace) -> int:
             )
             print(json.dumps(result, sort_keys=True))
             return 0 if result["native_gate_passed"] else 1
+        if arguments.command == "agent-smoke":
+            from research_assistant.agent_check import run_agent_check
+
+            result = asyncio.run(
+                run_agent_check(
+                    settings,
+                    arguments.base_profile,
+                    arguments.profile,
+                    arguments.plan,
+                    arguments.capability_plan,
+                    arguments.policy,
+                )
+            )
+            print(json.dumps(result, sort_keys=True))
+            return 0 if result["actual_agent_check_passed"] else 1
         if arguments.command == "curate-pilot":
             from research_assistant.curation import curate_collections, load_curation
 
