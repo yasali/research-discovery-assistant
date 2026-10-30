@@ -265,3 +265,11 @@ and seven UI fixtures pass. No actual inference occurred. Code changes invalidat
 until explicitly refreshed. Scientific/source and human gates remain open.
 
 GitHub Actions workflows must not be created. Run verification locally; no remote CI is part of this checkpoint.
+
+T019's [comparison definition](evidence/investigate/comparison-plan.md) and
+`configs/investigate-development.json` are plan-only artifacts. The fixed-only `eval` loader rejects
+that schema; no comparison-run command exists yet. Do not treat historical fixed outputs as matched
+controls: fixed uses a 4000 per-call output cap and single uses 512. T027/T028/T029 add the common
+comparison cap, isolated description variant and guarded executor before T020 can run. Original root
+ceilings, failed outcomes, unknown usage and review denominators remain unchanged. The requested
+human prediction is separate from document approval and is not supplied by the agent.

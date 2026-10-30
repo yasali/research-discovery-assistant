@@ -79,3 +79,16 @@ For each step, the human record fields remain: `date`, `artifact/task identity`,
 `actual command`, `observations`, `explanation`, `prediction was retrospective`, and `remaining gap`.
 All are **pending** until supplied by the user. T018's exercise preparation is complete; the eight
 human learning outcomes and the overall Investigate learning gate remain open.
+
+## Current inspection pointers — 30 October 2026
+
+The exercise text above preserves the earlier 5/10 capability state. The separately recorded
+approved experiments subsequently reached 9/10 and 10/10, but actual-agent assessments failed;
+current public single execution remains disabled. Engineering now includes recovery, cancellation
+and passive mode controls. Those changes do not fill any human learning row.
+
+For step 7, inspect the [defined five-question plan](../../evidence/investigate/comparison-plan.md)
+and exact proposed description replacement. The user's prediction was requested before any new
+comparison results; it remains pending. A future prediction record must bind the plan hash and
+identify whether it was retrospective. No new experiment, prediction, explanation or task-success
+review is authored as human evidence here.

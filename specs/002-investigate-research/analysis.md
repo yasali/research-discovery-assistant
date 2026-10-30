@@ -1,5 +1,21 @@
 # Cross-artifact analysis record — Investigate
 
+## T019 bounded definition review — 30 October 2026
+
+The existing approved public five-task audit subset satisfies question/criterion provenance for
+definition, while its partial pool, absent task-success reviews and missing learning inputs remain
+explicit. Plan slots are not execution evidence. Fresh matched controls are necessary because old
+fixed roots bind earlier software and a 4000 per-call cap, versus single's 512. The common 512
+comparison cap preserves original cumulative/root limits; an isolated single description leaf and
+derived identity/profile changes preserve INV-007–009 and INV-013. T027–T029 expose the missing
+buildable controls/executor before T020, rather than claiming a runnable comparison exists.
+
+Current code/lock are definition references only; a later execution manifest must bind the
+unchanged plan, then-verified code, qualifications and substantive human/source/cache evidence.
+Historical failures, unknown usage, all fifteen future denominators and independent review coverage
+remain intact. No source/model request, qualification refresh, baseline mutation or human learning
+claim is introduced. Requirements checklist markers are unchanged; no constitutional exception.
+
 ## T015 bounded recovery review — 30 October 2026
 
 Installed checkpoint/serializer inspection supports strict host-owned public snapshots and typed

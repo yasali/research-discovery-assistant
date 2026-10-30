@@ -389,3 +389,32 @@ agent record. Interrupted tasks expose journal diagnostics, without treating a c
 accepted report. Resume is explicit, validates compatibility before scheduling, preserves root,
 deadline and usage, and repeats validation under the execution lock. Cancellation commits the
 original root before signalling the in-process job. Foreign-owner reads/writes have no effects.
+
+## T019 comparison definition
+
+`configs/investigate-development.json` is a plan-only `investigate-comparison-plan-v1` document,
+not an `EvaluationPlan` or a new runnable command. Reuse the five public development tasks from
+the previously declared audit subset (dev-01/04/06/11/13), preserving their reviewed questions,
+criteria, partial-pool status and exact prior fixed bundles. Hash the complete source task file,
+selected canonical records, historical summary, model/counter/tool/policy/packet identities and
+current code/lock. Historical fixed results are references, not matched current-code controls.
+
+Declare five fresh matched fixed roots, five unchanged single roots and five single roots with
+exactly one `search_passages` description replacement. The question, source snapshot, model,
+options, arguments/results, copy policy and original root ceilings otherwise remain fixed. Derived
+registry/profile/wire hashes must change and receive compatible qualification without editing the
+active baseline. No variant is installed by writing this plan. Restore the baseline hashes after
+the repeat, or record a separate explicit decision before any future freeze.
+
+The present fixed runner uses `num_predict=4000`, while single uses 512. The declared matched
+comparison uses 512 for both, with the original 4000 cumulative-output ceiling; implement and
+verify that comparison-only fixed binding before execution. Do not silently lower the root ceiling
+or present old fixed traces as settings-matched results. Predeclare consistent model/cache/backend
+conditions and record unknown timing conditions instead of assuming warmth or throughput.
+
+All fifteen planned slots start `not_started`; missing claim/task judgements and human predictions
+remain null. Report support/audited, audited/total claims, reviewed/planned task outcomes, failures,
+empty claims, uncertainty and charged resources independently. Partial relevance pools cannot
+produce recall/nDCG. Actual-agent acceptance, compatible qualification, source/task readiness,
+verified variant/alignment support and actual human inputs remain execution gates. Definition and
+passive identity checks perform no model/source request, root creation or qualification refresh.

@@ -132,3 +132,9 @@ There is no user setting to bypass actual-agent acceptance. Sixteen new Python c
 UI fixtures pass; the full suite has 589 Python tests and seven UI fixtures. The browser's passive
 accessibility read confirms the fixed default and disabled single choice. Actual-agent, scientific,
 source, human and release gates remain open.
+
+T019 [comparison definition](../../docs/evidence/investigate/comparison-plan.md) reuses the five
+previously declared reviewed public tasks and pins their historical partial bundles. Fifteen new
+slots are `not_started`. The JSON is not accepted by the fixed `eval` command. T027–T029 must add
+matched per-call output settings, isolated one-description variant support and a gated executor.
+No actual run, profile change, qualification refresh or human review follows from this definition.

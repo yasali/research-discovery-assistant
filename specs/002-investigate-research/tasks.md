@@ -48,7 +48,7 @@ Independent outcome: reproducible reviewed five-question/one-variable records, w
 fields left pending until supplied.
 
 - [X] T018 [US4] Prepare eight bounded learning exercises and safe trace-inspection prompts in `docs/learning/investigate/progress.md`; store actual supplied human predictions/executions/explanations separately from authored code and agent checks. Do not generate a learner's answer first. [INV-002, INV-014–015]
-- [ ] T019 [US4] Define the reviewed five-question fixed/single comparison and one-variable repeat in `configs/investigate-development.json` and `docs/evidence/investigate/comparison-plan.md`, retaining original model/corpus/tool/packet-policy/root identities, all outcomes and independent review denominators. [INV-013–015]
+- [X] T019 [US4] Define the reviewed five-question fixed/single comparison and one-variable repeat in `configs/investigate-development.json` and `docs/evidence/investigate/comparison-plan.md`, retaining original model/corpus/tool/packet-policy/root identities, all outcomes and independent review denominators. Definition only: the public reviewed partial-pool subset is reused; all fifteen new slots remain not_started and actual execution gates stay open. [INV-013–015]
 - [ ] T020 [US4] Execute the controlled exercise only after source/task/capability gates and actual human inputs, retain failures/partials/empty claims, restore or explicitly approve the one changed setting and record results in `docs/evidence/investigate/comparison.md`. No held-out or final architecture/release pass. [INV-013–015]
 
 ## Phase 6: Verification and convergence
@@ -213,3 +213,23 @@ and historical verification preserve all 440 pinned files/receipts and uncertain
 provider call, generation, refresh, acquisition, dependency change or migration occurred. T019/T020
 still require reviewed source/task inputs and actual-agent readiness; other research/human/release
 gates remain open.
+
+T019 definition evidence: `docs/evidence/investigate/comparison-plan.{md,json}` and the plan-only
+`configs/investigate-development.json`. Five existing reviewed public tasks, ten relevance entries
+and five historical partial bundles verify; the original timeout/unknown usage and empty outcomes
+are retained. Fifteen matched-fixed/single/one-description-variant slots are declared, not executed.
+Current fixed/single per-call output limits differ (4000/512); common comparison-only 512 controls,
+isolated variant support and a guarded comparison executor are explicit prerequisites below. All
+589 Python tests and seven UI checks pass. No source/package code, active policy/profile, historic
+result, model, root or qualification was changed; all 440 pinned files/receipts remain intact.
+Human prediction was requested and remains pending; actual-agent/source/human/release gates stay open.
+
+## Phase 7: Comparison implementation prerequisites
+
+These are buildable prerequisites identified while defining T019, before T020 actual execution.
+They may proceed offline under engineering authorization; they grant no model generation, review,
+qualification refresh or public single-mode acceptance.
+
+- [ ] T027 [US4] Add an explicitly host-selected comparison-only 512-token fixed-call cap in `src/research_assistant/workflow.py` and `tests/contracts/test_comparison_controls.py`, retaining default fixed wire/configuration identities and all original root ceilings. Bind the cap into new root/checkpoint configuration, reject mismatched recovery before dispatch and retain the actual cap in packet/provenance. No public request/settings bypass. [INV-001, INV-007–009, INV-013]
+- [ ] T028 [US4] Implement isolated plan-bound `search_passages` description variants in `src/research_assistant/{agent_tokens,investigate}.py` and relevant contract tests, with exact one-leaf registry deltas, derived counter/qualification/root identities, no active baseline mutation and baseline restoration checks. Keep native schema, prompts, permissions and ceilings fixed; no actual qualification or inference in this engineering task. [INV-005–008, INV-013]
+- [ ] T029 [US4] Implement a plan-bound comparison validator/executor in `src/research_assistant/investigate_comparison.py`, explicit CLI controls and offline integration tests. Require final execution code/lock, compatible receipts, actual-agent/source/human/cache evidence before any root/output provisioning; retain all fifteen slots, independent review denominators, original usage and every failure. Bind a separate execution manifest to T019's unchanged parent plan. T027/T028 precede this task; T020 actual runs remain separately gated. [INV-011–015]

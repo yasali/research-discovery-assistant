@@ -254,3 +254,9 @@ and API mode selection, and passively inspect saved single traces/reports/bundle
 defaults to fixed and shows single as unavailable. Single creation/resume returns
 `single_mode_not_ready` before scheduling or provisioning; actual-agent acceptance remains blocked.
 No setting or request bypasses that gate. GitHub Actions workflows are prohibited; verification stays local.
+
+The [five-question comparison plan](docs/evidence/investigate/comparison-plan.md) is now defined
+from the existing reviewed public subset. Its fifteen new slots are not started. It identifies a
+fixed/single per-call output mismatch and declares common comparison-only settings plus one isolated
+tool-description change. Those controls and an executor still need implementation; actual execution
+also requires readiness and genuine human inputs. Preparing the plan makes no model calls.
