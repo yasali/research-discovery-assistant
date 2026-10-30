@@ -69,3 +69,11 @@ entry only. Existing full-tool trace estimates retain their meaning and passive 
 Counter qualification v2 requires all five declared shapes, including finish-only research history;
 v1 receipts remain historical and cannot grant readiness for the new request shape. No database
 migration or new task/checkpoint state is introduced.
+
+## T026 safe failure metadata
+
+Optional per-call `provider_failure` uses strict `provider-failure-v1`: host phase, allowlisted
+route/category/payload state, HTTP status and independent optional nonnegative reported counts.
+No free-form provider error/message/header field exists. Passive validation binds chat/validation
+counts to the call's recorded actual counters; historical calls without the field remain readable.
+No stored object is rewritten and no migration or new root is needed.

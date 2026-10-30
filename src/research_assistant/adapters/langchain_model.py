@@ -211,4 +211,6 @@ class LangChainModelAdapter(ModelAdapter):
             "public_content_matches": public_matches,
             "usage_matches": usage_matches,
         }
+        if isinstance(error, ModelError) and error.diagnostic is not None:
+            observation["provider_failure"] = error.diagnostic.model_dump(mode="json")
         return ModelDispatch(raw, error or guard.error, observation)

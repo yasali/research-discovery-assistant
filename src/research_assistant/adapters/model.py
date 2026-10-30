@@ -6,7 +6,7 @@ import json
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any, Protocol, Self
+from typing import Any, Literal, Protocol, Self
 
 import httpx
 from pydantic import AwareDatetime, Field, ValidationError, model_validator
@@ -25,10 +25,47 @@ from research_assistant.evidence import (
 )
 
 
+class ProviderFailure(Record):
+    schema_version: Literal["provider-failure-v1"] = "provider-failure-v1"
+    phase: Literal["identity", "chat", "post_identity", "validation"]
+    route: Literal["/api/version", "/api/tags", "/api/show", "/api/chat"] | None = None
+    http_status: int | None = Field(default=None, strict=True, ge=100, le=599)
+    category: Literal[
+        "http_rejection",
+        "http_server_error",
+        "provider_error",
+        "unexpected_status",
+        "transport",
+        "content_type",
+        "encoding",
+        "response_size",
+        "json",
+        "completion_truncated",
+        "completion_invalid",
+        "usage_invalid",
+        "usage_missing",
+        "host_rejection",
+    ]
+    payload_state: Literal[
+        "unread",
+        "valid_object",
+        "invalid_json",
+        "too_large",
+        "unsupported_content_type",
+        "unsupported_encoding",
+        "transport_interrupted",
+    ] = "unread"
+    reported_input: int | None = Field(default=None, strict=True, ge=0)
+    reported_output: int | None = Field(default=None, strict=True, ge=0)
+
+
 class ModelError(RuntimeError):
-    def __init__(self, code: str, *, retryable: bool = False):
+    def __init__(
+        self, code: str, *, retryable: bool = False, diagnostic: ProviderFailure | None = None
+    ):
         self.code = code
         self.retryable = retryable
+        self.diagnostic = diagnostic
         super().__init__(code)
 
 
@@ -86,6 +123,10 @@ def _count(value: object) -> int | None:
     return value
 
 
+def _known_count(value: object) -> int | None:
+    return value if type(value) is int and value >= 0 else None
+
+
 @dataclass(frozen=True)
 class ModelDispatch:
     payload: dict[str, Any]
@@ -141,6 +182,7 @@ class ModelAdapter:
         *,
         body: dict[str, Any] | None = None,
         wire: str | None = None,
+        phase: Literal["identity", "chat", "post_identity", "validation"] | None = None,
     ) -> dict[str, Any]:
         if (method, path) not in {
             ("GET", "/api/version"),
@@ -149,33 +191,92 @@ class ModelAdapter:
             ("POST", "/api/chat"),
         }:
             raise ModelError("unsupported_model_route")
+        if phase is None:
+            phase = "chat" if path == "/api/chat" else "identity"
+        status: int | None = None
+
+        def failure(
+            code: str,
+            category: Any,
+            state: Any = "unread",
+            value: dict[str, Any] | None = None,
+        ) -> ModelError:
+            if status is not None and status != 200:
+                code = "model_http_error"
+                category = (
+                    "http_server_error"
+                    if status >= 500
+                    else "http_rejection"
+                    if status >= 400
+                    else "unexpected_status"
+                )
+            counts = (
+                value
+                if phase == "chat"
+                and value is not None
+                and value.get("model") == self.settings.model_tag
+                else {}
+            )
+            return ModelError(
+                code,
+                retryable=category == "transport" or (status is not None and status >= 500),
+                diagnostic=ProviderFailure.model_validate(
+                    {
+                        "phase": phase,
+                        "route": path,
+                        "http_status": status,
+                        "category": category,
+                        "payload_state": state,
+                        "reported_input": _known_count(counts.get("prompt_eval_count")),
+                        "reported_output": _known_count(counts.get("eval_count")),
+                    }
+                ),
+            )
+
         try:
             kwargs: dict[str, Any] = (
                 {"content": wire.encode()} if wire is not None else {"json": body}
             )
             async with client.stream(method, path, **kwargs) as response:
-                if response.status_code != 200:
-                    raise ModelError("model_http_error", retryable=response.status_code >= 500)
+                status = response.status_code
                 if response.headers.get("content-type", "").split(";")[0] != "application/json":
-                    raise ModelError("invalid_model_content_type")
+                    raise failure(
+                        "invalid_model_content_type", "content_type", "unsupported_content_type"
+                    )
                 if response.headers.get("content-encoding", "identity").lower() != "identity":
-                    raise ModelError("unsupported_model_encoding")
+                    raise failure("unsupported_model_encoding", "encoding", "unsupported_encoding")
                 size = response.headers.get("content-length")
-                if size is not None and (not size.isdigit() or int(size) > 262_144):
-                    raise ModelError("model_response_too_large")
+                if size is not None and (
+                    not size.isdigit() or len(size) > 10 or int(size) > 262_144
+                ):
+                    raise failure("model_response_too_large", "response_size", "too_large")
                 raw = bytearray()
                 async for chunk in response.aiter_bytes(chunk_size=65_536):
                     if len(raw) + len(chunk) > 262_144:
-                        raise ModelError("model_response_too_large")
+                        raise failure("model_response_too_large", "response_size", "too_large")
                     raw.extend(chunk)
-            value = json.loads(raw, object_pairs_hook=_json_object, parse_constant=_reject_constant)
-            if not isinstance(value, dict):
-                raise ValueError("object required")
+            try:
+                value = json.loads(
+                    raw, object_pairs_hook=_json_object, parse_constant=_reject_constant
+                )
+                if not isinstance(value, dict):
+                    raise ValueError("object required")
+            except (ValueError, TypeError, RecursionError):
+                raise failure("invalid_model_response", "json", "invalid_json") from None
+            if status != 200:
+                raise failure("model_http_error", "unexpected_status", "valid_object", value)
+            if value.get("error") is not None:
+                raise failure("model_provider_error", "provider_error", "valid_object", value)
             return value
         except (httpx.HTTPError, OSError):
-            raise ModelError("model_transport_error", retryable=True) from None
-        except (ValueError, TypeError, RecursionError):
-            raise ModelError("invalid_model_response") from None
+            # Preserve transport classification even if a status arrived before interruption.
+            error = failure("model_transport_error", "transport", "transport_interrupted")
+            assert error.diagnostic is not None
+            raise ModelError(
+                "model_transport_error",
+                retryable=True,
+                diagnostic=error.diagnostic.model_copy(update={"category": "transport"}),
+            ) from None
 
     def _tag(self, tags: dict[str, Any]) -> None:
         models = tags.get("models")
@@ -281,8 +382,10 @@ class ModelAdapter:
                     client, packet, lambda: ledger.remaining_seconds(task_id, owner_id)
                 )
                 response = dispatch.payload
-                actual_input = _count(response.get("prompt_eval_count"))
-                actual_output = _count(response.get("eval_count"))
+                actual_input = _known_count(response.get("prompt_eval_count"))
+                actual_output = _known_count(response.get("eval_count"))
+                _count(response.get("prompt_eval_count"))
+                _count(response.get("eval_count"))
                 if dispatch.error is not None:
                     raise dispatch.error
                 if actual_input is None or actual_output is None:
@@ -307,7 +410,7 @@ class ModelAdapter:
                 except ValidationError:
                     raise ModelError("invalid_model_output") from None
                 ledger.remaining_seconds(task_id, owner_id)
-                self._tag(await self._json(client, "GET", "/api/tags"))
+                self._tag(await self._json(client, "GET", "/api/tags", phase="post_identity"))
                 result = ModelCallResult(
                     comparison=comparison,
                     identity=identity,
@@ -324,6 +427,15 @@ class ModelAdapter:
             outcome = "retryable_error"
             raise ModelError("model_timeout", retryable=True) from None
         except ModelError as error:
+            if (
+                error.diagnostic is not None
+                and error.diagnostic.phase == "chat"
+                and error.diagnostic.route == "/api/chat"
+            ):
+                actual_input, actual_output = (
+                    error.diagnostic.reported_input,
+                    error.diagnostic.reported_output,
+                )
             outcome = "retryable_error" if error.retryable else "fatal_error"
             raise
         finally:

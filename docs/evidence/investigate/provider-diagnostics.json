@@ -1,0 +1,95 @@
+{
+  "schema_version": "investigate-provider-diagnostics-checkpoint-v1",
+  "date": "2026-10-30",
+  "scope": "T026_safe_diagnostics_no_actual_generation",
+  "code_hash": "af790def6d4a3388420ca7fe1becbbe05f65ff12d6fa1aefb23feb918ea762aa",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "diagnostic_schema": "provider-failure-v1",
+  "diagnostic_fields": [
+    "schema_version",
+    "phase",
+    "route",
+    "http_status",
+    "category",
+    "payload_state",
+    "reported_input",
+    "reported_output"
+  ],
+  "free_form_provider_text_retained": false,
+  "retry_or_repair_added": false,
+  "requests_prompts_limits_models_changed": false,
+  "source_review": {
+    "ollama_sdk_version": "0.6.3",
+    "sdk_client_hash": "0fc253f255e2ffb9f6e7135848abef48593d53318d84fae4b65d9da2237f7065",
+    "sdk_error_paths": "response_text_can_enter_exception",
+    "prior_host_boundary": "non_200_raised_before_body_read",
+    "owned_service_log_error_warning_metadata_found": false,
+    "historical_specific_provider_cause": "undetermined_no_saved_body"
+  },
+  "preserved_results": [
+    {
+      "record": "experiments/agent-smoke/41a88dc64fd8474191d8310c07d9c602/result.json",
+      "result_hash": "bc1e22920bd0f987d4640e37ef076d4db0127a965c95f9b0f27583c3410f18b8"
+    },
+    {
+      "record": "experiments/agent-smoke/c653d1516fb144d89ef8730c99f5db26/result.json",
+      "result_hash": "5c8118e2f85da2ecb4829e888a341a51e9665ac87eebdbef2cc8db25d9941ea8"
+    }
+  ],
+  "historical_trial": {
+    "error": "model_http_error",
+    "status": "failed",
+    "usage": {
+      "accounting": "reported_and_reserved",
+      "input_tokens": 12432,
+      "model_calls": 2,
+      "output_tokens": 573,
+      "tool_attempts": 1,
+      "unresolved": 1
+    },
+    "report_hash": "4de17aa7473f398dd222a291e328cbb9776bcea27ff3a0edebe71d21d3c208bc",
+    "observation_hash": "b42981965a042a015c0552d5dfd5e3e9cb437accc3945bedbf7ad80bc4f88a45",
+    "bundle_hash": "cc82df755fdc60be7535cfb035a94566fcb05e3a6929d5c56e35d775f924b57a",
+    "uncertain_input_reserved": 8572,
+    "uncertain_output_reserved": 512,
+    "known_input": 3860,
+    "known_output": 61,
+    "diagnostics_backfilled": false
+  },
+  "verification": {
+    "new_boundary_checks": 29,
+    "focused_checks_passed": 109,
+    "python_tests_passed": 510,
+    "actual_model_test_deselected": 1,
+    "ruff": "passed",
+    "ruff_format": "passed",
+    "mypy_modules": 45,
+    "javascript_syntax": "passed",
+    "ui_fixtures": 3,
+    "wheel": "passed",
+    "source_wheel_identity": "equal",
+    "installed_doctor_help_assets_empty_ui_explicit_migration": "passed",
+    "installed_import_missing_qualification": "passive_network_process_denied",
+    "installed_historical_single_readback": "passed_uncertain_usage_retained",
+    "pinned_prior_files_active_receipts_unchanged": 440,
+    "historical_fixed_bundles": 15,
+    "review_packet_hashes": 127
+  },
+  "actual_provider_requests": 0,
+  "actual_model_generations": 0,
+  "live_source_requests": 0,
+  "qualification_refreshes": 0,
+  "github_workflows_added": 0,
+  "browser": "not_run",
+  "container": "not_run",
+  "remote_ci": "not_run",
+  "remaining": {
+    "specific_provider_cause": "undetermined",
+    "further_actual_inference": "gated_separate_scope_required",
+    "T015_offline_recovery": "next",
+    "T017_public_single_controls": "unavailable",
+    "scientific_source_acceptance": "open",
+    "human_learning": "pending",
+    "release": "open"
+  }
+}

@@ -103,7 +103,10 @@ was 1; preserve the failed run instead of retrying to select a pass. See the
 and [separate trial](../../docs/evidence/investigate/synthesis-only.md) passed counter 5/5 and native
 10/10, then failed at provider HTTP 500 on final synthesis. The host retains one uncertain reservation
 and blocks agent readiness; no further generation followed. The
-[next diagnostic boundary](../../docs/investigate-provider-failure-decision.md) uses saved evidence
-and fixtures. There is no general
-single-mode run command yet. New runtime code must receive explicit matching qualification before
+[diagnostic decision](../../docs/investigate-provider-failure-decision.md) uses saved evidence
+and fixtures. [T026 diagnostics](../../docs/evidence/investigate/provider-diagnostics.md)
+now preserve bounded safe provider metadata and valid counters; 510 software tests pass with zero
+new actual provider requests. The historical cause remains undetermined and uncertainty stays
+charged. Offline recovery fixtures can proceed; further inference/public acceptance remains gated.
+There is no general single-mode run command yet. New runtime code must receive matching qualification before
 actual inference. GitHub Actions workflows are prohibited; verification stays local.

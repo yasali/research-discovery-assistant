@@ -66,12 +66,17 @@ fields left pending until supplied.
   compatible qualification. Do not rerun the original check silently, weaken the guard or advance
   successful-agent claims. This remediation precedes T015–T017. [INV-005–008, INV-010–012, INV-015]
 
-- [ ] T026 Diagnose the separately recorded T025 final-call HTTP 500 without additional generation;
+- [X] T026 Diagnose the separately recorded T025 final-call HTTP 500 without additional generation;
   define a privacy-preserving status/phase/category record and provider boundary checks in
   `docs/investigate-provider-failure-decision.md`. Retain the uncertain reservation, failed counter
   readiness and both agent outcomes. Establish the cause and pin any subsequent single-variable
   trial before inference; do not retry, raise limits, relax counting or expose raw/private provider
   payloads to seek a pass. This precedes T015–T017 successful-agent readiness. [INV-005, INV-007–008, INV-010–012, INV-015]
+
+  Diagnostic implementation/assessment is complete; the specific historical cause is undetermined
+  because its response body was not retained. This does not satisfy actual-agent readiness. Further
+  inference remains gated on a separately declared investigation; T015's offline recovery fixtures
+  can proceed without generating a model response or enabling public single mode.
 
 - [X] T024 Approved on 29 October 2026: implement and run once the separately pinned query-copy
   experiment from `docs/investigate-query-copy-decision.md`, comparing against the 9/10 ID-copy
@@ -168,3 +173,13 @@ but received HTTP 500. Host partial retains no generated findings and one uncert
 charged at 8,572 input / 512 output. Agent readiness was invalidated; no further trial occurred.
 All 341 prior files and known historical immutable receipts remain intact. T026 diagnostic/design
 work is next; T015–T017 and human/scientific/source/release readiness remain unfinished.
+
+T026 evidence: `docs/evidence/investigate/provider-diagnostics.{md,json}`. Strict safe phase/route/
+status/category/payload-state/counter records, bounded error-body handling, independent counter
+preservation, SDK shielding and trace validation are implemented. All 29 new checks, 109 focused
+checks and 510 Python tests pass; installed passive checks preserve the historical uncertain root.
+No actual provider requests, generations, qualification refreshes or source acquisition occurred.
+All 440 pinned prior files and active receipts remain unchanged. The old HTTP 500's specific cause
+is not recoverable from its saved evidence and is not claimed resolved. T015 offline recovery is the
+next implementation boundary; further inference/public single readiness and source/human/release
+gates remain open.

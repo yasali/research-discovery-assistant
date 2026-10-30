@@ -7,7 +7,7 @@ import math
 from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Literal
 from uuid import uuid4
 
 import httpx
@@ -15,7 +15,13 @@ from langchain.agents.middleware import AgentMiddleware, ModelRequest, ModelResp
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage, ToolMessage
 
 from research_assistant.adapters.langchain_model import _canonical, _decode, _DenySync
-from research_assistant.adapters.model import ModelAdapter, ModelError, _count
+from research_assistant.adapters.model import (
+    ModelAdapter,
+    ModelError,
+    ProviderFailure,
+    _count,
+    _known_count,
+)
 from research_assistant.agent_capabilities import (
     _blocked_counter,
     _public,
@@ -112,6 +118,7 @@ class _Ticket:
     operation_id: str | None = None
     sdk_expected: dict[str, Any] | None = None
     packet: AgentEvidencePacket | None = None
+    failure: ProviderFailure | None = None
 
 
 @dataclass
@@ -325,6 +332,9 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
                     "sdk_request_hash": ticket.sdk_hash,
                     "sdk_matches": ticket.sdk_matches,
                     "public_response": ticket.public,
+                    "provider_failure": ticket.failure.model_dump(mode="json")
+                    if ticket.failure
+                    else None,
                 }
             )
 
@@ -522,6 +532,7 @@ class _Session:
         )
         ticket.operation_id = operation
         outcome: Outcome = "fatal_error"
+        phase: Literal["identity", "chat", "post_identity", "validation"] = "identity"
         try:
             timeout = min(90.0, self.book.remaining_seconds(self.task.task_id, self.task.owner_id))
             async with asyncio.timeout(timeout), self.adapter.client(timeout) as client:
@@ -536,11 +547,13 @@ class _Session:
                 self.check()
                 ticket.chat_started = True
                 ticket.actual_input = ticket.actual_output = None
+                phase = "chat"
                 raw = await self.adapter._json(client, "POST", "/api/chat", wire=ticket.wire)
-                ticket.actual_input, ticket.actual_output = (
-                    _count(raw.get("prompt_eval_count")),
-                    _count(raw.get("eval_count")),
-                )
+                phase = "validation"
+                ticket.actual_input = _known_count(raw.get("prompt_eval_count"))
+                ticket.actual_output = _known_count(raw.get("eval_count"))
+                _count(raw.get("prompt_eval_count"))
+                _count(raw.get("eval_count"))
                 if (
                     ticket.actual_input is None
                     or ticket.actual_output is None
@@ -569,12 +582,41 @@ class _Session:
                 for call in public.tool_calls:
                     _arguments(call.function.name, call.function.arguments)
                 self.check()
-                self.adapter._tag(await self.adapter._json(client, "GET", "/api/tags"))
+                phase = "post_identity"
+                self.adapter._tag(
+                    await self.adapter._json(client, "GET", "/api/tags", phase="post_identity")
+                )
                 ticket.public = public.model_dump(
                     mode="json", exclude={"thinking", "reasoning_content"}, exclude_none=True
                 )
                 outcome = "ok"
                 return raw
+        except ModelError as error:
+            if error.diagnostic is not None:
+                ticket.failure = error.diagnostic.model_copy(update={"phase": phase})
+                if phase == "chat" and ticket.failure.route == "/api/chat":
+                    ticket.actual_input = ticket.failure.reported_input
+                    ticket.actual_output = ticket.failure.reported_output
+            else:
+                category = {
+                    "invalid_model_usage": "usage_invalid",
+                    "model_usage_unavailable": "usage_missing",
+                    "invalid_model_completion": "completion_invalid",
+                }.get(error.code, "host_rejection")
+                if phase == "validation" and raw.get("done_reason") == "length":
+                    category = "completion_truncated"
+                ticket.failure = ProviderFailure.model_validate(
+                    {
+                        "phase": phase,
+                        "route": "/api/chat" if phase == "validation" else None,
+                        "http_status": 200 if phase == "validation" else None,
+                        "category": category,
+                        "payload_state": "valid_object" if phase == "validation" else "unread",
+                        "reported_input": ticket.actual_input if phase == "validation" else None,
+                        "reported_output": ticket.actual_output if phase == "validation" else None,
+                    }
+                )
+            raise
         finally:
             self.book.reconcile(
                 self.task.task_id,

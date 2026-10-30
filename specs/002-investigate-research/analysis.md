@@ -1,5 +1,16 @@
 # Cross-artifact analysis record — Investigate
 
+## T026 bounded diagnostic review — 30 October 2026
+
+Safe error metadata and independent usage preservation support INV-007–008, INV-010–012 and the
+constitution's evidence/accounting boundaries. Error bodies retain existing size/encoding/JSON
+bounds; model-tag checks and host phase prevent identity data from replacing chat usage. No raw
+provider text enters the SDK or new trace metadata, and no inference/retry is introduced. Missing
+historical error data prevents a specific cause claim. T026 completes diagnostic engineering only;
+the provider/actual-agent gate stays open while offline T015 fixtures can proceed. This grants no
+public single-mode or scientific/source/human/release acceptance. Existing checklist markers remain
+untouched; no constitutional exception or dependency change was needed.
+
 ## T025 bounded change review — 30 October 2026
 
 Synthesis-only tool narrowing preserves INV-005–008, INV-010 and INV-012: host admission, source

@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any, Literal
 from pydantic import Field, model_validator
 
 from research_assistant.acquisition import _json_object, _reject_constant
+from research_assistant.adapters.model import ProviderFailure
 from research_assistant.agent_tokens import CountEstimate
 from research_assistant.budgets import BudgetUsage, Reservation
 from research_assistant.contracts import (
@@ -421,6 +422,21 @@ def verify_trace(
         raise EvidenceError("agent_trace_integrity")
     actual = []
     for call in result.calls:
+        if call.get("provider_failure") is not None:
+            try:
+                failure = ProviderFailure.model_validate(call["provider_failure"])
+                if (
+                    failure.route == "/api/chat"
+                    and failure.phase in {"chat", "validation"}
+                    and (
+                        not call.get("chat_started")
+                        or failure.reported_input != call["actual_input"]
+                        or failure.reported_output != call["actual_output"]
+                    )
+                ):
+                    raise ValueError()
+            except (ValueError, TypeError):
+                raise EvidenceError("agent_trace_integrity") from None
         operation = call.get("operation_id")
         reserved = by_id.get(operation) if isinstance(operation, str) else None
         estimate = CountEstimate.model_validate_json(json.dumps(call["estimate"]))

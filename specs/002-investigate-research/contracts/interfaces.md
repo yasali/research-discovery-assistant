@@ -322,3 +322,12 @@ Old receipts stay historical and cannot qualify the new shape. After fixture/pac
 the separately declared one-run trial in `docs/investigate-synthesis-decision.md` preserves the failed
 T014 parent and all agent criteria. No repair, prompt retuning, new evidence acquisition or general
 single-mode execution is introduced.
+
+T026 diagnostics add only strict host phase/route/status/category/payload-state/reported-count
+metadata. Error bodies obey the existing JSON, identity-encoding and 256-KiB bounds; free-form
+provider text and private/model channels never enter exceptions, SDK responses or traces. A matching
+model tag is required to attribute error-body counters. Known counters survive independent invalid
+or missing counters and later validation failures; identity/post-identity errors cannot replace chat
+usage. Unknown reservations remain charged, cancellation blocks publication and no retry/repair or
+new actual generation is introduced. Historical traces without diagnostics remain readable; newly
+present records must validate their allowlisted schema during passive verification.

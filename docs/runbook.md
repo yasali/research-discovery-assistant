@@ -238,7 +238,13 @@ After explicit service restoration and counter 5/5 / native 10/10 qualification,
 declared one-run trial failed with HTTP 500 during the correctly narrowed final call. One uncertain
 reservation remains charged; agent counter readiness was invalidated. Do not refresh and retry
 that operation to clear uncertainty. The [next diagnostic boundary](investigate-provider-failure-decision.md)
-uses existing evidence and fixtures before any new generation.
+uses existing evidence and fixtures before any new generation. Its
+[safe diagnostics](evidence/investigate/provider-diagnostics.md) are implemented: optional single
+trace records retain host phase/route/status/category, payload state and valid counters without
+provider error text. Matching-model error envelopes obey the existing JSON/encoding/256-KiB bounds;
+unknown counters stay charged independently. The old HTTP 500 cause remains undetermined. This
+checkpoint performs no actual provider calls or qualification refresh. Offline recovery fixtures
+are next; no retry/resend or public single-mode readiness is granted.
 No general single-mode CLI/API/UI run command is available; fixed remains default. Code changes
 invalidate qualification until explicitly refreshed. Scientific/source and human gates remain open.
 
