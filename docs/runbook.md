@@ -260,7 +260,7 @@ now route CLI/API requests and saved reads by the recorded mode, with fixed as t
 and single API creation/resume return `single_mode_not_ready` before scheduling or provisioning.
 The UI disables single with an explanation; saved single status/trace/exports remain passive and
 do not require current model assets. Enabling execution requires a later evidence-backed acceptance
-change, as well as compatible qualification; there is no settings bypass. All 589 software tests
+change, as well as compatible qualification; there is no settings bypass. All 607 software tests
 and seven UI fixtures pass. No actual inference occurred. Code changes invalidate qualification
 until explicitly refreshed. Scientific/source and human gates remain open.
 
@@ -269,7 +269,9 @@ GitHub Actions workflows must not be created. Run verification locally; no remot
 T019's [comparison definition](evidence/investigate/comparison-plan.md) and
 `configs/investigate-development.json` are plan-only artifacts. The fixed-only `eval` loader rejects
 that schema; no comparison-run command exists yet. Do not treat historical fixed outputs as matched
-controls: fixed uses a 4000 per-call output cap and single uses 512. T027/T028/T029 add the common
-comparison cap, isolated description variant and guarded executor before T020 can run. Original root
+controls: public fixed uses a 4000 per-call output cap and single uses 512. T027
+[comparison controls](evidence/investigate/comparison-cap.md) add a trusted fixed-call cap of 512,
+with unchanged defaults and cumulative limits. T028/T029 still add the isolated variant and guarded
+executor before T020 can run. Original root
 ceilings, failed outcomes, unknown usage and review denominators remain unchanged. The requested
 human prediction is separate from document approval and is not supplied by the agent.

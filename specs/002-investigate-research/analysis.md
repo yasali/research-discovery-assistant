@@ -1,5 +1,17 @@
 # Cross-artifact analysis record — Investigate
 
+## T027 bounded shared-cap review — 30 October 2026
+
+A trusted comparison-only fixed cap closes the declared 4000/512 per-call mismatch without
+changing default fixed wires or original root ceilings. Configuration identity distinguishes the
+override; recovery, generation and publication checks bind it to the original root. Rehashed
+oversized checkpoint packets and host configuration drift cannot create an enlarged allowance.
+Known consumption survives rejected late publication. Passive historical reads remain independent
+of current cap selection, model assets and qualification. This supports INV-001, INV-007–009 and
+INV-013 without changing report/source semantics, active profiles or model settings in public flows.
+T019's definition stays immutable; final execution code/qualification binding is future work.
+No actual inference, comparison result or human learning claim follows from fixture checks.
+
 ## T019 bounded definition review — 30 October 2026
 
 The existing approved public five-task audit subset satisfies question/criterion provenance for

@@ -138,3 +138,8 @@ previously declared reviewed public tasks and pins their historical partial bund
 slots are `not_started`. The JSON is not accepted by the fixed `eval` command. T027–T029 must add
 matched per-call output settings, isolated one-description variant support and a gated executor.
 No actual run, profile change, qualification refresh or human review follows from this definition.
+
+T027 [shared-cap controls](../../docs/evidence/investigate/comparison-cap.md) are implemented for
+trusted library construction only. Default fixed wires/configuration and root ceilings are unchanged;
+wrong-cap recovery and configuration drift cannot dispatch or publish. All 607 Python tests and
+seven UI fixtures pass. T028/T029 remain; no comparison was executed or qualification refreshed.

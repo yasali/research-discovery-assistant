@@ -418,3 +418,19 @@ empty claims, uncertainty and charged resources independently. Partial relevance
 produce recall/nDCG. Actual-agent acceptance, compatible qualification, source/task readiness,
 verified variant/alignment support and actual human inputs remain execution gates. Definition and
 passive identity checks perform no model/source request, root creation or qualification refresh.
+
+## T027 shared per-call output cap
+
+Only trusted library construction may select `FixedWorkflow(comparison_output_limit=512)`.
+The only accepted override is the integer 512; omitted keeps the exact existing 4000-token fixed
+wire/configuration formula. Settings, ResearchRequest, CLI and API accept no override. A selected
+cap adds a distinct configuration-hash binding to new roots/checkpoints, while original RootLimits,
+creation time and deadline remain unchanged. Packing uses the smaller of that per-call cap and
+remaining cumulative output capacity. Packet/provenance retain the actual admitted wire limit.
+
+Starting or recovering with a different cap is refused before dispatch. Checkpoint packets above
+the selected cap are rejected even if rehashed consistently. Recheck the configuration before
+generation and publication: host configuration drift cannot dispatch new work or publish a late
+result; consumed/reported usage stays recorded. Passive historical reads need no cap selection.
+This engineering control neither executes the T019 comparison nor closes its variant, executor,
+qualification, actual-agent, source or human gates.

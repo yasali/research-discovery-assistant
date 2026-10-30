@@ -238,7 +238,7 @@ report publication](docs/evidence/investigate/evidence-publication.md) now pass 
 checks. The [one actual-agent assessment](docs/evidence/investigate/agent.md) ran after refreshed
 4/4 counter and 10/10 native qualification, and **failed (0/1)**: the model requested another
 research tool during forced synthesis. The host blocked it and published a claim-free partial.
-**589 software tests pass** overall. `uv run --locked research-discovery-assistant agent-smoke`
+**607 software tests pass** overall. `uv run --locked research-discovery-assistant agent-smoke`
 is an explicit inference diagnostic, with every outcome retained; it does not enable general
 single-mode runs. The [finish-only binding fix and separate trial](docs/evidence/investigate/synthesis-only.md)
 passed counter 5/5 and native 10/10 first, but the actual trial failed with provider HTTP 500 and
@@ -258,5 +258,7 @@ No setting or request bypasses that gate. GitHub Actions workflows are prohibite
 The [five-question comparison plan](docs/evidence/investigate/comparison-plan.md) is now defined
 from the existing reviewed public subset. Its fifteen new slots are not started. It identifies a
 fixed/single per-call output mismatch and declares common comparison-only settings plus one isolated
-tool-description change. Those controls and an executor still need implementation; actual execution
-also requires readiness and genuine human inputs. Preparing the plan makes no model calls.
+tool-description change. The [shared fixed-call cap](docs/evidence/investigate/comparison-cap.md)
+is implemented through trusted library construction, with unchanged public defaults and root ceilings.
+The isolated variant and executor still need implementation; actual execution also requires readiness
+and genuine human inputs. No comparison or model call was performed in these checkpoints.

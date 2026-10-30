@@ -150,7 +150,13 @@ class FixedWorkflow:
         counter: ModelCounter | None = None,
         model: ModelAdapter | None = None,
         profile: Path | None = None,
+        comparison_output_limit: int | None = None,
     ) -> None:
+        if comparison_output_limit is not None and (
+            type(comparison_output_limit) is not int or comparison_output_limit != 512
+        ):
+            raise ValueError("invalid_comparison_output_limit")
+        self._comparison_output_limit = comparison_output_limit
         self.settings = settings
         self.store = Store(settings.data_dir / "state.sqlite3")
         self.ledger = BudgetLedger(self.store)
@@ -179,6 +185,20 @@ class FixedWorkflow:
         if changed:
             raise StorageError("code_changed_restart_required")
 
+    @property
+    def model_output_limit(self) -> int:
+        return self._comparison_output_limit if self._comparison_output_limit is not None else 4000
+
+    def configuration_hash(self, limits: RootLimits) -> str:
+        body = self.settings.model_dump_json() + canonical_json(limits)
+        if self._comparison_output_limit is not None:
+            body += f":comparison_output_limit:{self._comparison_output_limit}"
+        return text_sha256(body)
+
+    def _assert_configuration(self, task: TaskRecord) -> None:
+        if task.configuration_hash != self.configuration_hash(task.limits):
+            raise StorageError("checkpoint_incompatible")
+
     def create_task(
         self,
         request: ResearchRequest,
@@ -195,7 +215,7 @@ class FixedWorkflow:
         ceilings = limits or RootLimits()
         manifest = self.store.get_manifest(request.corpus_id)
         task_id = f"task:{uuid4().hex}"
-        configuration_hash = text_sha256(self.settings.model_dump_json() + canonical_json(ceilings))
+        configuration_hash = self.configuration_hash(ceilings)
         task = TaskRecord(
             task_id=task_id,
             owner_id=owner_id,
@@ -254,7 +274,7 @@ class FixedWorkflow:
         except ValueError:
             raise StorageError("checkpoint_incompatible") from None
         code_hash, _, saved_lock_hash, _ = software_identity()
-        configuration = text_sha256(self.settings.model_dump_json() + canonical_json(task.limits))
+        configuration = self.configuration_hash(task.limits)
         if (
             checkpoint.task_id != task.task_id
             or checkpoint.request_hash != text_sha256(canonical_json(task.request))
@@ -262,6 +282,10 @@ class FixedWorkflow:
             or checkpoint.configuration_hash != configuration
             or checkpoint.code_hash != code_hash
             or checkpoint.lock_hash != saved_lock_hash
+            or (
+                checkpoint.packet is not None
+                and checkpoint.packet.output_limit > self.model_output_limit
+            )
         ):
             raise StorageError("checkpoint_incompatible")
         return checkpoint
@@ -337,7 +361,9 @@ class FixedWorkflow:
         task = self.store.get_task(task_id, owner_id)
         if task.request.mode != "fixed":
             raise StorageError("mode_not_available")
+        self._assert_configuration(task)
         with _exclusive_task(self.directory(task_id) / "execution.lock"):
+            self._assert_configuration(task)
             task = self.store.claim_task(task_id, owner_id)
             return await self._guarded_execute(task, None)
 
@@ -352,6 +378,7 @@ class FixedWorkflow:
         self, task: TaskRecord, checkpoint: RunCheckpoint | None
     ) -> ResearchReport:
         try:
+            self._assert_configuration(task)
             return await self._execute(task, checkpoint)
         except asyncio.CancelledError:
             if self.store.get_task(task.task_id, task.owner_id).status in ACTIVE:
@@ -529,6 +556,7 @@ class FixedWorkflow:
             if not retained:
                 raise EvidenceError("no_matching_passages")
             if stage == "pack":
+                self._assert_configuration(task)
                 usage = self.ledger.usage(task_id, owner_id)
                 if usage.model_calls >= task.limits.max_model_calls or (
                     usage.input_tokens >= task.limits.max_input_tokens
@@ -551,7 +579,10 @@ class FixedWorkflow:
                         ),
                         model_tag=self.settings.model_tag,
                         input_limit=min(20000, task.limits.max_input_tokens - usage.input_tokens),
-                        output_limit=min(4000, task.limits.max_output_tokens - usage.output_tokens),
+                        output_limit=min(
+                            self.model_output_limit,
+                            task.limits.max_output_tokens - usage.output_tokens,
+                        ),
                         counter=counter,
                     )
 
@@ -567,8 +598,9 @@ class FixedWorkflow:
                 stage = "generate"
             if stage == "generate":
                 self._assert_code()
+                self._assert_configuration(task)
                 no_repeat(f"{task_id}:synthesis")
-                if packet is None:
+                if packet is None or packet.output_limit > self.model_output_limit:
                     raise StorageError("checkpoint_integrity")
                 counter = self.counter or QwenCounter(self.settings.data_dir, self.profile)
                 if counter.profile_hash != counter_profile_hash:
@@ -685,6 +717,7 @@ class FixedWorkflow:
         counter_profile_hash: str | None = None,
     ) -> ResearchReport:
         self._assert_code()
+        self._assert_configuration(task)
         trace_id = "trace:" + text_sha256(task.task_id)[:32]
         status: Literal["completed", "partial", "failed"]
         completeness: Literal["complete", "partial", "insufficient"]

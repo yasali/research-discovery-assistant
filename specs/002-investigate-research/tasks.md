@@ -230,6 +230,15 @@ These are buildable prerequisites identified while defining T019, before T020 ac
 They may proceed offline under engineering authorization; they grant no model generation, review,
 qualification refresh or public single-mode acceptance.
 
-- [ ] T027 [US4] Add an explicitly host-selected comparison-only 512-token fixed-call cap in `src/research_assistant/workflow.py` and `tests/contracts/test_comparison_controls.py`, retaining default fixed wire/configuration identities and all original root ceilings. Bind the cap into new root/checkpoint configuration, reject mismatched recovery before dispatch and retain the actual cap in packet/provenance. No public request/settings bypass. [INV-001, INV-007–009, INV-013]
+- [X] T027 [US4] Add an explicitly host-selected comparison-only 512-token fixed-call cap in `src/research_assistant/workflow.py` and `tests/contracts/test_comparison_controls.py`, retaining default fixed wire/configuration identities and all original root ceilings. Bind the cap into new root/checkpoint configuration, reject mismatched recovery before dispatch and retain the actual cap in packet/provenance. No public request/settings bypass. [INV-001, INV-007–009, INV-013]
 - [ ] T028 [US4] Implement isolated plan-bound `search_passages` description variants in `src/research_assistant/{agent_tokens,investigate}.py` and relevant contract tests, with exact one-leaf registry deltas, derived counter/qualification/root identities, no active baseline mutation and baseline restoration checks. Keep native schema, prompts, permissions and ceilings fixed; no actual qualification or inference in this engineering task. [INV-005–008, INV-013]
 - [ ] T029 [US4] Implement a plan-bound comparison validator/executor in `src/research_assistant/investigate_comparison.py`, explicit CLI controls and offline integration tests. Require final execution code/lock, compatible receipts, actual-agent/source/human/cache evidence before any root/output provisioning; retain all fifteen slots, independent review denominators, original usage and every failure. Bind a separate execution manifest to T019's unchanged parent plan. T027/T028 precede this task; T020 actual runs remain separately gated. [INV-011–015]
+
+T027 evidence: `docs/evidence/investigate/comparison-cap.{md,json}`. Eighteen new boundary cases,
+58 focused fixed/recovery checks and 607 Python tests pass; seven UI fixtures and installed passive
+checks pass. The trusted comparison cap is root/checkpoint-bound; default fixed configuration/wire
+and original cumulative ceilings are preserved. Wrong-cap recovery, rehashed oversized packets and
+configuration drift cannot dispatch/publish. Consumed usage remains charged. All 443 pinned files
+and receipts, including T019's parent definition, remain intact. No actual provider call, generation,
+qualification refresh, acquisition, dependency change or migration occurred. T028/T029 and actual
+agent/source/human/comparison/release gates remain open.
