@@ -509,3 +509,32 @@ phase/route/status/payload/category combinations in saved trace validation. Pres
 wire, root ceilings, retry behavior, safe exception text, fixed/SDK accounting and checkpoint schema.
 The engineering checkpoint uses controlled responses only and grants no new actual qualification,
 inference, public single acceptance, human learning, source audit or comparison completion.
+
+## T036 diagnostic-only error envelope observer
+
+Provide a passive observer under `scripts/`, outside normal imports, CLI/API and application traces.
+Its code must be separately SHA-bound in any actual diagnostic declaration. Wrap only an existing
+actual response stream; forward exact original chunks, status and headers with no eager reads or
+retry. Closing must close the underlying stream. The normal adapter keeps sole authority over
+validation/admission/accounting. Collect at most 262,144 bytes and classify only after clean stream
+completion, eligible JSON content type, identity encoding and error status (4xx/5xx). Interrupted,
+oversized, duplicate-key, nonfinite/non-object or otherwise invalid bodies expose only a fixed state.
+
+A strict record may contain status, enum node types (missing/null/string/object/array/number/boolean),
+a finite set of known top-level field names, a count of other keys, a fixed message-node path, a
+matching/absent/different model flag and allowlisted structured type/exception codes. Numeric code
+values are exposed only as a boolean match to the HTTP status. No arbitrary field/value, message,
+error hash, raw-output suffix or private channel may be retained.
+
+For a string message at an explicitly allowed location, consider only its first 256 characters
+and only if it starts with a declared backend-style marker. Discard any suffix at raw-output or
+private-channel delimiters. Emit a sorted unique set from a finite backend vocabulary, never word
+order, free text, quoted values, identifiers or unknown words. Lexical mentions are not a root-cause
+claim and never change permissions, retries, token trust, completion criteria or readiness. Match
+a short fixed set of anchored backend exception identifiers without retaining surrounding text.
+
+Tests must prove exact forwarding and close/backpressure, streaming/bounds/cancellation behavior,
+JSON robustness and private-canary exclusion for string/nested/unknown envelopes. No provider/model
+request, qualification write, acquisition, provisioned model, package/dependency change or public
+single activation belongs to this offline checkpoint. Any later actual use needs a new bounded
+plan, original failed-root preservation and original cumulative limits; no saved wire replay.

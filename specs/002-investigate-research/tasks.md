@@ -335,3 +335,19 @@ that the actual provider accepted, so provider parity is not inferred. Actual fi
 render and removing call IDs/types gives identical offline final output. No live request was
 changed. Current active receipts and 458 other prior pins remain intact. Provider cause and T030/
 T031/T020 acceptance remain open; no further inference is included.
+
+## Phase 10: Bounded backend-envelope diagnosis
+
+The owned service log has no captured failure detail. Existing prefix-only fields cannot distinguish
+an unknown string from a nested error envelope. Inspect this structure without retaining text or
+changing production response handling. Current native qualification still matches the unchanged
+package/protocol and may be validated for reuse after one explicitly declared counter refresh.
+
+- [X] T036 [US2] Implement a passive, separately pinned diagnostic stream observer in `scripts/provider_error_observer.py` with boundary tests in `tests/integration/test_provider_error_observer.py`. Preserve response headers/status/chunk bytes/backpressure/close; bound collection at 256 KiB and retain only enum shapes, fixed lexical terms and allowlisted backend exception codes, never raw text/values/hashes. Do not alter application package, root budgets, qualification or public gate. Record offline evidence before any new actual use. [INV-007, INV-011–012, INV-015; T030 diagnosis]
+
+T036 evidence: `docs/evidence/investigate/provider-envelope-observer.{md,json}`. The separately
+pinned passive script preserves exact streaming delivery and emits only bounded enum/term-set
+metadata, without raw text or accounting/permission effects. All 38 new cases and 750 Python
+tests pass; seven UI fixtures, Ruff, extended mypy and read-only/no-network container smoke pass.
+The application package/protocol hash and all 479 prior pins/current receipts are unchanged.
+No actual provider call, qualification refresh, source request or public acceptance occurred.
