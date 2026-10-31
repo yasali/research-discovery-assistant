@@ -314,3 +314,5 @@ effects. All 24 new cases, 75 focused checks and 712 Python tests pass; seven UI
 mypy, installed-wheel and read-only/no-network container checks pass. Checkpoint identity and all
 460 pinned prior files/active receipts are unchanged. Zero actual provider requests, qualification
 refreshes or source requests occurred. T030's actual acceptance failure and T031/T020 remain open.
+
+- [ ] T034 [US2] Run the one separately declared `docs/investigate-provider-error-kind-plan.md` diagnostic sequence after T033 software verification; retain original qualification ceilings, one fresh pinned agent task, safe reported kinds and unknown usage, then stop inference. Record `docs/evidence/investigate/provider-error-kind-trial.{md,json}` without accepting T030 from native/fixture passes or changing protected old outcomes. [INV-007, INV-011, INV-015; T030 diagnostic prerequisite]
