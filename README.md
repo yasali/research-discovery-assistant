@@ -288,3 +288,9 @@ and the fifteen-task comparison remain blocked. No replacement run or public gat
 allowlisted parse/template categories without raw model error text. The current software suite has
 712 passing Python tests and seven UI fixtures. This diagnostic-only change does not resolve the
 recorded HTTP 500, refresh qualification or enable single-agent execution.
+
+The one [error-kind observation](docs/evidence/investigate/provider-error-kind-trial.md) still
+received an unclassified HTTP 500; its unknown consumption remains charged. Subsequent
+[template/history inspection](docs/evidence/investigate/template-history.md) used metadata reads
+and offline rendering only. It found no justified request-format correction and establishes no
+provider-renderer parity. Public single and the controlled comparison remain blocked.

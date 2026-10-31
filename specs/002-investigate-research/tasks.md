@@ -315,4 +315,23 @@ mypy, installed-wheel and read-only/no-network container checks pass. Checkpoint
 460 pinned prior files/active receipts are unchanged. Zero actual provider requests, qualification
 refreshes or source requests occurred. T030's actual acceptance failure and T031/T020 remain open.
 
-- [ ] T034 [US2] Run the one separately declared `docs/investigate-provider-error-kind-plan.md` diagnostic sequence after T033 software verification; retain original qualification ceilings, one fresh pinned agent task, safe reported kinds and unknown usage, then stop inference. Record `docs/evidence/investigate/provider-error-kind-trial.{md,json}` without accepting T030 from native/fixture passes or changing protected old outcomes. [INV-007, INV-011, INV-015; T030 diagnostic prerequisite]
+- [X] T034 [US2] Run the one separately declared `docs/investigate-provider-error-kind-plan.md` diagnostic sequence after T033 software verification; retain original qualification ceilings, one fresh pinned agent task, safe reported kinds and unknown usage, then stop inference. Record `docs/evidence/investigate/provider-error-kind-trial.{md,json}` without accepting T030 from native/fixture passes or changing protected old outcomes. [INV-007, INV-011, INV-015; T030 diagnostic prerequisite]
+
+T034 assessment: `docs/evidence/investigate/provider-error-kind-trial.{md,json}`. One declared
+sequence completed: counter 5/5 and native 10/10 passed; the fresh agent task failed (0/1) at
+final-synthesis HTTP 500. No allowlisted provider prefix matched, so both reported-kind fields
+remain absent and cause is undetermined. Seventeen chat dispatch attempts used 67,062 input /
+1,038 output reported/reserved tokens and 10 tools. The 8,568-input/512-output uncertain reservation
+is preserved; counter readiness invalidated. Old active bytes were archived; 458 other pinned
+files remain intact. No replacement trial follows. T030 acceptance and T031/T020 remain open.
+
+- [X] T035 [US2] Perform the bounded three-request metadata and offline template/history inspection declared in `docs/investigate-template-history-plan.md`; compare saved request shapes without inference, original-wire mutation, qualification writes or renderer-parity claims. Record `docs/evidence/investigate/template-history.{md,json}` and retain T030/T031/T020 gates. [INV-011–012, INV-015; T030 offline diagnosis]
+
+T035 evidence: `docs/evidence/investigate/template-history.{md,json}`. Three metadata reads
+validated existing identity; a retained macOS resource-limit failure required one explicitly
+declared additional template read. No generation/qualification/source call occurred. Nine default
+and eight strict sandboxed offline renders passed; the stricter renderer rejects one public shape
+that the actual provider accepted, so provider parity is not inferred. Actual first/final requests
+render and removing call IDs/types gives identical offline final output. No live request was
+changed. Current active receipts and 458 other prior pins remain intact. Provider cause and T030/
+T031/T020 acceptance remain open; no further inference is included.

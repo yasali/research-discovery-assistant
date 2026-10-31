@@ -312,3 +312,12 @@ ran once after these software checks. Counter 5/5 and native 10/10 passed, but t
 again failed at HTTP 500; its 8,571-input/512-output uncertain reservation is retained and counter
 readiness was invalidated. No further trial is included. The new actual safe diagnostic is
 inspectable without current runtime/assets; it identifies a server error, not its specific cause.
+
+T033's [safe error kinds](evidence/investigate/provider-error-kinds.md) retain fixed enums only.
+The current suite has 712 Python tests and seven UI checks. T034's one declared
+[actual observation](evidence/investigate/provider-error-kind-trial.md) still failed at HTTP 500
+with no recognized prefix and an 8,568-input/512-output unknown reservation. Counter readiness was
+invalidated again; refreshing and rerunning it is not a remedy. T035's
+[offline inspection](evidence/investigate/template-history.md) changed no live wire or provider
+setting and could not establish a cause. Do not strip SDK IDs, shorten source evidence, raise
+limits, switch models or enable single mode based on those renderer controls.

@@ -1,0 +1,62 @@
+{
+  "checkpoint": "T035",
+  "date": "2026-10-31",
+  "status": "bounded_inspection_completed_no_provider_cause_established",
+  "code_hash": "c0d0626968c93515596267bd557360dfcf7ba49949f16d18a1b84d0cad93e5f1",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "initial_local_resource_setup": "failed_ValueError_RLIMIT_AS_after_three_metadata_reads",
+  "additional_metadata_reads_for_recovery": 1,
+  "total_provider_metadata_requests": 4,
+  "chat_requests": 0,
+  "model_generations": 0,
+  "qualification_writes": 0,
+  "source_requests": 0,
+  "template_hash": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+  "template_bytes": 4040,
+  "default_offline_render_passed": 9,
+  "default_offline_render_planned": 9,
+  "strict_offline_render_passed": 8,
+  "strict_offline_render_planned": 9,
+  "strict_rejection": {
+    "case": "repeated_context_format",
+    "class": "UndefinedError"
+  },
+  "actual_requests_rendered": true,
+  "removing_call_id_type_preserves_offline_output_hash": true,
+  "provider_renderer_parity": "not_established",
+  "request_hash_basis": "sorted JSON with ensure_ascii_false and default separators; not original wire bytes",
+  "old_active_receipts_unchanged": true,
+  "other_prior_pins_unchanged": 458,
+  "rendered_text_retained": false,
+  "raw_error_text_retained": false,
+  "container_limits": {
+    "read_only": true,
+    "network": "none",
+    "memory_mib": 512,
+    "cpus": 1,
+    "pids": 32,
+    "cpu_seconds_per_worker": 15,
+    "wall_seconds_per_render": 2
+  },
+  "local_provider_process_metadata": {
+    "listener_command": "ollama",
+    "pid": 80271,
+    "stdout_stderr": "/private/tmp/rda-synthesis-ollama-server-20261030.log",
+    "process_not_restarted_or_changed": true
+  },
+  "files": {
+    "experiments/investigate-template-history/e89f5dc141209b66c3c8cefca98d924f89bb00e9ad88a8057c36a54f561cec43/recovery-plan.md": "a6a689c769ef48a49be8f29c6522254c42821b892d3316ca7d8a741fc1a2c5ef",
+    "experiments/investigate-template-history/e89f5dc141209b66c3c8cefca98d924f89bb00e9ad88a8057c36a54f561cec43/public-input.json": "c1fdbadd32e601a95e5b1e4fc6c32b5433d2d515e4ae4a285cfaa8597a94b78b",
+    "experiments/investigate-template-history/e89f5dc141209b66c3c8cefca98d924f89bb00e9ad88a8057c36a54f561cec43/initial-driver.py": "0003931431b2bb2cfa9b6a8bd443a44d1b3fb90c2f075fc4b6b653212a8cd57f",
+    "experiments/investigate-template-history/e89f5dc141209b66c3c8cefca98d924f89bb00e9ad88a8057c36a54f561cec43/initial-plan.md": "e89f5dc141209b66c3c8cefca98d924f89bb00e9ad88a8057c36a54f561cec43",
+    "experiments/investigate-template-history/e89f5dc141209b66c3c8cefca98d924f89bb00e9ad88a8057c36a54f561cec43/recovery-fetch.py": "2fc2c12e73f5ecdcd64d4a9fe6433dbeafa43c41e88a986b3ac5d1ca243e502c",
+    "experiments/investigate-template-history/e89f5dc141209b66c3c8cefca98d924f89bb00e9ad88a8057c36a54f561cec43/initial-attempt.json": "728944b38d92d386c2b92e41aeb2c61feaa93d55a8d500e743339c9dda142740",
+    "experiments/investigate-template-history/e89f5dc141209b66c3c8cefca98d924f89bb00e9ad88a8057c36a54f561cec43/strict-result.json": "d39841d25f5025102c86db087e1d6b4da5774a8c5a644752695ffa75181ae832",
+    "experiments/investigate-template-history/e89f5dc141209b66c3c8cefca98d924f89bb00e9ad88a8057c36a54f561cec43/strict-worker.py": "6ce29d9e5402f0cfff8324008c3b3c29ce387b7da4c5f4dd2f3cde58336f8373",
+    "experiments/investigate-template-history/e89f5dc141209b66c3c8cefca98d924f89bb00e9ad88a8057c36a54f561cec43/default-worker.py": "df535ad38e757eb471edcb20643c99f65c0587d0e52f4c38ab7335f7bd82c30e",
+    "experiments/investigate-template-history/e89f5dc141209b66c3c8cefca98d924f89bb00e9ad88a8057c36a54f561cec43/default-result.json": "daa7f51670657651424dd3883c8df4421a518a469e480253d5fca7ed54dcddd6"
+  },
+  "public_single": "blocked",
+  "actual_comparison": "not_started",
+  "root_cause": "undetermined"
+}
