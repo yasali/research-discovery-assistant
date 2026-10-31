@@ -485,3 +485,27 @@ or overrun stop subsequent scheduling. Preserve reported/reserved usage and inde
 review denominators; empty support precision and absent task-success judgements stay unmeasured.
 Do not claim latency causality from user-attested cache conditions alone. T020 actual execution
 remains separate and blocked by the existing acceptance gate.
+
+## T033 provider-reported error kinds
+
+Keep the original `provider-failure-v1` status/category/phase and optional known counters. Add
+optional literal-only `reported_error_kind` (`tool_call_parse`, `json_parse`, `template_render`)
+and `reported_json_error` (`unexpected_eof`, `invalid_character`, `type_mismatch`). They describe
+the provider's error prefix, not independently established root cause, location or truncation.
+Unrecognized text stays absent; never retain text, raw suffix, error hash, payload/message or an
+open-ended provider code. Read at most the first 256 characters of an already bounded JSON error
+string, match anchored exact prefixes, and never search quoted text for a prefix.
+
+Classify only `/api/chat` errors in the chat phase, with a validated JSON object and either a
+5xx status or a 200 provider-error envelope. A missing model field is allowed for the provider's
+ordinary error object; an explicitly different model suppresses classification. Counter trust
+still requires an exact model tag and remains independent. Malformed/oversized/encoded responses,
+identity/post-identity/validation phases and non-string or unmatched errors cannot gain a kind.
+
+JSON details require an eligible error family and an anchored recognized JSON-fault suffix; do not
+scan a tool parser's potentially private raw-output field for a diagnostic. Optional fields must
+be backward compatible with old safe records, but reject invalid families/details or contradictory
+phase/route/status/payload/category combinations in saved trace validation. Preserve default request
+wire, root ceilings, retry behavior, safe exception text, fixed/SDK accounting and checkpoint schema.
+The engineering checkpoint uses controlled responses only and grants no new actual qualification,
+inference, public single acceptance, human learning, source audit or comparison completion.

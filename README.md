@@ -283,3 +283,8 @@ A separately declared [current-code provider investigation](docs/evidence/invest
 subsequently passed counter 5/5 and native 10/10, but its one fresh agent task again failed at
 final-synthesis HTTP 500. Safe diagnostics and unknown consumption are preserved; single execution
 and the fifteen-task comparison remain blocked. No replacement run or public gate change followed.
+
+[Safe provider-reported error kinds](docs/evidence/investigate/provider-error-kinds.md) now retain
+allowlisted parse/template categories without raw model error text. The current software suite has
+712 passing Python tests and seven UI fixtures. This diagnostic-only change does not resolve the
+recorded HTTP 500, refresh qualification or enable single-agent execution.

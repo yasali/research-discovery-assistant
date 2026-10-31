@@ -24,6 +24,9 @@ from research_assistant.evidence import (
     TokenCounter,
 )
 
+ProviderErrorKind = Literal["tool_call_parse", "json_parse", "template_render"]
+ProviderJSONError = Literal["unexpected_eof", "invalid_character", "type_mismatch"]
+
 
 class ProviderFailure(Record):
     schema_version: Literal["provider-failure-v1"] = "provider-failure-v1"
@@ -57,6 +60,75 @@ class ProviderFailure(Record):
     ] = "unread"
     reported_input: int | None = Field(default=None, strict=True, ge=0)
     reported_output: int | None = Field(default=None, strict=True, ge=0)
+    reported_error_kind: ProviderErrorKind | None = None
+    reported_json_error: ProviderJSONError | None = None
+
+    @model_validator(mode="after")
+    def reported_kind_context(self) -> Self:
+        if self.reported_error_kind is None:
+            if self.reported_json_error is not None:
+                raise ValueError("JSON fault requires a reported error kind")
+            return self
+        if (
+            self.phase != "chat"
+            or self.route != "/api/chat"
+            or self.payload_state != "valid_object"
+            or not (
+                self.http_status is not None
+                and self.http_status >= 500
+                and self.category == "http_server_error"
+                or self.http_status == 200
+                and self.category == "provider_error"
+            )
+            or self.reported_json_error is not None
+            and self.reported_error_kind not in {"tool_call_parse", "json_parse"}
+        ):
+            raise ValueError("incompatible reported error context")
+        return self
+
+
+def _reported_error_kind(
+    value: dict[str, Any] | None, *, phase: str, status: int | None, model_tag: str
+) -> tuple[ProviderErrorKind | None, ProviderJSONError | None]:
+    """Classify a bounded provider prefix; never return any part of its private suffix."""
+    if (
+        phase != "chat"
+        or status is None
+        or not (status == 200 or status >= 500)
+        or value is None
+        or "model" in value
+        and value["model"] != model_tag
+        or not isinstance(value.get("error"), str)
+    ):
+        return None, None
+    prefix = value["error"][:256]
+    kind: ProviderErrorKind | None = None
+    families: tuple[tuple[str, ProviderErrorKind], ...] = (
+        ("error parsing tool call:", "tool_call_parse"),
+        ("failed to parse model-generated tool call:", "tool_call_parse"),
+        ("failed to parse JSON:", "json_parse"),
+        ("Error rendering prompt with jinja template:", "template_render"),
+        ("error rendering prompt:", "template_render"),
+    )
+    for marker, family in families:
+        if prefix.startswith(marker):
+            kind = family
+            prefix = prefix[len(marker) :].lstrip(" ")
+            break
+    detail: ProviderJSONError | None = None
+    # Only an anchored JSON fault is meaningful here. In particular, do not search a
+    # tool-parser raw-output string for error-like text authored by the model.
+    faults: tuple[tuple[str, ProviderJSONError], ...] = (
+        ("unexpected end of JSON input", "unexpected_eof"),
+        ("invalid character ", "invalid_character"),
+        ("json: cannot unmarshal ", "type_mismatch"),
+    )
+    for marker, fault in faults:
+        if prefix.startswith(marker) and kind != "template_render":
+            kind = kind or "json_parse"
+            detail = fault
+            break
+    return kind, detail
 
 
 class ModelError(RuntimeError):
@@ -217,6 +289,9 @@ class ModelAdapter:
                 and value.get("model") == self.settings.model_tag
                 else {}
             )
+            reported_kind, json_fault = _reported_error_kind(
+                value, phase=phase, status=status, model_tag=self.settings.model_tag
+            )
             return ModelError(
                 code,
                 retryable=category == "transport" or (status is not None and status >= 500),
@@ -229,6 +304,8 @@ class ModelAdapter:
                         "payload_state": state,
                         "reported_input": _known_count(counts.get("prompt_eval_count")),
                         "reported_output": _known_count(counts.get("eval_count")),
+                        "reported_error_kind": reported_kind,
+                        "reported_json_error": json_fault,
                     }
                 ),
             )

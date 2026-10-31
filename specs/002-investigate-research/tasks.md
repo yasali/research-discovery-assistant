@@ -300,3 +300,17 @@ unresolved reservation (8,571 input / 512 output) retained. No replacement trial
 old active receipts were archived before explicit writes; 448 other prior pins remain unchanged.
 Installed passive export verifies the new partial and failure metadata. T030 remains unchecked;
 public single, T031/T020, human/source/quality and release gates stay open.
+
+## Phase 9: Provider-reported failure classification
+
+T030's new actual failure retained status/phase but no bounded error family. This diagnostic-only
+prerequisite does not retry its task or change request bytes, permissions, accounting or readiness.
+
+- [X] T033 [US2] Add strict optional provider-reported error family/JSON-fault enums to `adapters/model.py` and fixture/trace compatibility checks in `tests/integration/test_provider_diagnostics.py`. Classify only anchored, bounded prefixes from validated chat error objects; retain no raw suffix, private output or free-form error code. Preserve generic HTTP category, independent known/unknown counts, all old traces/checkpoint identity and actual-agent gate. Record source inspection/design and offline evidence in `docs/evidence/investigate/provider-error-kinds.{md,json}`. [INV-007, INV-011–012, INV-015; T030 partial]
+
+T033 evidence: `docs/evidence/investigate/provider-error-kinds.{md,json}`. Strict optional provider-
+reported families and JSON-fault enums retain bounded categories without raw text or operational
+effects. All 24 new cases, 75 focused checks and 712 Python tests pass; seven UI fixtures, Ruff/
+mypy, installed-wheel and read-only/no-network container checks pass. Checkpoint identity and all
+460 pinned prior files/active receipts are unchanged. Zero actual provider requests, qualification
+refreshes or source requests occurred. T030's actual acceptance failure and T031/T020 remain open.

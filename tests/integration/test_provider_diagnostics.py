@@ -372,3 +372,198 @@ async def test_200_error_envelope_cannot_masquerade_as_a_valid_finish(setup):
     assert result.usage.input_tokens == 100 and result.usage.output_tokens == 20
     assert result.calls[0]["provider_failure"]["category"] == "provider_error"
     assert PRIVATE not in result.model_dump_json()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "message,kind,detail",
+    [
+        ("failed to parse JSON: unexpected end of JSON input", "json_parse", "unexpected_eof"),
+        (
+            "failed to parse JSON: invalid character '<' " + PRIVATE,
+            "json_parse",
+            "invalid_character",
+        ),
+        (
+            "failed to parse JSON: json: cannot unmarshal string " + PRIVATE,
+            "json_parse",
+            "type_mismatch",
+        ),
+        (
+            "error parsing tool call: unexpected end of JSON input",
+            "tool_call_parse",
+            "unexpected_eof",
+        ),
+        (
+            "error parsing tool call: raw='" + PRIVATE + "', err=unexpected end of JSON input",
+            "tool_call_parse",
+            None,
+        ),
+        ("Error rendering prompt with jinja template: " + PRIVATE, "template_render", None),
+        ("invalid character '<' " + PRIVATE, "json_parse", "invalid_character"),
+        (PRIVATE + " failed to parse JSON: unexpected end of JSON input", None, None),
+        ("unrecognized provider error " + PRIVATE, None, None),
+        ({"error": "failed to parse JSON: " + PRIVATE}, None, None),
+        (" " * 256 + "failed to parse JSON: unexpected end of JSON input", None, None),
+        ("error parsing tool call: " + PRIVATE * 4000, "tool_call_parse", None),
+    ],
+)
+async def test_bounded_reported_error_kind_never_retains_suffix(setup_model, message, kind, detail):
+    _, _, packet, counter = setup_model
+    adapter = ModelAdapter(
+        Settings(model_tag="fixture-model", expected_model_digest="0" * 64),
+        counter=counter,
+        transport=httpx.MockTransport(lambda r: httpx.Response(500, json={"error": message})),
+        qualification_mode=True,
+    )
+    async with adapter.client(1) as client:
+        with pytest.raises(ModelError) as caught:
+            await adapter._json(client, "POST", "/api/chat", wire=packet.wire_json)
+    d = caught.value.diagnostic
+    assert d.reported_error_kind == kind and d.reported_json_error == detail
+    assert d.category == "http_server_error" and d.reported_input is None
+    assert PRIVATE not in d.model_dump_json() + str(caught.value)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "fault", ["identity", "post_identity", "wrong_model", "rejection", "oversize", "duplicate"]
+)
+async def test_error_kind_does_not_expand_to_ineligible_responses(setup_model, fault):
+    _, _, packet, counter = setup_model
+    body = {"error": "failed to parse JSON: unexpected end of JSON input"}
+    if fault == "wrong_model":
+        body["model"] = "other-model"
+    response = httpx.Response(400 if fault == "rejection" else 500, json=body)
+    if fault == "oversize":
+        response = httpx.Response(500, json=body, headers={"content-length": "999999"})
+    if fault == "duplicate":
+        response = httpx.Response(
+            500,
+            content='{"error":"failed to parse JSON:","error":"other"}',
+            headers={"content-type": "application/json"},
+        )
+    adapter = ModelAdapter(
+        Settings(model_tag="fixture-model", expected_model_digest="0" * 64),
+        counter=counter,
+        transport=httpx.MockTransport(lambda r: response),
+        qualification_mode=True,
+    )
+    route = "/api/version" if fault == "identity" else "/api/chat"
+    async with adapter.client(1) as client:
+        with pytest.raises(ModelError) as caught:
+            await adapter._json(
+                client,
+                "GET" if fault == "identity" else "POST",
+                route,
+                wire=packet.wire_json,
+                phase="post_identity" if fault == "post_identity" else None,
+            )
+    assert caught.value.diagnostic.reported_error_kind is None
+    assert caught.value.diagnostic.reported_json_error is None
+
+
+def test_kind_fields_are_optional_for_old_records_and_reject_contradictions():
+    from research_assistant.adapters.model import ProviderFailure
+
+    old = dict(
+        phase="chat",
+        route="/api/chat",
+        http_status=500,
+        category="http_server_error",
+        payload_state="valid_object",
+    )
+    assert ProviderFailure.model_validate(old).reported_error_kind is None
+    for change in [
+        {"reported_error_kind": PRIVATE},
+        {"reported_json_error": "unexpected_eof"},
+        {"reported_error_kind": "template_render", "reported_json_error": "unexpected_eof"},
+        {"reported_error_kind": "json_parse", "phase": "identity"},
+        {"reported_error_kind": "json_parse", "payload_state": "unread"},
+        {"reported_error_kind": "json_parse", "http_status": 400},
+    ]:
+        with pytest.raises(ValueError):
+            ProviderFailure.model_validate(old | change)
+
+
+@pytest.mark.asyncio
+async def test_agent_kind_preserves_uncertain_charge_and_strict_saved_trace(setup):
+    from research_assistant.agent_evidence import verify_trace
+    from research_assistant.budgets import BudgetLedger
+
+    runner, service, _, captured, configure, _, _ = setup
+    configure(RootLimits(max_model_calls=1))
+
+    def serve(request):
+        if request.url.path != "/api/chat":
+            return httpx.Response(200, json=response_for(request.url.path))
+        captured.append(True)
+        return httpx.Response(
+            500, json={"error": "failed to parse JSON: invalid character '<' " + PRIVATE}
+        )
+
+    runner.transport = httpx.MockTransport(serve)
+    result = await runner.propose("task:tools", "owner:tools")
+    d = result.calls[0]["provider_failure"]
+    assert (
+        d["reported_error_kind"] == "json_parse" and d["reported_json_error"] == "invalid_character"
+    )
+    assert len(captured) == 1 and result.usage.unresolved == 1 and result.usage.output_tokens == 512
+    assert result.usage.tool_attempts == 0 and PRIVATE not in result.model_dump_json()
+    with service.store.transaction() as connection:
+        records = BudgetLedger(service.store)._reservations(connection, "task:tools")
+    verify_trace(
+        result,
+        service.store.get_task("task:tools", "owner:tools"),
+        service.store.get_manifest(service.context.corpus_id),
+        records,
+    )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("framework", [False, True])
+@pytest.mark.parametrize("status", [200, 500])
+async def test_error_kind_preserves_fixed_sdk_counters_and_error_shielding(
+    setup_model, framework, status
+):
+    from integration.test_model_transport import response_for as fixed_response
+
+    from research_assistant.adapters.langchain_model import LangChainModelAdapter
+
+    _, ledger, packet, counter = setup_model
+    chats = []
+
+    def serve(request):
+        if request.url.path != "/api/chat":
+            return httpx.Response(200, json=fixed_response(request.url.path))
+        chats.append(True)
+        return httpx.Response(
+            status,
+            json={
+                "model": "fixture-model",
+                "prompt_eval_count": 100,
+                "eval_count": True,
+                "error": "failed to parse JSON: unexpected end of JSON input " + PRIVATE,
+            },
+        )
+
+    adapter = (LangChainModelAdapter if framework else ModelAdapter)(
+        Settings(model_tag="fixture-model", expected_model_digest="0" * 64),
+        counter=counter,
+        transport=httpx.MockTransport(serve),
+        qualification_mode=True,
+    )
+    with pytest.raises(ModelError) as caught:
+        await adapter.generate(packet, ledger, "task:1", "owner:1")
+    assert caught.value.diagnostic.reported_error_kind == "json_parse"
+    assert caught.value.diagnostic.reported_json_error == "unexpected_eof"
+    assert (
+        len(chats) == 1
+        and PRIVATE not in str(caught.value) + caught.value.diagnostic.model_dump_json()
+    )
+    usage = ledger.usage("task:1", "owner:1")
+    assert (
+        usage.input_tokens == 100
+        and usage.unresolved == 1
+        and usage.output_tokens == packet.output_limit
+    )
