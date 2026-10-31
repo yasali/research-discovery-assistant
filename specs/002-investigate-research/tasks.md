@@ -290,3 +290,13 @@ pointers; T030 and T031 (the remaining original T020 exercise, not another batch
 No constitution, source labels, historical outcomes, human fields or release gates were weakened.
 The current software results remain 688 Python tests and seven UI fixtures; no actual generation
 or source request occurred during this documentation/convergence work.
+
+T030 partial evidence: `docs/evidence/investigate/provider-acceptance.{md,json}`. The separately
+declared current-code sequence ran once: counter 5/5 and unchanged native 10/10 passed; the fresh
+agent task failed (0/1) at final-synthesis HTTP 500. Its safe actual diagnostic verifies a server
+error/valid JSON object with missing counters; no specific cause is established. Seventeen chat
+dispatch attempts used 67,065 input / 1,038 output reported/reserved tokens and 10 tools, with one
+unresolved reservation (8,571 input / 512 output) retained. No replacement trial followed. Both
+old active receipts were archived before explicit writes; 448 other prior pins remain unchanged.
+Installed passive export verifies the new partial and failure metadata. T030 remains unchecked;
+public single, T031/T020, human/source/quality and release gates stay open.

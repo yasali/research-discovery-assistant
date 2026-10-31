@@ -1,0 +1,102 @@
+{
+  "checkpoint": "T030",
+  "date": "2026-10-31",
+  "status": "partial_actual_acceptance_failed",
+  "plan_hash": "15a5cdf057693565b11a133e1e93fd35c5e91a5f0704984c21e220881021a2b4",
+  "code_hash": "b5fd819a65b46623de9ac685625774ec0e271a64587b9660071cad285f12d711",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "counter": {
+    "passed": 5,
+    "planned": 5,
+    "usage": {
+      "accounting": "reported_and_reserved",
+      "input_tokens": 17142,
+      "model_calls": 5,
+      "output_tokens": 72,
+      "tool_attempts": 0,
+      "unresolved": 0
+    }
+  },
+  "native": {
+    "passed": 10,
+    "planned": 10,
+    "usage": {
+      "input_tokens": 37492,
+      "model_calls": 10,
+      "output_tokens": 393,
+      "tool_attempts": 9,
+      "unresolved": 0
+    }
+  },
+  "agent": {
+    "passed": 0,
+    "planned": 1,
+    "record": "experiments/agent-smoke/096ddab61e234937ac7c1c3e09cfd1cc/result.json",
+    "task_id": "agent-check:096ddab61e234937ac7c1c3e09cfd1cc",
+    "owner_id": "local-agent-check",
+    "usage": {
+      "accounting": "reported_and_reserved",
+      "input_tokens": 12431,
+      "model_calls": 2,
+      "output_tokens": 573,
+      "tool_attempts": 1,
+      "unresolved": 1
+    },
+    "status": "failed",
+    "error": "model_http_error",
+    "report_status": "partial",
+    "material_claims": 0,
+    "citations": 2,
+    "safe_provider_failure": {
+      "category": "http_server_error",
+      "http_status": 500,
+      "payload_state": "valid_object",
+      "phase": "chat",
+      "reported_input": null,
+      "reported_output": null,
+      "route": "/api/chat",
+      "schema_version": "provider-failure-v1"
+    },
+    "uncertain_input_reserved": 8571,
+    "uncertain_output_reserved": 512,
+    "bundle_verified": true
+  },
+  "aggregate_reported_and_reserved_usage": {
+    "model_calls": 17,
+    "tool_attempts": 10,
+    "input_tokens": 67065,
+    "output_tokens": 1038,
+    "unresolved": 1
+  },
+  "provider_request_attempts": 84,
+  "chat_dispatch_attempts": 17,
+  "successful_chat_responses": 16,
+  "failed_chat_responses": 1,
+  "first_wire_byte_identical_to_T025": true,
+  "final_wire_difference_from_T025": [
+    "/messages/2/tool_calls/0/id"
+  ],
+  "generation_consumption_for_failed_chat": "unknown_reserved_not_zero",
+  "old_active_receipts_archived_byte_identical": 2,
+  "other_prior_pins_unchanged": 448,
+  "active_counter_readiness": "blocked_after_unknown_agent_usage",
+  "owned_service_safe_error_events_in_window": 0,
+  "source_requests": 0,
+  "comparison_roots": 0,
+  "automatic_retries": 0,
+  "implicit_warmups": 0,
+  "model_or_provider_changes": 0,
+  "source_model_assets_unchanged": true,
+  "files": {
+    "experiments/investigate-provider-acceptance/15a5cdf057693565b11a133e1e93fd35c5e91a5f0704984c21e220881021a2b4/result.json": "611baff16fce877e5d8dd9b86fe181d0f1b535a060c0b3c5f5e0169f13f7a9e1",
+    "experiments/investigate-provider-acceptance/15a5cdf057693565b11a133e1e93fd35c5e91a5f0704984c21e220881021a2b4/execution-driver.py": "37beda02dfbda5850554e81877df8c33c82537f67033b81a253ac74da79c2d4d",
+    "experiments/investigate-provider-acceptance/15a5cdf057693565b11a133e1e93fd35c5e91a5f0704984c21e220881021a2b4/owned-service-metadata.json": "ec65bcce2ee84cc9cb56ec504a4385d1a007c24c7571a209433e60b0eff148cf",
+    "experiments/agent-counter-smoke/4a45dff01e2a43eb935443da89bb8157/result.json": "784a4a9ee0452ad567c4acf2692036343afd98ff2ef87a735e3d1e770b5b2f0c",
+    "experiments/agent-capability-query-copy/dd9ebc5f7b6c4510b7eee07861ca8203/result.json": "f88d2859d71afb633aadd1060db0d1259177840afffea90fb09c1bca0a600a20",
+    "experiments/agent-smoke/096ddab61e234937ac7c1c3e09cfd1cc/result.json": "9761c6949b3935e35eda1546e3d040ef2b4f3965330f14d658ea6c2cd27a8e14"
+  },
+  "human_prediction": "pending",
+  "human_learning": "unmeasured",
+  "semantic_quality": "unmeasured",
+  "release": "not_accepted"
+}

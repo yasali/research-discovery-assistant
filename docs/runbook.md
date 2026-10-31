@@ -306,3 +306,9 @@ Current [convergence findings](evidence/investigate/convergence.md) retain T030 
 investigation and T031/T020 controlled execution. A substantive prediction/source/cache input is
 separate from approval, and no actual-model investigation is launched by these documentation
 commands. All scientific/source/human/release gates remain explicit.
+
+T030's separately declared [current-code diagnostic sequence](evidence/investigate/provider-acceptance.md)
+ran once after these software checks. Counter 5/5 and native 10/10 passed, but the fresh agent task
+again failed at HTTP 500; its 8,571-input/512-output uncertain reservation is retained and counter
+readiness was invalidated. No further trial is included. The new actual safe diagnostic is
+inspectable without current runtime/assets; it identifies a server error, not its specific cause.

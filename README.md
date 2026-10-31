@@ -278,3 +278,8 @@ Python tests, seven UI fixtures and installed-wheel/container/passive browser ch
 [Convergence](docs/evidence/investigate/convergence.md) retains the actual-agent provider investigation,
 unexecuted comparison and absent human evidence as remaining work. No model-quality, learner or
 release pass follows from those software results.
+
+A separately declared [current-code provider investigation](docs/evidence/investigate/provider-acceptance.md)
+subsequently passed counter 5/5 and native 10/10, but its one fresh agent task again failed at
+final-synthesis HTTP 500. Safe diagnostics and unknown consumption are preserved; single execution
+and the fifteen-task comparison remain blocked. No replacement run or public gate change followed.
