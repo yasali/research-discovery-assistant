@@ -92,3 +92,20 @@ and exact proposed description replacement. The user's prediction was requested 
 comparison results; it remains pending. A future prediction record must bind the plan hash and
 identify whether it was retrospective. No new experiment, prediction, explanation or task-success
 review is authored as human evidence here.
+
+## Current inspection pointers — 31 October 2026
+
+T027–T029 comparison controls and T021 reproduction are now implemented. The
+[guarded executor evidence](../../evidence/investigate/comparison-controls.md) and
+[software acceptance](../../evidence/investigate/acceptance.md) distinguish 688 passing software
+tests, seven UI fixtures, wheel/container/browser checks and zero new model calls. Historical native
+10/10 qualification does not accept the later failed actual-agent trials or qualify changed code.
+The public single gate remains closed; all fifteen controlled comparison slots remain unstarted.
+
+For step 6, the saved dev-04 browser view preserves the original partial report/usage and separate
+attributed reviews; the current agent trace/bundle readers also preserve the old uncertain root.
+These agent-run inspections supply no learner observation or semantic judgement. For step 7, the
+requested tool-use/evidence/latency prediction is still pending and must precede new comparison
+results. No human fields or learning rows above are marked complete. See the
+[convergence findings](../../evidence/investigate/convergence.md) for the actual-agent and experiment
+work remaining. No additional generic document approval supplies these learning inputs.

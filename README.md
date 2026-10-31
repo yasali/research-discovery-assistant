@@ -2,7 +2,8 @@
 
 A local research assistant for finding relevant papers and comparing them using inspectable source
 passages. Development follows the [project guide](Research_Discovery_Assistant_Implementation_and_Learning_Guide.md)
-and [Discover specification](specs/001-discover-research/spec.md).
+and the [Discover](specs/001-discover-research/spec.md) and active
+[Investigate specifications](specs/002-investigate-research/spec.md).
 
 ## Current implementation
 
@@ -54,7 +55,9 @@ unreviewed for scientific relevance. `freeze` explicitly provisions/migrates sto
 API reads and Python imports do not. Fixed comparisons are available through **Compare papers with
 citations**. The interface displays status/usage, cancellation, exact citations and a Markdown download.
 Reloading a saved `?run=TASK_ID` URL reads its result without starting work. Explicit compatible crash
-resume is available in the interface and CLI; later agent modes and preferences remain upcoming.
+resume is available in the interface and CLI. Single-agent controls and saved reads are implemented;
+new single execution stays disabled pending actual-agent acceptance. Coordinated workers and
+preferences remain later features.
 The [architecture diagrams](docs/architecture.md) describe those intended research flows.
 
 ## Explicit configuration
@@ -269,3 +272,9 @@ compatible current receipts, actual-agent acceptance and attributed prediction/s
 The checker cannot grant those gates. All fifteen slots, interrupted creation intent and original
 usage remain visible; review denominators stay separate. No comparison or actual model call was
 performed in these checkpoints.
+
+The current [software acceptance snapshot](docs/evidence/investigate/acceptance.md) records 688
+Python tests, seven UI fixtures and installed-wheel/container/passive browser checks.
+[Convergence](docs/evidence/investigate/convergence.md) retains the actual-agent provider investigation,
+unexecuted comparison and absent human evidence as remaining work. No model-quality, learner or
+release pass follows from those software results.

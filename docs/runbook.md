@@ -103,8 +103,9 @@ uv run research-discovery-assistant compare --runs TASK_ID_A TASK_ID_B
 uv run research-discovery-assistant eval --split dev --config configs/evaluation-dev.json
 ```
 
-The last command currently stops with `labels_unreviewed`; real source-grounded label review is
-pending. Evaluation task/split/repetition and frozen taskset hashes are host-owned and retained in
+The fifteen public development criteria and partial relevance pool have attributed source review;
+current code/model qualifications and the particular experiment scope still govern execution.
+This generic fixed evaluation command is distinct from the guarded Investigate comparison below. Evaluation task/split/repetition and frozen taskset hashes are host-owned and retained in
 root/portable provenance; public requests cannot select them. Empty audit precision is undefined, and fixture/schema/citation passes do not establish
 semantic support. No held-out path is discovered or supplied here. See `docs/evaluation-plan.md`.
 
@@ -263,24 +264,45 @@ now route CLI/API requests and saved reads by the recorded mode, with fixed as t
 and single API creation/resume return `single_mode_not_ready` before scheduling or provisioning.
 The UI disables single with an explanation; saved single status/trace/exports remain passive and
 do not require current model assets. Enabling execution requires a later evidence-backed acceptance
-change, as well as compatible qualification; there is no settings bypass. All 629 software tests
-and seven UI fixtures pass. No actual inference occurred. Code changes invalidate qualification
+change, as well as compatible qualification; there is no settings bypass. The current software suite has 688 passing Python tests
+and seven passing UI fixtures; see [software acceptance](evidence/investigate/acceptance.md). No actual inference occurred. Code changes invalidate qualification
 until explicitly refreshed. Scientific/source and human gates remain open.
 
 GitHub Actions workflows must not be created. Run verification locally; no remote CI is part of this checkpoint.
 
 T019's [comparison definition](evidence/investigate/comparison-plan.md) and
 `configs/investigate-development.json` are plan-only artifacts. The fixed-only `eval` loader rejects
-that schema; no comparison-run command exists yet. Do not treat historical fixed outputs as matched
+that schema. T029 now provides separate guarded comparison commands. Do not treat historical fixed outputs as matched
 controls: public fixed uses a 4000 per-call output cap and single uses 512. T027
 [comparison controls](evidence/investigate/comparison-cap.md) add a trusted fixed-call cap of 512,
-with unchanged defaults and cumulative limits. T028/T029 still add the isolated variant and guarded
-executor before T020 can run. Original root
+with unchanged defaults and cumulative limits. T028 isolates the description variant and T029
+implements the guarded executor. T020 execution remains blocked. Original root
 ceilings, failed outcomes, unknown usage and review denominators remain unchanged. The requested
 human prediction is separate from document approval and is not supplied by the agent.
 
 T028 [isolated variants](evidence/investigate/description-variant.md) bind a trusted parent plan,
 one exact description leaf and a derived profile without changing defaults. Qualification/failure
 records use their own parent/binding directory; they never fall back to baseline active files.
-No public variant option is exposed. T029's guarded executor is still required; the definition
-is not runnable through `eval`. All actual-agent/source/cache/human gates remain open.
+No public variant option is exposed. The definition is not runnable through `eval`.
+
+```bash
+# Passive; absent manifest returns comparison_manifest_required, without provisioning:
+uv run --locked research-discovery-assistant comparison-check --plan configs/investigate-development.json
+# For a separately prepared, frozen manifest after all actual gates pass:
+uv run --locked research-discovery-assistant comparison-check --plan configs/investigate-development.json --manifest experiments/investigate-comparison-inputs/execution.json
+uv run --locked research-discovery-assistant comparison-run --plan configs/investigate-development.json --manifest experiments/investigate-comparison-inputs/execution.json
+```
+
+No executable manifest or human prediction has been supplied. The checker does not grant
+actual-agent acceptance or refresh qualification. Its strict manifest binds current code/lock,
+normalized settings, exact derived profile, five qualification hashes and attributed prediction/
+source/cache records. See the [manifest fields](../specs/002-investigate-research/quickstart.md).
+The executor provisions only after full admission, saves fifteen slots and creation intent, and
+refuses a second execution for that parent even after interruption. Cancel/uncertainty/overrun or
+a failed admission stops later scheduling. Inspect an existing root through the ordinary saved
+controls; never reset usage or rerun the batch to replace a failure.
+
+Current [convergence findings](evidence/investigate/convergence.md) retain T030 actual-agent
+investigation and T031/T020 controlled execution. A substantive prediction/source/cache input is
+separate from approval, and no actual-model investigation is launched by these documentation
+commands. All scientific/source/human/release gates remain explicit.

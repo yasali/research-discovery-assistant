@@ -54,7 +54,7 @@ fields left pending until supplied.
 ## Phase 6: Verification and convergence
 
 - [X] T021 Run locked standard checks, fixed regression/historical inspection, installed-wheel/container reproduction and relevant passive browser checks; record exact results/skips in `docs/evidence/investigate/acceptance.md`. [INV-001, INV-011–012, INV-015]
-- [ ] T022 Update actual CLI/runbook/architecture readiness and perform Spec Kit convergence in `README.md`, `docs/{runbook,architecture,feature-register}.md` and `docs/evidence/investigate/convergence.md`, appending remaining work without weakening scientific/learning/source/release gates. [INV-001–015]
+- [X] T022 Update actual CLI/runbook/architecture readiness and perform Spec Kit convergence in `README.md`, `docs/{runbook,architecture,feature-register}.md` and `docs/evidence/investigate/convergence.md`, appending remaining work without weakening scientific/learning/source/release gates. [INV-001–015]
 
 ## Dependencies and execution
 
@@ -268,3 +268,25 @@ current-server browser inspection verifies fixed default, single disabled, histo
 and separate attributed reviews. All 450 pinned files remain intact. No actual model/source call,
 qualification refresh, application migration, push or release occurred. This completes software
 reproduction only: actual-agent, T020, human/scientific/source and release gates remain open.
+
+## Phase 8: Convergence
+
+Present-state assessment of INV-001–015, INV-SC-001–006, all thirteen story scenarios, eight edge
+cases, the eight design phases and five constitution principles found the three partial items
+below. Existing completed checkpoints remain engineering/evidence assessments, not a declaration
+that failed actual trials passed. No constitution violation, missing host control or unrequested
+architecture was identified within this scoped review. Human learning outcomes remain externally
+unmeasured; software must not generate them. Convergence only appends this section.
+
+- [ ] T030 [US2] Resolve the remaining actual-agent acceptance gap per INV-006, INV-SC-004 and US2/AC1 (partial): first declare a separate bounded provider investigation in `docs/investigate-provider-acceptance-plan.md`, including exact existing model/policy/source identities, fresh-root ceilings, qualification accounting, stop conditions and no replay of T014/T025. Complete offline diagnostics/design before any separately scoped actual generation. Retain every failure and original uncertain usage; only a compatible actual cited-agent trace and evidence-backed acceptance decision may change `execution.require_single_acceptance`. No model/provider switch, download, automatic refresh/retry or fixture-quality substitution.
+- [ ] T031 [US4] Complete the still-unexecuted T020 exercise per INV-013, INV-SC-005 and US4/AC1–2 (partial) after T030 and actual attributed prediction/source/cache inputs: bind a separate current-code/lock/receipt execution manifest to the unchanged T019 parent, run its existing fifteen one-shot slots exactly once, retain all outcomes/usage and record independent claim/task review coverage in `docs/evidence/investigate/comparison.{md,json}`. This tracks remaining T020 work, not a second comparison or replacement run. Leave missing human reviews unmeasured and restore/prove baseline identities without changing held-out or release gates.
+- [X] T032 Complete the documentation portion of T022 per INV-015 and plan: verification/convergence (partial): update current CLI/runbook/architecture/feature-register and learning inspection pointers for implemented T027–T029/T021, remove stale current claims that comparison controls do not exist, preserve historical actual failures and pending human fields, and write the scoped findings/requirements map in `docs/evidence/investigate/convergence.md`. Do not edit frozen historical evidence, source labels, constitution or evaluation/release thresholds.
+
+T022/T032 evidence: `docs/evidence/investigate/convergence.{md,json}`. Scoped present-state
+convergence appended Phase 8 without rewriting prior task bytes. It identified three partial
+findings: actual-agent acceptance, actual controlled exercise and stale current documentation.
+The documentation finding is now resolved across CLI/runbook/architecture/register/learning
+pointers; T030 and T031 (the remaining original T020 exercise, not another batch) stay open.
+No constitution, source labels, historical outcomes, human fields or release gates were weakened.
+The current software results remain 688 Python tests and seven UI fixtures; no actual generation
+or source request occurred during this documentation/convergence work.

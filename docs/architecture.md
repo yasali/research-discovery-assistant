@@ -7,7 +7,9 @@ strict task checkpoints and passive single-run inspection. Public single executi
 by the recorded failed actual-agent/provider checks; fixed is the default. Actual research-quality
 acceptance remains [open](evidence/discover/acceptance.md). Custom LangGraph workers and saved
 preferences remain later milestones. See [local controls](evidence/investigate/controls.md) for the
-current software checks and execution gate.
+mode controls. The current [software acceptance](evidence/investigate/acceptance.md) and
+[convergence](evidence/investigate/convergence.md) records distinguish verified engineering from
+remaining actual-agent, comparison and human evidence.
 
 ![Implemented fixed workflow: explicit registered-source ingestion creates a frozen corpus; local UI or CLI requests drive bounded retrieval, synthesis admission, evidence packing, Ollama generation, application checks and saved reports. Insufficient capacity bypasses the model.](diagrams/discover-flow.svg)
 
@@ -40,6 +42,11 @@ denominators, gaps and evidence levels; human source/claim review is a separate 
 | Separate paper/passage ranking | `retrieval.py` — literal lexical FTS5 baseline |
 | UI/API/CLI | `templates/index.html`, `static/`, `api.py`, `cli.py` |
 | Mode routing and passive single artifacts | `execution.py`, `single_artifacts.py` |
+| Shared direct/framework/private-MCP tools | `research_tools.py`, `langchain_tools.py`, `mcp_tools.py` |
+| Bounded native-tool agent and admission | `investigate.py`, `adapters/langchain_model.py`, `agent_tokens.py` |
+| Producer evidence and durable agent history | `agent_evidence.py`, `agent_state.py` |
+| Isolated comparison description and receipts | `agent_variants.py`, `agent_readiness.py`, `agent_capabilities.py` |
+| Frozen comparison checking and one-shot scheduling | `investigate_comparison.py`; T027 cap in `workflow.py` |
 | Fixed stages and evidence validation | `workflow.py`, `evidence.py` |
 | Token accounting and model transport | `adapters/tokenizer.py`, `adapters/model.py`; pinned local model/profile |
 | Durable host control | `budgets.py`, `storage.py`, packaged explicit migrations |
@@ -77,3 +84,20 @@ Both SVGs share the editable standard-library generator
 portrait previews, including bottom branches and labels, were visually inspected on 27 October
 2026; square thumbnail cropping was corrected in the temporary preview canvas. See
 [browser verification](evidence/discover/browser-verification.md) for the completed runtime checks.
+
+The guarded development comparison starts from T019's immutable five-task definition and a separate
+final execution manifest. A passive CLI check authenticates the parent and exact references without
+model IO or storage provisioning. Explicit execution additionally requires actual-agent acceptance,
+current code/lock/settings, five compatible receipts, original source/index bytes and attributed
+prediction/source/cache records. Host scheduling then alternates matched 512-cap fixed and single
+baselines serially, followed by the five isolated description variants. The registry delta and
+qualification namespace are per instance; baseline definitions and active receipts are unchanged.
+
+The executor persists all fifteen slots and creation intent before each original-budget root, then
+records that root before dispatch. One exclusively claimed directory per parent prevents batch
+resend after a crash, even when the root link is unknown. Current inputs are rechecked before each
+new root; cancellation, uncertainty, overrun or admission failure stops subsequent scheduling.
+Reported/reserved consumption and unstarted slots remain visible. Claim support, audit coverage
+and task success remain independent; empty precision and absent reviews are unmeasured. T020 has
+not run. A fixed default, framework fixture pass or read-only container pass does not resolve the
+recorded actual-agent provider failure or establish scientific quality.
