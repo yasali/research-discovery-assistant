@@ -351,3 +351,5 @@ metadata, without raw text or accounting/permission effects. All 38 new cases an
 tests pass; seven UI fixtures, Ruff, extended mypy and read-only/no-network container smoke pass.
 The application package/protocol hash and all 479 prior pins/current receipts are unchanged.
 No actual provider call, qualification refresh, source request or public acceptance occurred.
+
+- [ ] T037 [US2] Execute the one separately declared `docs/investigate-provider-envelope-plan.md` observation after T036 checks: refresh counter once, fully validate/reuse compatible existing native evidence without a new native batch, and run at most one fresh original-budget agent task with the pinned passive observer. Retain safe envelope metadata, every outcome and unknown usage in `docs/evidence/investigate/provider-envelope-trial.{md,json}`, then stop inference before selecting a corrective design. No public acceptance or old-root replay is implied. [INV-007, INV-011–012, INV-015; T030 diagnosis]
