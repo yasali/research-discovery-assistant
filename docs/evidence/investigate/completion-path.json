@@ -1,0 +1,347 @@
+{
+  "checkpoint": "T041",
+  "date": "2026-11-01",
+  "status": "independent_cap_exhaustion_evidence_cause_not_proven",
+  "log_metadata": {
+    "source": "owned_service_log_delta",
+    "from_byte": 218407,
+    "to_byte": 318734,
+    "inspected_bytes": 100238,
+    "lines": 1246,
+    "counts": {
+      "structured_error": 0,
+      "structured_warning": 0,
+      "error_word": 0,
+      "token_timing_log": 28,
+      "runner_completion_log": 427,
+      "gin_chat_500": 2,
+      "gin_chat_200": 14
+    },
+    "raw_text_retained": false
+  },
+  "timing_metadata": {
+    "requests": [
+      {
+        "local_log_timestamp": "2026/10/31 - 22:52:36",
+        "status": 200,
+        "timings": [
+          {
+            "phase": "prompt",
+            "milliseconds": 7245.47,
+            "tokens": 3474
+          },
+          {
+            "phase": "generation",
+            "milliseconds": 26.49,
+            "tokens": 2
+          },
+          {
+            "phase": "total",
+            "milliseconds": 7271.96,
+            "tokens": 3476
+          }
+        ]
+      },
+      {
+        "local_log_timestamp": "2026/10/31 - 22:52:37",
+        "status": 200,
+        "timings": [
+          {
+            "phase": "prompt",
+            "milliseconds": 173.87,
+            "tokens": 50
+          },
+          {
+            "phase": "generation",
+            "milliseconds": 225.8,
+            "tokens": 11
+          },
+          {
+            "phase": "total",
+            "milliseconds": 399.67,
+            "tokens": 61
+          }
+        ]
+      },
+      {
+        "local_log_timestamp": "2026/10/31 - 22:52:37",
+        "status": 200,
+        "timings": [
+          {
+            "phase": "prompt",
+            "milliseconds": 240.47,
+            "tokens": 82
+          },
+          {
+            "phase": "generation",
+            "milliseconds": 227.39,
+            "tokens": 11
+          },
+          {
+            "phase": "total",
+            "milliseconds": 467.86,
+            "tokens": 93
+          }
+        ]
+      },
+      {
+        "local_log_timestamp": "2026/10/31 - 22:52:38",
+        "status": 200,
+        "timings": [
+          {
+            "phase": "prompt",
+            "milliseconds": 169.77,
+            "tokens": 43
+          },
+          {
+            "phase": "generation",
+            "milliseconds": 424.2,
+            "tokens": 20
+          },
+          {
+            "phase": "total",
+            "milliseconds": 593.97,
+            "tokens": 63
+          }
+        ]
+      },
+      {
+        "local_log_timestamp": "2026/10/31 - 22:52:45",
+        "status": 200,
+        "timings": [
+          {
+            "phase": "prompt",
+            "milliseconds": 5864.86,
+            "tokens": 2973
+          },
+          {
+            "phase": "generation",
+            "milliseconds": 561.98,
+            "tokens": 28
+          },
+          {
+            "phase": "total",
+            "milliseconds": 6426.84,
+            "tokens": 3001
+          }
+        ]
+      },
+      {
+        "local_log_timestamp": "2026/10/31 - 22:52:57",
+        "status": 200,
+        "timings": [
+          {
+            "phase": "prompt",
+            "milliseconds": 8089.41,
+            "tokens": 3857
+          },
+          {
+            "phase": "generation",
+            "milliseconds": 1378.2,
+            "tokens": 61
+          },
+          {
+            "phase": "total",
+            "milliseconds": 9467.61,
+            "tokens": 3918
+          }
+        ]
+      },
+      {
+        "local_log_timestamp": "2026/10/31 - 22:53:22",
+        "status": 500,
+        "timings": [
+          {
+            "phase": "prompt",
+            "milliseconds": 8966.12,
+            "tokens": 4079
+          },
+          {
+            "phase": "generation",
+            "milliseconds": 12275.16,
+            "tokens": 512
+          },
+          {
+            "phase": "total",
+            "milliseconds": 21241.28,
+            "tokens": 4591
+          }
+        ]
+      },
+      {
+        "local_log_timestamp": "2026/11/01 - 15:11:03",
+        "status": 200,
+        "timings": [
+          {
+            "phase": "prompt",
+            "milliseconds": 7916.69,
+            "tokens": 3474
+          },
+          {
+            "phase": "generation",
+            "milliseconds": 41.7,
+            "tokens": 2
+          },
+          {
+            "phase": "total",
+            "milliseconds": 7958.39,
+            "tokens": 3476
+          }
+        ]
+      },
+      {
+        "local_log_timestamp": "2026/11/01 - 15:11:06",
+        "status": 200,
+        "timings": [
+          {
+            "phase": "prompt",
+            "milliseconds": 293.98,
+            "tokens": 50
+          },
+          {
+            "phase": "generation",
+            "milliseconds": 268.76,
+            "tokens": 11
+          },
+          {
+            "phase": "total",
+            "milliseconds": 562.74,
+            "tokens": 61
+          }
+        ]
+      },
+      {
+        "local_log_timestamp": "2026/11/01 - 15:11:07",
+        "status": 200,
+        "timings": [
+          {
+            "phase": "prompt",
+            "milliseconds": 237.92,
+            "tokens": 82
+          },
+          {
+            "phase": "generation",
+            "milliseconds": 235.96,
+            "tokens": 11
+          },
+          {
+            "phase": "total",
+            "milliseconds": 473.87,
+            "tokens": 93
+          }
+        ]
+      },
+      {
+        "local_log_timestamp": "2026/11/01 - 15:11:08",
+        "status": 200,
+        "timings": [
+          {
+            "phase": "prompt",
+            "milliseconds": 173.73,
+            "tokens": 43
+          },
+          {
+            "phase": "generation",
+            "milliseconds": 477.94,
+            "tokens": 20
+          },
+          {
+            "phase": "total",
+            "milliseconds": 651.67,
+            "tokens": 63
+          }
+        ]
+      },
+      {
+        "local_log_timestamp": "2026/11/01 - 15:11:15",
+        "status": 200,
+        "timings": [
+          {
+            "phase": "prompt",
+            "milliseconds": 5776.05,
+            "tokens": 2973
+          },
+          {
+            "phase": "generation",
+            "milliseconds": 595.96,
+            "tokens": 28
+          },
+          {
+            "phase": "total",
+            "milliseconds": 6372.01,
+            "tokens": 3001
+          }
+        ]
+      },
+      {
+        "local_log_timestamp": "2026/11/01 - 15:11:28",
+        "status": 200,
+        "timings": [
+          {
+            "phase": "prompt",
+            "milliseconds": 8281.66,
+            "tokens": 3857
+          },
+          {
+            "phase": "generation",
+            "milliseconds": 1674.5,
+            "tokens": 61
+          },
+          {
+            "phase": "total",
+            "milliseconds": 9956.16,
+            "tokens": 3918
+          }
+        ]
+      },
+      {
+        "local_log_timestamp": "2026/11/01 - 15:11:57",
+        "status": 500,
+        "timings": [
+          {
+            "phase": "prompt",
+            "milliseconds": 8943.04,
+            "tokens": 4079
+          },
+          {
+            "phase": "generation",
+            "milliseconds": 12688.7,
+            "tokens": 512
+          },
+          {
+            "phase": "total",
+            "milliseconds": 21631.74,
+            "tokens": 4591
+          }
+        ]
+      },
+      {
+        "local_log_timestamp": "2026/11/01 - 15:20:01",
+        "status": 200,
+        "timings": []
+      },
+      {
+        "local_log_timestamp": "2026/11/01 - 15:20:02",
+        "status": 200,
+        "timings": []
+      }
+    ],
+    "unparsed_timing_lines": 59,
+    "unattached_timings": [],
+    "token_counters_are_backend_log_metadata": true,
+    "usage_reconciliation": false,
+    "raw_text_retained": false
+  },
+  "failed_requests_at_512_token_cap": 2,
+  "application_usage_reconciled_from_logs": false,
+  "provider_requests": 0,
+  "generation_calls": 0,
+  "qualification_writes": 0,
+  "source_acquisition_requests": 0,
+  "prior_pins_unchanged": 502,
+  "public_single": "blocked",
+  "source_references": [
+    "https://github.com/ollama/ollama/blob/v0.40.11/llm/llama_server.go#L2013-L2028",
+    "https://github.com/ollama/ollama/blob/v0.40.11/llm/llama_server.go#L2095-L2127"
+  ]
+}

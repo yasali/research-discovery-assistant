@@ -389,3 +389,15 @@ and all 499 prior pins remain unchanged. Offline guard checks reject missing fla
 generated responses. Only render hashes/lengths and safe metadata are retained. This narrows
 investigation without establishing the original failure stage or a cause. All provider requests
 stopped; original uncertain usage, T030 acceptance, T031/T020 and public-single restriction remain.
+
+## Phase 11: Independent completion-path evidence
+
+- [X] T041 [US2] Audit the pinned provider's native completion/error path and the bounded new portion of the already owned service log after T035, without generation, provider requests or raw-text retention. Compare structural first/final public request metadata and determine whether any actual backend stage/token-cap evidence supports a corrective design. Preserve original unknown usage, qualification pointers and package/lock/source assets. Record `docs/evidence/investigate/completion-path.{md,json}`; distinguish source-level possibilities from observed causes and append a concrete follow-up only if justified. [INV-011–012, INV-015; T030 independent diagnosis]
+
+T041 evidence: `docs/evidence/investigate/completion-path.{md,json}`. New anchored numeric timing
+groups adjacent to both recent HTTP 500 records show 512 generated tokens, matching the cap. Pinned
+native source can reject incomplete tool arguments before final metrics. This supports truncation
+as a hypothesis without reconstructing output or proving the cause. No actual request/generation,
+qualification, source acquisition or application change occurred; 502 prior pins remain unchanged.
+Log counts never reconcile unknown journal usage. A separately identified compact-emission design
+is justified; frozen baseline and all acceptance gates remain intact.
