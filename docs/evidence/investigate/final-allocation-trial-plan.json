@@ -1,0 +1,70 @@
+{
+  "schema_version": "final-allocation-trial-plan-v1",
+  "state": "declared_not_started",
+  "code_hash": "71c03f8d0aff8563dd4d92e786f0efc85e280703e95c18ad1cfa4c441de76756",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "profile_hash": "07cf2585226ddf8f5b93671635ce4246e4e1a3314035981ef8c7176d2ee5cef9",
+  "tool_schema_hash": "76a96051149c0321b8a5040c661e111edd8063373f79d8ac7d9b2d2fad51a421",
+  "files": {
+    "configs/model-profile.json": "934f8321de32fb59cc27b546f11b134a1a4c8945bf74b8b819a848f8a60be8e6",
+    "configs/agent-profile.json": "eebe1abf7fb019fd2dcd3fd3cfe3aac9d092a48f8327adf016a6ccfc8d962622",
+    "configs/agent-capability-probes.json": "5515083de30b40b4b81deb761b5afa18289481d2a13b033df898e92925f6114d",
+    "configs/agent-query-copy-experiment.json": "1f0c550aa039c9a8a4ab7bf4ce14b52793075b46b2d18833c3188356f73a7bfc",
+    "configs/agent-runtime-check.json": "fdfcbef6e9b49fefcc432f8f8402e4da6ee8e457135a9c3a4e4fd0db73b4d513"
+  },
+  "counter_input_estimates": {
+    "simple_tools": 7094,
+    "one_result": 7232,
+    "parallel_results": 7329,
+    "repeated_context_format": 8221,
+    "finish_only_history": 5827
+  },
+  "scope": {
+    "counter_batches": 1,
+    "counter_model_calls": 5,
+    "native_batches": 1,
+    "native_model_calls": 10,
+    "agent_trials": 1,
+    "agent_model_calls_ceiling": 10,
+    "total_model_calls_ceiling": 25,
+    "total_input_token_ceiling": 240000,
+    "total_output_token_ceiling": 5920,
+    "total_tool_attempt_ceiling": 32,
+    "active_seconds_ceiling": 840,
+    "automatic_retries": 0,
+    "implicit_warmups": 0,
+    "description_variants": 0,
+    "comparison_roots": 0
+  },
+  "prior_results": {
+    "T014": "experiments/agent-smoke/41a88dc64fd8474191d8310c07d9c602/result.json",
+    "T025": "experiments/agent-smoke/c653d1516fb144d89ef8730c99f5db26/result.json",
+    "T030": "experiments/agent-smoke/096ddab61e234937ac7c1c3e09cfd1cc/result.json"
+  },
+  "actual_provider_requests": 0,
+  "actual_model_generations": 0,
+  "source_requests": 0,
+  "purpose": "one_final_fixed_allocation_candidate_not_baseline_acceptance",
+  "selected_change": "forced_final_allocation_2048_with_original_final_instruction",
+  "date": "2026-11-01",
+  "candidate_final_hash": "371dc0f02b22a2f53368a7e672ac926fa0700cce03663453178a48015edd90fe",
+  "synthesis_style": "synthesis-2048-v1",
+  "original_first_wire_hash": "cf389d36a56fd14e89d626cbfa1d8fa104d5a4057e7ab4a0885aff779f8caf94",
+  "driver_hash": "987b6358cae57cf0ec788cadde27fda3f20abf9319adcf4b4e9ae01e6fa144b7",
+  "observer_hash": "de9b1fc1377ff2d6e59c0a7557e74203936fa22a6cb30334a3a5304d140f8eb6",
+  "prior_pins": 538,
+  "acceptance_scope": "separate_candidate_not_baseline_or_frozen_comparison",
+  "output_allocation": {
+    "research": 512,
+    "forced_synthesis": 2048,
+    "root_output": 4000
+  },
+  "baseline_parent_result": "experiments/agent-smoke/f1c9ff23ead043708fe32523f24090a0/result.json",
+  "baseline_parent_result_hash": "858813a73cd34cd73ec93ab487c71d1fa02f869820380c010b39e6cd017b4d1b",
+  "compact_failure_result": "experiments/agent-smoke/25662f33c37d411fab1ccc782622cafc/result.json",
+  "prior_1024_result": "experiments/agent-smoke/a65e65a85db44998a2d2014feb7b688f/result.json",
+  "prior_1024_result_hash": "cbcdf813676bef2516c2ec7d1ba178cd3aa9fbabf9bd4dd40985547660de7918",
+  "stop_after_trial": "no_more_allocation_sweep_from_this_design"
+}
