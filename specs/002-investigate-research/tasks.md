@@ -411,3 +411,5 @@ frozen parent, schema, limits, evidence and unknown accounting remain unchanged.
 checks pass. Fourteen new cases exercise isolation and publication/failure/cancellation. Existing
 502 pins/receipts are intact; zero actual requests or qualification writes occurred. Candidate
 actual acceptance is unstarted; T030 and T031/T020 remain open.
+
+- [ ] T043 [US2] Execute only the separately declared `docs/investigate-compact-synthesis-trial-plan.md` sequence after T042 verification: one current-code counter batch, unchanged native batch and at most one fresh `compact-v1` original-budget agent check. Preserve all failed roots, old receipt bytes, unknown usage and original nine criteria; record candidate exercise/scope and `docs/evidence/investigate/compact-synthesis-trial.{md,json}`, then stop inference. A candidate pass does not accept baseline/T019/human/scientific/release gates. [INV-006–007, INV-011–012, INV-015; T030 candidate trial]
