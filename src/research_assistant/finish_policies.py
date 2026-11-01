@@ -11,7 +11,14 @@ from research_assistant.contracts import Record, Sha256, canonical_json, text_sh
 from research_assistant.evidence import ModelComparison
 from research_assistant.finish_schemas import FinishView, finish_schema
 
-SynthesisPolicy = Literal["findings-on-synthesis-v1"]
+SynthesisPolicy = Literal["findings-on-synthesis-v1", "findings-on-synthesis-limits-v1"]
+SYNTHESIS_LIMIT_GUIDANCE = (
+    " Return at most 3 findings and at most 3 gaps. Each gap must be at most 240 characters. "
+    "Combine related missing-context details within those entries without dropping necessary "
+    "limitations or distinctions. If the available representation cannot preserve necessary "
+    "distinctions, report insufficient evidence with an explicit scope limitation. "
+    "Never invent evidence or claim completion to fit a limit."
+)
 
 
 def _json(value: object) -> str:
@@ -20,14 +27,21 @@ def _json(value: object) -> str:
     )
 
 
-def synthesis_tool_definitions() -> list[dict[str, Any]]:
+def synthesis_tool_definitions(
+    policy: SynthesisPolicy = "findings-on-synthesis-v1",
+) -> list[dict[str, Any]]:
     from research_assistant.agent_tokens import agent_tool_definitions
 
-    return agent_tool_definitions(finish_view="findings-v1")[-1:]
+    if policy not in ("findings-on-synthesis-v1", "findings-on-synthesis-limits-v1"):
+        raise ValueError("unsupported_synthesis_policy")
+    tools = agent_tool_definitions(finish_view="findings-v1")[-1:]
+    if policy == "findings-on-synthesis-limits-v1":
+        tools[0]["function"]["description"] += SYNTHESIS_LIMIT_GUIDANCE
+    return tools
 
 
 class SynthesisCounterProfile(Record):
-    profile_version: Literal["agent-counter-synthesis-v1"]
+    profile_version: Literal["agent-counter-synthesis-v1", "agent-counter-synthesis-limits-v1"]
     base_profile_sha256: Sha256
     tool_schema_sha256: Sha256
     synthesis_tool_schema_sha256: Sha256
@@ -38,6 +52,14 @@ class SynthesisCounterProfile(Record):
     fixed_guard: Literal[256]
     message_guard: Literal[16]
     tool_guard: Literal[32]
+
+    @property
+    def policy(self) -> SynthesisPolicy:
+        return (
+            "findings-on-synthesis-v1"
+            if self.profile_version == "agent-counter-synthesis-v1"
+            else "findings-on-synthesis-limits-v1"
+        )
 
     @field_validator("fixed_guard", "message_guard", "tool_guard", mode="before")
     @classmethod
@@ -52,7 +74,8 @@ class SynthesisCounterProfile(Record):
 
         if (
             self.tool_schema_sha256 != text_sha256(_json(agent_tool_definitions()))
-            or self.synthesis_tool_schema_sha256 != text_sha256(_json(synthesis_tool_definitions()))
+            or self.synthesis_tool_schema_sha256
+            != text_sha256(_json(synthesis_tool_definitions(self.policy)))
             or self.framework_schema_sha256
             != text_sha256(_json(ModelComparison.model_json_schema()))
             or self.synthesis_schema_sha256 != text_sha256(_json(finish_schema("findings-v1")))
@@ -61,7 +84,9 @@ class SynthesisCounterProfile(Record):
         return self
 
     @classmethod
-    def from_baseline(cls, profile: dict[str, Any]) -> Self:
+    def from_baseline(
+        cls, profile: dict[str, Any], *, policy: SynthesisPolicy = "findings-on-synthesis-v1"
+    ) -> Self:
         from research_assistant.agent_tokens import AgentCounterProfile, agent_tool_definitions
 
         baseline = AgentCounterProfile.model_validate_json(_json(profile))
@@ -73,9 +98,13 @@ class SynthesisCounterProfile(Record):
             _json(
                 profile
                 | {
-                    "profile_version": "agent-counter-synthesis-v1",
+                    "profile_version": (
+                        "agent-counter-synthesis-v1"
+                        if policy == "findings-on-synthesis-v1"
+                        else "agent-counter-synthesis-limits-v1"
+                    ),
                     "synthesis_tool_schema_sha256": text_sha256(
-                        _json(synthesis_tool_definitions())
+                        _json(synthesis_tool_definitions(policy))
                     ),
                     "framework_schema_sha256": text_sha256(
                         _json(ModelComparison.model_json_schema())
@@ -99,7 +128,8 @@ class SynthesisFinishBinding(Record):
     @model_validator(mode="after")
     def exact_identity(self) -> Self:
         if (
-            self.profile_hash != text_sha256(canonical_json(self.profile))
+            self.policy != self.profile.policy
+            or self.profile_hash != text_sha256(canonical_json(self.profile))
             or self.research_registry_hash != self.profile.tool_schema_sha256
             or self.synthesis_registry_hash != self.profile.synthesis_tool_schema_sha256
             or self.framework_schema_hash != self.profile.framework_schema_sha256
@@ -113,6 +143,7 @@ class SynthesisFinishBinding(Record):
         return cls.model_validate_json(
             _json(
                 {
+                    "policy": profile.policy,
                     "profile": profile.model_dump(mode="json"),
                     "profile_hash": text_sha256(canonical_json(profile)),
                     "research_registry_hash": profile.tool_schema_sha256,
@@ -178,7 +209,7 @@ def synthesis_call_view(binding: SynthesisFinishBinding, wire: str, synthesis: b
         raise ValueError("host_phase_required")
     body = json.loads(wire, object_pairs_hook=_json_object, parse_constant=_reject_constant)
     request = _Request.model_validate_json(_json(body))
-    expected = synthesis_tool_definitions() if synthesis else agent_tool_definitions()
+    expected = synthesis_tool_definitions(binding.policy) if synthesis else agent_tool_definitions()
     if (
         request.tools != expected
         or text_sha256(_json(expected))

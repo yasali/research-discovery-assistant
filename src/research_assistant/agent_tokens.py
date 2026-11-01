@@ -130,7 +130,7 @@ class AgentCounter:
     ):
         try:
             if finish_policy is not None and (
-                finish_policy != "findings-on-synthesis-v1"
+                finish_policy not in ("findings-on-synthesis-v1", "findings-on-synthesis-limits-v1")
                 or finish_view != "full"
                 or description_variant is not None
             ):
@@ -150,6 +150,11 @@ class AgentCounter:
                 if finish_policy is not None
                 else AgentCounterProfile.model_validate_json(raw)
             )
+            if (
+                isinstance(self.profile, SynthesisCounterProfile)
+                and self.profile.policy != finish_policy
+            ):
+                raise ValueError("conditional_profile_policy_mismatch")
             if (finish_view != "full" or finish_policy is not None) and _json(
                 json.loads(raw, object_pairs_hook=_json_object, parse_constant=_reject_constant)
             ) != _json(self.profile.model_dump(mode="json")):
@@ -186,7 +191,13 @@ class AgentCounter:
                 else None
             )
             self._synthesis_tools_json = (
-                _json(synthesis_tool_definitions()) if finish_policy is not None else None
+                _json(
+                    synthesis_tool_definitions()
+                    if finish_policy == "findings-on-synthesis-v1"
+                    else synthesis_tool_definitions(finish_policy)
+                )
+                if finish_policy is not None
+                else None
             )
             if (
                 isinstance(self.profile, SynthesisCounterProfile)
@@ -376,7 +387,7 @@ def counter_probe_wires(
 ) -> dict[str, str]:
     """Five declared public counting shapes; synthetic past calls never execute tools."""
     if finish_policy is not None and (
-        finish_policy != "findings-on-synthesis-v1"
+        finish_policy not in ("findings-on-synthesis-v1", "findings-on-synthesis-limits-v1")
         or finish_view != "full"
         or description_variant is not None
     ):
@@ -474,6 +485,10 @@ def counter_probe_wires(
         description_variant=description_variant, finish_view=finish_view
     )[-1:]
     if finish_policy is not None:
-        final["tools"] = synthesis_tool_definitions()
+        final["tools"] = (
+            synthesis_tool_definitions()
+            if finish_policy == "findings-on-synthesis-v1"
+            else synthesis_tool_definitions(finish_policy)
+        )
     result["finish_only_history"] = _json(final)
     return result

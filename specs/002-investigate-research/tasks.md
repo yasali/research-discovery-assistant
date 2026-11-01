@@ -635,6 +635,15 @@ writes. Actual readiness/public/source/semantic/human/release gates remain open.
 
 ## Phase 17: Explicit synthesis-limit guidance
 
-- [ ] T063 [US2] Implement only T062's passive fixed description suffix and agent-counter-synthesis-limits-v1 / findings-on-synthesis-limits-v1 pairing, explicit AgentCounter selection, sealed counted final definition and bound portable phase interpretation. Preserve exact original profile/binding/default bytes and schema/system/options/validation authority; reject cross-pairs, coercion, unknown/mixed variants, arbitrary suffixes and wrong wires. Add the independent config, exact counting/path/portable/passivity contract tests and evidence. No actual generation, real qualification write or public selector. [depends T062; INV-005–007, INV-010–012]
+- [X] T063 [US2] Implement only T062's passive fixed description suffix and agent-counter-synthesis-limits-v1 / findings-on-synthesis-limits-v1 pairing, explicit AgentCounter selection, sealed counted final definition and bound portable phase interpretation. Preserve exact original profile/binding/default bytes and schema/system/options/validation authority; reject cross-pairs, coercion, unknown/mixed variants, arbitrary suffixes and wrong wires. Add the independent config, exact counting/path/portable/passivity contract tests and evidence. No actual generation, real qualification write or public selector. [depends T062; INV-005–007, INV-010–012]
 - [ ] T064 [US2/US3] Verify inherited installed full ToolStrategy/SDK/admitted-host-byte runtime, original-ten plus supplemental-three readiness, internal driver metadata and candidate-scoped invalidation for the explicit description variant. Test exact research parity, forced-only guidance, full plus bounded output rejection, source membership, usage/unknown/overrun/cancel/replay/recovery and old/default regressions. Add only necessary integration changes and full checks. No actual generation or acceptance. [depends T063; INV-005–012]
 - [ ] T065 Reproduce the explicit description variant in installed wheel/offline read-only container and historical/passive readers, update actual status and perform scoped consistency/convergence. Preserve T061 failure, all old receipts/unknown charges, default/frozen-T019/source/human/release gates. Prepare any justified actual candidate only as a separately bounded fresh counter-five/research-ten/synthesis-three/one-agent sequence with original expectations/question/nine criteria/ceilings; do not automatically execute it. [depends T064; INV-014–015]
+
+T063 evidence: `docs/evidence/investigate/synthesis-limits-foundation.{md,json}`. Fixed synthesis
+limit guidance is bound to its explicit profile/policy and sealed tool bytes; original schema,
+research, SYSTEM/FINAL, output/source authority and old profile/binding bytes are unchanged.
+Twenty-four new cases, 1,072 Python/seven UI/Ruff/extended mypy pass. Empty imports/help/doctor stay
+passive, and old/new portable identity checks reject tampering/mixes without assets. All 819 prior
+pins, T061 outcomes and T049 unknown charges match. Old code-bound readiness stays historical/stale;
+new readiness is absent. No actual provider/source request or real qualification write; runtime
+verification and distributions remain T064/T065, with all acceptance/human/release gates open.

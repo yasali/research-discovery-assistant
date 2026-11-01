@@ -1,0 +1,13 @@
+{
+  "profile_version": "agent-counter-synthesis-limits-v1",
+  "base_profile_sha256": "934f8321de32fb59cc27b546f11b134a1a4c8945bf74b8b819a848f8a60be8e6",
+  "tool_schema_sha256": "76a96051149c0321b8a5040c661e111edd8063373f79d8ac7d9b2d2fad51a421",
+  "synthesis_tool_schema_sha256": "e1613df8183f1a2a2d79a803175c5169006b22e4cedc743ed6223fa6d8a2df55",
+  "framework_schema_sha256": "2839d112b22a603f782cc199ba35c6d392533358f64d3e2c906ed7e2e96279c9",
+  "synthesis_schema_sha256": "1d01ca3a7f75c6a12aaef2f9138ee725ebf507ed09122407a671d7f4779f9364",
+  "langchain_core_version": "1.7.0",
+  "jinja2_version": "3.1.6",
+  "fixed_guard": 256,
+  "message_guard": 16,
+  "tool_guard": 32
+}
