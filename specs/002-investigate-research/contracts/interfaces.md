@@ -609,3 +609,19 @@ Preserve every T036/T038 byte/stream/accounting/privacy bound. New sidecar metad
 v1/v2 compatibility and optional `json_fault`; no application/qualification/permission/gate change.
 No new generation or allocation trial is included. Any actual observer use needs its own pinned
 bounded declaration, old outcome preservation and full native-evidence validation if reused.
+
+## T050 findings finish-view design and T051 foundation
+
+`findings-v1` is an opt-in fixed view of native ModelComparison arguments, retaining original
+completeness rules, up to three bounded findings/gaps, original evidence levels/unique IDs and
+bounded qualifiers/uncertainty. Original ModelComparison AND producer/source validation still run.
+No repair, silent factual omission, task-criterion relaxation or allocation increase is allowed.
+Default full registry/profile and frozen T019 remain unchanged; schema novelty is explicitly bound.
+
+The first bounded task is passive schema/binding and counter/profile construction with a distinct
+qualification path. Fix canonical schema/tool/profile hashes, reject arbitrary schema and unsupported
+mixed description variants, preserve five research tool definitions and default byte identities.
+Imports/doctor/path calculation never create data, contact providers, migrate or provision.
+T051 includes no runtime selection or qualification write. Portable binding/provenance/recovery,
+SDK/view/full validation and native-policy delta inspection must follow before actual use. Full
+compatibility risks and dependency order are in docs/investigate-finish-schema-decision.md.

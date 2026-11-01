@@ -1,0 +1,43 @@
+{
+  "status": "bounded_candidate_design_audited_not_installed",
+  "schema_version": "finish-schema-feasibility-v1",
+  "code_hash": "71c03f8d0aff8563dd4d92e786f0efc85e280703e95c18ad1cfa4c441de76756",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "baseline_tool": {
+    "bytes": 7635,
+    "pinned_tokenizer_tokens": 2159
+  },
+  "proposed_tool": {
+    "bytes": 1336,
+    "pinned_tokenizer_tokens": 348
+  },
+  "synthetic_minimal_arguments": {
+    "bytes": 168,
+    "pinned_tokenizer_tokens": 42
+  },
+  "synthetic_accepted": 3,
+  "synthetic_rejected": 6,
+  "full_validation_enforced_for_every_candidate": true,
+  "framework_finish_name": "ModelComparison",
+  "actual_sdk_wire_parity": "not_yet_implemented_or_verified",
+  "checkpoint_schema_hash": "d2a173b63747e2aa3c93892809c4c0feb3362f4fd7f340c0b02d8f97e642c8dd",
+  "proposal_schema_hash": "f5d72141be2616629444b7e5ea30b51e2b234dcff586f25efa0a7d36af66bb32",
+  "baseline_tool_registry_hash": "76a96051149c0321b8a5040c661e111edd8063373f79d8ac7d9b2d2fad51a421",
+  "actual_provider_requests": 0,
+  "qualification_writes": 0,
+  "source_requests": 0,
+  "semantic_or_source_review": "not_performed",
+  "runtime_profile": "not_created",
+  "checkpoint": "T050",
+  "date": "2026-11-01",
+  "prior_pins_unchanged": 566,
+  "source_publication_validation_exercised": false,
+  "public_single": "blocked",
+  "qualified_candidate": false,
+  "decision_hash": "abf949804b672b776e2736daa4049d75e6aed57be45d5bd27ae4d56fd5229b06",
+  "files": {
+    "experiments/investigate-finish-schema-design/20261101-v1/audit.py": "1af588bf16505cd547de8f718384d909f09f01c4ba5992103c9ca8020d4dd4d5",
+    "experiments/investigate-finish-schema-design/20261101-v1/result.json": "31de8c839ad37b2c1d92b4ca08e5d345bd7635766d97323531aec91ee07b2d5d",
+    "experiments/investigate-finish-schema-design/20261101-v1/candidate-schema.json": "f5d72141be2616629444b7e5ea30b51e2b234dcff586f25efa0a7d36af66bb32"
+  }
+}
