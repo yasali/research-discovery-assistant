@@ -1,0 +1,137 @@
+{
+  "checkpoint": "T045",
+  "date": "2026-11-01",
+  "status": "allocation_candidate_failed_0_of_1",
+  "code_hash": "89b48cc2af94f65f4f7cfe2242902acff9912a4e78c9d569e4d29b46dfcd7f52",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "plan_hash": "091e91e11b2dbdffa3e715f5f7fd18f46beb8d4078943fa7a66960266d615142",
+  "synthesis_style": "synthesis-1024-v1",
+  "output_allocation": {
+    "research": 512,
+    "forced_synthesis": 1024,
+    "root_output": 4000
+  },
+  "candidate_exercised": true,
+  "first_request_unchanged": true,
+  "counter_passed": 5,
+  "counter_planned": 5,
+  "native_passed": 10,
+  "native_planned": 10,
+  "agent_passed": 0,
+  "agent_planned": 1,
+  "criteria": {
+    "bundle_verified": true,
+    "cited_model_report": false,
+    "known_usage": false,
+    "model_dispatch": true,
+    "model_selected_research": true,
+    "native_finish": false,
+    "no_report_error": false,
+    "partial_scope": true,
+    "supplied_passages": true
+  },
+  "agent_record": "experiments/agent-smoke/a65e65a85db44998a2d2014feb7b688f/result.json",
+  "task_id": "agent-check:a65e65a85db44998a2d2014feb7b688f",
+  "owner_id": "local-agent-check",
+  "agent_usage": {
+    "accounting": "reported_and_reserved",
+    "input_tokens": 12432,
+    "model_calls": 2,
+    "output_tokens": 1085,
+    "tool_attempts": 1,
+    "unresolved": 1
+  },
+  "aggregate_usage": {
+    "model_calls": 17,
+    "tool_attempts": 10,
+    "input_tokens": 67066,
+    "output_tokens": 1550,
+    "unresolved": 1
+  },
+  "provider_requests": 84,
+  "chat_dispatch_attempts": 17,
+  "envelope_observations": [
+    {
+      "code_matches_status": null,
+      "encoded": null,
+      "error_node": "string",
+      "exception_code": null,
+      "known_fields": [
+        "error"
+      ],
+      "message_form": "text",
+      "message_path": "error",
+      "model_binding": "absent",
+      "other_field_count": 0,
+      "payload_state": "valid_object",
+      "phase": "agent",
+      "schema_version": "diagnostic-error-envelope-v2",
+      "status": 500,
+      "structured_type": null,
+      "terms": []
+    }
+  ],
+  "uncertain_input_reserved": 8572,
+  "uncertain_output_reserved": 1024,
+  "report_status": "partial",
+  "material_claims": 0,
+  "citations": 2,
+  "installed_bundle_verified": true,
+  "old_receipts_archived": 2,
+  "prior_pins_unchanged_except_active": 520,
+  "backend_log_observation": {
+    "from_byte": 385839,
+    "to_byte": 452823,
+    "chat_records": 17,
+    "failed_chat_records": [
+      {
+        "local_log_timestamp": "2026/11/01 - 16:14:24",
+        "status": 500,
+        "timings": [
+          {
+            "phase": "prompt",
+            "milliseconds": 8655.65,
+            "tokens": 4079
+          },
+          {
+            "phase": "generation",
+            "milliseconds": 25907.19,
+            "tokens": 1024
+          },
+          {
+            "phase": "total",
+            "milliseconds": 34562.85,
+            "tokens": 5103
+          }
+        ]
+      }
+    ],
+    "raw_text_retained": false,
+    "usage_reconciliation": false
+  },
+  "application_usage_reconciled_from_logs": false,
+  "source_requests": 0,
+  "comparison_roots": 0,
+  "baseline_accepted": false,
+  "public_single": "blocked",
+  "local_ui_http": 200,
+  "local_modes": {
+    "default": "fixed",
+    "fixed_enabled": true,
+    "single_enabled": false
+  },
+  "files": {
+    "experiments/investigate-synthesis-allocation/091e91e11b2dbdffa3e715f5f7fd18f46beb8d4078943fa7a66960266d615142/observer.py": "de9b1fc1377ff2d6e59c0a7557e74203936fa22a6cb30334a3a5304d140f8eb6",
+    "experiments/investigate-synthesis-allocation/091e91e11b2dbdffa3e715f5f7fd18f46beb8d4078943fa7a66960266d615142/result.json": "1e21f35c18b625f047ee0af2ad81ccf16d468d6255b4144f98e9e94436d1618b",
+    "experiments/investigate-synthesis-allocation/091e91e11b2dbdffa3e715f5f7fd18f46beb8d4078943fa7a66960266d615142/execution-driver.py": "af00a891b4a1bdc77bae8d05aff1e33e6c7fc024e38d7ca05811d407a214c749",
+    "experiments/investigate-synthesis-allocation/091e91e11b2dbdffa3e715f5f7fd18f46beb8d4078943fa7a66960266d615142/declared-plan.md": "ead6e9061c3bfa388ee1350ba8aa6b253da74cdda061255668e848cdc52db510",
+    "experiments/investigate-synthesis-allocation/091e91e11b2dbdffa3e715f5f7fd18f46beb8d4078943fa7a66960266d615142/passive-check.py": "1cd602555502624844dc7baae8de8ad8025732f56f4f462baed43a0e89dfb9fa",
+    "experiments/investigate-synthesis-allocation/091e91e11b2dbdffa3e715f5f7fd18f46beb8d4078943fa7a66960266d615142/backend-log-metadata.json": "fd8ab8546230e5b0bdfb763328e1dfc7ccf225ab125fc71cd061d94f3ff4ee23",
+    "experiments/investigate-synthesis-allocation/091e91e11b2dbdffa3e715f5f7fd18f46beb8d4078943fa7a66960266d615142/declared-plan.json": "091e91e11b2dbdffa3e715f5f7fd18f46beb8d4078943fa7a66960266d615142",
+    "experiments/investigate-synthesis-allocation/091e91e11b2dbdffa3e715f5f7fd18f46beb8d4078943fa7a66960266d615142/prior-active/agent-counter-active.json": "07c930d903655668d268f99c8adfa6f19d4a1e9ded06fbea39bf2398621317dc",
+    "experiments/investigate-synthesis-allocation/091e91e11b2dbdffa3e715f5f7fd18f46beb8d4078943fa7a66960266d615142/prior-active/agent-capability-active.json": "266dff97716f82a771a0ae3a51bfca873f0579591f5517df98e8ce1218e0f223",
+    "experiments/agent-counter-smoke/302da0062fe64d1eaeff16c5c6d92556/result.json": "a44320f55ddf34bc0cff58510893622809c71643e9b85bb88ea94a1e193884ad",
+    "experiments/agent-capability-query-copy/b04851274f8a4973902356d962a57d7e/result.json": "8d6146aa6abe039ed6f37c81ea2d215305ceab8aa252c8a40e072ee4d3516b02",
+    "experiments/agent-smoke/a65e65a85db44998a2d2014feb7b688f/result.json": "cbcdf813676bef2516c2ec7d1ba178cd3aa9fbabf9bd4dd40985547660de7918"
+  }
+}

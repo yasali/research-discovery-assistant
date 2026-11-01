@@ -435,4 +435,12 @@ seven UI, Ruff, extended mypy and installed-wheel checks pass; nineteen new case
 and all 520 prior pins/receipts remain unchanged. Zero actual request or qualification write;
 T030/T031/T020 and all scientific/human/release gates remain open.
 
-- [ ] T045 [US2] Execute only the separately declared `docs/investigate-synthesis-allocation-trial-plan.md` sequence after T044 verification: one current-code counter batch, unchanged native batch and at most one fresh `synthesis-1024-v1` original-root-budget agent check using original baseline final instructions and nine criteria. Retain all old outcomes/receipt bytes, candidate exercise/usage and `docs/evidence/investigate/synthesis-allocation-trial.{md,json}`, then stop inference. No baseline/T019/semantic/source/human/release acceptance is implied. [INV-006–007, INV-011–012, INV-015; T030 candidate trial]
+- [X] T045 [US2] Execute only the separately declared `docs/investigate-synthesis-allocation-trial-plan.md` sequence after T044 verification: one current-code counter batch, unchanged native batch and at most one fresh `synthesis-1024-v1` original-root-budget agent check using original baseline final instructions and nine criteria. Retain all old outcomes/receipt bytes, candidate exercise/usage and `docs/evidence/investigate/synthesis-allocation-trial.{md,json}`, then stop inference. No baseline/T019/semantic/source/human/release acceptance is implied. [INV-006–007, INV-011–012, INV-015; T030 candidate trial]
+
+T045 assessment: `docs/evidence/investigate/synthesis-allocation-trial.{md,json}`. Counter 5/5 and
+native 10/10 passed; one isolated 1,024-final agent failed 0/1 at HTTP 500 using original final
+instructions/criteria. Seventeen chats used 67,066 input/1,550 output and ten tools; 8,572/1,024
+uncertain usage remains charged. Installed passive verification preserves candidate identity,
+partial, source scope and all 520 other prior pins. Owned numeric timing shows 1,024 generation
+tokens adjacent to failure (25.91 seconds), without proving cause or reconciling usage. Inference
+stopped; app fixed default is available and single remains disabled. All acceptance gates stay open.
