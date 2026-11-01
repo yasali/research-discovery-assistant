@@ -62,6 +62,11 @@ from research_assistant.contracts import (
     text_sha256,
 )
 from research_assistant.evidence import ModelComparison
+from research_assistant.finish_schemas import (
+    FinishSchemaBinding,
+    finish_binding_for_calls,
+    finish_runtime,
+)
 from research_assistant.langchain_tools import build_langchain_tools
 from research_assistant.research_tools import (
     ARGUMENT_SCHEMAS,
@@ -139,6 +144,7 @@ class _Ticket:
     failure: ProviderFailure | None = None
     decision: list[dict[str, Any]] | None = None
     description_variant: DescriptionVariantRecord | None = None
+    finish_binding: FinishSchemaBinding | None = None
 
 
 @dataclass
@@ -277,6 +283,7 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
             description_variant=session.description_variant.record
             if session.description_variant
             else None,
+            finish_binding=session.finish_binding,
         )
         session.ticket = ticket
         try:
@@ -386,6 +393,11 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
                         if ticket.description_variant is not None
                         else {}
                     ),
+                    **(
+                        {"finish_binding": ticket.finish_binding.model_dump(mode="json")}
+                        if ticket.finish_binding is not None
+                        else {}
+                    ),
                 }
             )
 
@@ -451,6 +463,7 @@ class _Session:
     ):
         self.runner, self.task, self.counting = runner, task, counting
         self.description_variant = copy.deepcopy(runner.counter.description_variant)
+        self.finish_binding = runner.counter.finish_binding
         self.qualification_directory = qualification_directory(runner.settings, runner.counter)
         self.book = BudgetLedger(runner.store)
         self.context = ToolContext(
@@ -935,6 +948,8 @@ class InvestigationRunner:
         )
         if self.counter.description_variant is not None:
             body += self.counter.description_variant.identity_hash
+        if self.counter.finish_binding is not None:
+            body += "\nfinish:" + self.counter.finish_binding.identity_hash
         if self.synthesis_style != "baseline":
             body += (
                 "\nsynthesis:"
@@ -1102,6 +1117,8 @@ class InvestigationRunner:
         with self.store.transaction() as connection:
             reservations = book._reservations(connection, task.task_id)
         verify_trace(result, task, manifest, reservations)
+        if result.calls and finish_binding_for_calls(result.calls) != self.counter.finish_binding:
+            raise StorageError("agent_trace_integrity")
         if result.usage != book.usage(task.task_id, task.owner_id):
             raise StorageError("agent_trace_integrity")
         original = source_reader(self.settings.data_dir, manifest)
@@ -1192,6 +1209,7 @@ class InvestigationRunner:
             published_at=datetime.now(UTC),
             host_runtime=host_runtime()
             | {"agent_evidence_kind": result.evidence_kind}
+            | finish_runtime(self.counter.finish_binding)
             | (
                 {"description_variant_hash": self.counter.description_variant.identity_hash}
                 if self.counter.description_variant is not None

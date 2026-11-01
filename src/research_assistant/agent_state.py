@@ -5,7 +5,7 @@ from importlib.metadata import version
 from typing import TYPE_CHECKING, Any, Literal
 
 from langchain_core.messages import AIMessage, AnyMessage, HumanMessage, ToolMessage
-from pydantic import Field
+from pydantic import Field, model_validator
 
 from research_assistant.acquisition import _write_atomic
 from research_assistant.adapters.model import ProviderFailure
@@ -32,6 +32,11 @@ from research_assistant.contracts import (
 )
 from research_assistant.corpus import source_reader
 from research_assistant.evidence import EvidenceError, ModelComparison
+from research_assistant.finish_schemas import (
+    FinishSchemaBinding,
+    finish_binding_for_calls,
+    validate_finish_arguments,
+)
 from research_assistant.research_tools import ARGUMENT_SCHEMAS, normalized_result
 from research_assistant.storage import ACTIVE, StorageError, _root
 from research_assistant.tracing import record_schema_hash
@@ -61,6 +66,22 @@ class SavedCall(Record):
     provider_failure: ProviderFailure | None = None
     decision: tuple[Decision, ...] | None = Field(default=None, max_length=6)
     description_variant: DescriptionVariantRecord | None = None
+    finish_binding: FinishSchemaBinding | None = None
+
+    @model_validator(mode="after")
+    def finish_identity(self) -> "SavedCall":
+        binding = self.finish_binding
+        if binding is not None:
+            if (
+                self.description_variant is not None
+                or self.estimate.counter_profile_hash != binding.profile_hash
+            ):
+                raise ValueError("finish_profile_identity")
+            if self.sdk_matches and self.public_response is not None:
+                for call in self.public_response.tool_calls:
+                    if call.function.name == "ModelComparison":
+                        validate_finish_arguments(call.function.arguments, binding.view)
+        return self
 
 
 class InvestigationCheckpoint(Record):
@@ -114,11 +135,13 @@ def history(
 ) -> tuple[list[AnyMessage], list[dict[str, Any]]]:
     """Rebuild only validated public messages; missing tools must form the last group's suffix."""
     messages: list[AnyMessage] = [HumanMessage(content=user_content(task.request))]
+    finish_binding_for_calls(result.calls)
     tools = [SuppliedTool.model_validate_json(json.dumps(t)) for t in result.tools]
     consumed, seen = 0, set()
     pending: list[dict[str, Any]] = []
     for raw in result.calls:
         call = SavedCall.model_validate_json(json.dumps(raw))
+        view = call.finish_binding.view if call.finish_binding is not None else "full"
         if not call.sdk_matches:
             if result.stop_code is None:
                 raise ValueError("unaccepted continuation")
@@ -144,16 +167,22 @@ def history(
             )
             if schema is None or decision.id in seen or decision.name != observed.function.name:
                 raise ValueError("decision authority")
-            if canonical_json(
-                schema.model_validate_json(json.dumps(decision.args))
-            ) != canonical_json(
-                schema.model_validate_json(json.dumps(observed.function.arguments))
-            ):
+            expected = (
+                validate_finish_arguments(decision.args, view)
+                if decision.name == "ModelComparison"
+                else schema.model_validate_json(json.dumps(decision.args))
+            )
+            actual = (
+                validate_finish_arguments(observed.function.arguments, view)
+                if decision.name == "ModelComparison"
+                else schema.model_validate_json(json.dumps(observed.function.arguments))
+            )
+            if canonical_json(expected) != canonical_json(actual):
                 raise ValueError("changed arguments")
             seen.add(decision.id)
         if any(d.name == "ModelComparison" for d in decisions):
-            if len(decisions) != 1 or result.finish != ModelComparison.model_validate_json(
-                json.dumps(decisions[0].args)
+            if len(decisions) != 1 or result.finish != validate_finish_arguments(
+                decisions[0].args, view
             ):
                 raise ValueError("finish identity")
             continue
@@ -220,6 +249,8 @@ class AgentState:
                 )
                 if saved.description_variant != expected_variant:
                     raise ValueError("description binding differs")
+                if saved.finish_binding != runner.counter.finish_binding:
+                    raise ValueError("finish binding differs")
                 if call.get("sdk_matches"):
                     reserved = next(
                         (r for r in records if r.operation_id == call.get("operation_id")), None

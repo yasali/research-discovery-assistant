@@ -1,6 +1,7 @@
 """Fixed opt-in finish views; typed validity never establishes source or semantic validity."""
 
 import json
+from collections.abc import Sequence
 from typing import Annotated, Any, Literal, Self
 
 from pydantic import Field, StringConstraints, model_validator
@@ -114,3 +115,41 @@ class FinishSchemaBinding(Record):
     @property
     def identity_hash(self) -> str:
         return text_sha256(canonical_json(self))
+
+
+def finish_binding_for_calls(calls: Sequence[dict[str, Any]]) -> FinishSchemaBinding | None:
+    declarations = [
+        FinishSchemaBinding.model_validate_json(_json(call["finish_binding"]))
+        if call.get("finish_binding") is not None
+        else None
+        for call in calls
+    ]
+    binding = declarations[0] if declarations else None
+    if any(value != binding for value in declarations) or (
+        binding is not None and any(call.get("description_variant") is not None for call in calls)
+    ):
+        raise ValueError("mixed_finish_bindings")
+    return binding
+
+
+def finish_runtime(binding: FinishSchemaBinding | None) -> dict[str, str]:
+    if binding is None:
+        return {}
+    validated = FinishSchemaBinding.model_validate_json(canonical_json(binding))
+    return {
+        "finish_schema_binding": canonical_json(validated),
+        "finish_schema_binding_hash": validated.identity_hash,
+    }
+
+
+def binding_from_runtime(runtime: dict[str, str | None]) -> FinishSchemaBinding | None:
+    keys = ("finish_schema_binding", "finish_schema_binding_hash")
+    if not any(key in runtime for key in keys):
+        return None
+    raw = runtime.get(keys[0])
+    if not isinstance(raw, str):
+        raise ValueError("missing_finish_binding")
+    binding = FinishSchemaBinding.model_validate_json(raw)
+    if raw != canonical_json(binding) or runtime.get(keys[1]) != binding.identity_hash:
+        raise ValueError("finish_runtime_identity")
+    return binding

@@ -30,6 +30,12 @@ from research_assistant.evidence import (
     _member,
     validate_supplied_comparison,
 )
+from research_assistant.finish_schemas import (
+    binding_from_runtime,
+    finish_binding_for_calls,
+    finish_schema,
+    validate_finish_arguments,
+)
 from research_assistant.research_tools import (
     ARGUMENT_SCHEMAS,
     PAYLOAD_SCHEMAS,
@@ -305,7 +311,10 @@ def final_packet(result: InvestigationResult) -> AgentEvidencePacket:
         or native[0]["function"]["name"] != "ModelComparison"
     ):
         raise EvidenceError("agent_finish_unbound")
-    proposed = ModelComparison.model_validate_json(json.dumps(native[0]["function"]["arguments"]))
+    binding = finish_binding_for_calls(result.calls)
+    proposed = validate_finish_arguments(
+        native[0]["function"]["arguments"], binding.view if binding is not None else "full"
+    )
     if proposed != result.finish:
         raise EvidenceError("agent_finish_unbound")
     return packet
@@ -429,7 +438,17 @@ def verify_trace(
         variant = declarations[0] if declarations else None
         if any(v != variant for v in declarations):
             raise ValueError("mixed description bindings")
-        registry = agent_tool_definitions(description_variant=variant)
+        binding = finish_binding_for_calls(result.calls)
+        registry = (
+            agent_tool_definitions(finish_view=binding.view)
+            if binding is not None
+            else agent_tool_definitions(description_variant=variant)
+        )
+        if binding is not None:
+            from research_assistant.agent_state import SavedCall
+
+            for raw in result.calls:
+                SavedCall.model_validate_json(json.dumps(raw))
     except (ValueError, TypeError, KeyError):
         raise EvidenceError("agent_trace_integrity") from None
     by_id = {r.operation_id: r for r in reservations}
@@ -460,6 +479,16 @@ def verify_trace(
         body = json.loads(wire)
         if (
             body["tools"] not in (registry, registry[-1:])
+            or (
+                binding is not None
+                and (
+                    estimate.counter_profile_hash != binding.profile_hash
+                    or (
+                        body.get("format") is not None
+                        and body["format"] != finish_schema(binding.view)
+                    )
+                )
+            )
             or (
                 variant is not None
                 and estimate.counter_profile_hash != variant.variant_profile_hash
@@ -541,6 +570,14 @@ def verify_agent_bundle(
         raise EvidenceError("agent_trace_integrity")
     result = InvestigationResult.model_validate_json(objects[provenance.agent_trace_hash])
     verify_trace(result, bundle.task, bundle.corpus, bundle.reservations)
+    try:
+        binding = binding_from_runtime(provenance.host_runtime)
+        if (result.calls and binding != finish_binding_for_calls(result.calls)) or (
+            binding is not None and provenance.counter_profile_hash != binding.profile_hash
+        ):
+            raise ValueError("finish_provenance_identity")
+    except (ValueError, TypeError, KeyError):
+        raise EvidenceError("agent_trace_integrity") from None
     if result.calls:
         from research_assistant.agent_variants import DescriptionVariantRecord
 
