@@ -31,6 +31,7 @@ from research_assistant.contracts import (
     canonical_json,
     text_sha256,
 )
+from research_assistant.finish_schemas import FinishView, finish_experiment_root, finish_result
 from research_assistant.investigate import InvestigationRunner, _Session
 from research_assistant.storage import ACTIVE, StorageError, Store
 from research_assistant.tracing import verify_bundle
@@ -69,9 +70,10 @@ async def run_agent_check(
     *,
     transport: httpx.AsyncBaseTransport | None = None,
     synthesis_style: str = "baseline",
+    finish_view: FinishView = "full",
 ) -> dict[str, Any]:
     plan = load_agent_check(plan_path)
-    counter = AgentCounter(settings.data_dir, base_profile, profile)
+    counter = AgentCounter(settings.data_dir, base_profile, profile, finish_view=finish_view)
     counting = load_agent_qualification(settings, counter)
     native = load_capability_qualification(settings, counter, capability_plan, experiment=policy)
     if counting.identity != native.identity:
@@ -89,7 +91,7 @@ async def run_agent_check(
         synthesis_style=synthesis_style,
     )
     run_id = uuid4().hex
-    directory = Path("experiments") / "agent-smoke" / run_id
+    directory = finish_experiment_root(counter.finish_binding) / "agent-smoke" / run_id
     task_id = "agent-check:" + run_id
     owner = "local-agent-check"
     request = ResearchRequest(question=plan.question, corpus_id=plan.corpus_id, mode="single")
@@ -149,6 +151,9 @@ async def run_agent_check(
             synthesis_output_limit=runner.synthesis_output_limit,
             acceptance_scope="separate_candidate_not_baseline_or_frozen_comparison",
         )
+    if counter.finish_binding is not None:
+        envelope.update(finish_result(counter.finish_binding))
+        envelope["acceptance_scope"] = "separate_candidate_not_baseline_or_frozen_comparison"
 
     def persist() -> None:
         _write_atomic(

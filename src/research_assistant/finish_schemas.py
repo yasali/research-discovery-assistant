@@ -2,6 +2,7 @@
 
 import json
 from collections.abc import Sequence
+from pathlib import Path
 from typing import Annotated, Any, Literal, Self
 
 from pydantic import Field, StringConstraints, model_validator
@@ -116,6 +117,35 @@ class FinishSchemaBinding(Record):
     def identity_hash(self) -> str:
         return text_sha256(canonical_json(self))
 
+    @property
+    def baseline_registry_hash(self) -> str:
+        from research_assistant.agent_tokens import agent_tool_definitions
+
+        return text_sha256(_json(agent_tool_definitions()))
+
+    @property
+    def baseline_profile_hash(self) -> str:
+        return text_sha256(
+            _json(self.profile | {"tool_schema_sha256": self.baseline_registry_hash})
+        )
+
+    def restore_wire_for_comparison(self, wire: str) -> str:
+        """Inspect a declared schema substitution; never dispatch or count this restored view."""
+        from research_assistant.acquisition import _json_object, _reject_constant
+        from research_assistant.agent_tokens import agent_tool_definitions
+
+        FinishSchemaBinding.model_validate_json(canonical_json(self))
+        body = json.loads(wire, object_pairs_hook=_json_object, parse_constant=_reject_constant)
+        candidate = agent_tool_definitions(finish_view=self.view)
+        standard = agent_tool_definitions()
+        if body["tools"] == candidate:
+            body["tools"] = standard
+        elif body["tools"] == candidate[-1:]:
+            body["tools"] = standard[-1:]
+        else:
+            raise ValueError("undeclared_finish_schema_delta")
+        return _json(body)
+
 
 def finish_binding_for_calls(calls: Sequence[dict[str, Any]]) -> FinishSchemaBinding | None:
     declarations = [
@@ -153,3 +183,27 @@ def binding_from_runtime(runtime: dict[str, str | None]) -> FinishSchemaBinding 
     if raw != canonical_json(binding) or runtime.get(keys[1]) != binding.identity_hash:
         raise ValueError("finish_runtime_identity")
     return binding
+
+
+def finish_result(binding: FinishSchemaBinding | None) -> dict[str, Any]:
+    if binding is None:
+        return {}
+    validated = FinishSchemaBinding.model_validate_json(canonical_json(binding))
+    return {
+        "finish_binding": validated.model_dump(mode="json"),
+        "finish_binding_hash": validated.identity_hash,
+    }
+
+
+def binding_from_result(result: dict[str, Any]) -> FinishSchemaBinding | None:
+    if not any(key in result for key in ("finish_binding", "finish_binding_hash")):
+        return None
+    binding = FinishSchemaBinding.model_validate_json(_json(result.get("finish_binding")))
+    if result.get("finish_binding_hash") != binding.identity_hash:
+        raise ValueError("finish_result_identity")
+    return binding
+
+
+def finish_experiment_root(binding: FinishSchemaBinding | None) -> Path:
+    root = Path("experiments")
+    return root / "finish-schema-variants" / binding.identity_hash if binding is not None else root

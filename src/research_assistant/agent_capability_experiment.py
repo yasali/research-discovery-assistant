@@ -153,15 +153,18 @@ def reuse_fixture(
     seconds: float,
     baseline_directory: Path,
     baseline_task_id: str,
+    *,
+    baseline_profile_hash: str | None = None,
 ) -> tuple[ResearchTools, TaskRecord]:
     now = datetime.now(UTC)
     old = Store(baseline_directory / "state.sqlite3")
     task = old.get_task(baseline_task_id, "local-capability")
     manifest = old.get_manifest(task.request.corpus_id)
+    expected_profile = baseline_profile_hash if baseline_profile_hash is not None else profile_hash
     if (
         task.request.question != probe.prompt
-        or task.configuration_hash != profile_hash
-        or manifest.configuration_hash != profile_hash
+        or task.configuration_hash != expected_profile
+        or manifest.configuration_hash != expected_profile
         or len(manifest.papers) != 2
         or {paper.paper_id for paper in manifest.papers}
         != {"paper:capability-1", "paper:capability-2"}

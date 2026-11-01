@@ -498,7 +498,7 @@ prior evidence are unchanged. Zero provider/generation/qualification/source work
 
 - [X] T051 [US2] Implement only the T050 passive fixed `findings-v1` schema/binding and opt-in registry/counter/profile foundation, preserving default registry/configuration bytes. Add a distinct qualification path calculation, strict schema/hash identity and unsupported mixed-variant rejection; test import/doctor/help/path passivity, original typed-rule enforcement, input guards and namespace isolation. No runtime activation, readiness write or inference. Record bounded foundation evidence. [depends T050; INV-006–007, INV-011–012]
 - [X] T052 [US3] Add strict self-contained finish-view binding to candidate saved calls, provenance, passive bundle verification and recovery; missing binding preserves historical full-schema interpretation. Require one binding/profile/registry identity, actual wire/reservation/source consistency and wrong-profile resume rejection. Prove old bundles/checkpoint identity and no-network/passive reads remain valid before runtime binding. [depends T051; INV-011–012, INV-015]
-- [ ] T053 [US2] Bind the declared view through the actual installed ToolStrategy/SDK path, validate both view and original ModelComparison before acceptance, and extend native copy-policy delta inspection only for the explicitly validated schema substitution. Use isolated counter/native evidence paths and explicit development-check metadata, with original question/source/root limits/nine criteria and no retries/repair. Verify byte/count/SDK/ledger agreement, mutations, cancellation, known/unknown usage and baseline regressions. No actual generation yet. [depends T052; INV-005–007, INV-011–012]
+- [X] T053 [US2] Bind the declared view through the actual installed ToolStrategy/SDK path, validate both view and original ModelComparison before acceptance, and extend native copy-policy delta inspection only for the explicitly validated schema substitution. Use isolated counter/native evidence paths and explicit development-check metadata, with original question/source/root limits/nine criteria and no retries/repair. Verify byte/count/SDK/ledger agreement, mutations, cancellation, known/unknown usage and baseline regressions. No actual generation yet. [depends T052; INV-005–007, INV-011–012]
 - [ ] T054 Complete full software/wheel/container/passive compatibility checks for T051–T053, update current documentation and perform scoped cross-artifact analysis/convergence. Record remaining semantic/human/actual gates and prepare a separately bounded fresh counter/native/agent candidate declaration only if justified; do not automatically execute or promote it. No frozen T019/default/public-gate or release change. [depends T053; INV-014–015]
 
 T051 evidence: `docs/evidence/investigate/finish-schema-foundation.{md,json}`. The passive fixed
@@ -518,3 +518,13 @@ and original bundles verify without assets/network; accepted bounded structure s
 unread source claims. Original checkpoint schema and all 572 prior pins/receipts remain unchanged.
 Zero provider/source requests or qualification writes. SDK/native integration remains T053,
 packaging/reproduction T054; no actual/scientific/human/release gate is accepted.
+
+T053 evidence: `docs/evidence/investigate/finish-runtime.{md,json}`. Installed ToolStrategy/SDK
+parity, both argument validators, native copy-policy inspection and explicit driver metadata are
+verified with isolated experiment/qualification/failure paths. Twenty-three new cases, 887 Python,
+seven UI, Ruff and extended mypy pass. Exact schema/profile JSON rejects mutation/coercion and
+unknown/overrun/cancelled outcomes retain original charges and stops. The default registry,
+checkpoint schema, lock, frozen T019 and all 574 prior pins remain unchanged. Controlled HTTP is
+not actual-model acceptance; zero actual provider/source requests or readiness writes occurred.
+Packaging/convergence and any separate actual declaration remain T054; public/scientific/human/
+release gates stay open.

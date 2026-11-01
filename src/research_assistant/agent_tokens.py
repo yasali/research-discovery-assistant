@@ -132,6 +132,10 @@ class AgentCounter:
                 description_variant.validate_source()
             raw = read_regular(profile, 65_536)
             self.profile = AgentCounterProfile.model_validate_json(raw)
+            if finish_view != "full" and _json(
+                json.loads(raw, object_pairs_hook=_json_object, parse_constant=_reject_constant)
+            ) != _json(self.profile.model_dump(mode="json")):
+                raise ValueError("finish profile coercion")
             if (
                 description_variant is not None
                 and self.profile.model_dump(mode="json")
@@ -305,7 +309,10 @@ class AgentCounter:
 
 
 def counter_probe_wires(
-    model_tag: str, *, description_variant: DescriptionVariantRecord | None = None
+    model_tag: str,
+    *,
+    description_variant: DescriptionVariantRecord | None = None,
+    finish_view: FinishView = "full",
 ) -> dict[str, str]:
     """Five declared public counting shapes; synthetic past calls never execute tools."""
     system = {
@@ -382,19 +389,23 @@ def counter_probe_wires(
         body = {
             "model": model_tag,
             "messages": messages,
-            "tools": agent_tool_definitions(description_variant=description_variant),
+            "tools": agent_tool_definitions(
+                description_variant=description_variant, finish_view=finish_view
+            ),
             "stream": False,
             "think": False,
             "options": {"temperature": 0, "seed": 0, "num_ctx": 24000, "num_predict": 128},
         }
         if name == "repeated_context_format":
-            body["format"] = ModelComparison.model_json_schema()
+            body["format"] = finish_schema(finish_view)
         result[name] = _json(body)
     final = json.loads(result["one_result"])
     final["messages"][0]["content"] = "Public synthetic counting fixture. Reply OK."
     final["messages"][1]["content"] = "OK"
     final["messages"][2]["tool_calls"][0]["function"]["arguments"]["paper_id"] = "paper:p"
     final["messages"][-1]["content"] = '{"status":"unavailable"}'
-    final["tools"] = agent_tool_definitions(description_variant=description_variant)[-1:]
+    final["tools"] = agent_tool_definitions(
+        description_variant=description_variant, finish_view=finish_view
+    )[-1:]
     result["finish_only_history"] = _json(final)
     return result

@@ -30,7 +30,13 @@ from research_assistant.contracts import (
     canonical_json,
     text_sha256,
 )
-from research_assistant.finish_schemas import FinishSchemaBinding
+from research_assistant.finish_schemas import (
+    FinishSchemaBinding,
+    FinishView,
+    binding_from_result,
+    finish_experiment_root,
+    finish_result,
+)
 from research_assistant.storage import ACTIVE, Store, migrate
 
 
@@ -99,9 +105,11 @@ def load_agent_qualification(settings: Settings, counter: AgentCounter) -> Count
             description_variant=counter.description_variant.record
             if counter.description_variant
             else None,
+            finish_view=counter.finish_view,
         )
         if (
             result["status"] != "passed"
+            or binding_from_result(result) != counter.finish_binding
             or result.get("description_variant_hash")
             != (counter.description_variant.identity_hash if counter.description_variant else None)
             or len(result["probes"]) != len(wires)
@@ -170,9 +178,14 @@ async def smoke_agent_counter(
     qualify: bool = False,
     transport: httpx.AsyncBaseTransport | None = None,
     description_variant: BoundDescriptionVariant | None = None,
+    finish_view: FinishView = "full",
 ) -> dict[str, object]:
     counter = AgentCounter(
-        settings.data_dir, base_profile, profile, description_variant=description_variant
+        settings.data_dir,
+        base_profile,
+        profile,
+        description_variant=description_variant,
+        finish_view=finish_view,
     )
     qualified_directory = qualification_directory(settings, counter)
     if (counter.model_tag, counter.expected_digest) != (
@@ -183,11 +196,12 @@ async def smoke_agent_counter(
     wires = counter_probe_wires(
         counter.model_tag,
         description_variant=description_variant.record if description_variant else None,
+        finish_view=finish_view,
     )
     estimates = {name: counter.estimate(wire) for name, wire in wires.items()}
     now = datetime.now(UTC)
     run_id = uuid4().hex
-    directory = Path("experiments") / "agent-counter-smoke" / run_id
+    directory = finish_experiment_root(counter.finish_binding) / "agent-counter-smoke" / run_id
     corpus_id = "counter-corpus:" + run_id
     text = "Public synthetic counter fixture only; no research evidence."
     source = SourceSnapshot(
@@ -257,6 +271,7 @@ async def smoke_agent_counter(
 
     if description_variant is not None:
         report["description_variant_hash"] = description_variant.identity_hash
+    report.update(finish_result(counter.finish_binding))
 
     def persist() -> None:
         report["usage"] = ledger.usage(task.task_id, task.owner_id).model_dump(mode="json")

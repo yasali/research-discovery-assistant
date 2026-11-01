@@ -44,6 +44,13 @@ from research_assistant.contracts import (
 )
 from research_assistant.corpus import CorpusOrigin, collection_path, corpus_path
 from research_assistant.evidence import ModelComparison
+from research_assistant.finish_schemas import (
+    FinishView,
+    binding_from_result,
+    finish_experiment_root,
+    finish_result,
+    validate_finish_arguments,
+)
 from research_assistant.research_tools import (
     ARGUMENT_SCHEMAS,
     ResearchTools,
@@ -168,7 +175,9 @@ def _normalized(name: str, args: dict[str, Any]) -> str:
     return canonical_json(schema.model_validate_json(json.dumps(args, allow_nan=False)))
 
 
-def assess_decision(probe: CapabilityProbe, message: object) -> dict[str, Any]:
+def assess_decision(
+    probe: CapabilityProbe, message: object, *, finish_view: FinishView = "full"
+) -> dict[str, Any]:
     try:
         public = _public(message)
         view = public.model_dump(
@@ -190,7 +199,7 @@ def assess_decision(probe: CapabilityProbe, message: object) -> dict[str, Any]:
                 raise ModelError("unknown_tool_proposed")
             normalized = _normalized(name, args)
             if name == "ModelComparison":
-                finish = ModelComparison.model_validate_json(normalized)
+                finish = validate_finish_arguments(args, finish_view)
                 if (
                     finish.completeness != "insufficient"
                     or finish.findings
@@ -448,6 +457,8 @@ def load_capability_qualification(
                     if counter.description_variant
                     else new["wire_json"]
                 )
+                if counter.finish_binding is not None:
+                    wire = counter.finish_binding.restore_wire_for_comparison(wire)
                 assert_wire_delta(old["wire_json"], wire, policy.instruction)
         consistent = all(
             row["status"] == "passed"
@@ -460,11 +471,14 @@ def load_capability_qualification(
             and row["estimate"] == counter.estimate(row["wire_json"]).model_dump(mode="json")
             and json.loads(row["wire_json"])["messages"][0] == {"role": "system", "content": system}
             and (policy_hash is None or row.get("wire_delta_verified") is True)
-            and assess_decision(probe, row["public_response"])["passed"]
+            and assess_decision(probe, row["public_response"], finish_view=counter.finish_view)[
+                "passed"
+            ]
             for probe, row in zip(plan.probes, result["probes"], strict=True)
         )
         if (
             not receipt.passed
+            or binding_from_result(result) != counter.finish_binding
             or result.get("description_variant_hash")
             != (counter.description_variant.identity_hash if counter.description_variant else None)
             or not result["native_gate_passed"]
@@ -516,10 +530,15 @@ async def run_capability_probes(
     transport: httpx.AsyncBaseTransport | None = None,
     experiment: Path | None = None,
     description_variant: BoundDescriptionVariant | None = None,
+    finish_view: FinishView = "full",
 ) -> dict[str, Any]:
     plan = load_capability_plan(plan_path)
     counter = AgentCounter(
-        settings.data_dir, base_profile, profile, description_variant=description_variant
+        settings.data_dir,
+        base_profile,
+        profile,
+        description_variant=description_variant,
+        finish_view=finish_view,
     )
     qualified_directory = qualification_directory(settings, counter)
     counting = load_agent_qualification(settings, counter)  # Before any directory, DB or request.
@@ -539,12 +558,16 @@ async def run_capability_probes(
                 != (
                     description_variant.record.baseline_profile_hash
                     if description_variant
+                    else counter.finish_binding.baseline_profile_hash
+                    if counter.finish_binding is not None
                     else counter.profile_hash
                 )
                 or baseline["tool_schema_hash"]
                 != (
                     description_variant.record.baseline_registry_hash
                     if description_variant
+                    else counter.finish_binding.baseline_registry_hash
+                    if counter.finish_binding is not None
                     else counter.tool_schema_hash
                 )
                 or baseline["lock_hash"] != lock_hash()
@@ -559,7 +582,7 @@ async def run_capability_probes(
             raise ModelError("invalid_capability_experiment") from None
     run_id = uuid4().hex
     directory = (
-        Path("experiments")
+        finish_experiment_root(counter.finish_binding)
         / (policy.output_namespace if policy else "agent-capability-probes")
         / run_id
     )
@@ -589,6 +612,7 @@ async def run_capability_probes(
 
     if description_variant is not None:
         report["description_variant_hash"] = description_variant.identity_hash
+    report.update(finish_result(counter.finish_binding))
 
     def persist() -> None:
         report["usage"] = _sum_usage(rows)
@@ -623,6 +647,11 @@ async def run_capability_probes(
                     min(120.0, remaining),
                     policy.baseline_directory / probe.probe_id,
                     baseline["probes"][index]["task_id"],
+                    **(
+                        {"baseline_profile_hash": counter.finish_binding.baseline_profile_hash}
+                        if counter.finish_binding is not None
+                        else {}
+                    ),
                 )
             else:
                 service, task = _prepare(
@@ -707,6 +736,8 @@ async def run_capability_probes(
                         baseline["probes"][index]["wire_json"],
                         description_variant.record.restore_wire(wire)
                         if description_variant
+                        else counter.finish_binding.restore_wire_for_comparison(wire)
+                        if counter.finish_binding is not None
                         else wire,
                         policy.instruction,
                     )
@@ -756,7 +787,9 @@ async def run_capability_probes(
                 row["public_response"] = public.model_dump(
                     mode="json", exclude={"thinking", "reasoning_content"}, exclude_none=True
                 )
-                row["assessment"] = assess_decision(probe, row["public_response"])
+                row["assessment"] = assess_decision(
+                    probe, row["public_response"], finish_view=finish_view
+                )
                 counter.validate_assets()
                 if package_hash() != report["code_hash"] or lock_hash() != report["lock_hash"]:
                     raise ModelError("code_changed_restart_required")
@@ -854,7 +887,7 @@ async def run_capability_probes(
                 }
                 or row.get("reconciliation_error") == "usage_overrun"
             ):
-                if description_variant is not None:
+                if description_variant is not None or counter.finish_binding is not None:
                     _blocked_counter(settings, counting, qualified_directory)
                 else:
                     _blocked_counter(settings, counting)
@@ -868,7 +901,7 @@ async def run_capability_probes(
     persist()
     if qualify:
         assert counting.identity is not None
-        if description_variant is not None:
+        if description_variant is not None or counter.finish_binding is not None:
             _save(settings, report, counting.identity, qualified_directory)
         else:
             _save(settings, report, counting.identity)

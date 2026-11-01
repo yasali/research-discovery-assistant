@@ -119,8 +119,9 @@ def test_reuse_keeps_all_snapshot_identities_and_original_files(tmp_path):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("finish_candidate", [False, True])
 async def test_full_experiment_keeps_baseline_and_seeded_requests_exact(
-    agent_files, tmp_path, monkeypatch
+    agent_files, tmp_path, monkeypatch, finish_candidate
 ):
     data, base, profile = agent_files
     monkeypatch.chdir(tmp_path)
@@ -210,8 +211,45 @@ async def test_full_experiment_keeps_baseline_and_seeded_requests_exact(
     }
     query_path = tmp_path / "query.json"
     query_path.write_text(json.dumps(query_policy))
+    candidate_args = {}
+    selected_counter = counter
+    baseline_active = (data / "qualifications/agent-counter-active.json").read_bytes()
+    baseline_native = (data / "qualifications/agent-capability-active.json").read_bytes()
+    if finish_candidate:
+        from research_assistant.agent_tokens import agent_tool_definitions
+
+        value = json.loads(profile.read_bytes())
+        value["tool_schema_sha256"] = text_sha256(
+            json.dumps(
+                agent_tool_definitions(finish_view="findings-v1"),
+                sort_keys=True,
+                ensure_ascii=False,
+                separators=(",", ":"),
+            )
+        )
+        profile = profile.with_name("candidate-profile.json")
+        profile.write_text(json.dumps(value))
+        selected_counter = AgentCounter(data, base, profile, finish_view="findings-v1")
+        candidate_args = {"finish_view": "findings-v1"}
+        await smoke_agent_counter(
+            settings,
+            base,
+            profile,
+            qualify=True,
+            **candidate_args,
+            transport=httpx.MockTransport(
+                lambda req: httpx.Response(200, json=response_for(req.url.path))
+            ),
+        )
     query = await run_capability_probes(
-        settings, base, profile, plan_path, experiment=query_path, qualify=True, transport=transport
+        settings,
+        base,
+        profile,
+        plan_path,
+        experiment=query_path,
+        qualify=True,
+        transport=transport,
+        **candidate_args,
     )
     assert query["checks_passed"] and not query["native_gate_passed"] and len(calls) == 30
     assert Path(query["record"]).parent.parent.name == "agent-capability-query-copy"
@@ -221,7 +259,12 @@ async def test_full_experiment_keeps_baseline_and_seeded_requests_exact(
     assert query["usage"]["model_calls"] == 10 and query["usage"]["tool_attempts"] == 9
     for old, new in zip(result["probes"], query["probes"], strict=True):
         assert new["wire_delta_verified"]
-        assert_wire_delta(old["wire_json"], new["wire_json"], QUERY_COPY_INSTRUCTION)
+        compared = (
+            selected_counter.finish_binding.restore_wire_for_comparison(new["wire_json"])
+            if finish_candidate
+            else new["wire_json"]
+        )
+        assert_wire_delta(old["wire_json"], compared, QUERY_COPY_INSTRUCTION)
         assert [x["result"] for x in old["tool_trace"] if x["seed"]] == [
             x["result"] for x in new["tool_trace"] if x["seed"]
         ]
@@ -238,6 +281,17 @@ async def test_full_experiment_keeps_baseline_and_seeded_requests_exact(
     from research_assistant.adapters.model import ModelError
     from research_assistant.agent_capabilities import load_capability_qualification
 
+    if finish_candidate:
+        assert query["finish_binding"] == selected_counter.finish_binding.model_dump(mode="json")
+        assert (data / "qualifications/agent-counter-active.json").read_bytes() == baseline_active
+        assert (
+            data / "qualifications/agent-capability-active.json"
+        ).read_bytes() == baseline_native
+        with pytest.raises(ModelError, match="agent_native_capability_not_qualified"):
+            load_capability_qualification(
+                settings, selected_counter, plan_path, experiment=query_path
+            )
+
     # Fixture transports cannot qualify either policy scope.
     for selected in (None, path, query_path):
         with pytest.raises(ModelError, match="agent_native_capability_not_qualified"):
@@ -247,7 +301,13 @@ async def test_full_experiment_keeps_baseline_and_seeded_requests_exact(
     query_path.write_text(json.dumps(query_policy))
     with pytest.raises(ModelError, match="invalid_capability_experiment"):
         await run_capability_probes(
-            settings, base, profile, plan_path, experiment=query_path, transport=transport
+            settings,
+            base,
+            profile,
+            plan_path,
+            experiment=query_path,
+            transport=transport,
+            **candidate_args,
         )
     assert len(calls) == 30
     # Even a rehashed parent cannot hide a changed request in the preserved lineage.
@@ -263,7 +323,13 @@ async def test_full_experiment_keeps_baseline_and_seeded_requests_exact(
     try:
         with pytest.raises(ModelError, match="invalid_capability_experiment"):
             await run_capability_probes(
-                settings, base, profile, plan_path, experiment=query_path, transport=transport
+                settings,
+                base,
+                profile,
+                plan_path,
+                experiment=query_path,
+                transport=transport,
+                **candidate_args,
             )
         assert len(calls) == 30
     finally:
@@ -276,7 +342,13 @@ async def test_full_experiment_keeps_baseline_and_seeded_requests_exact(
 
     with pytest.raises(ModelError, match="invalid_capability_experiment"):
         await run_capability_probes(
-            settings, base, profile, plan_path, experiment=path, transport=transport
+            settings,
+            base,
+            profile,
+            plan_path,
+            experiment=path,
+            transport=transport,
+            **candidate_args,
         )
     assert len(calls) == 30
 

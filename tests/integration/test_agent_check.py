@@ -21,7 +21,7 @@ from research_assistant.corpus import source_reader
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
-    "style", ["baseline", "compact-v1", "synthesis-1024-v1", "synthesis-2048-v1"]
+    "style", ["baseline", "compact-v1", "synthesis-1024-v1", "synthesis-2048-v1", "findings-v1"]
 )
 @pytest.mark.parametrize("fault", ["none", "unknown", "publication", "cancelled"])
 async def test_one_driver_root_retains_trace_report_and_usage_but_fixture_cannot_pass(
@@ -32,6 +32,22 @@ async def test_one_driver_root_retains_trace_report_and_usage_but_fixture_cannot
 
     runner, service, _, _, _, _, _ = setup
     assets, base, profile = agent_files
+    finish_view = "full"
+    if style == "findings-v1":
+        from research_assistant.agent_tokens import agent_tool_definitions
+
+        finish_view, style = "findings-v1", "synthesis-2048-v1"
+        value = json.loads(profile.read_bytes())
+        value["tool_schema_sha256"] = text_sha256(
+            json.dumps(
+                agent_tool_definitions(finish_view=finish_view),
+                sort_keys=True,
+                ensure_ascii=False,
+                separators=(",", ":"),
+            )
+        )
+        profile = profile.with_name("candidate-profile.json")
+        profile.write_text(json.dumps(value))
     shutil.copytree(assets / "models", service.data_dir / "models")
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(
@@ -109,8 +125,16 @@ async def test_one_driver_root_retains_trace_report_and_usage_but_fixture_cannot
         runner.policy_path,
         transport=httpx.MockTransport(serve),
         synthesis_style=style,
+        **({"finish_view": finish_view} if finish_view != "full" else {}),
     )
     assert not result["actual_agent_check_passed"] and result["evidence_kind"] == "fixture"
+    if finish_view != "full":
+        assert result["finish_binding"]["view"] == finish_view
+        assert Path(result["record"]).parts[:3] == (
+            "experiments",
+            "finish-schema-variants",
+            result["finish_binding_hash"],
+        )
     if style != "baseline":
         from research_assistant.investigate import COMPACT_FINAL, FINAL
 

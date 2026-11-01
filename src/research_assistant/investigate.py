@@ -64,8 +64,11 @@ from research_assistant.contracts import (
 from research_assistant.evidence import ModelComparison
 from research_assistant.finish_schemas import (
     FinishSchemaBinding,
+    FinishView,
     finish_binding_for_calls,
     finish_runtime,
+    finish_schema,
+    validate_finish_arguments,
 )
 from research_assistant.langchain_tools import build_langchain_tools
 from research_assistant.research_tools import (
@@ -110,11 +113,15 @@ COMPACT_FINAL = (
 )
 
 
-def _arguments(name: str, arguments: object) -> str:
+def _arguments(name: str, arguments: object, *, finish_view: FinishView = "full") -> str:
     schema = ModelComparison if name == "ModelComparison" else ARGUMENT_SCHEMAS.get(name)
     if schema is None:
         raise ModelError("agent_unknown_tool")
     try:
+        if name == "ModelComparison":
+            if not isinstance(arguments, dict):
+                raise ValueError("finish_object_required")
+            return canonical_json(validate_finish_arguments(arguments, finish_view))
         return canonical_json(schema.model_validate_json(json.dumps(arguments, allow_nan=False)))
     except (ValueError, TypeError):
         raise ModelError("agent_invalid_arguments") from None
@@ -332,13 +339,15 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
                 raise ModelError("framework_response_mismatch")
             if public.tool_calls[0].function.name == "ModelComparison":
                 finish = ModelComparison.model_validate_json(
-                    _arguments("ModelComparison", public.tool_calls[0].function.arguments)
+                    _arguments(
+                        "ModelComparison",
+                        public.tool_calls[0].function.arguments,
+                        finish_view=session.finish_view,
+                    )
                 )
                 if (
                     not isinstance(response.structured_response, dict)
-                    or ModelComparison.model_validate_json(
-                        json.dumps(response.structured_response, allow_nan=False)
-                    )
+                    or validate_finish_arguments(response.structured_response, session.finish_view)
                     != finish
                 ):
                     raise ModelError("framework_response_mismatch")
@@ -524,6 +533,10 @@ class _Session:
         self.runner.check(self.task)
         self.book.remaining_seconds(self.task.task_id, self.task.owner_id)
 
+    @property
+    def finish_view(self) -> FinishView:
+        return self.finish_binding.view if self.finish_binding is not None else "full"
+
     def wire(self, messages: Sequence[BaseMessage], system: str, *, synthesis: bool = False) -> str:
         history: list[dict[str, Any]] = [{"role": "system", "content": system}]
         pending: list[tuple[str, str]] = []
@@ -684,7 +697,9 @@ class _Session:
                 if finish and len(public.tool_calls) != 1:
                     raise ModelError("mixed_finish_and_tools")
                 for call in public.tool_calls:
-                    _arguments(call.function.name, call.function.arguments)
+                    _arguments(
+                        call.function.name, call.function.arguments, finish_view=self.finish_view
+                    )
                 self.check()
                 phase = "post_identity"
                 self.adapter._tag(
@@ -734,12 +749,39 @@ class _Session:
     async def run(self) -> InvestigationResult:
         from langchain.agents import create_agent
         from langchain.agents.structured_output import ToolStrategy
+        from langchain_core.tools import BaseTool
         from langchain_ollama import ChatOllama
         from langsmith import tracing_context
 
         session = self
 
         class BoundChat(ChatOllama):
+            def bind_tools(
+                self, tools: Sequence[Any], *, tool_choice: Any = None, **kwargs: Any
+            ) -> Any:
+                if session.finish_binding is None:
+                    return super().bind_tools(tools, tool_choice=tool_choice, **kwargs)
+                # StructuredTool conversion otherwise expands refs/removes titles. Validate the
+                # exact ToolStrategy schema, then bind its declared native representation intact.
+                bound, count = [], 0
+                for tool in tools:
+                    if isinstance(tool, BaseTool) and tool.name == "ModelComparison":
+                        if (
+                            not isinstance(tool.args_schema, dict)
+                            or text_sha256(_canonical(tool.args_schema))
+                            != session.finish_binding.schema_hash
+                            or tool.description
+                            != session.runner.counter.tools[-1]["function"]["description"]
+                        ):
+                            raise ModelError("framework_request_rejected")
+                        bound.append(session.runner.counter.tools[-1])
+                        count += 1
+                    else:
+                        bound.append(tool)
+                if count != 1:
+                    raise ModelError("framework_request_rejected")
+                return super().bind_tools(bound, tool_choice=tool_choice, **kwargs)
+
             def _chat_params(
                 self, messages: list[BaseMessage], stop: list[str] | None = None, **kwargs: Any
             ) -> dict[str, Any]:
@@ -819,9 +861,7 @@ class _Session:
                 system_prompt=SYSTEM,
                 middleware=[middleware],
                 context_schema=ToolContext,
-                response_format=ToolStrategy(
-                    ModelComparison.model_json_schema(), handle_errors=False
-                ),
+                response_format=ToolStrategy(finish_schema(self.finish_view), handle_errors=False),
             )
 
             async def invoke() -> Any:
@@ -869,7 +909,7 @@ class _Session:
                     "model_usage_unavailable",
                     "usage_overrun",
                 }:
-                    if self.description_variant is not None:
+                    if self.description_variant is not None or self.finish_binding is not None:
                         _blocked_counter(
                             self.runner.settings, self.counting, self.qualification_directory
                         )
