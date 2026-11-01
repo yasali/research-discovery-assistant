@@ -68,6 +68,7 @@ async def run_agent_check(
     policy: Path,
     *,
     transport: httpx.AsyncBaseTransport | None = None,
+    synthesis_style: str = "baseline",
 ) -> dict[str, Any]:
     plan = load_agent_check(plan_path)
     counter = AgentCounter(settings.data_dir, base_profile, profile)
@@ -85,6 +86,7 @@ async def run_agent_check(
         capability_plan=capability_plan,
         policy=policy,
         transport=transport,
+        synthesis_style=synthesis_style,
     )
     run_id = uuid4().hex
     directory = Path("experiments") / "agent-smoke" / run_id
@@ -140,6 +142,12 @@ async def run_agent_check(
         "observation_hash": None,
         "bundle_hash": None,
     }
+    if runner.synthesis_style != "baseline":
+        envelope.update(
+            synthesis_style=runner.synthesis_style,
+            synthesis_instruction_hash=text_sha256(runner.synthesis_instruction),
+            acceptance_scope="separate_candidate_not_baseline_or_frozen_comparison",
+        )
 
     def persist() -> None:
         _write_atomic(

@@ -94,6 +94,15 @@ FINAL = (
     "\n\nThe host has reserved this call for final synthesis. "
     "Call ModelComparison now; do not propose research tools."
 )
+COMPACT_FINAL = (
+    " The response has a hard 512-token output limit. Finish a concise valid native "
+    "ModelComparison call within it. Keep supported findings and passage references concise, "
+    "retain necessary explicit gaps, and omit optional empty/default fields. "
+    "Do not repeat source passages, paper metadata, schema descriptions or host citation locators. "
+    "Do not weaken the requested scope or claim completion when evidence is missing. "
+    "If supported findings and necessary gaps cannot fit, finish insufficient with explicit gaps "
+    "rather than an unfinished call."
+)
 
 
 def _arguments(name: str, arguments: object) -> str:
@@ -234,7 +243,7 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
             < estimate.estimated_input + SYNTHESIS_INPUT
             or limits.max_output_tokens - usage.output_tokens < 2 * OUTPUT
         )
-        system = SYSTEM + FINAL if synthesis else SYSTEM
+        system = SYSTEM + session.runner.synthesis_instruction if synthesis else SYSTEM
         if synthesis:
             wire = session.wire(request.messages, system, synthesis=True)
             estimate = session.runner.counter.estimate(wire)
@@ -849,7 +858,11 @@ class InvestigationRunner:
         capability_plan: Path,
         policy: Path,
         transport: httpx.AsyncBaseTransport | None = None,
+        synthesis_style: str = "baseline",
     ):
+        if synthesis_style not in ("baseline", "compact-v1"):
+            raise ModelError("invalid_agent_policy")
+        self._synthesis_style = synthesis_style
         self.settings, self.counter = settings, counter
         self.capability_plan, self.policy_path, self.transport = capability_plan, policy, transport
         self.store = Store(settings.data_dir / "state.sqlite3")
@@ -863,6 +876,18 @@ class InvestigationRunner:
             raise ModelError("invalid_agent_policy")
         self.policy_hash = text_sha256(canonical_json(selected))
 
+    @property
+    def synthesis_style(self) -> str:
+        return self._synthesis_style
+
+    @property
+    def synthesis_instruction(self) -> str:
+        if self.synthesis_style == "baseline":
+            return FINAL
+        if self.synthesis_style == "compact-v1":
+            return FINAL + COMPACT_FINAL
+        raise ModelError("invalid_agent_policy")
+
     def configuration_hash(self, limits: RootLimits) -> str:
         body = (
             self.settings.model_dump_json()
@@ -873,6 +898,13 @@ class InvestigationRunner:
         )
         if self.counter.description_variant is not None:
             body += self.counter.description_variant.identity_hash
+        if self.synthesis_style != "baseline":
+            body += (
+                "\nsynthesis:"
+                + self.synthesis_style
+                + ":"
+                + text_sha256(self.synthesis_instruction)
+            )
         return text_sha256(body)
 
     def qualify(self) -> CounterQualification:

@@ -401,3 +401,13 @@ as a hypothesis without reconstructing output or proving the cause. No actual re
 qualification, source acquisition or application change occurred; 502 prior pins remain unchanged.
 Log counts never reconcile unknown journal usage. A separately identified compact-emission design
 is justified; frozen baseline and all acceptance gates remain intact.
+
+- [X] T042 [US2] Implement the opt-in, fixed compact synthesis selection declared in `docs/investigate-compact-synthesis-decision.md`, binding its exact identity to task configuration and development-check evidence while preserving default baseline bytes and the immutable T019 parent. Verify final-only wire/count/SDK agreement, strict selection/replay isolation, original limits/evidence validation and failure/unknown accounting. Run standard and installed checks and record `docs/evidence/investigate/compact-synthesis.{md,json}` before any separately declared actual use. No baseline/public acceptance or automatic qualification refresh is included. [INV-006–007, INV-011–012, INV-015; T030 candidate]
+
+T042 evidence: `docs/evidence/investigate/compact-synthesis.{md,json}`. Opt-in fixed compact final
+instruction is bound to configuration and check evidence; baseline instructions/configuration,
+frozen parent, schema, limits, evidence and unknown accounting remain unchanged. All 91 focused,
+779 Python and seven UI checks pass; Ruff, extended mypy and installed-wheel passive/old-bundle
+checks pass. Fourteen new cases exercise isolation and publication/failure/cancellation. Existing
+502 pins/receipts are intact; zero actual requests or qualification writes occurred. Candidate
+actual acceptance is unstarted; T030 and T031/T020 remain open.

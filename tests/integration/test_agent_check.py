@@ -20,9 +20,10 @@ from research_assistant.corpus import source_reader
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("style", ["baseline", "compact-v1"])
 @pytest.mark.parametrize("fault", ["none", "unknown", "publication", "cancelled"])
 async def test_one_driver_root_retains_trace_report_and_usage_but_fixture_cannot_pass(
-    setup, agent_files, tmp_path, monkeypatch, fault
+    setup, agent_files, tmp_path, monkeypatch, fault, style
 ):
     import research_assistant.agent_check as module
     from research_assistant.agent_check import run_agent_check
@@ -105,8 +106,17 @@ async def test_one_driver_root_retains_trace_report_and_usage_but_fixture_cannot
         runner.capability_plan,
         runner.policy_path,
         transport=httpx.MockTransport(serve),
+        synthesis_style=style,
     )
     assert not result["actual_agent_check_passed"] and result["evidence_kind"] == "fixture"
+    if style == "compact-v1":
+        from research_assistant.investigate import COMPACT_FINAL, FINAL
+
+        assert result["synthesis_style"] == style
+        assert result["synthesis_instruction_hash"] == text_sha256(FINAL + COMPACT_FINAL)
+        assert result["acceptance_scope"] == "separate_candidate_not_baseline_or_frozen_comparison"
+    else:
+        assert "synthesis_style" not in result and "acceptance_scope" not in result
     directory = Path(result["record"]).parent
     assert (directory / "observation.json").is_file()
     if fault == "none":

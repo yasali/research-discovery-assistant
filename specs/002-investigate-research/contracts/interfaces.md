@@ -555,3 +555,18 @@ string, new free-form key/value or error hash is permitted. Invalid wrapped JSON
 message-form label. Preserve old v1 records; new records identify the diagnostic v2 schema.
 All byte/stream/accounting/privacy/passivity guards from T036 remain. This checkpoint is offline
 only, changes no package/protocol/qualification, and does not authorise a new generation by itself.
+
+## T042 separately identified compact synthesis
+
+Provide only two internal synthesis selections: `baseline` (default) and `compact-v1`. Baseline
+system/final instructions and configuration hashing remain byte-compatible with the frozen
+comparison. Compact appends one fixed output-economy instruction only during forced synthesis;
+first research request/history, full registry, final-only schema, 512 output cap, original root
+limits and evidence/publication validation remain unchanged. Never accept free-form instructions.
+
+Compact task configuration includes a domain-separated selection name and exact suffix hash.
+Wrong selection/configuration rejects start/recovery before dispatch. Development-check results
+identify the candidate and suffix hash; candidate success never accepts the baseline/T019 parent.
+Normal counter/SDK/trace/checkpoint agreement and unknown usage apply, with no retries or argument
+repair. Omit optional defaults only through the existing strict ModelComparison validator; no
+invention of missing claims, references, gaps, source support or human review is allowed.
