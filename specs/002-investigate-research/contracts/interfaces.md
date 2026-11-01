@@ -625,3 +625,23 @@ Imports/doctor/path calculation never create data, contact providers, migrate or
 T051 includes no runtime selection or qualification write. Portable binding/provenance/recovery,
 SDK/view/full validation and native-policy delta inspection must follow before actual use. Full
 compatibility risks and dependency order are in docs/investigate-finish-schema-decision.md.
+
+
+## T056 conditional synthesis view and T057 foundation
+
+The separate findings-on-synthesis-v1 policy keeps the original full registry during research and
+uses the existing bounded ModelComparison native definition only for host-forced synthesis.
+Full ToolStrategy setup remains authoritative; a same-name response_format override does not
+replace its cached tool. A candidate binder must validate the original full cached schema and
+restrict only the admitted native synthesis representation, preserving exact intent/SDK projection/
+counted-host forwarding and bounded plus full/source validation. Early full finishes remain full.
+
+The first bounded task introduces a distinct agent-counter-synthesis-v1 profile and self-contained
+synthesis-finish-binding-v1 with full research, bounded final, full framework and bounded model
+schema hashes, common existing guards and an independent canonical identity. Explicit finish_policy
+selection denies old findings/description mixes. Counter tools stays full; synthesis_tools is the
+bounded-only set for this policy. Only exact full research or bounded final requests can count;
+legacy full-final-only/altered shapes do not inherit new permissions. Path calculation uses a
+separate synthesis-finish-variants binding namespace and creates nothing. T057 does not activate
+runtime or qualify a model. Portable phase binding, both native gate phases and runtime/package
+verification follow as T058–T060; docs/investigate-synthesis-view-decision.md is the scoped design.

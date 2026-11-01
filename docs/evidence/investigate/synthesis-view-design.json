@@ -1,0 +1,80 @@
+{
+  "purpose": "offline_conditional_finish_feasibility_only",
+  "code_hash": "532439113b048f2dc1ff983b9767adb1b815307a142bfae7c594d7aff4037d6c",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "research_registry_hash": "76a96051149c0321b8a5040c661e111edd8063373f79d8ac7d9b2d2fad51a421",
+  "bounded_schema_hash": "1d01ca3a7f75c6a12aaef2f9138ee725ebf507ed09122407a671d7f4779f9364",
+  "versions": {
+    "langchain": "1.4.7",
+    "langchain-core": "1.7.0",
+    "langchain-ollama": "1.1.0",
+    "ollama": "0.6.3"
+  },
+  "cases": [
+    {
+      "case": "research",
+      "synthetic_sdk_chats": 1,
+      "framework_schema_hash": "2839d112b22a603f782cc199ba35c6d392533358f64d3e2c906ed7e2e96279c9",
+      "sdk_serialized_tool_hash": "89a38cb20f6ca7277007507a360ae4ff062b2e953daa8c11f4d90206729bb281",
+      "native_tool_count": 6,
+      "sdk_serialized_function_bytes": 7497,
+      "canonical_intent_tool_hash": "76a96051149c0321b8a5040c661e111edd8063373f79d8ac7d9b2d2fad51a421",
+      "canonical_intent_function_bytes": 7635,
+      "sdk_projection_verified": true,
+      "final_output": 512,
+      "view": "full",
+      "both_typed_validators": false
+    },
+    {
+      "case": "naive_override",
+      "synthetic_sdk_chats": 1,
+      "framework_schema_hash": "2839d112b22a603f782cc199ba35c6d392533358f64d3e2c906ed7e2e96279c9",
+      "sdk_serialized_tool_hash": "8c67d3a3561e181261721370dc907a5d8af70780631ec95e25b98d4a3adfcfec",
+      "native_tool_count": 1,
+      "sdk_serialized_function_bytes": 7497,
+      "canonical_intent_tool_hash": "ee368ae07f5a62ffa67e01908a51ed10c4eece170a7d80d8e8dff6bfc923169d",
+      "canonical_intent_function_bytes": 7635,
+      "sdk_projection_verified": true,
+      "final_output": 2048,
+      "view": "full",
+      "both_typed_validators": false
+    },
+    {
+      "case": "projection",
+      "synthetic_sdk_chats": 1,
+      "framework_schema_hash": "2839d112b22a603f782cc199ba35c6d392533358f64d3e2c906ed7e2e96279c9",
+      "sdk_serialized_tool_hash": "1f64e510fd59feb11383087ae2c03f410802c3fc689f94806ee50840ad032865",
+      "native_tool_count": 1,
+      "sdk_serialized_function_bytes": 1186,
+      "canonical_intent_tool_hash": "cefbe27ce3465f4a8408b1fbd5790b98d5ab74490956599d1fa6a297c6c8504f",
+      "canonical_intent_function_bytes": 1324,
+      "sdk_projection_verified": true,
+      "final_output": 2048,
+      "view": "bounded",
+      "both_typed_validators": true
+    },
+    {
+      "case": "tamper",
+      "synthetic_sdk_chats": 0,
+      "schema_mutation": "rejected_before_mock_dispatch"
+    }
+  ],
+  "actual_provider_requests": 0,
+  "source_requests": 0,
+  "qualification_writes": 0,
+  "host_admission": "not_implemented_prototype_is_mock_only",
+  "source_semantic_validation": "not_exercised_no_corpus_evidence",
+  "checkpoint": "T056",
+  "date": "2026-11-01",
+  "status": "conditional_policy_design_audited_not_implemented",
+  "prior_pins_unchanged": 655,
+  "policy": "findings-on-synthesis-v1",
+  "prior_software_python_passed": 901,
+  "prior_ui_passed": 7,
+  "public_single": "blocked",
+  "files": {
+    "experiments/investigate-synthesis-view-design/20261101-v1/audit.py": "77e197d30a154e6e647590a4a88b7dba5940f4b9b8c6adc08ab0b447d8442e3b",
+    "experiments/investigate-synthesis-view-design/20261101-v1/result.json": "a948446e23314fb2b64828d3a4a90f8392b0c139cee73b959d3a670aab0b605a"
+  },
+  "decision_hash": "8fd1073c8b27fbb57b9e7b5804ea6f52dd536caed1cfb3aab564ad036c916e4c"
+}
