@@ -1,0 +1,49 @@
+{
+  "checkpoint": "T040",
+  "date": "2026-11-01",
+  "status": "provider_render_checks_passed_cause_unresolved",
+  "plan_hash": "a649aab37e68e522c681c14cf925fb07e829e4857f60c0cf0099688cd2c5f64a",
+  "code_hash": "c0d0626968c93515596267bd557360dfcf7ba49949f16d18a1b84d0cad93e5f1",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "driver_hash": "7d7d167f30e7dc19d560bf92472e2b4ad4651ba59fc310125d1ade8654a53922",
+  "observer_hash": "de9b1fc1377ff2d6e59c0a7557e74203936fa22a6cb30334a3a5304d140f8eb6",
+  "provider_requests": 8,
+  "render_requests": 2,
+  "rendered_without_generation": 2,
+  "generation_calls": 0,
+  "non_generating_contract_verified": true,
+  "qualification_writes": 0,
+  "source_requests": 0,
+  "prior_pins_unchanged": 499,
+  "identity_unchanged": true,
+  "renders": [
+    {
+      "generation_fields_empty": true,
+      "index": 0,
+      "original_wire_hash": "cf389d36a56fd14e89d626cbfa1d8fa104d5a4057e7ab4a0885aff779f8caf94",
+      "rendered_bytes": 12401,
+      "rendered_hash": "68dee8e311a7c9f77c0828de76808ae768c94da28da8279acf772cd82c93ba3b",
+      "state": "rendered_without_generation",
+      "status": 200
+    },
+    {
+      "generation_fields_empty": true,
+      "index": 1,
+      "original_wire_hash": "55036846abc4feb1898311bc8e9b22adb996a640eaf3be79cfaabf16eee8e344",
+      "rendered_bytes": 12442,
+      "rendered_hash": "07f2906db9f3c3dcd6798ed7fdb82bcc5c6b4276979d992e62cb951680c20161",
+      "state": "rendered_without_generation",
+      "status": 200
+    }
+  ],
+  "offline_guard_checks": "passed",
+  "original_failure": "preserved_unknown_usage_8572_input_512_output",
+  "public_single": "blocked",
+  "actual_comparison": "not_started",
+  "root_cause": "undetermined",
+  "files": {
+    "experiments/investigate-provider-render/a649aab37e68e522c681c14cf925fb07e829e4857f60c0cf0099688cd2c5f64a/result.json": "2401236b1d42c5019be67911d1674226a3b5d4d5f130a456fd59cba44ba6b969",
+    "experiments/investigate-provider-render/a649aab37e68e522c681c14cf925fb07e829e4857f60c0cf0099688cd2c5f64a/execution-driver.py": "7d7d167f30e7dc19d560bf92472e2b4ad4651ba59fc310125d1ade8654a53922",
+    "experiments/investigate-provider-render/a649aab37e68e522c681c14cf925fb07e829e4857f60c0cf0099688cd2c5f64a/declared-plan.json": "a649aab37e68e522c681c14cf925fb07e829e4857f60c0cf0099688cd2c5f64a"
+  }
+}

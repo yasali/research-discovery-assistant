@@ -328,3 +328,10 @@ no cause was identified. T038's [offline extension](evidence/investigate/provide
 passes 765 Python tests and seven UI checks. It adds fixed scalar labels and one encoded-object
 layer without changing application code or requests. Its new hash requires a separate declaration
 before actual use; old trials, unknown usage and closed public-single gate remain authoritative.
+
+T039's [bounded scalar observation](evidence/investigate/provider-scalar-trial.md) still failed
+with an unclassified plain error string; generation stopped and 8,572/512 unknown tokens remain
+charged. T040's [actual render-only check](evidence/investigate/provider-render.md) then accepted
+both saved public request shapes through the provider renderer, with zero generation and no
+qualification writes. The original cause remains unresolved; do not infer a parser fix or rerun
+an agent merely from this renderer success. All provider requests in that declaration are finished.

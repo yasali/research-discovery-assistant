@@ -380,4 +380,12 @@ chats used 29,574 input/645 output reported/reserved tokens; 8,572/512 uncertain
 charged. Installed passive verification and 487 unchanged prior pins preserve all failures.
 Generation stopped; no more speculative scalar-observer trials. T030/T031/T020 stay open.
 
-- [ ] T040 [US2] Perform only the bounded render-path diagnostic declared in `docs/investigate-provider-render-plan.md`, after pinned provider source and offline transport/response-guard checks. Use the official `_debug_render_only` path with two original public wires, at most eight identity/render requests and zero generation; preserve original roots, current receipts and raw-output privacy. Record stage-limited findings in `docs/evidence/investigate/provider-render.{md,json}` and stop provider requests. No new agent trial, speculative label expansion or acceptance is included. [INV-011–012, INV-015; T030 independent diagnosis]
+- [X] T040 [US2] Perform only the bounded render-path diagnostic declared in `docs/investigate-provider-render-plan.md`, after pinned provider source and offline transport/response-guard checks. Use the official `_debug_render_only` path with two original public wires, at most eight identity/render requests and zero generation; preserve original roots, current receipts and raw-output privacy. Record stage-limited findings in `docs/evidence/investigate/provider-render.{md,json}` and stop provider requests. No new agent trial, speculative label expansion or acceptance is included. [INV-011–012, INV-015; T030 independent diagnosis]
+
+T040 evidence: `docs/evidence/investigate/provider-render.{md,json}`. Both exact public wire
+shapes passed the actual provider render-only path with empty generation fields. Eight bounded
+metadata/render requests, zero generation and zero qualification writes; version/digest/template
+and all 499 prior pins remain unchanged. Offline guard checks reject missing flags/private or
+generated responses. Only render hashes/lengths and safe metadata are retained. This narrows
+investigation without establishing the original failure stage or a cause. All provider requests
+stopped; original uncertain usage, T030 acceptance, T031/T020 and public-single restriction remain.
