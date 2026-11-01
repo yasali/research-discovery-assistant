@@ -596,3 +596,16 @@ Preserve baseline/compact/1,024 identities and all T044 guards. Counter permissi
 cannot admit 2,048; explicit 2,048 remains final-only, with larger/arbitrary values denied.
 Use the same configuration/wire/SDK/context/ledger/recovery invariants. Do not add a public knob,
 implicit fallback, automatic allocation sweep or acceptance from software/qualification passes.
+
+## T048 source-derived native error prefix
+
+The passive helper may recognize the exact hyphenated `llama-server` backend marker and two
+source-derived fixed reported-site codes (invalid native arguments and native chat wrapper).
+Classify `unexpected_eof` only for an entire <=256-character argument-assembly error matching a
+quoted/escaped name slot and exact fixed EOF suffix. Discard that slot and all private/raw text;
+lookalikes, extra suffixes, malformed quotes and overflow cannot gain the narrower fault.
+
+Preserve every T036/T038 byte/stream/accounting/privacy bound. New sidecar metadata uses v3, with
+v1/v2 compatibility and optional `json_fault`; no application/qualification/permission/gate change.
+No new generation or allocation trial is included. Any actual observer use needs its own pinned
+bounded declaration, old outcome preservation and full native-evidence validation if reused.

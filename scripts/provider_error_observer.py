@@ -134,16 +134,21 @@ class EncodedFields(Record):
             "cpp_allocation",
             "cpp_vector_range",
             "cpp_string_range",
+            "native_tool_arguments_invalid",
+            "native_chat_error",
         ]
         | None
     ) = None
     terms: tuple[BackendTerm, ...] = Field(default=(), max_length=64)
+    json_fault: Literal["unexpected_eof"] | None = None
 
 
 class EnvelopeShape(EncodedFields):
-    schema_version: Literal["diagnostic-error-envelope-v1", "diagnostic-error-envelope-v2"] = (
-        "diagnostic-error-envelope-v2"
-    )
+    schema_version: Literal[
+        "diagnostic-error-envelope-v1",
+        "diagnostic-error-envelope-v2",
+        "diagnostic-error-envelope-v3",
+    ] = "diagnostic-error-envelope-v3"
     phase: Phase
     status: int = Field(ge=100, le=599)
     payload_state: Literal[
@@ -205,7 +210,7 @@ def _framing(message: str) -> tuple[str | None, tuple[str, ...]]:
             return label, ()
     if (
         re.match(
-            r"^(?:error|failed|invalid|unexpected|cannot|unsupported|expected|exception|llama|json)"
+            r"^(?:error|failed|invalid|unexpected|cannot|unsupported|expected|exception|llama(?:-server)?|json)"
             r"(?:\s|:|\.)|^\[json\.exception\.",
             prefix,
             re.IGNORECASE,
@@ -214,6 +219,13 @@ def _framing(message: str) -> tuple[str | None, tuple[str, ...]]:
     ):
         return None, ()
     exception = None
+    for marker, label in (
+        ("llama-server returned invalid tool call arguments for ", "native_tool_arguments_invalid"),
+        ("llama-server chat error: ", "native_chat_error"),
+    ):
+        if prefix.startswith(marker):
+            exception = label
+            break
     for marker, label in (
         ("[json.exception.type_error.302]", "json_type_302"),
         ("[json.exception.parse_error.101]", "json_parse_101"),
@@ -253,6 +265,33 @@ def _framing(message: str) -> tuple[str | None, tuple[str, ...]]:
         prefix = prefix[: unmatched.start()]
     terms = tuple(sorted(set(re.findall(r"\b[a-z]+\b", prefix.casefold())) & VOCABULARY))
     return exception, terms
+
+
+def _native_json_fault(message: str | None) -> str | None:
+    if message is None or len(message) > 256:
+        return None
+    prefix = message.lstrip(" \t\r\n")
+    if any(
+        marker in prefix.casefold()
+        for marker in (
+            "raw=",
+            "raw =",
+            "raw:",
+            "<think",
+            "<analysis",
+            "```",
+            "response=",
+            "content=",
+        )
+    ):
+        return None
+    if re.fullmatch(
+        r'llama-server returned invalid tool call arguments for "'
+        r'(?:[^"\\\x00-\x1f]|\\.){0,128}": unexpected end of JSON input',
+        prefix,
+    ):
+        return "unexpected_eof"
+    return None
 
 
 def inspect_envelope(raw: bytes, *, status: int, phase: Phase, model_tag: str) -> EnvelopeShape:
@@ -330,6 +369,7 @@ def _fields(
             if isinstance(type_value, str) and type_value in STRUCTURED_TYPES
             else None,
             "exception_code": exception,
+            "json_fault": _native_json_fault(message),
             "terms": terms,
         }
     )

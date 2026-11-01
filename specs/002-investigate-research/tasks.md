@@ -463,3 +463,14 @@ passive verification preserves selected allocation, original criteria, partial a
 prior pins. Numeric timing shows 2,048 generated tokens adjacent to failure without establishing
 cause or reconciling usage. Inference and further allocation increases stopped. App is current,
 fixed default/enabled and single disabled; T030/T031/T020 and all non-software gates remain open.
+
+## Phase 12: Source-derived native completion diagnosis
+
+- [X] T048 [US2] Repair only the passive observer's source-verified `llama-server` prefix gap per `docs/investigate-native-error-decision.md`. Add two fixed reported-site codes and a strict entire-bounded-error EOF classification without retaining the quoted function name, raw/private text or error hashes. Preserve stream/accounting behavior, v1/v2 compatibility and unchanged application/receipt identities. Verify standard/extended/container checks and record `docs/evidence/investigate/native-error-observer.{md,json}` before any newly declared actual observation. No allocation sweep or public acceptance. [INV-011–012, INV-015; T030 native diagnosis]
+
+T048 evidence: `docs/evidence/investigate/native-error-observer.{md,json}`. Source-derived fixed
+native error sites and exact bounded EOF fault repair the hyphenated marker gap, with no name/
+raw/private retention. All 66 focused, 822 Python, seven UI, Ruff, extended mypy and offline
+container checks pass; thirteen new cases retain compatibility/privacy. Application package/lock,
+all 552 pins and current receipts are unchanged; zero actual requests/readiness writes. Old errors
+remain unclassified and acceptance gates open pending a separately declared observation.

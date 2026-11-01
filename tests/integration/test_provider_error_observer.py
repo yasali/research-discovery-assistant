@@ -407,3 +407,120 @@ def test_old_v1_sidecar_metadata_still_validates(observer_module):
         }
     )
     assert record.encoded is None and record.message_form is None
+
+
+@pytest.mark.parametrize(
+    "message,code,fault",
+    [
+        (
+            'llama-server returned invalid tool call arguments for "ModelComparison": '
+            "unexpected end of JSON input",
+            "native_tool_arguments_invalid",
+            "unexpected_eof",
+        ),
+        (
+            '\n\tllama-server returned invalid tool call arguments for "'
+            + PRIVATE
+            + ' template": unexpected end of JSON input',
+            "native_tool_arguments_invalid",
+            "unexpected_eof",
+        ),
+        ("llama-server chat error: " + PRIVATE, "native_chat_error", None),
+        (
+            'llama-server returned invalid tool call arguments for "<think>'
+            + PRIVATE
+            + '": unexpected end of JSON input',
+            "native_tool_arguments_invalid",
+            None,
+        ),
+        (
+            'llama-server returned invalid tool call arguments for "x": invalid character '
+            + PRIVATE,
+            "native_tool_arguments_invalid",
+            None,
+        ),
+    ],
+)
+def test_source_derived_native_error_sites_are_fixed_private_free_metadata(
+    observer_module, message, code, fault
+):
+    record = observer_module.inspect_envelope(
+        json.dumps({"error": message}).encode(),
+        status=500,
+        phase="agent",
+        model_tag="fixture-model",
+    )
+    assert record.schema_version == "diagnostic-error-envelope-v3"
+    assert record.exception_code == code and record.json_fault == fault
+    assert PRIVATE not in record.model_dump_json() and "template" not in record.terms
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        'llama-server returned invalid tool call arguments for "x": unexpected end of JSON input '
+        + PRIVATE,
+        'llama-server returned invalid tool call arguments for "'
+        + PRIVATE
+        + ": unexpected end of JSON input",
+        " " * 256
+        + 'llama-server returned invalid tool call arguments for "x": unexpected end of JSON input',
+        'llama-server-evil returned invalid tool call arguments for "x": '
+        "unexpected end of JSON input",
+        PRIVATE + ' llama-server returned invalid tool call arguments for "x": '
+        "unexpected end of JSON input",
+    ],
+)
+def test_native_fault_does_not_survive_suffix_lookalike_or_bounds(observer_module, message):
+    record = observer_module.inspect_envelope(
+        json.dumps({"error": message}).encode(),
+        status=500,
+        phase="agent",
+        model_tag="fixture-model",
+    )
+    assert record.json_fault is None and PRIVATE not in record.model_dump_json()
+    if message.startswith("llama-server-evil") or message.startswith(PRIVATE):
+        assert record.exception_code is None and not record.terms
+
+
+def test_v2_metadata_still_validates_without_native_fault(observer_module):
+    record = observer_module.EnvelopeShape.model_validate(
+        dict(
+            schema_version="diagnostic-error-envelope-v2",
+            phase="agent",
+            status=500,
+            payload_state="valid_object",
+        )
+    )
+    assert record.json_fault is None
+
+
+def test_unescaped_control_in_function_slot_is_not_a_native_eof_fault(observer_module):
+    message = (
+        'llama-server returned invalid tool call arguments for "bad\nname": '
+        "unexpected end of JSON input"
+    )
+    record = observer_module.inspect_envelope(
+        json.dumps({"error": message}).encode(),
+        status=500,
+        phase="agent",
+        model_tag="fixture-model",
+    )
+    assert record.json_fault is None
+
+
+def test_encoded_native_error_keeps_one_layer_and_discards_quoted_name(observer_module):
+    message = (
+        'llama-server returned invalid tool call arguments for "'
+        + PRIVATE
+        + '": unexpected end of JSON input'
+    )
+    record = observer_module.inspect_envelope(
+        json.dumps({"error": json.dumps({"error": message})}).encode(),
+        status=500,
+        phase="agent",
+        model_tag="fixture-model",
+    )
+    assert record.json_fault is None and record.encoded.json_fault == "unexpected_eof"
+    assert record.encoded.exception_code == "native_tool_arguments_invalid"
+    assert PRIVATE not in record.model_dump_json() and not hasattr(record.encoded, "encoded")
