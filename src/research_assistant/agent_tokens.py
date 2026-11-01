@@ -15,6 +15,12 @@ from research_assistant.adapters.tokenizer import QwenCounter
 from research_assistant.agent_variants import BoundDescriptionVariant, DescriptionVariantRecord
 from research_assistant.contracts import Identifier, Record, Sha256, text_sha256
 from research_assistant.evidence import ModelComparison
+from research_assistant.finish_policies import (
+    SynthesisCounterProfile,
+    SynthesisFinishBinding,
+    SynthesisPolicy,
+    synthesis_tool_definitions,
+)
 from research_assistant.finish_schemas import FinishSchemaBinding, FinishView, finish_schema
 
 MAX_WIRE_BYTES = 1_048_576
@@ -120,8 +126,16 @@ class AgentCounter:
         *,
         description_variant: BoundDescriptionVariant | None = None,
         finish_view: FinishView = "full",
+        finish_policy: SynthesisPolicy | None = None,
     ):
         try:
+            if finish_policy is not None and (
+                finish_policy != "findings-on-synthesis-v1"
+                or finish_view != "full"
+                or description_variant is not None
+            ):
+                raise ValueError("unsupported_finish_policy")
+            self._finish_policy = finish_policy
             if finish_view not in ("full", "findings-v1") or (
                 finish_view != "full" and description_variant is not None
             ):
@@ -131,8 +145,12 @@ class AgentCounter:
             if description_variant is not None:
                 description_variant.validate_source()
             raw = read_regular(profile, 65_536)
-            self.profile = AgentCounterProfile.model_validate_json(raw)
-            if finish_view != "full" and _json(
+            self.profile: AgentCounterProfile | SynthesisCounterProfile = (
+                SynthesisCounterProfile.model_validate_json(raw)
+                if finish_policy is not None
+                else AgentCounterProfile.model_validate_json(raw)
+            )
+            if (finish_view != "full" or finish_policy is not None) and _json(
                 json.loads(raw, object_pairs_hook=_json_object, parse_constant=_reject_constant)
             ) != _json(self.profile.model_dump(mode="json")):
                 raise ValueError("finish profile coercion")
@@ -162,6 +180,20 @@ class AgentCounter:
                 if finish_view != "full"
                 else None
             )
+            self._synthesis_binding_json = (
+                SynthesisFinishBinding.for_profile(self.profile).model_dump_json()
+                if isinstance(self.profile, SynthesisCounterProfile)
+                else None
+            )
+            self._synthesis_tools_json = (
+                _json(synthesis_tool_definitions()) if finish_policy is not None else None
+            )
+            if (
+                isinstance(self.profile, SynthesisCounterProfile)
+                and text_sha256(self._synthesis_tools_json or "")
+                != self.profile.synthesis_tool_schema_sha256
+            ):
+                raise ValueError("synthesis tool identity")
             self.name = "qwen3_agent_history_guard_v1:" + self.profile_hash[:16]
             self.model_tag = self.base.model_tag
             self.expected_digest = self.base.expected_digest
@@ -189,6 +221,8 @@ class AgentCounter:
                 self.description_variant.validate_source()
             if text_sha256(_json(self._registry())) != self.tool_schema_hash:
                 raise ValueError("schema changed")
+            if self._synthesis_binding_json is not None:
+                SynthesisFinishBinding.model_validate_json(self._synthesis_binding_json)
         except Exception:
             raise ModelError("agent_counter_unavailable_or_changed") from None
 
@@ -204,6 +238,25 @@ class AgentCounter:
     @property
     def finish_view(self) -> FinishView:
         return self._finish_view
+
+    @property
+    def finish_policy(self) -> SynthesisPolicy | None:
+        return self._finish_policy
+
+    @property
+    def synthesis_binding(self) -> SynthesisFinishBinding | None:
+        return (
+            SynthesisFinishBinding.model_validate_json(self._synthesis_binding_json)
+            if self._synthesis_binding_json is not None
+            else None
+        )
+
+    @property
+    def synthesis_tools(self) -> list[dict[str, Any]]:
+        if self._synthesis_tools_json is not None:
+            tools: list[dict[str, Any]] = json.loads(self._synthesis_tools_json)
+            return tools
+        return self.tools[-1:]
 
     @property
     def finish_binding(self) -> FinishSchemaBinding | None:
@@ -228,13 +281,13 @@ class AgentCounter:
             request = _Request.model_validate_json(_json(body))
             if request.options.num_predict > output_ceiling or (
                 request.options.num_predict > 512
-                and (request.tools != self.tools[-1:] or request.format is not None)
+                and (request.tools != self.synthesis_tools or request.format is not None)
             ):
                 raise ValueError("output allocation")
             # Literal validation can conflate JSON booleans and numeric literals; bind exact JSON.
             if request.model != self.model_tag or _json(request.tools) not in (
                 self._tools_json,
-                _json(self.tools[-1:]),
+                _json(self.synthesis_tools),
             ):
                 raise ValueError("request identity")
             if (
@@ -246,6 +299,12 @@ class AgentCounter:
                 )
             ):
                 raise ValueError("options identity")
+            if (
+                self.finish_policy is not None
+                and request.tools == self.synthesis_tools
+                and request.format is not None
+            ):
+                raise ValueError("conditional_finish_format_denied")
             if request.format is not None and _json(request.format) != _json(
                 finish_schema(self.finish_view)
             ):

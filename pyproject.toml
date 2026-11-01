@@ -47,7 +47,7 @@ namespaces = false
 research_assistant = ["templates/*.html", "static/*.css", "static/*.js"]
 
 [tool.setuptools.data-files]
-"share/research-discovery-assistant" = ["uv.lock", ".python-version", "configs/model-profile.json", "configs/agent-profile.json", "configs/agent-findings-profile.json", "configs/agent-capability-probes.json", "configs/agent-id-copy-experiment.json", "configs/agent-query-copy-experiment.json", "configs/agent-runtime-check.json"]
+"share/research-discovery-assistant" = ["uv.lock", ".python-version", "configs/model-profile.json", "configs/agent-profile.json", "configs/agent-findings-profile.json", "configs/agent-synthesis-profile.json", "configs/agent-capability-probes.json", "configs/agent-id-copy-experiment.json", "configs/agent-query-copy-experiment.json", "configs/agent-runtime-check.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

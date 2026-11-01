@@ -30,6 +30,7 @@ from research_assistant.contracts import (
     canonical_json,
     text_sha256,
 )
+from research_assistant.finish_policies import SynthesisFinishBinding
 from research_assistant.finish_schemas import (
     FinishSchemaBinding,
     FinishView,
@@ -59,6 +60,15 @@ def qualification_directory(settings: Settings, counter: AgentCounter | None = N
     directory = settings.data_dir / "qualifications"
     finish = getattr(counter, "finish_binding", None)
     variant = counter.description_variant if counter is not None else None
+    synthesis = getattr(counter, "synthesis_binding", None)
+    if synthesis is not None:
+        if (
+            not isinstance(synthesis, SynthesisFinishBinding)
+            or finish is not None
+            or variant is not None
+        ):
+            raise ModelError("unsupported_mixed_variants")
+        return directory / "synthesis-finish-variants" / synthesis.identity_hash
     if finish is not None:
         if not isinstance(finish, FinishSchemaBinding) or variant is not None:
             raise ModelError("unsupported_mixed_variants")
