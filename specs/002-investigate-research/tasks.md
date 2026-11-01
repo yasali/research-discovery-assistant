@@ -352,4 +352,21 @@ tests pass; seven UI fixtures, Ruff, extended mypy and read-only/no-network cont
 The application package/protocol hash and all 479 prior pins/current receipts are unchanged.
 No actual provider call, qualification refresh, source request or public acceptance occurred.
 
-- [ ] T037 [US2] Execute the one separately declared `docs/investigate-provider-envelope-plan.md` observation after T036 checks: refresh counter once, fully validate/reuse compatible existing native evidence without a new native batch, and run at most one fresh original-budget agent task with the pinned passive observer. Retain safe envelope metadata, every outcome and unknown usage in `docs/evidence/investigate/provider-envelope-trial.{md,json}`, then stop inference before selecting a corrective design. No public acceptance or old-root replay is implied. [INV-007, INV-011–012, INV-015; T030 diagnosis]
+- [X] T037 [US2] Execute the one separately declared `docs/investigate-provider-envelope-plan.md` observation after T036 checks: refresh counter once, fully validate/reuse compatible existing native evidence without a new native batch, and run at most one fresh original-budget agent task with the pinned passive observer. Retain safe envelope metadata, every outcome and unknown usage in `docs/evidence/investigate/provider-envelope-trial.{md,json}`, then stop inference before selecting a corrective design. No public acceptance or old-root replay is implied. [INV-007, INV-011–012, INV-015; T030 diagnosis]
+
+T037 assessment: `docs/evidence/investigate/provider-envelope-trial.{md,json}`. Counter 5/5 passed;
+compatible existing native evidence was fully validated/reused with zero new native calls. One
+fresh agent task failed (0/1), retaining a verified partial and 8,574-input/512-output unknown
+reservation. The observer confirms a single opaque `error` string with no structured fields or
+recognized framing, without recording raw text or changing delivery/accounting. Seven new chats
+used 29,576 input / 645 output reported/reserved tokens and one tool; 478 other prior pins and the
+native receipt remain intact. T030 acceptance and T031/T020 stay open; inference stopped.
+
+- [X] T038 [US2] Extend the separately pinned observer offline for the T037 opaque-scalar gap: recognise only a fixed set of standard-library exception literals/prefixes, bounded leading whitespace, and at most one JSON-object string wrapper. Retain only fixed codes and existing enum shapes/terms; never raw strings, hashes, values or recursive arbitrary decoding. Preserve exact response delivery, old v1 metadata compatibility and unchanged application package/protocol. Record `docs/evidence/investigate/provider-scalar-observer.{md,json}` before any newly declared actual use. [INV-011–012, INV-015; T030 diagnosis]
+
+T038 evidence: `docs/evidence/investigate/provider-scalar-observer.{md,json}`. The passive helper
+adds bounded fixed scalar categories and one encoded-object layer, with v1 compatibility and no
+raw/private text retention. All 53 focused cases (15 new), 765 Python tests and seven UI fixtures
+pass; Ruff, extended mypy and offline/read-only container smoke pass. Package/lock and 488 pinned
+artifacts are unchanged. No actual request or qualification refresh occurred; cause and T030/
+T031/T020 remain open. No C++ or encoded-error category is claimed from fixtures.

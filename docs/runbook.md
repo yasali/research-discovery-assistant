@@ -314,10 +314,17 @@ readiness was invalidated. No further trial is included. The new actual safe dia
 inspectable without current runtime/assets; it identifies a server error, not its specific cause.
 
 T033's [safe error kinds](evidence/investigate/provider-error-kinds.md) retain fixed enums only.
-The current suite has 712 Python tests and seven UI checks. T034's one declared
+That checkpoint passed 712 Python tests and seven UI checks. T034's one declared
 [actual observation](evidence/investigate/provider-error-kind-trial.md) still failed at HTTP 500
 with no recognized prefix and an 8,568-input/512-output unknown reservation. Counter readiness was
 invalidated again; refreshing and rerunning it is not a remedy. T035's
 [offline inspection](evidence/investigate/template-history.md) changed no live wire or provider
 setting and could not establish a cause. Do not strip SDK IDs, shorten source evidence, raise
 limits, switch models or enable single mode based on those renderer controls.
+
+T036's [passive envelope observer](evidence/investigate/provider-envelope-observer.md) and T037's
+[one observation](evidence/investigate/provider-envelope-trial.md) retained an opaque error string;
+no cause was identified. T038's [offline extension](evidence/investigate/provider-scalar-observer.md)
+passes 765 Python tests and seven UI checks. It adds fixed scalar labels and one encoded-object
+layer without changing application code or requests. Its new hash requires a separate declaration
+before actual use; old trials, unknown usage and closed public-single gate remain authoritative.

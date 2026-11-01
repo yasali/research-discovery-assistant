@@ -317,3 +317,93 @@ async def test_sidecar_preserves_normal_adapter_usage_and_error_shielding(
     assert usage.unresolved == int(partial)
     assert observer.records[0].exception_code == "json_type_302"
     assert PRIVATE not in observer.records[0].model_dump_json() + str(caught.value)
+
+
+@pytest.mark.parametrize(
+    "message,expected",
+    [
+        ("map::at", "cpp_map_at"),
+        ("map::at: key not found", "cpp_map_at"),
+        ("unordered_map::at", "cpp_map_at"),
+        ("stoi", "cpp_string_conversion"),
+        ("std::bad_alloc", "cpp_allocation"),
+        ("vector::_M_range_check: " + PRIVATE, "cpp_vector_range"),
+        ("basic_string::substr: " + PRIVATE, "cpp_string_range"),
+        ("\n\t[json.exception.type_error.302] type must be string " + PRIVATE, "json_type_302"),
+    ],
+)
+def test_fixed_scalar_labels_and_bounded_whitespace(observer_module, message, expected):
+    record = observer_module.inspect_envelope(
+        json.dumps({"error": message}).encode(),
+        status=500,
+        phase="agent",
+        model_tag="fixture-model",
+    )
+    assert record.exception_code == expected
+    assert PRIVATE not in record.model_dump_json()
+
+
+def test_exact_scalar_cannot_gain_a_private_suffix_or_exceed_bound(observer_module):
+    for message in ["map::at" + PRIVATE, " " * 256 + "map::at"]:
+        record = observer_module.inspect_envelope(
+            json.dumps({"error": message}).encode(),
+            status=500,
+            phase="agent",
+            model_tag="fixture-model",
+        )
+        assert record.exception_code is None and PRIVATE not in record.model_dump_json()
+
+
+def test_one_encoded_error_object_is_classified_without_text(observer_module):
+    inside = {
+        "error": {
+            "message": "[json.exception.type_error.302] type must be string, but is array "
+            + PRIVATE,
+            "type": "server_error",
+            "code": 500,
+        }
+    }
+    record = observer_module.inspect_envelope(
+        json.dumps({"error": json.dumps(inside)}).encode(),
+        status=500,
+        phase="agent",
+        model_tag="fixture-model",
+    )
+    assert record.message_form == "json_object_string"
+    assert record.encoded.error_node == "object" and record.encoded.message_path == "error.message"
+    assert record.encoded.exception_code == "json_type_302"
+    assert record.encoded.structured_type == "server_error"
+    assert PRIVATE not in record.model_dump_json()
+
+
+@pytest.mark.parametrize("inside", ['{"error":1,"error":2}', '{"error":NaN}', '{"error":1e999}'])
+def test_invalid_wrapped_json_is_not_interpreted(observer_module, inside):
+    record = observer_module.inspect_envelope(
+        json.dumps({"error": inside}).encode(), status=500, phase="agent", model_tag="fixture-model"
+    )
+    assert record.message_form == "json_invalid_string" and record.encoded is None
+
+
+def test_encoded_inspection_is_exactly_one_layer(observer_module):
+    inner = {"error": json.dumps({"error": "Invalid grammar " + PRIVATE})}
+    record = observer_module.inspect_envelope(
+        json.dumps({"error": json.dumps(inner)}).encode(),
+        status=500,
+        phase="agent",
+        model_tag="fixture-model",
+    )
+    assert record.encoded.error_node == "string" and not record.encoded.terms
+    assert not hasattr(record.encoded, "encoded") and PRIVATE not in record.model_dump_json()
+
+
+def test_old_v1_sidecar_metadata_still_validates(observer_module):
+    record = observer_module.EnvelopeShape.model_validate(
+        {
+            "schema_version": "diagnostic-error-envelope-v1",
+            "phase": "agent",
+            "status": 500,
+            "payload_state": "valid_object",
+            "error_node": "string",
+        }
+    )
+    assert record.encoded is None and record.message_form is None

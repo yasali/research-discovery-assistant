@@ -105,21 +105,7 @@ STRUCTURED_TYPES = frozenset(
 )
 
 
-class EnvelopeShape(Record):
-    schema_version: Literal["diagnostic-error-envelope-v1"] = "diagnostic-error-envelope-v1"
-    phase: Phase
-    status: int = Field(ge=100, le=599)
-    payload_state: Literal[
-        "valid_object",
-        "not_object",
-        "invalid_json",
-        "too_large",
-        "unsupported_content_type",
-        "unsupported_encoding",
-        "interrupted",
-        "already_consumed",
-        "inspection_failed",
-    ]
+class EncodedFields(Record):
     known_fields: tuple[KnownField, ...] = ()
     other_field_count: int | None = Field(default=None, ge=0)
     error_node: Node | None = None
@@ -138,8 +124,43 @@ class EnvelopeShape(Record):
         ]
         | None
     ) = None
-    exception_code: Literal["json_type_302", "json_parse_101", "json_range_403"] | None = None
+    exception_code: (
+        Literal[
+            "json_type_302",
+            "json_parse_101",
+            "json_range_403",
+            "cpp_map_at",
+            "cpp_string_conversion",
+            "cpp_allocation",
+            "cpp_vector_range",
+            "cpp_string_range",
+        ]
+        | None
+    ) = None
     terms: tuple[BackendTerm, ...] = Field(default=(), max_length=64)
+
+
+class EnvelopeShape(EncodedFields):
+    schema_version: Literal["diagnostic-error-envelope-v1", "diagnostic-error-envelope-v2"] = (
+        "diagnostic-error-envelope-v2"
+    )
+    phase: Phase
+    status: int = Field(ge=100, le=599)
+    payload_state: Literal[
+        "valid_object",
+        "not_object",
+        "invalid_json",
+        "too_large",
+        "unsupported_content_type",
+        "unsupported_encoding",
+        "interrupted",
+        "already_consumed",
+        "inspection_failed",
+    ]
+    message_form: Literal["empty", "text", "json_object_string", "json_invalid_string"] | None = (
+        None
+    )
+    encoded: EncodedFields | None = None
 
 
 def _node(value: object, present: bool) -> str:
@@ -166,7 +187,22 @@ def _finite(value: str) -> float:
 
 
 def _framing(message: str) -> tuple[str | None, tuple[str, ...]]:
-    prefix = message[:256]
+    prefix = message[:256].lstrip(" \t\r\n")
+    scalars = {
+        "map::at": "cpp_map_at",
+        "map::at: key not found": "cpp_map_at",
+        "unordered_map::at": "cpp_map_at",
+        "stoi": "cpp_string_conversion",
+        "std::bad_alloc": "cpp_allocation",
+    }
+    if len(message) <= 256 and prefix in scalars:
+        return scalars[prefix], ()
+    for marker, label in (
+        ("vector::_M_range_check:", "cpp_vector_range"),
+        ("basic_string::substr:", "cpp_string_range"),
+    ):
+        if prefix.startswith(marker):
+            return label, ()
     if (
         re.match(
             r"^(?:error|failed|invalid|unexpected|cannot|unsupported|expected|exception|llama|json)"
@@ -234,6 +270,33 @@ def inspect_envelope(raw: bytes, *, status: int, phase: Phase, model_tag: str) -
         return EnvelopeShape.model_validate(base | {"payload_state": "invalid_json"})
     if not isinstance(body, dict):
         return EnvelopeShape.model_validate(base | {"payload_state": "not_object"})
+    fields, message = _fields(body, status=status, model_tag=model_tag)
+    form = None if message is None else "text" if message else "empty"
+    encoded = None
+    if message is not None and message[:256].lstrip(" \t\r\n").startswith("{"):
+        form = "json_invalid_string"
+        try:
+            wrapped = message.encode("utf-8")
+            if len(wrapped) <= LIMIT:
+                decoded = json.loads(
+                    wrapped,
+                    object_pairs_hook=_json_object,
+                    parse_constant=_reject_constant,
+                    parse_float=_finite,
+                )
+                if isinstance(decoded, dict):
+                    encoded, _ = _fields(decoded, status=status, model_tag=model_tag)
+                    form = "json_object_string"
+        except (ValueError, TypeError, RecursionError):
+            pass
+    return EnvelopeShape.model_validate(
+        base | fields.model_dump() | {"message_form": form, "encoded": encoded}
+    )
+
+
+def _fields(
+    body: dict[str, Any], *, status: int, model_tag: str
+) -> tuple[EncodedFields, str | None]:
     error = body.get("error")
     known = tuple(sorted(set(body) & KNOWN_FIELDS))
     nested = error if isinstance(error, dict) else {}
@@ -251,9 +314,8 @@ def inspect_envelope(raw: bytes, *, status: int, phase: Phase, model_tag: str) -
     type_value = nested.get("type", body.get("type"))
     code = nested.get("code", body.get("code"))
     exception, terms = _framing(message) if message is not None else (None, ())
-    return EnvelopeShape.model_validate(
-        base
-        | {
+    fields = EncodedFields.model_validate(
+        {
             "known_fields": known,
             "other_field_count": len(body) - len(known),
             "error_node": _node(error, "error" in body),
@@ -271,6 +333,8 @@ def inspect_envelope(raw: bytes, *, status: int, phase: Phase, model_tag: str) -
             "terms": terms,
         }
     )
+
+    return fields, message
 
 
 class SafeErrorObserver:

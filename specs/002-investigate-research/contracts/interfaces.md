@@ -538,3 +538,20 @@ JSON robustness and private-canary exclusion for string/nested/unknown envelopes
 request, qualification write, acquisition, provisioned model, package/dependency change or public
 single activation belongs to this offline checkpoint. Any later actual use needs a new bounded
 plan, original failed-root preservation and original cumulative limits; no saved wire replay.
+
+## T038 opaque scalar and one encoded envelope
+
+The T037 envelope has only an opaque error string. Extend the diagnostic helper, not production
+traces, with fixed exception codes for exact standard-library scalar errors (map lookup, numeric
+string conversion, allocation) and narrowly anchored vector/string range prefixes. Inspect no more
+than 256 characters for framing; strip only leading ASCII whitespace within that bound. Exact
+scalar matches require the entire scalar to fit the bound, so a private/unknown suffix cannot
+be accepted as an exact exception. These labels describe a provider report, not a cause/location.
+
+An error/message string beginning with an object delimiter may be decoded once, under the same
+size/duplicate/nonfinite/depth robustness. Emit only a nested fixed `EncodedFields` record using
+the existing field-shape/term/code vocabulary. No second encoded layer, private content path, raw
+string, new free-form key/value or error hash is permitted. Invalid wrapped JSON is only a fixed
+message-form label. Preserve old v1 records; new records identify the diagnostic v2 schema.
+All byte/stream/accounting/privacy/passivity guards from T036 remain. This checkpoint is offline
+only, changes no package/protocol/qualification, and does not authorise a new generation by itself.
