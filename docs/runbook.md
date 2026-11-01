@@ -335,3 +335,17 @@ charged. T040's [actual render-only check](evidence/investigate/provider-render.
 both saved public request shapes through the provider renderer, with zero generation and no
 qualification writes. The original cause remains unresolved; do not infer a parser fix or rerun
 an agent merely from this renderer success. All provider requests in that declaration are finished.
+
+T041's [completion-path audit](evidence/investigate/completion-path.md) finds numeric backend timing
+evidence consistent with output-cap exhaustion; the exact cause remains unproven and log counts
+cannot reconcile application usage. T042's [opt-in compact candidate](evidence/investigate/compact-synthesis.md)
+passes 779 Python and seven UI checks while preserving default/frozen protocol bytes. It is an
+internal development-check selection, not a new public mode or permission switch.
+
+T043's [one candidate trial](evidence/investigate/compact-synthesis-trial.md) passed current-code
+counter 5/5 and native 10/10, then failed its one actual compact agent at HTTP 500. The suffix was
+exercised, but the 8,761/512 uncertain reservation remains charged and readiness invalidated. All
+original criteria, failed roots and the frozen T019 parent remain unchanged. No further trial is
+declared. Port 8002 runs the verified code; passive page/mode reads confirm fixed default and
+single disabled. Do not accept the baseline, comparison, semantic/source quality or human learning
+from these software/qualification results.

@@ -412,4 +412,14 @@ checks pass. Fourteen new cases exercise isolation and publication/failure/cance
 502 pins/receipts are intact; zero actual requests or qualification writes occurred. Candidate
 actual acceptance is unstarted; T030 and T031/T020 remain open.
 
-- [ ] T043 [US2] Execute only the separately declared `docs/investigate-compact-synthesis-trial-plan.md` sequence after T042 verification: one current-code counter batch, unchanged native batch and at most one fresh `compact-v1` original-budget agent check. Preserve all failed roots, old receipt bytes, unknown usage and original nine criteria; record candidate exercise/scope and `docs/evidence/investigate/compact-synthesis-trial.{md,json}`, then stop inference. A candidate pass does not accept baseline/T019/human/scientific/release gates. [INV-006–007, INV-011–012, INV-015; T030 candidate trial]
+- [X] T043 [US2] Execute only the separately declared `docs/investigate-compact-synthesis-trial-plan.md` sequence after T042 verification: one current-code counter batch, unchanged native batch and at most one fresh `compact-v1` original-budget agent check. Preserve all failed roots, old receipt bytes, unknown usage and original nine criteria; record candidate exercise/scope and `docs/evidence/investigate/compact-synthesis-trial.{md,json}`, then stop inference. A candidate pass does not accept baseline/T019/human/scientific/release gates. [INV-006–007, INV-011–012, INV-015; T030 candidate trial]
+
+T043 assessment: `docs/evidence/investigate/compact-synthesis-trial.{md,json}`. Counter 5/5 and
+native 10/10 passed under new code; the one isolated compact agent failed 0/1 at final HTTP 500.
+The first wire is unchanged and the final suffix was exercised under the original cap/criteria.
+Seventeen chats used 67,255 input/1,038 output and ten tools; 8,761/512 uncertain usage is preserved.
+Installed passive verification retains the partial, false SDK-response acceptance, candidate scope
+and all 504 other prior pins. The native summary's null status is explicitly distinguished from
+its authoritative true gate. Numeric backend logs again show 512 generation tokens adjacent to
+failure, without proving a cause or reconciling usage. App port 8002 is restored with fixed default
+and single disabled. Inference stopped; no next trial, baseline/T019 or scientific/human acceptance.

@@ -1,0 +1,145 @@
+{
+  "checkpoint": "T043",
+  "date": "2026-11-01",
+  "status": "candidate_failed_0_of_1",
+  "code_hash": "c7ff5f367eea9f5ce10a1e3d6179a9774b7bcc936ddcb181cb00f79eda51ac2f",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "plan_hash": "392dc58d19c004ab0eaf62764362ef6443f56a780f0370fc444991d7a907a289",
+  "driver_hash": "5ae096933dbee664d7b5bbcc6bedb2705ed032c4a9de888faee96373b36e4035",
+  "observer_hash": "de9b1fc1377ff2d6e59c0a7557e74203936fa22a6cb30334a3a5304d140f8eb6",
+  "synthesis_style": "compact-v1",
+  "candidate_final_hash": "b82fc1d3c5fdfc22f502e909e58dca3982e14c33690d5ee3b1ecb8fe796ab1e4",
+  "candidate_exercised": true,
+  "first_request_hash": "cf389d36a56fd14e89d626cbfa1d8fa104d5a4057e7ab4a0885aff779f8caf94",
+  "first_request_unchanged": true,
+  "counter_passed": 5,
+  "counter_planned": 5,
+  "native_passed": 10,
+  "native_planned": 10,
+  "native_phase_summary_status": null,
+  "native_authoritative_gate_passed": true,
+  "agent_passed": 0,
+  "agent_planned": 1,
+  "criteria": {
+    "bundle_verified": true,
+    "cited_model_report": false,
+    "known_usage": false,
+    "model_dispatch": true,
+    "model_selected_research": true,
+    "native_finish": false,
+    "no_report_error": false,
+    "partial_scope": true,
+    "supplied_passages": true
+  },
+  "task_id": "agent-check:25662f33c37d411fab1ccc782622cafc",
+  "owner_id": "local-agent-check",
+  "agent_record": "experiments/agent-smoke/25662f33c37d411fab1ccc782622cafc/result.json",
+  "agent_usage": {
+    "accounting": "reported_and_reserved",
+    "input_tokens": 12621,
+    "model_calls": 2,
+    "output_tokens": 573,
+    "tool_attempts": 1,
+    "unresolved": 1
+  },
+  "aggregate_usage": {
+    "model_calls": 17,
+    "tool_attempts": 10,
+    "input_tokens": 67255,
+    "output_tokens": 1038,
+    "unresolved": 1
+  },
+  "provider_requests": 84,
+  "chat_dispatch_attempts": 17,
+  "envelope_observations": [
+    {
+      "code_matches_status": null,
+      "encoded": null,
+      "error_node": "string",
+      "exception_code": null,
+      "known_fields": [
+        "error"
+      ],
+      "message_form": "text",
+      "message_path": "error",
+      "model_binding": "absent",
+      "other_field_count": 0,
+      "payload_state": "valid_object",
+      "phase": "agent",
+      "schema_version": "diagnostic-error-envelope-v2",
+      "status": 500,
+      "structured_type": null,
+      "terms": []
+    }
+  ],
+  "observer_failed": false,
+  "observer_truncated": false,
+  "uncertain_input_reserved": 8761,
+  "uncertain_output_reserved": 512,
+  "report_status": "partial",
+  "material_claims": 0,
+  "citations": 2,
+  "installed_bundle_verified": true,
+  "raw_error_retained": false,
+  "old_receipts_archived": 2,
+  "prior_pins_unchanged_except_active": 504,
+  "qualification_pointers_updated_explicitly": 2,
+  "source_requests": 0,
+  "comparison_roots": 0,
+  "baseline_accepted": false,
+  "public_single": "blocked",
+  "next_trial": "not_declared",
+  "backend_log_observation": {
+    "from_byte": 318734,
+    "to_byte": 385839,
+    "chat_records": 17,
+    "failed_chat_records": [
+      {
+        "local_log_timestamp": "2026/11/01 - 15:45:07",
+        "status": 500,
+        "timings": [
+          {
+            "phase": "prompt",
+            "milliseconds": 9086.46,
+            "tokens": 4174
+          },
+          {
+            "phase": "generation",
+            "milliseconds": 13404.38,
+            "tokens": 512
+          },
+          {
+            "phase": "total",
+            "milliseconds": 22490.83,
+            "tokens": 4686
+          }
+        ]
+      }
+    ],
+    "raw_text_retained": false,
+    "usage_reconciliation": false
+  },
+  "application_usage_reconciled_from_logs": false,
+  "local_ui_http": 200,
+  "local_modes": {
+    "default": "fixed",
+    "fixed_enabled": true,
+    "single_enabled": false
+  },
+  "ui_restart_initial_sandbox_bind_denial": true,
+  "ui_restored_with_required_listener_permission": true,
+  "files": {
+    "experiments/investigate-compact-synthesis/392dc58d19c004ab0eaf62764362ef6443f56a780f0370fc444991d7a907a289/observer.py": "de9b1fc1377ff2d6e59c0a7557e74203936fa22a6cb30334a3a5304d140f8eb6",
+    "experiments/investigate-compact-synthesis/392dc58d19c004ab0eaf62764362ef6443f56a780f0370fc444991d7a907a289/result.json": "053dff6c4f649d792a65226a02d89ba09ed98a2392ff4105a1745c187f1d3872",
+    "experiments/investigate-compact-synthesis/392dc58d19c004ab0eaf62764362ef6443f56a780f0370fc444991d7a907a289/execution-driver.py": "5ae096933dbee664d7b5bbcc6bedb2705ed032c4a9de888faee96373b36e4035",
+    "experiments/investigate-compact-synthesis/392dc58d19c004ab0eaf62764362ef6443f56a780f0370fc444991d7a907a289/declared-plan.md": "e9540b916df607212273d2082f6249f774002690e81ff362429291caf9379131",
+    "experiments/investigate-compact-synthesis/392dc58d19c004ab0eaf62764362ef6443f56a780f0370fc444991d7a907a289/passive-check.py": "a295c4abcd0d1ed10f0ed002de9326dde0f8fd269e4f2495908fb3d94137eeff",
+    "experiments/investigate-compact-synthesis/392dc58d19c004ab0eaf62764362ef6443f56a780f0370fc444991d7a907a289/backend-log-metadata.json": "649f08451bdd7722e8dd85a5a90a96e9921c57382fc7f4ef4825f91a8e8a7869",
+    "experiments/investigate-compact-synthesis/392dc58d19c004ab0eaf62764362ef6443f56a780f0370fc444991d7a907a289/declared-plan.json": "392dc58d19c004ab0eaf62764362ef6443f56a780f0370fc444991d7a907a289",
+    "experiments/investigate-compact-synthesis/392dc58d19c004ab0eaf62764362ef6443f56a780f0370fc444991d7a907a289/prior-active/agent-counter-active.json": "a450933f7d2057821fc82ebe63a6475d123bee3f6690308fdf26f4e46d3e0907",
+    "experiments/investigate-compact-synthesis/392dc58d19c004ab0eaf62764362ef6443f56a780f0370fc444991d7a907a289/prior-active/agent-capability-active.json": "7848a1ca15a0ad5f761088db7b81a6447d9ca883d42c8c99f3f9ab6d8ff7a9f9",
+    "experiments/agent-counter-smoke/7c86f5de249342e5a9e97691c8c1ff6a/result.json": "3a441c5c4fdf67c94c6f5cdc8d2a61529347901197265db0220d521a0cdbab96",
+    "experiments/agent-capability-query-copy/0cad095f4d9e41189190b5744ee3528c/result.json": "b0e87a37d2dbe2112fe70675d451147fe74deb56408100e39d7bd41c528a360b",
+    "experiments/agent-smoke/25662f33c37d411fab1ccc782622cafc/result.json": "da9dade8d19c6c570b0ad6d6de6ac73b52999dd5bca081d8de6f8e719005057c"
+  }
+}
