@@ -563,7 +563,7 @@ T056 evidence: `docs/investigate-synthesis-view-decision.md` and `docs/evidence/
 - [X] T057 [US2] Implement only T056's passive agent-counter-synthesis-v1 profile and synthesis-finish-binding-v1 policy, explicit AgentCounter finish_policy opt-in, exact full research/bounded-final counting permissions and synthesis-finish-variants path calculation. Preserve legacy definitions/profiles/permissions and deny mixed variants, coercion, mutated/nested bindings and wrong schemas; verify default bytes, assets/import/help/doctor/path passivity and root identity isolation. No runtime activation, inference or qualification write. Record `docs/evidence/investigate/synthesis-view-foundation.{md,json}`. [depends T056; INV-005–007, INV-011–012]
 - [X] T058 [US3] Add strict synthesis_finish_binding to candidate saved calls/provenance/recovery, selecting the view from host phase plus exact native wire. Require one root policy and matching schema/profile/registry/reservation/source identity; missing bindings preserve all historical interpretations. Verify old checkpoint/bundle identity and passive reads, mixed/wrong-phase/profile rejection, original typed/source authority and unknown/replay/cancel protections before runtime integration. [depends T057; INV-007–012]
 - [X] T059 [US2] Integrate host-forced projection through the installed full ToolStrategy binder and exact intent/SDK/admitted-host-byte path; preserve full research wires and validate bounded plus full output only for synthesis. Implement fresh original-ten and supplemental-three native gates, combined receipt readiness and explicit internal driver metadata with isolated namespaces. Test phase/schema/options mutations, both gate failures, usage/cancellation/recovery and default regressions; native summaries must inspect their actual gate fields. No actual generation. [depends T058; INV-005–008, INV-010–012]
-- [ ] T060 Reproduce conditional-policy software/installed wheel/container/passive compatibility, update actual status and perform scoped consistency/convergence. Preserve old profiles/receipts, T055 failure, unknown charges, public/frozen T019/source/human/release gates. Prepare any justified actual candidate only as a separately bounded fresh sequence with original question/nine criteria and all-denominator/stop constraints; do not automatically execute it. [depends T059; INV-014–015]
+- [X] T060 Reproduce conditional-policy software/installed wheel/container/passive compatibility, update actual status and perform scoped consistency/convergence. Preserve old profiles/receipts, T055 failure, unknown charges, public/frozen T019/source/human/release gates. Prepare any justified actual candidate only as a separately bounded fresh sequence with original question/nine criteria and all-denominator/stop constraints; do not automatically execute it. [depends T059; INV-014–015]
 
 T057 evidence: `docs/evidence/investigate/synthesis-view-foundation.{md,json}`. Independent profile/
 binding, explicit full-research/bounded-final count permissions, frozen tool bytes and isolated
@@ -589,3 +589,20 @@ extended mypy pass. Restart spends once; unknown/overrun invalidation stays cand
 T049 usage and all 665 prior pins/receipts remain intact. No actual provider/source request or real
 qualification write occurred. Conditional actual readiness is absent; package/convergence remains
 T060 and T055/public/frozen-T019/source/semantic/human/release gates retain their prior status.
+
+## Phase 15: Convergence
+
+- [ ] T061 [US2] Assess only the separately prepared `docs/investigate-synthesis-view-trial-plan.md` conditional candidate after T060: freeze/test/pin a new exclusive bounded execution harness and all declaration/code/profile/model/source/observer/wheel/prior-outcome identities before any request. Run one fresh conditional five-shape counter batch, one unchanged original-ten full-research native batch, one separately receipted supplemental-three forced-synthesis native batch and at most one original-root `synthesis-2048-v1` agent check, each only after preceding gates pass. Require combined current readiness, exact research-result linkage and original question/nine criteria; stop on first failed phase, retain all denominators/known or unresolved usage and stop inference after this one sequence. Preserve every old baseline/candidate pointer and T055 failure; no public/default/frozen-T019/source/semantic/human/release acceptance or automatic replacement. Record `docs/evidence/investigate/synthesis-view-trial.{md,json}`. Per INV-005–008, INV-010–012, INV-SC-002/004 and T030 (partial, HIGH). [depends T060; not automatically executed by T060]
+
+T060 evidence: `docs/evidence/investigate/synthesis-compatibility.{md,json}`. T059's unchanged
+application sources retain 978 Python/seven UI/Ruff/extended-mypy verification. The final README
+metadata wheel and offline read-only 512 MiB container reproduce conditional/legacy profiles,
+checkpoint identity, historical failed bundle, empty UI and explicit temporary migrations. The
+refreshed local app returns fixed enabled/default and single blocked. All 667 prior pins/receipts
+match; cached source bytes/passages/index and model/tokenizer assets verify read-only, not as a
+human source audit. Initial research wire equals T049 byte-for-byte. Scoped consistency reviews
+15 requirements/six success criteria/thirteen scenarios/sixty task descriptions/eight plan phases/
+five principles, with no new software contradiction. Convergence appends only T061 for the
+prepared fresh counter-five/research-ten/synthesis-three/one-agent assessment; it is unstarted and
+requires a newly frozen tested harness. Zero actual provider/source requests or real qualification
+writes; all fifteen T019 slots and human/source/semantic/release gates retain prior status.

@@ -109,3 +109,14 @@ requested tool-use/evidence/latency prediction is still pending and must precede
 results. No human fields or learning rows above are marked complete. See the
 [convergence findings](../../evidence/investigate/convergence.md) for the actual-agent and experiment
 work remaining. No additional generic document approval supplies these learning inputs.
+
+## Current inspection pointers — 1 November 2026
+
+The [conditional synthesis software](../../evidence/investigate/synthesis-runtime.md) now passes
+978 Python/seven UI checks, preserving full research tools and bounding only host-forced finish.
+Both original-ten and supplemental-three native phases are mandatory; their software tests do
+not establish actual-model readiness. [Distribution checks](../../evidence/investigate/synthesis-compatibility.md)
+reproduce installed/profile/checkpoint/historical-bundle passivity. The old T049 unknown charge
+and T055 failed 8/10 native gate remain intact. The next actual candidate is prepared, not run;
+public single and all fifteen comparison slots remain blocked/unstarted. These agent-run checks
+fill no human prediction, observation, explanation, source judgement or learning row above.

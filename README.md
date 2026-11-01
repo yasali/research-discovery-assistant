@@ -302,3 +302,12 @@ received an unclassified HTTP 500; its unknown consumption remains charged. Subs
 [template/history inspection](docs/evidence/investigate/template-history.md) used metadata reads
 and offline rendering only. It found no justified request-format correction and establishes no
 provider-renderer parity. Public single and the controlled comparison remain blocked.
+
+The latest [conditional synthesis implementation](docs/evidence/investigate/synthesis-runtime.md)
+preserves the full research registry and narrows the native finish schema only for host-forced
+synthesis. It requires both original-ten research and supplemental-three synthesis gates.
+Software verification passes 978 Python tests and seven UI checks; the
+[distribution/convergence record](docs/evidence/investigate/synthesis-compatibility.md) covers
+installed wheel and offline container checks. The [next bounded actual assessment](docs/investigate-synthesis-view-trial-plan.md)
+is prepared and unstarted. T055 remains failed 8/10, and public single, the frozen comparison,
+source/semantic review, human learning and release gates remain open.

@@ -129,3 +129,29 @@ Convergence appends T055 for the prepared fresh sequence (HIGH/partial; INV-006,
 T054 does not execute it. T030/T031/T020 retain existing acceptance and human-evidence work.
 Full details and truthful limits are in `docs/evidence/investigate/finish-compatibility.{md,json}`.
 No reviewer-owned checklist, spec, plan, dependency or release gate was changed.
+
+## T060 conditional synthesis review — 1 November 2026
+
+T056–T060 preserve full research wire identity and restrict the bounded native view to an admitted
+host synthesis ticket, after validating the cached full ToolStrategy definition. Portable phase
+and source/producer/reservation identities remain strict; recovery spends once. Native readiness
+requires fresh original-ten and separate supplemental-three phases, tied to the current counter
+and exact producing research result. Comparison restoration is inspection-only and cannot excuse
+a changed research schema. The original question, nine criteria, instructions, root ceilings,
+default fixed mode, frozen T019 and all prior failures/unknown usage remain authoritative.
+
+Review inventory: 15 requirements, six success criteria, thirteen scenarios, sixty existing task
+descriptions, eight plan phases and five constitutional principles. Current scoped source paths
+and 978 Python/seven UI checks support the software obligations; installed wheel and offline
+read-only 512 MiB container checks reproduce package/profile/checkpoint/old-bundle passivity.
+No new software contradiction, unrequested component or constitutional exception was found.
+This is not an independent semantic/source audit of every historical result.
+
+Three acceptance gaps remain: HIGH/partial INV-005/006 and SC-002/004 (conditional actual readiness
+and original-nine-criterion agent check unstarted); HIGH/partial INV-013 and SC-005 (controlled
+comparison lacks its reviewed inputs); MEDIUM/partial INV-014 and SC-006 (human learning evidence
+absent). Append only T061 for the separately prepared fresh actual sequence; T030/T031/T020 and
+the existing learning records already retain the other obligations and are not duplicated.
+T060 prepares but does not execute T061. T055's 8/10 failure remains unchanged, as do baseline
+pointer bytes, all fifteen unstarted comparison slots and every human/release gate. Evidence is
+`docs/evidence/investigate/synthesis-compatibility.{md,json}`. No reviewer checklist was edited.
