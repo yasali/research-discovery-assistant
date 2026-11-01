@@ -370,3 +370,5 @@ raw/private text retention. All 53 focused cases (15 new), 765 Python tests and 
 pass; Ruff, extended mypy and offline/read-only container smoke pass. Package/lock and 488 pinned
 artifacts are unchanged. No actual request or qualification refresh occurred; cause and T030/
 T031/T020 remain open. No C++ or encoded-error category is claimed from fixtures.
+
+- [ ] T039 [US2] Execute the one separately declared `docs/investigate-provider-scalar-plan.md` observation after T038 checks, using its pinned helper, one five-shape counter refresh, full native-evidence reuse validation and at most one fresh original-budget agent task. Retain every outcome, enum observation and unknown reservation in `docs/evidence/investigate/provider-scalar-trial.{md,json}`. Stop inference after this sequence; if still unclassified, require independent evidence before any further model investigation. No public acceptance, replay, model/policy change or human review is implied. [INV-007, INV-011–012, INV-015; T030 diagnosis]
