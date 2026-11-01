@@ -423,3 +423,14 @@ and all 504 other prior pins. The native summary's null status is explicitly dis
 its authoritative true gate. Numeric backend logs again show 512 generation tokens adjacent to
 failure, without proving a cause or reconciling usage. App port 8002 is restored with fixed default
 and single disabled. Inference stopped; no next trial, baseline/T019 or scientific/human acceptance.
+
+- [X] T044 [US2] Implement only the isolated `synthesis-1024-v1` allocation candidate in `docs/investigate-synthesis-allocation-decision.md`, preserving baseline/compact configuration and frozen T019. Bind 512-research/1,024-final allocation to configuration, SDK/count/ledger/context/error accounting, enforce original root budget and strict counter opt-in, and reject insufficient capacity/mutated SDK/root replay before dispatch. Verify standard/installed checks and record `docs/evidence/investigate/synthesis-allocation.{md,json}` before any separately declared actual use. [INV-006–007, INV-011–012, INV-015; T030 candidate]
+
+T044 evidence: `docs/evidence/investigate/synthesis-allocation.{md,json}`. Isolated final allocation
+uses 512 research/1,024 final inside the original 4,000 root, with original final instructions and
+explicit configuration/check identity. Strict counter opt-in, capacity admission, SDK/count/ledger/
+context agreement, unknown/overrun usage and replay isolation are verified. Final 798 Python,
+seven UI, Ruff, extended mypy and installed-wheel checks pass; nineteen new cases and the retained
+797-pass/one-callback-failure run are documented. Baseline/compact/frozen parent, checkpoint schema
+and all 520 prior pins/receipts remain unchanged. Zero actual request or qualification write;
+T030/T031/T020 and all scientific/human/release gates remain open.

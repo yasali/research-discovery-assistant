@@ -146,6 +146,7 @@ async def run_agent_check(
         envelope.update(
             synthesis_style=runner.synthesis_style,
             synthesis_instruction_hash=text_sha256(runner.synthesis_instruction),
+            synthesis_output_limit=runner.synthesis_output_limit,
             acceptance_scope="separate_candidate_not_baseline_or_frozen_comparison",
         )
 

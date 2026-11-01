@@ -124,6 +124,7 @@ class _Ticket:
     wire: str
     estimate: CountEstimate
     synthesis: bool
+    output_limit: int = OUTPUT
     attempted: bool = False
     chat_started: bool = False
     public: dict[str, Any] | None = None
@@ -232,21 +233,26 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
         estimate = session.runner.counter.estimate(wire)
         usage = session.book.usage(session.task.task_id, session.task.owner_id)
         limits = session.task.limits
-        if (
-            limits.max_model_calls - usage.model_calls < 1
-            or limits.max_output_tokens - usage.output_tokens < OUTPUT
-        ):
+        if limits.max_model_calls - usage.model_calls < 1:
             raise ModelError("agent_synthesis_exhausted")
+        remaining_output = limits.max_output_tokens - usage.output_tokens
         synthesis = (
             limits.max_model_calls - usage.model_calls < 2
             or limits.max_input_tokens - usage.input_tokens
             < estimate.estimated_input + SYNTHESIS_INPUT
-            or limits.max_output_tokens - usage.output_tokens < 2 * OUTPUT
+            or remaining_output < OUTPUT + session.runner.synthesis_output_limit
         )
+        output_limit = session.runner.synthesis_output_limit if synthesis else OUTPUT
+        if remaining_output < output_limit:
+            raise ModelError("agent_synthesis_exhausted")
         system = SYSTEM + session.runner.synthesis_instruction if synthesis else SYSTEM
         if synthesis:
             wire = session.wire(request.messages, system, synthesis=True)
-            estimate = session.runner.counter.estimate(wire)
+            estimate = (
+                session.runner.counter.estimate(wire)
+                if output_limit == OUTPUT
+                else session.runner.counter.estimate(wire, output_ceiling=output_limit)
+            )
         if estimate.estimated_input > limits.max_input_tokens - usage.input_tokens:
             raise ModelError("agent_synthesis_exhausted")
         operation = "agent:model:" + uuid4().hex
@@ -265,6 +271,7 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
             wire,
             estimate,
             synthesis,
+            output_limit=output_limit,
             operation_id=operation,
             packet=packet,
             description_variant=session.description_variant.record
@@ -273,11 +280,19 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
         )
         session.ticket = ticket
         try:
+            model_settings: dict[str, Any] = {"stream": False}
+            if output_limit != OUTPUT:
+                model_settings["options"] = {
+                    "temperature": 0,
+                    "seed": 0,
+                    "num_ctx": 24000,
+                    "num_predict": output_limit,
+                }
             response = await handler(
                 request.override(
                     system_message=SystemMessage(content=system),
                     tools=[] if synthesis else request.tools,
-                    model_settings={"stream": False},
+                    model_settings=model_settings,
                 )
             )
             if ticket.error:
@@ -538,7 +553,12 @@ class _Session:
                 "tools": self.runner.counter.tools[-1:] if synthesis else self.runner.counter.tools,
                 "stream": False,
                 "think": False,
-                "options": {"temperature": 0, "seed": 0, "num_ctx": 24000, "num_predict": OUTPUT},
+                "options": {
+                    "temperature": 0,
+                    "seed": 0,
+                    "num_ctx": 24000,
+                    "num_predict": self.runner.synthesis_output_limit if synthesis else OUTPUT,
+                },
             }
         )
 
@@ -597,7 +617,7 @@ class _Session:
             operation,
             "model",
             input_tokens=ticket.estimate.estimated_input,
-            output_tokens=OUTPUT,
+            output_tokens=ticket.output_limit,
         )
         ticket.operation_id = operation
         outcome: Outcome = "fatal_error"
@@ -608,7 +628,9 @@ class _Session:
                 identity = await self.adapter.inspect_identity(client)
                 if identity != self.counting.identity:
                     raise ModelError("model_not_qualified")
-                if ticket.estimate.estimated_input + OUTPUT > min(identity.context_tokens, 24000):
+                if ticket.estimate.estimated_input + ticket.output_limit > min(
+                    identity.context_tokens, 24000
+                ):
                     raise ModelError("agent_counter_context_exhausted")
                 self.book.observe_model_identity(
                     self.task.task_id, self.task.owner_id, operation, identity
@@ -631,7 +653,7 @@ class _Session:
                     raise ModelError("model_usage_unavailable")
                 if ticket.actual_input > ticket.estimate.estimated_input:
                     raise ModelError("agent_counter_underestimated")
-                if ticket.actual_output > OUTPUT:
+                if ticket.actual_output > ticket.output_limit:
                     raise ModelError("model_output_overrun")
                 if (
                     raw.get("model") != identity.model_tag
@@ -860,7 +882,7 @@ class InvestigationRunner:
         transport: httpx.AsyncBaseTransport | None = None,
         synthesis_style: str = "baseline",
     ):
-        if synthesis_style not in ("baseline", "compact-v1"):
+        if synthesis_style not in ("baseline", "compact-v1", "synthesis-1024-v1"):
             raise ModelError("invalid_agent_policy")
         self._synthesis_style = synthesis_style
         self.settings, self.counter = settings, counter
@@ -882,10 +904,18 @@ class InvestigationRunner:
 
     @property
     def synthesis_instruction(self) -> str:
-        if self.synthesis_style == "baseline":
+        if self.synthesis_style in ("baseline", "synthesis-1024-v1"):
             return FINAL
         if self.synthesis_style == "compact-v1":
             return FINAL + COMPACT_FINAL
+        raise ModelError("invalid_agent_policy")
+
+    @property
+    def synthesis_output_limit(self) -> int:
+        if self.synthesis_style in ("baseline", "compact-v1"):
+            return OUTPUT
+        if self.synthesis_style == "synthesis-1024-v1":
+            return 1024
         raise ModelError("invalid_agent_policy")
 
     def configuration_hash(self, limits: RootLimits) -> str:
@@ -905,6 +935,8 @@ class InvestigationRunner:
                 + ":"
                 + text_sha256(self.synthesis_instruction)
             )
+            if self.synthesis_output_limit != OUTPUT:
+                body += ":allocation:" + str(OUTPUT) + ":" + str(self.synthesis_output_limit)
         return text_sha256(body)
 
     def qualify(self) -> CounterQualification:

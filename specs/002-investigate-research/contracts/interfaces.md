@@ -570,3 +570,20 @@ identify the candidate and suffix hash; candidate success never accepts the base
 Normal counter/SDK/trace/checkpoint agreement and unknown usage apply, with no retries or argument
 repair. Omit optional defaults only through the existing strict ModelComparison validator; no
 invention of missing claims, references, gaps, source support or human review is allowed.
+
+## T044 isolated final-call allocation
+
+Add only the internal `synthesis-1024-v1` selection. Original baseline and compact-v1 keep 512
+per call and unchanged configuration bytes; the new selection uses baseline final instructions,
+512 for research and 1,024 for forced synthesis. Bind both allocations and the exact instruction
+hash into configuration/check evidence. No public/default/frozen-comparison acceptance is implied.
+
+Use 512+1,024 as the research-plus-synthesis output admission reserve; an unavailable 1,024 final
+allocation stops with no dispatch/fallback. Every selected allocation must agree across counted
+wire, SDK options, context check, durable reservation, unknown charge and overrun validation.
+Root limits/deadline, schemas, source/quality checks and old records remain authoritative.
+
+Counter default remains capped at 512. Only an explicit 1,024 ceiling and exact finish-only tool
+shape may count larger output allocation; reject arbitrary ceilings, full registries or values
+above it. Keep the unchanged input profile/guards, count actual wire bytes and verify that output
+allocation alone does not change rendering. No hidden retry, repair or post-failure budget change.

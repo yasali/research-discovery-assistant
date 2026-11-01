@@ -79,7 +79,7 @@ class _Options(Record):
     temperature: Literal[0]
     seed: Literal[0]
     num_ctx: Literal[24000]
-    num_predict: int = Field(ge=1, le=512)
+    num_predict: int = Field(ge=1, le=1024)
 
 
 class _Request(Record):
@@ -191,12 +191,19 @@ class AgentCounter:
         tools: list[dict[str, Any]] = json.loads(self._tools_json)
         return tools  # Independent public views cannot mutate the identity.
 
-    def estimate(self, wire: str) -> CountEstimate:
+    def estimate(self, wire: str, *, output_ceiling: int = 512) -> CountEstimate:
         try:
+            if type(output_ceiling) is not int or output_ceiling not in (512, 1024):
+                raise ValueError("output permission")
             if not isinstance(wire, str) or not 0 < len(wire.encode()) <= MAX_WIRE_BYTES:
                 raise ValueError("wire bound")
             body = json.loads(wire, object_pairs_hook=_json_object, parse_constant=_reject_constant)
             request = _Request.model_validate_json(_json(body))
+            if request.options.num_predict > output_ceiling or (
+                request.options.num_predict > 512
+                and (request.tools != self.tools[-1:] or request.format is not None)
+            ):
+                raise ValueError("output allocation")
             # Literal validation can conflate JSON booleans and numeric literals; bind exact JSON.
             if request.model != self.model_tag or _json(request.tools) not in (
                 self._tools_json,
