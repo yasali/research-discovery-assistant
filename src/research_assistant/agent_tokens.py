@@ -372,8 +372,15 @@ def counter_probe_wires(
     *,
     description_variant: DescriptionVariantRecord | None = None,
     finish_view: FinishView = "full",
+    finish_policy: SynthesisPolicy | None = None,
 ) -> dict[str, str]:
     """Five declared public counting shapes; synthetic past calls never execute tools."""
+    if finish_policy is not None and (
+        finish_policy != "findings-on-synthesis-v1"
+        or finish_view != "full"
+        or description_variant is not None
+    ):
+        raise ModelError("unsupported_mixed_variants")
     system = {
         "role": "system",
         "content": (
@@ -466,5 +473,7 @@ def counter_probe_wires(
     final["tools"] = agent_tool_definitions(
         description_variant=description_variant, finish_view=finish_view
     )[-1:]
+    if finish_policy is not None:
+        final["tools"] = synthesis_tool_definitions()
     result["finish_only_history"] = _json(final)
     return result

@@ -552,6 +552,8 @@ class _Session:
 
     @property
     def finish_view(self) -> FinishView:
+        if self.synthesis_finish_binding is not None:
+            return "findings-v1" if self.ticket is not None and self.ticket.synthesis else "full"
         return self.finish_binding.view if self.finish_binding is not None else "full"
 
     def wire(self, messages: Sequence[BaseMessage], system: str, *, synthesis: bool = False) -> str:
@@ -593,7 +595,9 @@ class _Session:
             {
                 "model": self.runner.counter.model_tag,
                 "messages": history,
-                "tools": self.runner.counter.tools[-1:] if synthesis else self.runner.counter.tools,
+                "tools": self.runner.counter.synthesis_tools
+                if synthesis
+                else self.runner.counter.tools,
                 "stream": False,
                 "think": False,
                 "options": {
@@ -776,6 +780,32 @@ class _Session:
             def bind_tools(
                 self, tools: Sequence[Any], *, tool_choice: Any = None, **kwargs: Any
             ) -> Any:
+                if session.synthesis_finish_binding is not None:
+                    ticket = session.ticket
+                    if ticket is None:
+                        raise ModelError("agent_model_not_admitted")
+                    bound, count = [], 0
+                    for tool in tools:
+                        if isinstance(tool, BaseTool) and tool.name == "ModelComparison":
+                            if (
+                                not isinstance(tool.args_schema, dict)
+                                or text_sha256(_canonical(tool.args_schema))
+                                != session.synthesis_finish_binding.framework_schema_hash
+                                or tool.description
+                                != session.runner.counter.tools[-1]["function"]["description"]
+                            ):
+                                raise ModelError("framework_request_rejected")
+                            bound.append(
+                                session.runner.counter.synthesis_tools[0]
+                                if ticket.synthesis
+                                else tool
+                            )
+                            count += 1
+                        else:
+                            bound.append(tool)
+                    if count != 1:
+                        raise ModelError("framework_request_rejected")
+                    return super().bind_tools(bound, tool_choice=tool_choice, **kwargs)
                 if session.finish_binding is None:
                     return super().bind_tools(tools, tool_choice=tool_choice, **kwargs)
                 # StructuredTool conversion otherwise expands refs/removes titles. Validate the
@@ -926,7 +956,11 @@ class _Session:
                     "model_usage_unavailable",
                     "usage_overrun",
                 }:
-                    if self.description_variant is not None or self.finish_binding is not None:
+                    if (
+                        self.description_variant is not None
+                        or self.finish_binding is not None
+                        or self.synthesis_finish_binding is not None
+                    ):
                         _blocked_counter(
                             self.runner.settings, self.counting, self.qualification_directory
                         )
@@ -958,6 +992,8 @@ class InvestigationRunner:
             "synthesis-1024-v1",
             "synthesis-2048-v1",
         ):
+            raise ModelError("invalid_agent_policy")
+        if counter.synthesis_binding is not None and synthesis_style != "synthesis-2048-v1":
             raise ModelError("invalid_agent_policy")
         self._synthesis_style = synthesis_style
         self.settings, self.counter = settings, counter
@@ -1030,6 +1066,16 @@ class InvestigationRunner:
         )
         if counting.identity != native.identity or native.experiment_hash != self.policy_hash:
             raise ModelError("agent_qualification_mismatch")
+        if self.counter.synthesis_binding is not None:
+            final = load_capability_qualification(
+                self.settings,
+                self.counter,
+                self.capability_plan,
+                experiment=self.policy_path,
+                synthesis_only=True,
+            )
+            if final.identity != counting.identity or final.experiment_hash != self.policy_hash:
+                raise ModelError("agent_qualification_mismatch")
         return counting
 
     def check(self, task: TaskRecord, *, starting: bool = False) -> CounterQualification:

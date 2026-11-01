@@ -645,3 +645,24 @@ legacy full-final-only/altered shapes do not inherit new permissions. Path calcu
 separate synthesis-finish-variants binding namespace and creates nothing. T057 does not activate
 runtime or qualify a model. Portable phase binding, both native gate phases and runtime/package
 verification follow as T058–T060; docs/investigate-synthesis-view-decision.md is the scoped design.
+
+## T059 two-phase native readiness
+
+Conditional candidate research retains all ten original probes and full research wires. Its
+supplemental synthesis phase selects only native-finish, native-after-result and native-injection
+from the immutable original ten-probe plan, preserving prompts/seed snapshots/expectations and
+128-output ceilings. Append original host FINAL and expose only the bounded finish definition;
+host seed reads remain charged, and proposed research calls are never executed in this phase.
+Comparison may restore only those two declared final deltas for inspection, never for counting
+or dispatch. Original research comparisons require exact wires without schema restoration.
+
+Use native-capability-qualification-v1 for original-ten research receipts under the conditional
+binding namespace. Use distinct native-synthesis-capability-qualification-v1 receipts under its
+synthesis-final subdirectory, including exact three IDs, phase-plan hash and producing research
+result hash. Bind source plan, policy, full counter profile, model identity, code/lock and exact
+phase wire. Replacing the original result invalidates its supplemental receipt. Missing, stale,
+fixture-only, failed or mixed phases cannot admit a root; a supplemental receipt cannot occupy
+the original-ten slot. Unknown/overrun usage invalidates the candidate counter at its root namespace.
+Both native gates and counter readiness are mandatory for every conditional runtime admission.
+Internal driver evidence declares the separate policy and original acceptance scope; public
+single admission and actual-model acceptance are unchanged by software verification.

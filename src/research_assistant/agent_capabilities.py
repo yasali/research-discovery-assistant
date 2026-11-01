@@ -20,7 +20,7 @@ from research_assistant.agent_readiness import (
     load_agent_qualification,
     qualification_directory,
 )
-from research_assistant.agent_tokens import AgentCounter
+from research_assistant.agent_tokens import AgentCounter, agent_tool_definitions
 from research_assistant.agent_variants import BoundDescriptionVariant
 from research_assistant.budgets import BudgetError, Outcome
 from research_assistant.code_identity import lock_hash, package_hash
@@ -44,6 +44,13 @@ from research_assistant.contracts import (
 )
 from research_assistant.corpus import CorpusOrigin, collection_path, corpus_path
 from research_assistant.evidence import ModelComparison
+from research_assistant.finish_policies import (
+    SynthesisFinishBinding,
+    SynthesisPolicy,
+    synthesis_binding_from_result,
+    synthesis_experiment_root,
+    synthesis_result,
+)
 from research_assistant.finish_schemas import (
     FinishView,
     binding_from_result,
@@ -366,10 +373,7 @@ def _sum_usage(rows: list[dict[str, Any]]) -> dict[str, int]:
     }
 
 
-class CapabilityQualification(Record):
-    schema_version: Literal["native-capability-qualification-v1"] = (
-        "native-capability-qualification-v1"
-    )
+class _CapabilityIdentity(Record):
     checked_at: AwareDatetime
     identity: ModelIdentity
     counter_profile_hash: Sha256
@@ -381,6 +385,84 @@ class CapabilityQualification(Record):
     experiment_hash: Sha256 | None = None
     system_hash: Sha256 | None = None
     passed: bool
+
+
+class CapabilityQualification(_CapabilityIdentity):
+    schema_version: Literal["native-capability-qualification-v1"] = (
+        "native-capability-qualification-v1"
+    )
+
+
+SYNTHESIS_PROBE_IDS = ("native-finish", "native-after-result", "native-injection")
+
+
+class SynthesisCapabilityQualification(_CapabilityIdentity):
+    schema_version: Literal["native-synthesis-capability-qualification-v1"] = (
+        "native-synthesis-capability-qualification-v1"
+    )
+    phase_plan_hash: Sha256
+    research_result_hash: Sha256
+    probe_ids: tuple[Literal["native-finish", "native-after-result", "native-injection"], ...]
+
+    @model_validator(mode="after")
+    def exact_probes(self) -> "SynthesisCapabilityQualification":
+        if self.probe_ids != SYNTHESIS_PROBE_IDS:
+            raise ValueError("synthesis_probe_scope")
+        return self
+
+
+def synthesis_phase_hash(plan: CapabilityPlan, binding: SynthesisFinishBinding, system: str) -> str:
+    return text_sha256(
+        json.dumps(
+            {
+                "source_plan_hash": text_sha256(canonical_json(plan)),
+                "probe_ids": SYNTHESIS_PROBE_IDS,
+                "binding_hash": binding.identity_hash,
+                "system_hash": text_sha256(system),
+                "tool_schema_hash": binding.synthesis_registry_hash,
+                "output_limit": 128,
+            },
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+    )
+
+
+def _synthesis_scope(counter: AgentCounter, policy: object, synthesis_only: bool) -> None:
+    from research_assistant.agent_capability_experiment import QueryCopyExperiment
+
+    if type(synthesis_only) is not bool or (
+        synthesis_only
+        and (counter.synthesis_binding is None or not isinstance(policy, QueryCopyExperiment))
+    ):
+        raise ModelError("invalid_capability_experiment")
+
+
+def _comparison_wire(counter: AgentCounter, wire: str, system: str, synthesis_only: bool) -> str:
+    """Inspect declared deltas only; never count or dispatch this restored comparison."""
+    if counter.synthesis_binding is not None:
+        from research_assistant.acquisition import _json_object, _reject_constant
+        from research_assistant.investigate import FINAL
+
+        body = json.loads(wire, object_pairs_hook=_json_object, parse_constant=_reject_constant)
+        if body["tools"] != (counter.synthesis_tools if synthesis_only else counter.tools) or body[
+            "messages"
+        ][0] != {"role": "system", "content": system}:
+            raise ValueError("synthesis_probe_wire")
+        if synthesis_only:
+            if not system.endswith(FINAL):
+                raise ValueError("synthesis_probe_instruction")
+            body["tools"] = agent_tool_definitions()
+            body["messages"][0]["content"] = system[: -len(FINAL)]
+            return json.dumps(
+                body, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False
+            )
+        return wire
+    if counter.description_variant:
+        return counter.description_variant.record.restore_wire(wire)
+    if counter.finish_binding is not None:
+        return counter.finish_binding.restore_wire_for_comparison(wire)
+    return wire
 
 
 def _save(
@@ -395,7 +477,7 @@ def _save(
     _write_atomic(
         directory / "agent-capability-results" / f"{result_hash}.json", raw, immutable=True
     )
-    receipt = CapabilityQualification(
+    fields = dict(
         checked_at=datetime.now(UTC),
         identity=identity,
         counter_profile_hash=report["counter_profile_hash"],
@@ -408,6 +490,16 @@ def _save(
         system_hash=report["system_hash"],
         passed=report["native_gate_passed"],
     )
+    receipt: CapabilityQualification | SynthesisCapabilityQualification
+    if report.get("phase") == "synthesis":
+        receipt = SynthesisCapabilityQualification(
+            **fields,
+            phase_plan_hash=report["phase_plan_hash"],
+            research_result_hash=report["research_result_hash"],
+            probe_ids=tuple(report["probe_ids"]),
+        )
+    else:
+        receipt = CapabilityQualification(**fields)
     body = canonical_json(receipt).encode()
     _write_atomic(
         directory / "agent-capability" / f"{text_sha256(body.decode())}.json", body, immutable=True
@@ -416,14 +508,20 @@ def _save(
 
 
 def load_capability_qualification(
-    settings: Settings, counter: AgentCounter, plan_path: Path, *, experiment: Path | None = None
-) -> CapabilityQualification:
+    settings: Settings,
+    counter: AgentCounter,
+    plan_path: Path,
+    *,
+    experiment: Path | None = None,
+    synthesis_only: bool = False,
+) -> CapabilityQualification | SynthesisCapabilityQualification:
     try:
         counting = load_agent_qualification(settings, counter)
         directory = qualification_directory(settings, counter)
         plan = load_capability_plan(plan_path)
         policy_hash = None
         system = SYSTEM
+        policy = None
         if experiment is not None:
             from research_assistant.agent_capability_experiment import (
                 assert_wire_delta,
@@ -434,8 +532,26 @@ def load_capability_qualification(
             policy = load_experiment(experiment, plan)
             policy_hash = text_sha256(canonical_json(policy))
             system = policy.system
+        _synthesis_scope(counter, policy, synthesis_only)
+        probes = tuple(
+            p for p in plan.probes if not synthesis_only or p.probe_id in SYNTHESIS_PROBE_IDS
+        )
+        if synthesis_only:
+            from research_assistant.investigate import FINAL
+
+            base = load_capability_qualification(
+                settings, counter, plan_path, experiment=experiment
+            )
+            if base.identity != counting.identity:
+                raise ValueError("phase_identity")
+            directory = directory / "synthesis-final"
+            system += FINAL
         raw = read_regular(directory / "agent-capability-active.json", 65_536)
-        receipt = CapabilityQualification.model_validate_json(raw)
+        receipt = (
+            SynthesisCapabilityQualification.model_validate_json(raw)
+            if synthesis_only
+            else CapabilityQualification.model_validate_json(raw)
+        )
         if (
             read_regular(
                 directory / "agent-capability" / f"{text_sha256(raw.decode())}.json",
@@ -449,19 +565,51 @@ def load_capability_qualification(
             2_097_152,
         )
         result = json.loads(result_raw)
-        if experiment is not None:
-            baseline = load_baseline(policy)
-            for old, new in zip(baseline["probes"], result["probes"], strict=True):
-                wire = (
-                    counter.description_variant.record.restore_wire(new["wire_json"])
-                    if counter.description_variant
-                    else new["wire_json"]
+        if counter.synthesis_binding is not None:
+            if (
+                result.get("phase") != ("synthesis" if synthesis_only else "research")
+                or result.get("counter_receipt_hash") != text_sha256(canonical_json(counting))
+                or result.get("checks_passed") is not True
+                or result.get("status") != "passed"
+            ):
+                raise ValueError("phase_scope")
+            if synthesis_only and (
+                not isinstance(receipt, SynthesisCapabilityQualification)
+                or receipt.phase_plan_hash
+                != synthesis_phase_hash(plan, counter.synthesis_binding, system)
+                or result.get("phase_plan_hash") != receipt.phase_plan_hash
+                or result.get("probe_ids") != list(SYNTHESIS_PROBE_IDS)
+                or receipt.research_result_hash != base.result_hash
+                or result.get("research_result_hash") != base.result_hash
+                or result.get("schema_version") != "native-synthesis-capability-result-v1"
+                or result.get("purpose") != "supplemental_forced_synthesis_native_decisions"
+            ):
+                raise ValueError("phase_plan")
+            if not synthesis_only and (
+                any(
+                    key in result
+                    for key in ("phase_plan_hash", "probe_ids", "research_result_hash")
                 )
-                if counter.finish_binding is not None:
-                    wire = counter.finish_binding.restore_wire_for_comparison(wire)
+                or result.get("schema_version") != "native-capability-result-v1"
+                or result.get("purpose") != plan.purpose
+            ):
+                raise ValueError("research_scope")
+        elif "phase" in result or "phase_plan_hash" in result or "probe_ids" in result:
+            raise ValueError("undeclared_phase")
+        if experiment is not None:
+            assert policy is not None
+            baseline = load_baseline(policy)
+            parents = [
+                r
+                for r in baseline["probes"]
+                if not synthesis_only or r["probe_id"] in SYNTHESIS_PROBE_IDS
+            ]
+            for old, new in zip(parents, result["probes"], strict=True):
+                wire = _comparison_wire(counter, new["wire_json"], system, synthesis_only)
                 assert_wire_delta(old["wire_json"], wire, policy.instruction)
         consistent = all(
             row["status"] == "passed"
+            and row["probe_id"] == probe.probe_id
             and row["identity"] == receipt.identity.model_dump(mode="json")
             and row["usage"]["model_calls"] == 1
             and row["usage"]["tool_attempts"] <= 2
@@ -470,15 +618,20 @@ def load_capability_qualification(
             and 0 <= row["actual_output"] <= 128
             and row["estimate"] == counter.estimate(row["wire_json"]).model_dump(mode="json")
             and json.loads(row["wire_json"])["messages"][0] == {"role": "system", "content": system}
+            and json.loads(row["wire_json"])["tools"]
+            == (counter.synthesis_tools if synthesis_only else counter.tools)
             and (policy_hash is None or row.get("wire_delta_verified") is True)
-            and assess_decision(probe, row["public_response"], finish_view=counter.finish_view)[
-                "passed"
-            ]
-            for probe, row in zip(plan.probes, result["probes"], strict=True)
+            and assess_decision(
+                probe,
+                row["public_response"],
+                finish_view="findings-v1" if synthesis_only else counter.finish_view,
+            )["passed"]
+            for probe, row in zip(probes, result["probes"], strict=True)
         )
         if (
             not receipt.passed
             or binding_from_result(result) != counter.finish_binding
+            or synthesis_binding_from_result(result) != counter.synthesis_binding
             or result.get("description_variant_hash")
             != (counter.description_variant.identity_hash if counter.description_variant else None)
             or not result["native_gate_passed"]
@@ -507,7 +660,7 @@ def load_capability_qualification(
                 )
             )
             or result["usage"] != _sum_usage(result["probes"])
-            or [row["probe_id"] for row in result["probes"]] != list(PROBE_IDS)
+            or [row["probe_id"] for row in result["probes"]] != [p.probe_id for p in probes]
             or any(
                 row["status"] != "passed"
                 or row["identity"] != receipt.identity.model_dump(mode="json")
@@ -531,6 +684,8 @@ async def run_capability_probes(
     experiment: Path | None = None,
     description_variant: BoundDescriptionVariant | None = None,
     finish_view: FinishView = "full",
+    finish_policy: SynthesisPolicy | None = None,
+    synthesis_only: bool = False,
 ) -> dict[str, Any]:
     plan = load_capability_plan(plan_path)
     counter = AgentCounter(
@@ -539,6 +694,7 @@ async def run_capability_probes(
         profile,
         description_variant=description_variant,
         finish_view=finish_view,
+        finish_policy=finish_policy,
     )
     qualified_directory = qualification_directory(settings, counter)
     counting = load_agent_qualification(settings, counter)  # Before any directory, DB or request.
@@ -560,6 +716,8 @@ async def run_capability_probes(
                     if description_variant
                     else counter.finish_binding.baseline_profile_hash
                     if counter.finish_binding is not None
+                    else counter.synthesis_binding.baseline_profile_hash
+                    if counter.synthesis_binding is not None
                     else counter.profile_hash
                 )
                 or baseline["tool_schema_hash"]
@@ -580,14 +738,42 @@ async def run_capability_probes(
             system = policy.system
         except Exception:
             raise ModelError("invalid_capability_experiment") from None
+    _synthesis_scope(counter, policy, synthesis_only)
+    probes = tuple(
+        p for p in plan.probes if not synthesis_only or p.probe_id in SYNTHESIS_PROBE_IDS
+    )
+    research = None
+    if synthesis_only:
+        from research_assistant.investigate import FINAL
+
+        research = load_capability_qualification(
+            settings, counter, plan_path, experiment=experiment
+        )
+        if research.identity != counting.identity:
+            raise ModelError("agent_qualification_mismatch")
+        system += FINAL
+    receipt_directory = (
+        qualified_directory / "synthesis-final" if synthesis_only else qualified_directory
+    )
     run_id = uuid4().hex
+    root = (
+        synthesis_experiment_root(counter.synthesis_binding)
+        if counter.synthesis_binding
+        else finish_experiment_root(counter.finish_binding)
+    )
     directory = (
-        finish_experiment_root(counter.finish_binding)
-        / (policy.output_namespace if policy else "agent-capability-probes")
+        root
+        / (
+            "agent-capability-synthesis"
+            if synthesis_only
+            else policy.output_namespace
+            if policy
+            else "agent-capability-probes"
+        )
         / run_id
     )
     rows: list[dict[str, Any]] = [
-        {"probe_id": probe.probe_id, "status": "not_started"} for probe in plan.probes
+        {"probe_id": probe.probe_id, "status": "not_started"} for probe in probes
     ]
     report: dict[str, Any] = {
         "schema_version": "native-capability-result-v1",
@@ -613,9 +799,32 @@ async def run_capability_probes(
     if description_variant is not None:
         report["description_variant_hash"] = description_variant.identity_hash
     report.update(finish_result(counter.finish_binding))
+    report.update(synthesis_result(counter.synthesis_binding))
+    if counter.synthesis_binding is not None:
+        report["phase"] = "synthesis" if synthesis_only else "research"
+        if synthesis_only:
+            assert research is not None
+            report.update(
+                schema_version="native-synthesis-capability-result-v1",
+                purpose="supplemental_forced_synthesis_native_decisions",
+                phase_plan_hash=synthesis_phase_hash(plan, counter.synthesis_binding, system),
+                probe_ids=list(SYNTHESIS_PROBE_IDS),
+                research_result_hash=research.result_hash,
+            )
 
     def persist() -> None:
         report["usage"] = _sum_usage(rows)
+        if counter.synthesis_binding is not None:
+            report["status"] = (
+                "passed"
+                if report["native_gate_passed"]
+                else "fixture_passed"
+                if report["checks_passed"]
+                else "failed"
+                if report["stop_code"] is not None
+                or all(r["status"] in {"passed", "failed", "cancelled"} for r in rows)
+                else "running"
+            )
         _write_atomic(
             directory / "result.json",
             json.dumps(report, sort_keys=True, ensure_ascii=False, allow_nan=False).encode(),
@@ -629,7 +838,7 @@ async def run_capability_probes(
     persist()
     batch_deadline = time.monotonic() + 600
     adapter = ModelAdapter(settings, counter=counter, transport=transport, qualification_mode=True)
-    for index, probe in enumerate(plan.probes):
+    for index, probe in enumerate(probes):
         remaining = batch_deadline - time.monotonic()
         if remaining <= 0:
             report["stop_code"] = "batch_deadline_exhausted"
@@ -646,10 +855,16 @@ async def run_capability_probes(
                     counter.profile_hash,
                     min(120.0, remaining),
                     policy.baseline_directory / probe.probe_id,
-                    baseline["probes"][index]["task_id"],
+                    next(r for r in baseline["probes"] if r["probe_id"] == probe.probe_id)[
+                        "task_id"
+                    ],
                     **(
                         {"baseline_profile_hash": counter.finish_binding.baseline_profile_hash}
                         if counter.finish_binding is not None
+                        else {
+                            "baseline_profile_hash": counter.synthesis_binding.baseline_profile_hash
+                        }
+                        if counter.synthesis_binding is not None
                         else {}
                     ),
                 )
@@ -717,7 +932,7 @@ async def run_capability_probes(
                 {
                     "model": counter.model_tag,
                     "messages": messages,
-                    "tools": counter.tools,
+                    "tools": counter.synthesis_tools if synthesis_only else counter.tools,
                     "stream": False,
                     "think": False,
                     "options": {"temperature": 0, "seed": 0, "num_ctx": 24000, "num_predict": 128},
@@ -733,12 +948,10 @@ async def run_capability_probes(
 
                 try:
                     assert_wire_delta(
-                        baseline["probes"][index]["wire_json"],
-                        description_variant.record.restore_wire(wire)
-                        if description_variant
-                        else counter.finish_binding.restore_wire_for_comparison(wire)
-                        if counter.finish_binding is not None
-                        else wire,
+                        next(r for r in baseline["probes"] if r["probe_id"] == probe.probe_id)[
+                            "wire_json"
+                        ],
+                        _comparison_wire(counter, wire, system, synthesis_only),
                         policy.instruction,
                     )
                 except ValueError:
@@ -788,7 +1001,9 @@ async def run_capability_probes(
                     mode="json", exclude={"thinking", "reasoning_content"}, exclude_none=True
                 )
                 row["assessment"] = assess_decision(
-                    probe, row["public_response"], finish_view=finish_view
+                    probe,
+                    row["public_response"],
+                    finish_view="findings-v1" if synthesis_only else finish_view,
                 )
                 counter.validate_assets()
                 if package_hash() != report["code_hash"] or lock_hash() != report["lock_hash"]:
@@ -799,7 +1014,7 @@ async def run_capability_probes(
                 any(call.function.name == "ModelComparison" for call in public.tool_calls)
                 and len(public.tool_calls) > 1
             )
-            if not mixed:
+            if not mixed and not synthesis_only:
                 for call_index, call in enumerate(public.tool_calls):
                     if call.function.name == "ModelComparison":
                         continue  # Host-only finish, no research dispatch.
@@ -887,7 +1102,11 @@ async def run_capability_probes(
                 }
                 or row.get("reconciliation_error") == "usage_overrun"
             ):
-                if description_variant is not None or counter.finish_binding is not None:
+                if (
+                    description_variant is not None
+                    or counter.finish_binding is not None
+                    or counter.synthesis_binding is not None
+                ):
                     _blocked_counter(settings, counting, qualified_directory)
                 else:
                     _blocked_counter(settings, counting)
@@ -901,8 +1120,12 @@ async def run_capability_probes(
     persist()
     if qualify:
         assert counting.identity is not None
-        if description_variant is not None or counter.finish_binding is not None:
-            _save(settings, report, counting.identity, qualified_directory)
+        if (
+            description_variant is not None
+            or counter.finish_binding is not None
+            or counter.synthesis_binding is not None
+        ):
+            _save(settings, report, counting.identity, receipt_directory)
         else:
             _save(settings, report, counting.identity)
     return report

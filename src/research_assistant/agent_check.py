@@ -31,6 +31,11 @@ from research_assistant.contracts import (
     canonical_json,
     text_sha256,
 )
+from research_assistant.finish_policies import (
+    SynthesisPolicy,
+    synthesis_experiment_root,
+    synthesis_result,
+)
 from research_assistant.finish_schemas import FinishView, finish_experiment_root, finish_result
 from research_assistant.investigate import InvestigationRunner, _Session
 from research_assistant.storage import ACTIVE, StorageError, Store
@@ -71,13 +76,28 @@ async def run_agent_check(
     transport: httpx.AsyncBaseTransport | None = None,
     synthesis_style: str = "baseline",
     finish_view: FinishView = "full",
+    finish_policy: SynthesisPolicy | None = None,
 ) -> dict[str, Any]:
     plan = load_agent_check(plan_path)
-    counter = AgentCounter(settings.data_dir, base_profile, profile, finish_view=finish_view)
+    counter = AgentCounter(
+        settings.data_dir,
+        base_profile,
+        profile,
+        finish_view=finish_view,
+        finish_policy=finish_policy,
+    )
+    if counter.synthesis_binding is not None and synthesis_style != "synthesis-2048-v1":
+        raise ModelError("invalid_agent_policy")
     counting = load_agent_qualification(settings, counter)
     native = load_capability_qualification(settings, counter, capability_plan, experiment=policy)
     if counting.identity != native.identity:
         raise ModelError("agent_qualification_mismatch")
+    if counter.synthesis_binding is not None:
+        final = load_capability_qualification(
+            settings, counter, capability_plan, experiment=policy, synthesis_only=True
+        )
+        if final.identity != counting.identity:
+            raise ModelError("agent_qualification_mismatch")
     store = Store(settings.data_dir / "state.sqlite3")
     manifest = store.get_manifest(plan.corpus_id)
     if text_sha256(canonical_json(manifest)) != plan.corpus_hash:
@@ -91,7 +111,12 @@ async def run_agent_check(
         synthesis_style=synthesis_style,
     )
     run_id = uuid4().hex
-    directory = finish_experiment_root(counter.finish_binding) / "agent-smoke" / run_id
+    root = (
+        synthesis_experiment_root(counter.synthesis_binding)
+        if counter.synthesis_binding
+        else finish_experiment_root(counter.finish_binding)
+    )
+    directory = root / "agent-smoke" / run_id
     task_id = "agent-check:" + run_id
     owner = "local-agent-check"
     request = ResearchRequest(question=plan.question, corpus_id=plan.corpus_id, mode="single")
@@ -154,6 +179,7 @@ async def run_agent_check(
     if counter.finish_binding is not None:
         envelope.update(finish_result(counter.finish_binding))
         envelope["acceptance_scope"] = "separate_candidate_not_baseline_or_frozen_comparison"
+    envelope.update(synthesis_result(counter.synthesis_binding))
 
     def persist() -> None:
         _write_atomic(

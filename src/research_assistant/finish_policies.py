@@ -2,6 +2,7 @@
 
 import json
 from collections.abc import Sequence
+from pathlib import Path
 from typing import Any, Literal, Self
 
 from pydantic import field_validator, model_validator
@@ -215,3 +216,28 @@ def synthesis_binding_from_runtime(runtime: dict[str, str | None]) -> SynthesisF
     if raw != canonical_json(binding) or runtime.get(keys[1]) != binding.identity_hash:
         raise ValueError("synthesis_runtime_identity")
     return binding
+
+
+def synthesis_result(binding: SynthesisFinishBinding | None) -> dict[str, Any]:
+    if binding is None:
+        return {}
+    checked = SynthesisFinishBinding.model_validate_json(canonical_json(binding))
+    return {
+        "synthesis_finish_binding": checked.model_dump(mode="json"),
+        "synthesis_finish_binding_hash": checked.identity_hash,
+    }
+
+
+def synthesis_binding_from_result(result: dict[str, Any]) -> SynthesisFinishBinding | None:
+    keys = ("synthesis_finish_binding", "synthesis_finish_binding_hash")
+    if not any(key in result for key in keys):
+        return None
+    binding = SynthesisFinishBinding.model_validate_json(_json(result.get(keys[0])))
+    if result.get(keys[1]) != binding.identity_hash:
+        raise ValueError("synthesis_result_identity")
+    return binding
+
+
+def synthesis_experiment_root(binding: SynthesisFinishBinding) -> Path:
+    checked = SynthesisFinishBinding.model_validate_json(canonical_json(binding))
+    return Path("experiments") / "synthesis-finish-variants" / checked.identity_hash

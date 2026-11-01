@@ -562,7 +562,7 @@ T056 evidence: `docs/investigate-synthesis-view-decision.md` and `docs/evidence/
 
 - [X] T057 [US2] Implement only T056's passive agent-counter-synthesis-v1 profile and synthesis-finish-binding-v1 policy, explicit AgentCounter finish_policy opt-in, exact full research/bounded-final counting permissions and synthesis-finish-variants path calculation. Preserve legacy definitions/profiles/permissions and deny mixed variants, coercion, mutated/nested bindings and wrong schemas; verify default bytes, assets/import/help/doctor/path passivity and root identity isolation. No runtime activation, inference or qualification write. Record `docs/evidence/investigate/synthesis-view-foundation.{md,json}`. [depends T056; INV-005–007, INV-011–012]
 - [X] T058 [US3] Add strict synthesis_finish_binding to candidate saved calls/provenance/recovery, selecting the view from host phase plus exact native wire. Require one root policy and matching schema/profile/registry/reservation/source identity; missing bindings preserve all historical interpretations. Verify old checkpoint/bundle identity and passive reads, mixed/wrong-phase/profile rejection, original typed/source authority and unknown/replay/cancel protections before runtime integration. [depends T057; INV-007–012]
-- [ ] T059 [US2] Integrate host-forced projection through the installed full ToolStrategy binder and exact intent/SDK/admitted-host-byte path; preserve full research wires and validate bounded plus full output only for synthesis. Implement fresh original-ten and supplemental-three native gates, combined receipt readiness and explicit internal driver metadata with isolated namespaces. Test phase/schema/options mutations, both gate failures, usage/cancellation/recovery and default regressions; native summaries must inspect their actual gate fields. No actual generation. [depends T058; INV-005–008, INV-010–012]
+- [X] T059 [US2] Integrate host-forced projection through the installed full ToolStrategy binder and exact intent/SDK/admitted-host-byte path; preserve full research wires and validate bounded plus full output only for synthesis. Implement fresh original-ten and supplemental-three native gates, combined receipt readiness and explicit internal driver metadata with isolated namespaces. Test phase/schema/options mutations, both gate failures, usage/cancellation/recovery and default regressions; native summaries must inspect their actual gate fields. No actual generation. [depends T058; INV-005–008, INV-010–012]
 - [ ] T060 Reproduce conditional-policy software/installed wheel/container/passive compatibility, update actual status and perform scoped consistency/convergence. Preserve old profiles/receipts, T055 failure, unknown charges, public/frozen T019/source/human/release gates. Prepare any justified actual candidate only as a separately bounded fresh sequence with original question/nine criteria and all-denominator/stop constraints; do not automatically execute it. [depends T059; INV-014–015]
 
 T057 evidence: `docs/evidence/investigate/synthesis-view-foundation.{md,json}`. Independent profile/
@@ -580,3 +580,12 @@ pass. Constructed phase/old bundles remain passive; accepted responses require k
 identity/usage and unread evidence cannot become a claim. Checkpoint schema and all 663 prior
 pins/receipts remain unchanged; zero actual provider/source requests or qualification writes.
 Runtime/combined native readiness and package reproduction remain T059–T060; all gates stay open.
+
+T059 evidence: `docs/evidence/investigate/synthesis-runtime.{md,json}`. Installed full ToolStrategy
+plus strict host-forced native projection now preserves exact research and SDK/admitted-byte paths.
+Both original-ten and supplemental-three native gates are mandatory, with separate phase receipts
+and a link to the producing research result. Thirty-one new cases, 978 Python, seven UI, Ruff and
+extended mypy pass. Restart spends once; unknown/overrun invalidation stays candidate-scoped; old
+T049 usage and all 665 prior pins/receipts remain intact. No actual provider/source request or real
+qualification write occurred. Conditional actual readiness is absent; package/convergence remains
+T060 and T055/public/frozen-T019/source/semantic/human/release gates retain their prior status.

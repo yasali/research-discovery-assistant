@@ -21,7 +21,15 @@ from research_assistant.corpus import source_reader
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize(
-    "style", ["baseline", "compact-v1", "synthesis-1024-v1", "synthesis-2048-v1", "findings-v1"]
+    "style",
+    [
+        "baseline",
+        "compact-v1",
+        "synthesis-1024-v1",
+        "synthesis-2048-v1",
+        "findings-v1",
+        "conditional",
+    ],
 )
 @pytest.mark.parametrize("fault", ["none", "unknown", "publication", "cancelled"])
 async def test_one_driver_root_retains_trace_report_and_usage_but_fixture_cannot_pass(
@@ -33,6 +41,14 @@ async def test_one_driver_root_retains_trace_report_and_usage_but_fixture_cannot
     runner, service, _, _, _, _, _ = setup
     assets, base, profile = agent_files
     finish_view = "full"
+    conditional = style == "conditional"
+    if conditional:
+        from research_assistant.finish_policies import SynthesisCounterProfile
+
+        value = SynthesisCounterProfile.from_baseline(json.loads(profile.read_bytes()))
+        profile = profile.with_name("synthesis-profile.json")
+        profile.write_text(canonical_json(value))
+        style = "synthesis-2048-v1"
     if style == "findings-v1":
         from research_assistant.agent_tokens import agent_tool_definitions
 
@@ -126,8 +142,16 @@ async def test_one_driver_root_retains_trace_report_and_usage_but_fixture_cannot
         transport=httpx.MockTransport(serve),
         synthesis_style=style,
         **({"finish_view": finish_view} if finish_view != "full" else {}),
+        **({"finish_policy": "findings-on-synthesis-v1"} if conditional else {}),
     )
     assert not result["actual_agent_check_passed"] and result["evidence_kind"] == "fixture"
+    if conditional:
+        assert result["synthesis_finish_binding"]["policy"] == "findings-on-synthesis-v1"
+        assert Path(result["record"]).parts[:3] == (
+            "experiments",
+            "synthesis-finish-variants",
+            result["synthesis_finish_binding_hash"],
+        )
     if finish_view != "full":
         assert result["finish_binding"]["view"] == finish_view
         assert Path(result["record"]).parts[:3] == (
