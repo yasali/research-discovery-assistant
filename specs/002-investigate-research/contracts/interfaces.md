@@ -666,3 +666,16 @@ the original-ten slot. Unknown/overrun usage invalidates the candidate counter a
 Both native gates and counter readiness are mandatory for every conditional runtime admission.
 Internal driver evidence declares the separate policy and original acceptance scope; public
 single admission and actual-model acceptance are unchanged by software verification.
+
+## T062 explicit final-description guidance
+
+The separate findings-on-synthesis-limits-v1 policy retains the same native bounded schema,
+original full research registry and SYSTEM/FINAL/options/ceilings. Only its bounded native finish
+description appends the fixed guidance in docs/investigate-synthesis-cardinality-decision.md.
+Pair it strictly with agent-counter-synthesis-limits-v1; original v1 profile/policy bytes and
+interpretation stay unchanged. Bind exact final registry, profile and portable policy identities;
+reject arbitrary text, cross-pairs and mixed variants. Separate binding-hash namespaces prevent
+receipt inheritance. Host validation still rejects four gaps under maximum three; there is no
+normalization, repair or limit increase. Count actual chosen bytes, preserve SDK intent/projection/
+host forwarding and require both fresh native phases before an agent. T063 is passive foundation;
+runtime and distribution verification follow before any separately declared generation.
