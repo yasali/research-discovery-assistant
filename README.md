@@ -7,6 +7,13 @@ and the [Discover](specs/001-discover-research/spec.md) and active
 
 ## Current implementation
 
+The latest [finish-schema software checkpoint](docs/evidence/investigate/finish-compatibility.md)
+passes 887 Python and seven UI checks plus installed wheel/container reproduction. Its explicit
+`findings-v1` diagnostic view keeps full typed/source validation and isolated profile/receipt/trace
+identities. The [next bounded model trial](docs/investigate-finish-schema-trial-plan.md) is prepared
+and unstarted; fixed remains default and public single remains disabled. No model-quality, source,
+human-learning or frozen-comparison acceptance follows from these software checks.
+
 The package, evidence/control services, bounded source adapters, frozen search and fixed cited
 comparison interface are implemented. Available commands:
 

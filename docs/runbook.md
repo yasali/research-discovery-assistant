@@ -368,3 +368,19 @@ remains charged and old bodies are not reclassified. Counter 5/5 passed, while c
 evidence was fully reused with no new native calls. Inference stopped. The next bounded design
 must assess a smaller versioned finish schema across binding/profile/qualification/portable-trace
 boundaries; no malformed-output repair, larger allocation or public acceptance follows this label.
+
+T050–T054 now implement and reproduce that [bounded finish view](evidence/investigate/finish-compatibility.md).
+The opt-in `findings-v1` profile is packaged as `agent-findings-profile.json` alongside the original
+profile in the installed share directory. Only explicit diagnostic APIs select it; no public CLI
+or UI selector was added. Its exact schema survives ToolStrategy/SDK conversion with independent
+bounded/full/source checks. Saved calls and canonical provenance retain the binding, while missing
+bindings preserve historical full-schema reads. Candidate experiments and qualifications use
+separate finish-binding namespaces, including failure invalidation.
+
+Current software: 887 Python, seven UI, Ruff and extended mypy pass; installed wheel and offline,
+read-only 512 MiB container checks verify profile packaging, empty UI/explicit temporary migrations,
+passive help/doctor and the retained actual failed bundle. Python 3.12.14, uv 0.12.5 and the lock are
+unchanged. Port 8002 runs verified code with fixed enabled and single disabled. The [separate next
+sequence](investigate-finish-schema-trial-plan.md) is prepared, not executed. It requires fresh
+candidate counter/native evidence; original receipts cannot qualify the new registry. No old root,
+unknown charge, frozen T019 slot or human/source/semantic/release judgement is rewritten.

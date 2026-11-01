@@ -499,7 +499,7 @@ prior evidence are unchanged. Zero provider/generation/qualification/source work
 - [X] T051 [US2] Implement only the T050 passive fixed `findings-v1` schema/binding and opt-in registry/counter/profile foundation, preserving default registry/configuration bytes. Add a distinct qualification path calculation, strict schema/hash identity and unsupported mixed-variant rejection; test import/doctor/help/path passivity, original typed-rule enforcement, input guards and namespace isolation. No runtime activation, readiness write or inference. Record bounded foundation evidence. [depends T050; INV-006–007, INV-011–012]
 - [X] T052 [US3] Add strict self-contained finish-view binding to candidate saved calls, provenance, passive bundle verification and recovery; missing binding preserves historical full-schema interpretation. Require one binding/profile/registry identity, actual wire/reservation/source consistency and wrong-profile resume rejection. Prove old bundles/checkpoint identity and no-network/passive reads remain valid before runtime binding. [depends T051; INV-011–012, INV-015]
 - [X] T053 [US2] Bind the declared view through the actual installed ToolStrategy/SDK path, validate both view and original ModelComparison before acceptance, and extend native copy-policy delta inspection only for the explicitly validated schema substitution. Use isolated counter/native evidence paths and explicit development-check metadata, with original question/source/root limits/nine criteria and no retries/repair. Verify byte/count/SDK/ledger agreement, mutations, cancellation, known/unknown usage and baseline regressions. No actual generation yet. [depends T052; INV-005–007, INV-011–012]
-- [ ] T054 Complete full software/wheel/container/passive compatibility checks for T051–T053, update current documentation and perform scoped cross-artifact analysis/convergence. Record remaining semantic/human/actual gates and prepare a separately bounded fresh counter/native/agent candidate declaration only if justified; do not automatically execute or promote it. No frozen T019/default/public-gate or release change. [depends T053; INV-014–015]
+- [X] T054 Complete full software/wheel/container/passive compatibility checks for T051–T053, update current documentation and perform scoped cross-artifact analysis/convergence. Record remaining semantic/human/actual gates and prepare a separately bounded fresh counter/native/agent candidate declaration only if justified; do not automatically execute or promote it. No frozen T019/default/public-gate or release change. [depends T053; INV-014–015]
 
 T051 evidence: `docs/evidence/investigate/finish-schema-foundation.{md,json}`. The passive fixed
 view/profile/binding and isolated path are verified with unchanged full registry, five research
@@ -528,3 +528,18 @@ checkpoint schema, lock, frozen T019 and all 574 prior pins remain unchanged. Co
 not actual-model acceptance; zero actual provider/source requests or readiness writes occurred.
 Packaging/convergence and any separate actual declaration remain T054; public/scientific/human/
 release gates stay open.
+
+## Phase 13: Convergence
+
+- [ ] T055 [US2] Execute only the prepared `docs/investigate-finish-schema-trial-plan.md` candidate sequence after T054: first freeze/test/pin its exclusive bounded harness and all plan/code/profile/asset/observer identities before any request, then one fresh findings-v1 five-shape counter batch, one fresh ten-probe native batch and at most one original-root `synthesis-2048-v1` agent check after both gates pass. Preserve baseline receipt bytes, every old failure/unknown charge and explicit new schema dimension; use only isolated finish-binding paths and original question/nine criteria. Stop at first failed phase and stop inference after this one sequence; record all outcomes in `docs/evidence/investigate/finish-schema-trial.{md,json}`. This is the remaining actual candidate assessment under INV-006, INV-SC-002/004 and T030 (partial), not baseline/T019/public/scientific/human/release acceptance. [depends T054; no automatic execution by T054]
+
+T054 evidence: `docs/evidence/investigate/finish-compatibility.{md,json}`. Source software remains
+887 Python/seven UI/Ruff/extended-mypy verified. The packaged explicit profile, canonical binding,
+historical failed bundle, empty UI and explicit temporary migrations pass installed wheel and
+offline/read-only 512 MiB container checks, with identical application hash and unchanged lock.
+The refreshed local app returns fixed default/enabled and single blocked. All 576 prior pins and
+baseline pointers match; candidate actual qualifications remain absent. Scoped analysis maps
+15 requirements/six success statements/thirteen scenarios and appends only T055 for the prepared
+actual assessment. No actual provider/source request, real readiness write, human/semantic/source
+acceptance, frozen comparison, workflow, push or release occurred. T055 is prepared and unstarted;
+T030/T031/T020 remain open.

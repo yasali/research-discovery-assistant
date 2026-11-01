@@ -9,7 +9,7 @@ ENV UV_PYTHON_DOWNLOADS=never \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 COPY pyproject.toml uv.lock .python-version README.md ./
-COPY configs/model-profile.json configs/agent-profile.json configs/agent-capability-probes.json configs/agent-id-copy-experiment.json configs/agent-query-copy-experiment.json configs/agent-runtime-check.json ./configs/
+COPY configs/model-profile.json configs/agent-profile.json configs/agent-findings-profile.json configs/agent-capability-probes.json configs/agent-id-copy-experiment.json configs/agent-query-copy-experiment.json configs/agent-runtime-check.json ./configs/
 COPY src/research_assistant ./src/research_assistant
 RUN uv sync --locked --no-dev --no-editable
 ENTRYPOINT ["/app/.venv/bin/research-discovery-assistant"]

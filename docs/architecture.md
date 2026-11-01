@@ -72,6 +72,15 @@ reconstructs typed public history from task-only checkpoints. `research_tools.py
 frozen services, with LangChain wrappers and a private stdio MCP boundary. Coordinate remains a
 later explicit LangGraph worker topology. The roadmap is not the current agent call graph.
 
+The internal [findings finish view](investigate-finish-schema-decision.md) keeps the native name
+ModelComparison while bounding findings/gaps. `finish_schemas.py` owns its fixed schema and portable
+binding; the original ModelComparison and source validators remain authoritative. Candidate-only
+ToolStrategy binding verifies the exact schema/description before preserving its declared native
+representation through the SDK. Counter/profile identity, qualification and experiment namespaces,
+saved calls, provenance and recovery all bind the same view. Historical missing bindings mean full
+schema. This diagnostic candidate is software-verified, unqualified on the actual model, and cannot
+enable public single or accept the old comparison protocol.
+
 Task checkpoints, explicitly saved preferences and reviewed feedback have different lifecycles.
 Only task state and evaluation records exist now. Preferences cannot be inferred from task text,
 worker prose cannot become source evidence, and feedback cannot silently rewrite historical
