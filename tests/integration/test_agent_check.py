@@ -20,7 +20,9 @@ from research_assistant.corpus import source_reader
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("style", ["baseline", "compact-v1", "synthesis-1024-v1"])
+@pytest.mark.parametrize(
+    "style", ["baseline", "compact-v1", "synthesis-1024-v1", "synthesis-2048-v1"]
+)
 @pytest.mark.parametrize("fault", ["none", "unknown", "publication", "cancelled"])
 async def test_one_driver_root_retains_trace_report_and_usage_but_fixture_cannot_pass(
     setup, agent_files, tmp_path, monkeypatch, fault, style
@@ -116,7 +118,9 @@ async def test_one_driver_root_retains_trace_report_and_usage_but_fixture_cannot
         assert result["synthesis_instruction_hash"] == text_sha256(
             FINAL + COMPACT_FINAL if style == "compact-v1" else FINAL
         )
-        assert result["synthesis_output_limit"] == (1024 if style == "synthesis-1024-v1" else 512)
+        assert result["synthesis_output_limit"] == (
+            2048 if style == "synthesis-2048-v1" else 1024 if style == "synthesis-1024-v1" else 512
+        )
         assert result["acceptance_scope"] == "separate_candidate_not_baseline_or_frozen_comparison"
     else:
         assert "synthesis_style" not in result and "acceptance_scope" not in result

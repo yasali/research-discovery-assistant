@@ -136,7 +136,7 @@ def test_counter_larger_allocation_requires_explicit_final_only_permission(agent
         counter.estimate(json.dumps(body), output_ceiling=1024)
 
 
-@pytest.mark.parametrize("ceiling", [True, 513, 2048, None])
+@pytest.mark.parametrize("ceiling", [True, 513, 4096, None])
 def test_counter_rejects_arbitrary_output_permission(agent_files, ceiling):
     counter = AgentCounter(*agent_files)
     wire = next(iter(counter_probe_wires(counter.model_tag).values()))

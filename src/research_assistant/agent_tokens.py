@@ -79,7 +79,7 @@ class _Options(Record):
     temperature: Literal[0]
     seed: Literal[0]
     num_ctx: Literal[24000]
-    num_predict: int = Field(ge=1, le=1024)
+    num_predict: int = Field(ge=1, le=2048)
 
 
 class _Request(Record):
@@ -193,7 +193,7 @@ class AgentCounter:
 
     def estimate(self, wire: str, *, output_ceiling: int = 512) -> CountEstimate:
         try:
-            if type(output_ceiling) is not int or output_ceiling not in (512, 1024):
+            if type(output_ceiling) is not int or output_ceiling not in (512, 1024, 2048):
                 raise ValueError("output permission")
             if not isinstance(wire, str) or not 0 < len(wire.encode()) <= MAX_WIRE_BYTES:
                 raise ValueError("wire bound")

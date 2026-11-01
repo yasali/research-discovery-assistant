@@ -882,7 +882,12 @@ class InvestigationRunner:
         transport: httpx.AsyncBaseTransport | None = None,
         synthesis_style: str = "baseline",
     ):
-        if synthesis_style not in ("baseline", "compact-v1", "synthesis-1024-v1"):
+        if synthesis_style not in (
+            "baseline",
+            "compact-v1",
+            "synthesis-1024-v1",
+            "synthesis-2048-v1",
+        ):
             raise ModelError("invalid_agent_policy")
         self._synthesis_style = synthesis_style
         self.settings, self.counter = settings, counter
@@ -904,7 +909,7 @@ class InvestigationRunner:
 
     @property
     def synthesis_instruction(self) -> str:
-        if self.synthesis_style in ("baseline", "synthesis-1024-v1"):
+        if self.synthesis_style in ("baseline", "synthesis-1024-v1", "synthesis-2048-v1"):
             return FINAL
         if self.synthesis_style == "compact-v1":
             return FINAL + COMPACT_FINAL
@@ -916,6 +921,8 @@ class InvestigationRunner:
             return OUTPUT
         if self.synthesis_style == "synthesis-1024-v1":
             return 1024
+        if self.synthesis_style == "synthesis-2048-v1":
+            return 2048
         raise ModelError("invalid_agent_policy")
 
     def configuration_hash(self, limits: RootLimits) -> str:

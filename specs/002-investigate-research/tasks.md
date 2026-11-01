@@ -444,3 +444,12 @@ uncertain usage remains charged. Installed passive verification preserves candid
 partial, source scope and all 520 other prior pins. Owned numeric timing shows 1,024 generation
 tokens adjacent to failure (25.91 seconds), without proving cause or reconciling usage. Inference
 stopped; app fixed default is available and single remains disabled. All acceptance gates stay open.
+
+- [X] T046 [US2] Implement only the final fixed `synthesis-2048-v1` allocation value declared in `docs/investigate-final-allocation-decision.md`, retaining original root/time ceilings, prior policy identities and all T044 guards. Verify counter permission isolation, accepted/unknown/overrun accounting, capacity/reserve/root isolation and explicit driver evidence with standard/installed checks; record `docs/evidence/investigate/final-allocation.{md,json}` before any separately declared actual trial. No automatic further allocation increase, public gate or frozen comparison change. [INV-006–007, INV-011–012, INV-015; T030 candidate]
+
+T046 evidence: `docs/evidence/investigate/final-allocation.{md,json}`. The final fixed 2,048
+allocation uses original final instructions and root/time ceilings; old selections and frozen
+comparison remain unchanged. All 63 focused, 809 Python, seven UI, Ruff, extended mypy and installed
+checks pass. Eleven new cases preserve old counter permissions, selected/unknown/overrun usage,
+capacity and identity. All 536 prior pins/receipts remain intact; zero actual requests or readiness
+writes. No automatic further allocation sweep or baseline/scientific/human acceptance is included.

@@ -587,3 +587,12 @@ Counter default remains capped at 512. Only an explicit 1,024 ceiling and exact 
 shape may count larger output allocation; reject arbitrary ceilings, full registries or values
 above it. Keep the unchanged input profile/guards, count actual wire bytes and verify that output
 allocation alone does not change rendering. No hidden retry, repair or post-failure budget change.
+
+## T046 final bounded allocation value
+
+Extend the internal allocation family with only `synthesis-2048-v1`, using original final
+instructions and 512 research/2,048 forced synthesis inside the original 4,000 root and deadline.
+Preserve baseline/compact/1,024 identities and all T044 guards. Counter permission 512/1,024
+cannot admit 2,048; explicit 2,048 remains final-only, with larger/arbitrary values denied.
+Use the same configuration/wire/SDK/context/ledger/recovery invariants. Do not add a public knob,
+implicit fallback, automatic allocation sweep or acceptance from software/qualification passes.
