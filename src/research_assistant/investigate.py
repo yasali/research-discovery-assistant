@@ -62,6 +62,11 @@ from research_assistant.contracts import (
     text_sha256,
 )
 from research_assistant.evidence import ModelComparison
+from research_assistant.finish_policies import (
+    SynthesisFinishBinding,
+    synthesis_binding_for_calls,
+    synthesis_runtime,
+)
 from research_assistant.finish_schemas import (
     FinishSchemaBinding,
     FinishView,
@@ -152,6 +157,7 @@ class _Ticket:
     decision: list[dict[str, Any]] | None = None
     description_variant: DescriptionVariantRecord | None = None
     finish_binding: FinishSchemaBinding | None = None
+    synthesis_finish_binding: SynthesisFinishBinding | None = None
 
 
 @dataclass
@@ -291,6 +297,7 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
             if session.description_variant
             else None,
             finish_binding=session.finish_binding,
+            synthesis_finish_binding=session.synthesis_finish_binding,
         )
         session.ticket = ticket
         try:
@@ -407,6 +414,15 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
                         if ticket.finish_binding is not None
                         else {}
                     ),
+                    **(
+                        {
+                            "synthesis_finish_binding": ticket.synthesis_finish_binding.model_dump(
+                                mode="json"
+                            )
+                        }
+                        if ticket.synthesis_finish_binding is not None
+                        else {}
+                    ),
                 }
             )
 
@@ -473,6 +489,7 @@ class _Session:
         self.runner, self.task, self.counting = runner, task, counting
         self.description_variant = copy.deepcopy(runner.counter.description_variant)
         self.finish_binding = runner.counter.finish_binding
+        self.synthesis_finish_binding = runner.counter.synthesis_binding
         self.qualification_directory = qualification_directory(runner.settings, runner.counter)
         self.book = BudgetLedger(runner.store)
         self.context = ToolContext(
@@ -990,6 +1007,8 @@ class InvestigationRunner:
             body += self.counter.description_variant.identity_hash
         if self.counter.finish_binding is not None:
             body += "\nfinish:" + self.counter.finish_binding.identity_hash
+        if self.counter.synthesis_binding is not None:
+            body += "\nsynthesis-finish:" + self.counter.synthesis_binding.identity_hash
         if self.synthesis_style != "baseline":
             body += (
                 "\nsynthesis:"
@@ -1159,6 +1178,11 @@ class InvestigationRunner:
         verify_trace(result, task, manifest, reservations)
         if result.calls and finish_binding_for_calls(result.calls) != self.counter.finish_binding:
             raise StorageError("agent_trace_integrity")
+        if (
+            result.calls
+            and synthesis_binding_for_calls(result.calls) != self.counter.synthesis_binding
+        ):
+            raise StorageError("agent_trace_integrity")
         if result.usage != book.usage(task.task_id, task.owner_id):
             raise StorageError("agent_trace_integrity")
         original = source_reader(self.settings.data_dir, manifest)
@@ -1250,6 +1274,7 @@ class InvestigationRunner:
             host_runtime=host_runtime()
             | {"agent_evidence_kind": result.evidence_kind}
             | finish_runtime(self.counter.finish_binding)
+            | synthesis_runtime(self.counter.synthesis_binding)
             | (
                 {"description_variant_hash": self.counter.description_variant.identity_hash}
                 if self.counter.description_variant is not None

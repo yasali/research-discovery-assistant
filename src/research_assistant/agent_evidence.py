@@ -30,6 +30,11 @@ from research_assistant.evidence import (
     _member,
     validate_supplied_comparison,
 )
+from research_assistant.finish_policies import (
+    synthesis_binding_for_calls,
+    synthesis_binding_from_runtime,
+    synthesis_call_view,
+)
 from research_assistant.finish_schemas import (
     binding_from_runtime,
     finish_binding_for_calls,
@@ -312,9 +317,15 @@ def final_packet(result: InvestigationResult) -> AgentEvidencePacket:
     ):
         raise EvidenceError("agent_finish_unbound")
     binding = finish_binding_for_calls(result.calls)
-    proposed = validate_finish_arguments(
-        native[0]["function"]["arguments"], binding.view if binding is not None else "full"
+    conditional = synthesis_binding_for_calls(result.calls)
+    view = (
+        synthesis_call_view(conditional, call["wire_json"], call["synthesis_only"])
+        if conditional is not None
+        else binding.view
+        if binding is not None
+        else "full"
     )
+    proposed = validate_finish_arguments(native[0]["function"]["arguments"], view)
     if proposed != result.finish:
         raise EvidenceError("agent_finish_unbound")
     return packet
@@ -439,12 +450,13 @@ def verify_trace(
         if any(v != variant for v in declarations):
             raise ValueError("mixed description bindings")
         binding = finish_binding_for_calls(result.calls)
+        conditional = synthesis_binding_for_calls(result.calls)
         registry = (
             agent_tool_definitions(finish_view=binding.view)
             if binding is not None
             else agent_tool_definitions(description_variant=variant)
         )
-        if binding is not None:
+        if binding is not None or conditional is not None:
             from research_assistant.agent_state import SavedCall
 
             for raw in result.calls:
@@ -478,7 +490,28 @@ def verify_trace(
         wire = call["wire_json"]
         body = json.loads(wire)
         if (
-            body["tools"] not in (registry, registry[-1:])
+            conditional is not None
+            and call.get("sdk_matches")
+            and (
+                reserved is None
+                or reserved.kind != "model"
+                or reserved.state != "settled"
+                or reserved.outcome != "ok"
+                or reserved.overrun
+                or reserved.model_identity is None
+                or not call.get("chat_started")
+                or call["actual_input"] is None
+                or call["actual_input"] <= 0
+                or call["actual_output"] is None
+            )
+        ):
+            raise EvidenceError("agent_trace_integrity")
+        if (
+            (conditional is None and body["tools"] not in (registry, registry[-1:]))
+            or (
+                conditional is not None
+                and estimate.counter_profile_hash != conditional.profile_hash
+            )
             or (
                 binding is not None
                 and (
@@ -505,6 +538,13 @@ def verify_trace(
         if reserved is not None and (
             reserved.input_reserved != estimate.estimated_input
             or reserved.output_reserved != body["options"]["num_predict"]
+        ):
+            raise EvidenceError("agent_trace_integrity")
+        if (
+            conditional is not None
+            and reserved is not None
+            and reserved.model_identity is not None
+            and body["model"] != reserved.model_identity.model_tag
         ):
             raise EvidenceError("agent_trace_integrity")
         if call.get("chat_started"):
@@ -572,6 +612,22 @@ def verify_agent_bundle(
     verify_trace(result, bundle.task, bundle.corpus, bundle.reservations)
     try:
         binding = binding_from_runtime(provenance.host_runtime)
+        conditional = synthesis_binding_from_runtime(provenance.host_runtime)
+        if (
+            (
+                conditional is not None
+                and (
+                    binding is not None
+                    or provenance.host_runtime.get("description_variant_hash") is not None
+                )
+            )
+            or (result.calls and conditional != synthesis_binding_for_calls(result.calls))
+            or (
+                conditional is not None
+                and provenance.counter_profile_hash != conditional.profile_hash
+            )
+        ):
+            raise ValueError("synthesis_provenance_identity")
         if (result.calls and binding != finish_binding_for_calls(result.calls)) or (
             binding is not None and provenance.counter_profile_hash != binding.profile_hash
         ):

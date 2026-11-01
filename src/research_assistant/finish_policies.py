@@ -1,13 +1,14 @@
 """Passive fixed conditional finish identities; no runtime or qualification authority."""
 
 import json
+from collections.abc import Sequence
 from typing import Any, Literal, Self
 
 from pydantic import field_validator, model_validator
 
 from research_assistant.contracts import Record, Sha256, canonical_json, text_sha256
 from research_assistant.evidence import ModelComparison
-from research_assistant.finish_schemas import finish_schema
+from research_assistant.finish_schemas import FinishView, finish_schema
 
 SynthesisPolicy = Literal["findings-on-synthesis-v1"]
 
@@ -145,3 +146,72 @@ class SynthesisFinishBinding(Record):
             )
         )
         return text_sha256(canonical_json(baseline))
+
+
+def synthesis_binding_for_calls(calls: Sequence[dict[str, Any]]) -> SynthesisFinishBinding | None:
+    bindings = [
+        SynthesisFinishBinding.model_validate_json(_json(c["synthesis_finish_binding"]))
+        if c.get("synthesis_finish_binding") is not None
+        else None
+        for c in calls
+    ]
+    binding = bindings[0] if bindings else None
+    if any(b != binding for b in bindings) or (
+        binding is not None
+        and any(
+            c.get("finish_binding") is not None or c.get("description_variant") is not None
+            for c in calls
+        )
+    ):
+        raise ValueError("mixed_synthesis_bindings")
+    return binding
+
+
+def synthesis_call_view(binding: SynthesisFinishBinding, wire: str, synthesis: bool) -> FinishView:
+    """Validate host phase and its exact request representation without assets or dispatch."""
+    from research_assistant.acquisition import _json_object, _reject_constant
+    from research_assistant.agent_tokens import _Request, agent_tool_definitions
+    from research_assistant.investigate import FINAL, SYSTEM
+
+    if type(synthesis) is not bool:
+        raise ValueError("host_phase_required")
+    body = json.loads(wire, object_pairs_hook=_json_object, parse_constant=_reject_constant)
+    request = _Request.model_validate_json(_json(body))
+    expected = synthesis_tool_definitions() if synthesis else agent_tool_definitions()
+    if (
+        request.tools != expected
+        or text_sha256(_json(expected))
+        != (binding.synthesis_registry_hash if synthesis else binding.research_registry_hash)
+        or body["stream"] is not False
+        or body["think"] is not False
+        or body.get("format") is not None
+        or _json(body["options"])
+        != _json(dict(temperature=0, seed=0, num_ctx=24000, num_predict=2048 if synthesis else 512))
+        or body["messages"][0]
+        != {"role": "system", "content": SYSTEM + (FINAL if synthesis else "")}
+    ):
+        raise ValueError("synthesis_phase_wire_identity")
+    return "findings-v1" if synthesis else "full"
+
+
+def synthesis_runtime(binding: SynthesisFinishBinding | None) -> dict[str, str]:
+    if binding is None:
+        return {}
+    checked = SynthesisFinishBinding.model_validate_json(canonical_json(binding))
+    return {
+        "synthesis_finish_binding": canonical_json(checked),
+        "synthesis_finish_binding_hash": checked.identity_hash,
+    }
+
+
+def synthesis_binding_from_runtime(runtime: dict[str, str | None]) -> SynthesisFinishBinding | None:
+    keys = ("synthesis_finish_binding", "synthesis_finish_binding_hash")
+    if not any(key in runtime for key in keys):
+        return None
+    raw = runtime.get(keys[0])
+    if not isinstance(raw, str):
+        raise ValueError("missing_synthesis_binding")
+    binding = SynthesisFinishBinding.model_validate_json(raw)
+    if raw != canonical_json(binding) or runtime.get(keys[1]) != binding.identity_hash:
+        raise ValueError("synthesis_runtime_identity")
+    return binding

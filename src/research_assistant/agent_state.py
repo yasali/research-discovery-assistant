@@ -32,6 +32,11 @@ from research_assistant.contracts import (
 )
 from research_assistant.corpus import source_reader
 from research_assistant.evidence import EvidenceError, ModelComparison
+from research_assistant.finish_policies import (
+    SynthesisFinishBinding,
+    synthesis_binding_for_calls,
+    synthesis_call_view,
+)
 from research_assistant.finish_schemas import (
     FinishSchemaBinding,
     finish_binding_for_calls,
@@ -67,9 +72,26 @@ class SavedCall(Record):
     decision: tuple[Decision, ...] | None = Field(default=None, max_length=6)
     description_variant: DescriptionVariantRecord | None = None
     finish_binding: FinishSchemaBinding | None = None
+    synthesis_finish_binding: SynthesisFinishBinding | None = None
 
     @model_validator(mode="after")
     def finish_identity(self) -> "SavedCall":
+        conditional = self.synthesis_finish_binding
+        if conditional is not None:
+            if (
+                self.description_variant is not None
+                or self.finish_binding is not None
+                or self.estimate.counter_profile_hash != conditional.profile_hash
+            ):
+                raise ValueError("synthesis_profile_identity")
+            view = synthesis_call_view(conditional, self.wire_json, self.synthesis_only)
+            if self.sdk_matches and self.public_response is not None:
+                calls = self.public_response.tool_calls
+                if any(c.function.name == "ModelComparison" for c in calls) and len(calls) != 1:
+                    raise ValueError("mixed_conditional_finish")
+                for call in calls:
+                    if call.function.name == "ModelComparison":
+                        validate_finish_arguments(call.function.arguments, view)
         binding = self.finish_binding
         if binding is not None:
             if (
@@ -82,6 +104,12 @@ class SavedCall(Record):
                     if call.function.name == "ModelComparison":
                         validate_finish_arguments(call.function.arguments, binding.view)
         return self
+
+    @property
+    def finish_view(self) -> Literal["full", "findings-v1"]:
+        if self.synthesis_finish_binding is not None:
+            return "findings-v1" if self.synthesis_only else "full"
+        return self.finish_binding.view if self.finish_binding is not None else "full"
 
 
 class InvestigationCheckpoint(Record):
@@ -136,12 +164,13 @@ def history(
     """Rebuild only validated public messages; missing tools must form the last group's suffix."""
     messages: list[AnyMessage] = [HumanMessage(content=user_content(task.request))]
     finish_binding_for_calls(result.calls)
+    synthesis_binding_for_calls(result.calls)
     tools = [SuppliedTool.model_validate_json(json.dumps(t)) for t in result.tools]
     consumed, seen = 0, set()
     pending: list[dict[str, Any]] = []
     for raw in result.calls:
         call = SavedCall.model_validate_json(json.dumps(raw))
-        view = call.finish_binding.view if call.finish_binding is not None else "full"
+        view = call.finish_view
         if not call.sdk_matches:
             if result.stop_code is None:
                 raise ValueError("unaccepted continuation")
@@ -251,6 +280,8 @@ class AgentState:
                     raise ValueError("description binding differs")
                 if saved.finish_binding != runner.counter.finish_binding:
                     raise ValueError("finish binding differs")
+                if saved.synthesis_finish_binding != runner.counter.synthesis_binding:
+                    raise ValueError("synthesis binding differs")
                 if call.get("sdk_matches"):
                     reserved = next(
                         (r for r in records if r.operation_id == call.get("operation_id")), None

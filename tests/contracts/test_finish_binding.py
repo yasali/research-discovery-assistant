@@ -78,7 +78,7 @@ def test_runtime_binding_is_canonical_self_contained_and_asset_free(binding, mon
             binding_from_runtime(damaged)
 
 
-def constructed_candidate(bundle, report, counter):
+def constructed_candidate(bundle, report, counter, *, conditional=False):
     """Rebuild only synthetic public records, without mutating any source journal or object."""
     objects = {obj.digest: obj.text for obj in bundle.objects}
     provenance = RunProvenance.model_validate_json(objects[bundle.task.manifest_hash])
@@ -87,15 +87,25 @@ def constructed_candidate(bundle, report, counter):
     for raw in original.calls:
         changed = copy.deepcopy(raw)
         body = json.loads(changed["wire_json"])
-        body["tools"] = counter.tools[-1:] if len(body["tools"]) == 1 else counter.tools
+        if conditional:
+            body["tools"] = counter.synthesis_tools if changed["synthesis_only"] else counter.tools
+            body["options"]["num_predict"] = 2048 if changed["synthesis_only"] else 512
+        else:
+            body["tools"] = counter.tools[-1:] if len(body["tools"]) == 1 else counter.tools
         wire = encoded(body)
-        estimate = counter.estimate(wire)
+        estimate = (
+            counter.estimate(wire, output_ceiling=2048)
+            if conditional and changed["synthesis_only"]
+            else counter.estimate(wire)
+        )
         changed.update(
             wire_json=wire,
             estimate=estimate.model_dump(mode="json"),
             sdk_request_hash=text_sha256(wire),
-            finish_binding=counter.finish_binding.model_dump(mode="json"),
         )
+        changed["synthesis_finish_binding" if conditional else "finish_binding"] = (
+            counter.synthesis_binding if conditional else counter.finish_binding
+        ).model_dump(mode="json")
         calls.append(changed)
         estimates[changed["operation_id"]] = estimate
         for packet in original.evidence_packets:
@@ -105,7 +115,22 @@ def constructed_candidate(bundle, report, counter):
                 )
     result = original.model_copy(update={"calls": tuple(calls), "evidence_packets": tuple(packets)})
     reservations = tuple(
-        r.model_copy(update={"input_reserved": estimates[r.operation_id].estimated_input})
+        r.model_copy(
+            update={
+                "input_reserved": estimates[r.operation_id].estimated_input,
+                **(
+                    {
+                        "output_reserved": next(
+                            json.loads(c["wire_json"])["options"]["num_predict"]
+                            for c in calls
+                            if c["operation_id"] == r.operation_id
+                        )
+                    }
+                    if conditional
+                    else {}
+                ),
+            }
+        )
         if r.operation_id in estimates
         else r
         for r in bundle.reservations
@@ -121,6 +146,8 @@ def constructed_candidate(bundle, report, counter):
         }
     )
     packet = packets[-1]
+    from research_assistant.finish_policies import synthesis_runtime
+
     provenance = provenance.model_copy(
         update={
             "agent_trace_hash": text_sha256(canonical_json(result)),
@@ -128,7 +155,12 @@ def constructed_candidate(bundle, report, counter):
             "configuration_hash": task.configuration_hash,
             "prompt_hash": packet.prompt_hash,
             "packet_object_hash": text_sha256(canonical_json(packet)),
-            "host_runtime": provenance.host_runtime | finish_runtime(counter.finish_binding),
+            "host_runtime": provenance.host_runtime
+            | (
+                synthesis_runtime(counter.synthesis_binding)
+                if conditional
+                else finish_runtime(counter.finish_binding)
+            ),
         }
     )
     report = report.model_copy(
