@@ -474,3 +474,5 @@ raw/private retention. All 66 focused, 822 Python, seven UI, Ruff, extended mypy
 container checks pass; thirteen new cases retain compatibility/privacy. Application package/lock,
 all 552 pins and current receipts are unchanged; zero actual requests/readiness writes. Old errors
 remain unclassified and acceptance gates open pending a separately declared observation.
+
+- [ ] T049 [US2] Execute only the separately declared `docs/investigate-native-error-trial-plan.md` observation after T048 checks: one counter refresh, full read-only native evidence reuse validation and at most one fresh unchanged-allocation agent root using the pinned v3 observer. Retain all outcomes/site/fault enums/unknown usage in `docs/evidence/investigate/native-error-trial.{md,json}`, then stop inference before a corrective design. No retroactive old-body classification, allocation sweep or public/scientific/human acceptance. [INV-007, INV-011–012, INV-015; T030 provider diagnosis]
