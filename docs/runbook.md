@@ -360,3 +360,11 @@ passes do not accept the selected model's report behavior. Inference and allocat
 stopped. Further work requires independent provider/native completion diagnosis, not another
 allocation sweep. Port 8002 serves verified code with fixed default/enabled and single disabled;
 all human/source/scientific/comparison/release gates remain open.
+
+T048's [source-derived diagnostic fix](evidence/investigate/native-error-observer.md) passes 822
+Python and seven UI checks without changing the application package. T049's [one observation](evidence/investigate/native-error-trial.md)
+now reports native tool argument JSON `unexpected_eof`. The actual agent still fails; unknown usage
+remains charged and old bodies are not reclassified. Counter 5/5 passed, while compatible native
+evidence was fully reused with no new native calls. Inference stopped. The next bounded design
+must assess a smaller versioned finish schema across binding/profile/qualification/portable-trace
+boundaries; no malformed-output repair, larger allocation or public acceptance follows this label.

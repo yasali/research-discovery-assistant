@@ -475,4 +475,14 @@ container checks pass; thirteen new cases retain compatibility/privacy. Applicat
 all 552 pins and current receipts are unchanged; zero actual requests/readiness writes. Old errors
 remain unclassified and acceptance gates open pending a separately declared observation.
 
-- [ ] T049 [US2] Execute only the separately declared `docs/investigate-native-error-trial-plan.md` observation after T048 checks: one counter refresh, full read-only native evidence reuse validation and at most one fresh unchanged-allocation agent root using the pinned v3 observer. Retain all outcomes/site/fault enums/unknown usage in `docs/evidence/investigate/native-error-trial.{md,json}`, then stop inference before a corrective design. No retroactive old-body classification, allocation sweep or public/scientific/human acceptance. [INV-007, INV-011–012, INV-015; T030 provider diagnosis]
+- [X] T049 [US2] Execute only the separately declared `docs/investigate-native-error-trial-plan.md` observation after T048 checks: one counter refresh, full read-only native evidence reuse validation and at most one fresh unchanged-allocation agent root using the pinned v3 observer. Retain all outcomes/site/fault enums/unknown usage in `docs/evidence/investigate/native-error-trial.{md,json}`, then stop inference before a corrective design. No retroactive old-body classification, allocation sweep or public/scientific/human acceptance. [INV-007, INV-011–012, INV-015; T030 provider diagnosis]
+
+T049 assessment: `docs/evidence/investigate/native-error-trial.{md,json}`. Counter 5/5 passed and
+native evidence was fully validated/reused with zero new native calls. The one unchanged-allocation
+agent failed 0/1; v3 now records provider-reported native argument JSON `unexpected_eof`. No name,
+raw/private output or error hash is retained; old bodies are not reclassified. Seven new chats
+used 29,576 input/2,181 output and one tool; 8,574/2,048 uncertain usage remains charged. Installed
+passive verification, unchanged native receipt and 553 other prior pins preserve every failure.
+Inference stopped; T030/T031/T020 and all non-software gates remain open.
+
+- [ ] T050 [US2] Before another runtime change or actual generation, audit and specify a smaller explicitly versioned native finish-schema candidate in `docs/investigate-finish-schema-decision.md`: measure its public structural size offline, prove proposed output remains a subset of full ModelComparison validation, and map framework ToolStrategy binding, counter/profile identity, isolated qualifications, portable trace/checkpoint/provenance and frozen T019 compatibility. Preserve all old protocols/evidence, source authority, root/time limits and original nine criteria; do not repair the malformed response or invent semantic/source/human evidence. Record the bounded design/analysis before appending dependency-ordered implementation tasks. [INV-006–007, INV-011–012, INV-015; T030 native EOF follow-up]
