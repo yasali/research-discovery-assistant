@@ -349,3 +349,14 @@ original criteria, failed roots and the frozen T019 parent remain unchanged. No 
 declared. Port 8002 runs the verified code; passive page/mode reads confirm fixed default and
 single disabled. Do not accept the baseline, comparison, semantic/source quality or human learning
 from these software/qualification results.
+
+T044's [isolated allocation](evidence/investigate/synthesis-allocation.md) and T046's
+[final fixed value](evidence/investigate/final-allocation.md) pass 809 Python tests and seven UI
+checks, with unchanged baseline/compact identities, original 4,000-output root and frozen T019.
+Their actual trials [T045 at 1,024](evidence/investigate/synthesis-allocation-trial.md) and
+[T047 at 2,048](evidence/investigate/final-allocation-trial.md) both passed counter/native gates
+but failed final synthesis. All failures/unknown charges remain intact; qualification and fixture
+passes do not accept the selected model's report behavior. Inference and allocation increases have
+stopped. Further work requires independent provider/native completion diagnosis, not another
+allocation sweep. Port 8002 serves verified code with fixed default/enabled and single disabled;
+all human/source/scientific/comparison/release gates remain open.

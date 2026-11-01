@@ -1,0 +1,139 @@
+{
+  "checkpoint": "T047",
+  "date": "2026-11-01",
+  "status": "final_allocation_candidate_failed_0_of_1",
+  "code_hash": "71c03f8d0aff8563dd4d92e786f0efc85e280703e95c18ad1cfa4c441de76756",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "plan_hash": "a2c454a0d7dcb9e398a6644888462be5aa917e2b198362d6d3783b78f615bd6c",
+  "synthesis_style": "synthesis-2048-v1",
+  "output_allocation": {
+    "research": 512,
+    "forced_synthesis": 2048,
+    "root_output": 4000
+  },
+  "candidate_exercised": true,
+  "first_request_unchanged": true,
+  "counter_passed": 5,
+  "counter_planned": 5,
+  "native_passed": 10,
+  "native_planned": 10,
+  "agent_passed": 0,
+  "agent_planned": 1,
+  "criteria": {
+    "bundle_verified": true,
+    "cited_model_report": false,
+    "known_usage": false,
+    "model_dispatch": true,
+    "model_selected_research": true,
+    "native_finish": false,
+    "no_report_error": false,
+    "partial_scope": true,
+    "supplied_passages": true
+  },
+  "agent_record": "experiments/agent-smoke/b2be80ca95ee4398892a43aff43676d9/result.json",
+  "task_id": "agent-check:b2be80ca95ee4398892a43aff43676d9",
+  "owner_id": "local-agent-check",
+  "agent_duration_seconds": 71.78298325001379,
+  "agent_usage": {
+    "accounting": "reported_and_reserved",
+    "input_tokens": 12436,
+    "model_calls": 2,
+    "output_tokens": 2109,
+    "tool_attempts": 1,
+    "unresolved": 1
+  },
+  "aggregate_usage": {
+    "model_calls": 17,
+    "tool_attempts": 10,
+    "input_tokens": 67070,
+    "output_tokens": 2574,
+    "unresolved": 1
+  },
+  "provider_requests": 84,
+  "chat_dispatch_attempts": 17,
+  "envelope_observations": [
+    {
+      "code_matches_status": null,
+      "encoded": null,
+      "error_node": "string",
+      "exception_code": null,
+      "known_fields": [
+        "error"
+      ],
+      "message_form": "text",
+      "message_path": "error",
+      "model_binding": "absent",
+      "other_field_count": 0,
+      "payload_state": "valid_object",
+      "phase": "agent",
+      "schema_version": "diagnostic-error-envelope-v2",
+      "status": 500,
+      "structured_type": null,
+      "terms": []
+    }
+  ],
+  "uncertain_input_reserved": 8576,
+  "uncertain_output_reserved": 2048,
+  "report_status": "partial",
+  "material_claims": 0,
+  "citations": 2,
+  "installed_bundle_verified": true,
+  "old_receipts_archived": 2,
+  "prior_pins_unchanged_except_active": 536,
+  "backend_log_observation": {
+    "from_byte": 452823,
+    "to_byte": 519756,
+    "chat_records": 17,
+    "failed_chat_records": [
+      {
+        "local_log_timestamp": "2026/11/01 - 16:28:41",
+        "status": 500,
+        "timings": [
+          {
+            "phase": "prompt",
+            "milliseconds": 8583.44,
+            "tokens": 4079
+          },
+          {
+            "phase": "generation",
+            "milliseconds": 48685.82,
+            "tokens": 2048
+          },
+          {
+            "phase": "total",
+            "milliseconds": 57269.26,
+            "tokens": 6127
+          }
+        ]
+      }
+    ],
+    "raw_text_retained": false,
+    "usage_reconciliation": false
+  },
+  "application_usage_reconciled_from_logs": false,
+  "source_requests": 0,
+  "comparison_roots": 0,
+  "baseline_accepted": false,
+  "public_single": "blocked",
+  "further_allocation_sweep": "stopped_not_included",
+  "local_ui_http": 200,
+  "local_modes": {
+    "default": "fixed",
+    "fixed_enabled": true,
+    "single_enabled": false
+  },
+  "files": {
+    "experiments/investigate-final-allocation/a2c454a0d7dcb9e398a6644888462be5aa917e2b198362d6d3783b78f615bd6c/observer.py": "de9b1fc1377ff2d6e59c0a7557e74203936fa22a6cb30334a3a5304d140f8eb6",
+    "experiments/investigate-final-allocation/a2c454a0d7dcb9e398a6644888462be5aa917e2b198362d6d3783b78f615bd6c/result.json": "24400a3dec15fee5cdd490e121b1a5221a5dcd3e4c9b623229ae6646ce45a9ef",
+    "experiments/investigate-final-allocation/a2c454a0d7dcb9e398a6644888462be5aa917e2b198362d6d3783b78f615bd6c/execution-driver.py": "987b6358cae57cf0ec788cadde27fda3f20abf9319adcf4b4e9ae01e6fa144b7",
+    "experiments/investigate-final-allocation/a2c454a0d7dcb9e398a6644888462be5aa917e2b198362d6d3783b78f615bd6c/declared-plan.md": "655650866f183d2cbd06a1bcbb9a65a349856544f4655eeec99688d2b1509c46",
+    "experiments/investigate-final-allocation/a2c454a0d7dcb9e398a6644888462be5aa917e2b198362d6d3783b78f615bd6c/passive-check.py": "d70aecd568a6013085a2627120310d80ddfcbc7ec7881f9cc8788bf788e98518",
+    "experiments/investigate-final-allocation/a2c454a0d7dcb9e398a6644888462be5aa917e2b198362d6d3783b78f615bd6c/backend-log-metadata.json": "cb2996008946301e945883b791dcd45dcf47aa50a2d38f06aa65b2abbcf85c6d",
+    "experiments/investigate-final-allocation/a2c454a0d7dcb9e398a6644888462be5aa917e2b198362d6d3783b78f615bd6c/declared-plan.json": "a2c454a0d7dcb9e398a6644888462be5aa917e2b198362d6d3783b78f615bd6c",
+    "experiments/investigate-final-allocation/a2c454a0d7dcb9e398a6644888462be5aa917e2b198362d6d3783b78f615bd6c/prior-active/agent-counter-active.json": "8e5bec506b2366fc1f5708c77d23b09381378eb83903114b577fa01f44b7829d",
+    "experiments/investigate-final-allocation/a2c454a0d7dcb9e398a6644888462be5aa917e2b198362d6d3783b78f615bd6c/prior-active/agent-capability-active.json": "d15ca33177ced0071d118c82965877a9e77036a152e157018eecd1b58f4cf7dc",
+    "experiments/agent-counter-smoke/27b3aa7e2eac436ebe421823d8c89538/result.json": "9a93628a3da9bf322663a058d25bde1503df5616433c4bc729af5b90b2bb9d12",
+    "experiments/agent-capability-query-copy/55d0f29a15bf407e95a54621b70fbfdd/result.json": "bb4cfbeaa5c9a75cc5e525c65f94f319935ff9df48a883a693f493f0a199b037",
+    "experiments/agent-smoke/b2be80ca95ee4398892a43aff43676d9/result.json": "58f1883796ae085e23304c2c90460241f39c350ed2296599c5910aca30e0fa0d"
+  }
+}

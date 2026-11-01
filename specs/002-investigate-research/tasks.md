@@ -454,4 +454,12 @@ checks pass. Eleven new cases preserve old counter permissions, selected/unknown
 capacity and identity. All 536 prior pins/receipts remain intact; zero actual requests or readiness
 writes. No automatic further allocation sweep or baseline/scientific/human acceptance is included.
 
-- [ ] T047 [US2] Execute only the separately declared `docs/investigate-final-allocation-trial-plan.md` sequence after T046 verification: one current-code counter/native batch and at most one fresh `synthesis-2048-v1` original-root-budget agent check with original instructions/nine criteria. Preserve all prior failures, receipt bytes, unknown usage and candidate scope in `docs/evidence/investigate/final-allocation-trial.{md,json}`; then stop inference. No further allocation sweep, public baseline/T019 or scientific/human/release acceptance is included. [INV-006–007, INV-011–012, INV-015; T030 candidate trial]
+- [X] T047 [US2] Execute only the separately declared `docs/investigate-final-allocation-trial-plan.md` sequence after T046 verification: one current-code counter/native batch and at most one fresh `synthesis-2048-v1` original-root-budget agent check with original instructions/nine criteria. Preserve all prior failures, receipt bytes, unknown usage and candidate scope in `docs/evidence/investigate/final-allocation-trial.{md,json}`; then stop inference. No further allocation sweep, public baseline/T019 or scientific/human/release acceptance is included. [INV-006–007, INV-011–012, INV-015; T030 candidate trial]
+
+T047 assessment: `docs/evidence/investigate/final-allocation-trial.{md,json}`. Counter 5/5 and
+native 10/10 passed; the original-instruction 2,048-final agent failed 0/1 at HTTP 500. Seventeen
+chats used 67,070 input/2,574 output and ten tools; 8,576/2,048 uncertain usage is retained. Installed
+passive verification preserves selected allocation, original criteria, partial and all 536 other
+prior pins. Numeric timing shows 2,048 generated tokens adjacent to failure without establishing
+cause or reconciling usage. Inference and further allocation increases stopped. App is current,
+fixed default/enabled and single disabled; T030/T031/T020 and all non-software gates remain open.
