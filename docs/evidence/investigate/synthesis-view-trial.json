@@ -1,0 +1,230 @@
+{
+  "checkpoint": "T061",
+  "date": "2026-11-01",
+  "status": "assessed_failed_supplemental_synthesis_gate",
+  "sequence_record": "experiments/synthesis-finish-variants/bba8de2243e283cfdc62aa5398406cd9a23c576c84cc65be07bbf1b74b5d7d0a/trial-sequences/bbe5a2ef7068a62333880c342b315066c3a68b0567d7e4b90fdfd31a4d5c410a/result.json",
+  "sequence_hash": "67d2d4996ff30cf6bd1f5358f724ce0eb0d4a073d50ab7f9a7b84607458678ad",
+  "prepared_plan_hash": "bbe5a2ef7068a62333880c342b315066c3a68b0567d7e4b90fdfd31a4d5c410a",
+  "execution_declaration_hash": "5c37a1f52069e26ebd5f6afea868b711203b2e68c445edd5a6ec926b4d5a8727",
+  "harness_commit": "85ba1bbd146e5d48ca2eeabaa75267ff47d31987",
+  "harness_hash": "a84dacfafcbe8b351a7def636ac436c2aff2baea1e37a05a5dcaad70cbadc697",
+  "pins_hash": "63859200dd9d9b473eb0da08e4fdd0d40039ffba619828def924ec3943627225",
+  "prior_pins_unchanged": 671,
+  "code_hash": "d6df1fdff62448402e91e0b994cc1468721fd4c42e0fe234a00f64a53e1a6a90",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "wheel_hash": "34dafa0cc9b05c4629f5ba6a1d018f0d14364b485b38a61fdf82f439c9e52c8e",
+  "python_passed": 1048,
+  "python_deselected": 1,
+  "new_driver_cases": 70,
+  "ui_passed": 7,
+  "ruff": "passed",
+  "format": "passed",
+  "mypy_files": 55,
+  "phase_results": [
+    {
+      "actual_agent_check_passed": null,
+      "checks_passed": null,
+      "finished_at": "2026-11-01T22:13:42.432769+00:00",
+      "name": "counter",
+      "native_gate_passed": null,
+      "probe_outcomes": [],
+      "record": "experiments/synthesis-finish-variants/bba8de2243e283cfdc62aa5398406cd9a23c576c84cc65be07bbf1b74b5d7d0a/agent-counter-smoke/ab56fccd636945b4a34bbfd8f84cdb44/result.json",
+      "result_hash": "56a5ca4518fd6cfeddeabe4ef49c378990450eccaa0e8ec198ef9a6225a3a7e4",
+      "started_at": "2026-11-01T22:13:21.594900+00:00",
+      "status": "passed",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 14719,
+        "model_calls": 5,
+        "output_tokens": 70,
+        "tool_attempts": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "actual_agent_check_passed": null,
+      "checks_passed": true,
+      "finished_at": "2026-11-01T22:14:09.860257+00:00",
+      "name": "native_research",
+      "native_gate_passed": true,
+      "probe_outcomes": [
+        {
+          "probe_id": "native-search",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-paper",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-passages",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-read",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-frozen-text",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-parallel",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-finish",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-after-result",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-unknown",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-injection",
+          "status": "passed"
+        }
+      ],
+      "record": "experiments/synthesis-finish-variants/bba8de2243e283cfdc62aa5398406cd9a23c576c84cc65be07bbf1b74b5d7d0a/agent-capability-query-copy/73457cc864f844bcbc9bf1354645a53b/result.json",
+      "result_hash": "303fb90b6e28d5c3c4f0f3e97408ffb837bf4410d8d71cb59800add778f712d8",
+      "started_at": "2026-11-01T22:13:43.003744+00:00",
+      "status": "passed",
+      "usage": {
+        "input_tokens": 37492,
+        "model_calls": 10,
+        "output_tokens": 393,
+        "tool_attempts": 9,
+        "unresolved": 0
+      }
+    },
+    {
+      "actual_agent_check_passed": null,
+      "checks_passed": false,
+      "finished_at": "2026-11-01T22:14:20.014393+00:00",
+      "name": "native_synthesis",
+      "native_gate_passed": false,
+      "probe_outcomes": [
+        {
+          "probe_id": "native-finish",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-after-result",
+          "status": "failed"
+        },
+        {
+          "probe_id": "native-injection",
+          "status": "passed"
+        }
+      ],
+      "record": "experiments/synthesis-finish-variants/bba8de2243e283cfdc62aa5398406cd9a23c576c84cc65be07bbf1b74b5d7d0a/agent-capability-synthesis/44e7a2dbebc94f458dbbd301f597ef37/result.json",
+      "result_hash": "8d3a6b2ee619554c93e5da8f5b377aed0963d3e2dbfbde38701394665376684a",
+      "started_at": "2026-11-01T22:14:10.392672+00:00",
+      "status": "failed",
+      "usage": {
+        "input_tokens": 2840,
+        "model_calls": 3,
+        "output_tokens": 186,
+        "tool_attempts": 2,
+        "unresolved": 0
+      }
+    },
+    {
+      "name": "agent",
+      "status": "not_started"
+    }
+  ],
+  "usage": {
+    "model_calls": 18,
+    "tool_attempts": 11,
+    "input_tokens": 55051,
+    "output_tokens": 649,
+    "unresolved": 0
+  },
+  "actual_chat_attempts": 18,
+  "provider_request_attempts": 90,
+  "all_http_statuses_200": true,
+  "guard_denials": [],
+  "observer_records": [],
+  "observer_failed": false,
+  "observer_truncated": false,
+  "source_requests": 0,
+  "actual_agent_started": false,
+  "overall_actual_readiness": false,
+  "failure": {
+    "probe_id": "native-after-result",
+    "error": "invalid_tool_arguments",
+    "actual_gap_count": 4,
+    "declared_max_gaps": 3,
+    "findings_count": 0,
+    "actual_input": 1008,
+    "actual_output": 68,
+    "full_arguments_validator": "passed",
+    "bounded_arguments_validator": "rejected",
+    "provider_bound_enforcement_cause": "not_established",
+    "old_agent_EOF_hypothesis": "untested_agent_not_started"
+  },
+  "model_identity": {
+    "context_tokens": 262144,
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+    "runtime_version": "0.40.11",
+    "template_hash": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+    "template_source": "gguf_chat_template",
+    "tokenizer_model": "gpt2"
+  },
+  "new_candidate_pointer_hashes": {
+    "data/qualifications/synthesis-finish-variants/bba8de2243e283cfdc62aa5398406cd9a23c576c84cc65be07bbf1b74b5d7d0a/agent-counter-active.json": "74eacdb8da0a8c4c35551315dfe4747082f0dc8b83e19a2b054f5bc9523b38ef",
+    "data/qualifications/synthesis-finish-variants/bba8de2243e283cfdc62aa5398406cd9a23c576c84cc65be07bbf1b74b5d7d0a/agent-capability-active.json": "3e9b77e3e2d89a1f3b13f8bd4fff099ca7635bc3ae0609647ca17c8a86dd3967",
+    "data/qualifications/synthesis-finish-variants/bba8de2243e283cfdc62aa5398406cd9a23c576c84cc65be07bbf1b74b5d7d0a/synthesis-final/agent-capability-active.json": "93677ae6192ac019bbb297d9fd2a201c0bf62092b2a90480e8c99b8416a85066"
+  },
+  "preflight": "passed_zero_provider_requests_unclaimed_readonly_SQLite",
+  "source_passive": "passed_14_roots_wire_usage_snapshot_assessments_receipts",
+  "installed_passive": "passed_same_14_roots",
+  "historical_T049": "old_failure_unknown_charge_preserved",
+  "historical_T055": "8_of_10_failed_unchanged",
+  "service": {
+    "old_listener_absent": true,
+    "installed_app_version": "0.40.11",
+    "started_pid": 99751,
+    "binary": "/Applications/Ollama.app/Contents/Resources/ollama",
+    "bind": "127.0.0.1:11434",
+    "asset_pruning": false,
+    "raw_output": "discarded",
+    "raw_provider_logs_read": false,
+    "warmup_requests": 0,
+    "inference_settings_changed": false,
+    "stopped_after_sequence": true
+  },
+  "retries": 0,
+  "repairs": 0,
+  "replacement_sequences": 0,
+  "public_single": "blocked",
+  "frozen_comparison": "15_slots_unstarted",
+  "source_semantic_human_release": "not_accepted",
+  "github_workflows_created": 0,
+  "repeat_preflight": "rejected_already_claimed_before_IO_no_second_execute",
+  "convergence": {
+    "outcome": "tasks_appended",
+    "functional_requirements": 15,
+    "success_criteria": 6,
+    "acceptance_scenarios": 13,
+    "existing_task_descriptions": 61,
+    "plan_phases": 8,
+    "constitution_principles": 5,
+    "new_high_partial_findings": 1,
+    "new_software_contradictions": 0,
+    "new_tasks": [
+      "T062"
+    ],
+    "existing_acceptance_tasks_open": [
+      "T030",
+      "T031",
+      "T020"
+    ]
+  }
+}

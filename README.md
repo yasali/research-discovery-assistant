@@ -308,6 +308,8 @@ preserves the full research registry and narrows the native finish schema only f
 synthesis. It requires both original-ten research and supplemental-three synthesis gates.
 Software verification passes 978 Python tests and seven UI checks; the
 [distribution/convergence record](docs/evidence/investigate/synthesis-compatibility.md) covers
-installed wheel and offline container checks. The [next bounded actual assessment](docs/investigate-synthesis-view-trial-plan.md)
-is prepared and unstarted. T055 remains failed 8/10, and public single, the frozen comparison,
+installed wheel and offline container checks. The [T061 actual assessment](docs/evidence/investigate/synthesis-view-trial.md)
+passed counter 5/5 and original research 10/10, then failed supplemental synthesis 2/3: one
+response returned four gaps where three are allowed. The agent did not start, and inference stopped.
+The verified harness raises the software total to 1,048 Python tests and seven UI checks. T055 remains failed 8/10, and public single, the frozen comparison,
 source/semantic review, human learning and release gates remain open.

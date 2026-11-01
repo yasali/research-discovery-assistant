@@ -1,0 +1,9 @@
+{
+  "schema_version": "conditional-synthesis-execution-v1",
+  "state": "frozen_not_started",
+  "prepared_plan_hash": "bbe5a2ef7068a62333880c342b315066c3a68b0567d7e4b90fdfd31a4d5c410a",
+  "driver_hash": "a84dacfafcbe8b351a7def636ac436c2aff2baea1e37a05a5dcaad70cbadc697",
+  "pins_hash": "63859200dd9d9b473eb0da08e4fdd0d40039ffba619828def924ec3943627225",
+  "wheel_hash": "34dafa0cc9b05c4629f5ba6a1d018f0d14364b485b38a61fdf82f439c9e52c8e",
+  "harness_commit": "85ba1bbd146e5d48ca2eeabaa75267ff47d31987"
+}

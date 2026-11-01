@@ -155,3 +155,20 @@ the existing learning records already retain the other obligations and are not d
 T060 prepares but does not execute T061. T055's 8/10 failure remains unchanged, as do baseline
 pointer bytes, all fifteen unstarted comparison slots and every human/release gate. Evidence is
 `docs/evidence/investigate/synthesis-compatibility.{md,json}`. No reviewer checklist was edited.
+
+## T061 actual outcome recheck — 1 November 2026
+
+The frozen sequence passes counter 5/5 and original research 10/10, but supplemental synthesis
+fails 2/3: native-after-result supplies four gaps under maximum three. All proposals use finish;
+valid native JSON and historical full-schema acceptance do not satisfy the bounded contract.
+The host rejects correctly, every call has known usage, no agent runs and generation stops.
+No source/schema/expectation is changed to make the response pass. All 671 prior pins and old
+unknown charges remain intact. The application/lock/checkpoint and full research wires retain
+T060 identities; 1,048 Python/seven UI/Ruff/extended mypy pass before the frozen harness runs.
+
+Within the existing fifteen requirements/six success criteria/thirteen scenarios/eight plan phases/
+five principles, this adds one HIGH/partial acceptance finding under INV-005/006 and SC-002/004.
+There is no new software contradiction or constitutional exception. Append only T062 for an
+explicit read-only cardinality assessment and bounded correction decision before any implementation
+or separately declared generation. T030/T031/T020, human/source/semantic/release gates and all
+fifteen T019 slots stay open/unstarted. The failed gate is not model-quality acceptance.

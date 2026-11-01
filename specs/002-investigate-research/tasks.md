@@ -592,7 +592,7 @@ T060 and T055/public/frozen-T019/source/semantic/human/release gates retain thei
 
 ## Phase 15: Convergence
 
-- [ ] T061 [US2] Assess only the separately prepared `docs/investigate-synthesis-view-trial-plan.md` conditional candidate after T060: freeze/test/pin a new exclusive bounded execution harness and all declaration/code/profile/model/source/observer/wheel/prior-outcome identities before any request. Run one fresh conditional five-shape counter batch, one unchanged original-ten full-research native batch, one separately receipted supplemental-three forced-synthesis native batch and at most one original-root `synthesis-2048-v1` agent check, each only after preceding gates pass. Require combined current readiness, exact research-result linkage and original question/nine criteria; stop on first failed phase, retain all denominators/known or unresolved usage and stop inference after this one sequence. Preserve every old baseline/candidate pointer and T055 failure; no public/default/frozen-T019/source/semantic/human/release acceptance or automatic replacement. Record `docs/evidence/investigate/synthesis-view-trial.{md,json}`. Per INV-005–008, INV-010–012, INV-SC-002/004 and T030 (partial, HIGH). [depends T060; not automatically executed by T060]
+- [X] T061 [US2] Assess only the separately prepared `docs/investigate-synthesis-view-trial-plan.md` conditional candidate after T060: freeze/test/pin a new exclusive bounded execution harness and all declaration/code/profile/model/source/observer/wheel/prior-outcome identities before any request. Run one fresh conditional five-shape counter batch, one unchanged original-ten full-research native batch, one separately receipted supplemental-three forced-synthesis native batch and at most one original-root `synthesis-2048-v1` agent check, each only after preceding gates pass. Require combined current readiness, exact research-result linkage and original question/nine criteria; stop on first failed phase, retain all denominators/known or unresolved usage and stop inference after this one sequence. Preserve every old baseline/candidate pointer and T055 failure; no public/default/frozen-T019/source/semantic/human/release acceptance or automatic replacement. Record `docs/evidence/investigate/synthesis-view-trial.{md,json}`. Per INV-005–008, INV-010–012, INV-SC-002/004 and T030 (partial, HIGH). [depends T060; not automatically executed by T060]
 
 T060 evidence: `docs/evidence/investigate/synthesis-compatibility.{md,json}`. T059's unchanged
 application sources retain 978 Python/seven UI/Ruff/extended-mypy verification. The final README
@@ -606,3 +606,19 @@ five principles, with no new software contradiction. Convergence appends only T0
 prepared fresh counter-five/research-ten/synthesis-three/one-agent assessment; it is unstarted and
 requires a newly frozen tested harness. Zero actual provider/source requests or real qualification
 writes; all fifteen T019 slots and human/source/semantic/release gates retain prior status.
+
+T061 assessment: `docs/evidence/investigate/synthesis-view-trial.{md,json}`. Frozen harness 85ba1bb
+ran once after zero-provider read-only preflight: counter 5/5 and original research 10/10 pass;
+supplemental synthesis fails 2/3 because after-result returns four gaps under maximum three. All
+three proposed finish; full arguments accept but the bounded validator rejects the extra gap.
+No agent started, retry, repair or replacement followed. Eighteen chats/ninety HTTP-200 requests
+used 55,051 input/649 output, eleven tools and zero unresolved usage. Source and installed passive
+verification checks fourteen roots, exact wires/source snapshots/usage/assessments and failed
+combined readiness. All 671 prior pins, T055 and T049 unknown charges remain intact. Software:
+1,048 Python/seven UI/Ruff/extended mypy pass, with seventy new harness cases. The temporary same-
+version local service was stopped. Public single, T030/T031/T020, fifteen T019 slots and all
+source/semantic/human/release gates stay open; a cardinality assessment precedes any new direction.
+
+## Phase 16: Convergence
+
+- [ ] T062 [US2] Assess the specific T061 supplemental native-after-result cardinality failure without further generation: verify four returned gaps against the exact three-gap native wire, preserve the passing original research gate and failed supplemental receipt, and distinguish valid native JSON/full-schema acceptance from bounded argument validity. Inspect relevant pinned/local provider/schema handling only where evidence is available; do not infer keyword enforcement from schema exposure. Evaluate a narrowly declared final instruction/tool-description correction that preserves necessary limitations, original expectations, three-gap bound, source authority and all ceilings; no trimming, repair, automatic retries, provider/model switch or acceptance from fixtures. Record the evidence, compatibility/portable-phase/qualification implications and first bounded implementation contract in `docs/investigate-synthesis-cardinality-decision.md` before any production change or separately declared actual sequence. Per INV-005–008, INV-010–012, INV-SC-002/004 and T030 (partial, HIGH). [depends T061; no automatic new generation]

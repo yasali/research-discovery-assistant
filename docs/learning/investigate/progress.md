@@ -120,3 +120,9 @@ reproduce installed/profile/checkpoint/historical-bundle passivity. The old T049
 and T055 failed 8/10 native gate remain intact. The next actual candidate is prepared, not run;
 public single and all fifteen comparison slots remain blocked/unstarted. These agent-run checks
 fill no human prediction, observation, explanation, source judgement or learning row above.
+
+T061 update: the [one actual sequence](../../evidence/investigate/synthesis-view-trial.md) passes
+counter 5/5 and original research 10/10, but supplemental synthesis fails 2/3 (four gaps exceed
+maximum three). No agent runs; generation stops. All eighteen calls have known usage, while old
+T049 unknown consumption stays charged. The seventy new harness cases and 1,048-test suite are
+agent-run software evidence. They fill none of the eight human learning rows or scientific reviews.
