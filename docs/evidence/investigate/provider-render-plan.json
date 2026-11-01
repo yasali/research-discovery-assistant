@@ -1,0 +1,40 @@
+{
+  "schema_version": "provider-render-inspection-plan-v1",
+  "date": "2026-11-01",
+  "state": "declared_not_started",
+  "purpose": "provider_render_path_separation_without_generation",
+  "code_hash": "c0d0626968c93515596267bd557360dfcf7ba49949f16d18a1b84d0cad93e5f1",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "observer_hash": "de9b1fc1377ff2d6e59c0a7557e74203936fa22a6cb30334a3a5304d140f8eb6",
+  "driver_hash": "7d7d167f30e7dc19d560bf92472e2b4ad4651ba59fc310125d1ade8654a53922",
+  "runtime_version": "0.40.11",
+  "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "observation": "experiments/agent-smoke/f1c9ff23ead043708fe32523f24090a0/observation.json",
+  "observation_hash": "6fcb919b7ca3cc767ade1d698a3091df104397e0149130b91fd31be57a0f3c05",
+  "original_wire_hashes": [
+    "cf389d36a56fd14e89d626cbfa1d8fa104d5a4057e7ab4a0885aff779f8caf94",
+    "55036846abc4feb1898311bc8e9b22adb996a640eaf3be79cfaabf16eee8e344"
+  ],
+  "render_request_hashes": [
+    "be8c0ef21682fdbaa747e516cbd598453b69a604fd51e8a29838df782e0dd89b",
+    "161fb722732eb96c5baa7d5070d42bfead429bfaf9beed5e082df26089828e34"
+  ],
+  "scope": {
+    "render_requests": 2,
+    "identity_requests_ceiling": 6,
+    "http_requests_ceiling": 8,
+    "total_seconds": 90,
+    "per_request_seconds": 30,
+    "generation_calls": 0,
+    "qualification_writes": 0,
+    "source_requests": 0,
+    "retries": 0
+  },
+  "source_references": [
+    "https://github.com/ollama/ollama/blob/v0.40.11/api/types.go",
+    "https://github.com/ollama/ollama/blob/v0.40.11/server/routes.go"
+  ],
+  "prior_pins": 499,
+  "offline_guard_checks": "passed"
+}

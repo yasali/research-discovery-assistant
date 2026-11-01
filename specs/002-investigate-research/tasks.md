@@ -371,4 +371,13 @@ pass; Ruff, extended mypy and offline/read-only container smoke pass. Package/lo
 artifacts are unchanged. No actual request or qualification refresh occurred; cause and T030/
 T031/T020 remain open. No C++ or encoded-error category is claimed from fixtures.
 
-- [ ] T039 [US2] Execute the one separately declared `docs/investigate-provider-scalar-plan.md` observation after T038 checks, using its pinned helper, one five-shape counter refresh, full native-evidence reuse validation and at most one fresh original-budget agent task. Retain every outcome, enum observation and unknown reservation in `docs/evidence/investigate/provider-scalar-trial.{md,json}`. Stop inference after this sequence; if still unclassified, require independent evidence before any further model investigation. No public acceptance, replay, model/policy change or human review is implied. [INV-007, INV-011–012, INV-015; T030 diagnosis]
+- [X] T039 [US2] Execute the one separately declared `docs/investigate-provider-scalar-plan.md` observation after T038 checks, using its pinned helper, one five-shape counter refresh, full native-evidence reuse validation and at most one fresh original-budget agent task. Retain every outcome, enum observation and unknown reservation in `docs/evidence/investigate/provider-scalar-trial.{md,json}`. Stop inference after this sequence; if still unclassified, require independent evidence before any further model investigation. No public acceptance, replay, model/policy change or human review is implied. [INV-007, INV-011–012, INV-015; T030 diagnosis]
+
+T039 assessment: `docs/evidence/investigate/provider-scalar-trial.{md,json}`. Counter 5/5 passed,
+compatible native evidence was reused without inference, and the fresh agent failed 0/1 at
+HTTP 500. The error is plain text, neither a recognised scalar nor an encoded object. Seven new
+chats used 29,574 input/645 output reported/reserved tokens; 8,572/512 uncertain usage remains
+charged. Installed passive verification and 487 unchanged prior pins preserve all failures.
+Generation stopped; no more speculative scalar-observer trials. T030/T031/T020 stay open.
+
+- [ ] T040 [US2] Perform only the bounded render-path diagnostic declared in `docs/investigate-provider-render-plan.md`, after pinned provider source and offline transport/response-guard checks. Use the official `_debug_render_only` path with two original public wires, at most eight identity/render requests and zero generation; preserve original roots, current receipts and raw-output privacy. Record stage-limited findings in `docs/evidence/investigate/provider-render.{md,json}` and stop provider requests. No new agent trial, speculative label expansion or acceptance is included. [INV-011–012, INV-015; T030 independent diagnosis]
