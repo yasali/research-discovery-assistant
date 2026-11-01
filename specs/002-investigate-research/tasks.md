@@ -531,7 +531,7 @@ release gates stay open.
 
 ## Phase 13: Convergence
 
-- [ ] T055 [US2] Execute only the prepared `docs/investigate-finish-schema-trial-plan.md` candidate sequence after T054: first freeze/test/pin its exclusive bounded harness and all plan/code/profile/asset/observer identities before any request, then one fresh findings-v1 five-shape counter batch, one fresh ten-probe native batch and at most one original-root `synthesis-2048-v1` agent check after both gates pass. Preserve baseline receipt bytes, every old failure/unknown charge and explicit new schema dimension; use only isolated finish-binding paths and original question/nine criteria. Stop at first failed phase and stop inference after this one sequence; record all outcomes in `docs/evidence/investigate/finish-schema-trial.{md,json}`. This is the remaining actual candidate assessment under INV-006, INV-SC-002/004 and T030 (partial), not baseline/T019/public/scientific/human/release acceptance. [depends T054; no automatic execution by T054]
+- [X] T055 [US2] Execute only the prepared `docs/investigate-finish-schema-trial-plan.md` candidate sequence after T054: first freeze/test/pin its exclusive bounded harness and all plan/code/profile/asset/observer identities before any request, then one fresh findings-v1 five-shape counter batch, one fresh ten-probe native batch and at most one original-root `synthesis-2048-v1` agent check after both gates pass. Preserve baseline receipt bytes, every old failure/unknown charge and explicit new schema dimension; use only isolated finish-binding paths and original question/nine criteria. Stop at first failed phase and stop inference after this one sequence; record all outcomes in `docs/evidence/investigate/finish-schema-trial.{md,json}`. This is the remaining actual candidate assessment under INV-006, INV-SC-002/004 and T030 (partial), not baseline/T019/public/scientific/human/release acceptance. [depends T054; no automatic execution by T054]
 
 T054 evidence: `docs/evidence/investigate/finish-compatibility.{md,json}`. Source software remains
 887 Python/seven UI/Ruff/extended-mypy verified. The packaged explicit profile, canonical binding,
@@ -543,3 +543,13 @@ baseline pointers match; candidate actual qualifications remain absent. Scoped a
 actual assessment. No actual provider/source request, real readiness write, human/semantic/source
 acceptance, frozen comparison, workflow, push or release occurred. T055 is prepared and unstarted;
 T030/T031/T020 remain open.
+
+T055 assessment: `docs/evidence/investigate/finish-schema-trial.{md,json}`. The frozen verified
+harness ran once: fresh counter 5/5, native 8/10 failed, agent not started. After-result/injection
+probes proposed searches instead of the required finish. Fifteen chats/75 HTTP-200 requests used
+18,289 input/472 output, eleven tools and zero new unresolved usage. Candidate native readiness
+remains false; no old receipt or original expectation was changed. Source/installed passive checks
+verify all ten wires, source snapshots, durable usage, binding and preserved T049 unknown usage.
+All 584 prior pins/baseline pointers match. The native summary label caveat is documented without
+rewriting the archive. Software checks: 901 Python, seven UI, Ruff/format/extended mypy pass.
+Inference stopped; T030/T031/T020 and public/scientific/human/release gates remain open.

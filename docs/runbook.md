@@ -384,3 +384,12 @@ unchanged. Port 8002 runs verified code with fixed enabled and single disabled. 
 sequence](investigate-finish-schema-trial-plan.md) is prepared, not executed. It requires fresh
 candidate counter/native evidence; original receipts cannot qualify the new registry. No old root,
 unknown charge, frozen T019 slot or human/source/semantic/release judgement is rewritten.
+
+T055’s [one fresh sequence](evidence/investigate/finish-schema-trial.md) is now complete: counter
+5/5 passed; native 8/10 failed on after-result/injection finish decisions; agent never started.
+Fifteen actual chats used 18,289 input/472 output and eleven tools, with zero new uncertain usage.
+All baseline pointer bytes and 584 prior pins remain intact; candidate native readiness stays
+blocked. Source and installed passive checks preserve old unknown charges and validate all new
+wires/source snapshots/journals. Inference has stopped; the final synthesis hypothesis is untested
+for this candidate. No automatic repeat, new direction, public mode or frozen comparison follows.
+The harness summary label caveat and exact outcomes are retained in that assessment.
