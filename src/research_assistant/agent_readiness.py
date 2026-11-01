@@ -30,6 +30,7 @@ from research_assistant.contracts import (
     canonical_json,
     text_sha256,
 )
+from research_assistant.finish_schemas import FinishSchemaBinding
 from research_assistant.storage import ACTIVE, Store, migrate
 
 
@@ -50,7 +51,12 @@ class CounterQualification(Record):
 
 def qualification_directory(settings: Settings, counter: AgentCounter | None = None) -> Path:
     directory = settings.data_dir / "qualifications"
+    finish = getattr(counter, "finish_binding", None)
     variant = counter.description_variant if counter is not None else None
+    if finish is not None:
+        if not isinstance(finish, FinishSchemaBinding) or variant is not None:
+            raise ModelError("unsupported_mixed_variants")
+        return directory / "finish-schema-variants" / finish.identity_hash
     if variant is not None:
         directory = (
             directory

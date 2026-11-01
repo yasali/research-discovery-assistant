@@ -1,0 +1,10 @@
+{
+  "profile_version": "agent-counter-v1",
+  "base_profile_sha256": "934f8321de32fb59cc27b546f11b134a1a4c8945bf74b8b819a848f8a60be8e6",
+  "tool_schema_sha256": "e321f56f704c7adb5dbd9ec5fd7990969b73e7d55e069c3caaf991bb95b9a4ad",
+  "langchain_core_version": "1.7.0",
+  "jinja2_version": "3.1.6",
+  "fixed_guard": 256,
+  "message_guard": 16,
+  "tool_guard": 32
+}

@@ -1,0 +1,116 @@
+"""Fixed opt-in finish views; typed validity never establishes source or semantic validity."""
+
+import json
+from typing import Annotated, Any, Literal, Self
+
+from pydantic import Field, StringConstraints, model_validator
+
+from research_assistant.contracts import (
+    EvidenceItem,
+    Identifier,
+    NonBlank,
+    Record,
+    Sha256,
+    canonical_json,
+    text_sha256,
+)
+from research_assistant.evidence import ModelComparison
+
+FinishView = Literal["full", "findings-v1"]
+_Short = Annotated[NonBlank, StringConstraints(max_length=240)]
+_Qualifier = Annotated[NonBlank, StringConstraints(max_length=120)]
+_Uncertainty = Annotated[NonBlank, StringConstraints(max_length=160)]
+
+
+def _json(value: object) -> str:
+    return json.dumps(
+        value, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False
+    )
+
+
+class _Finding(EvidenceItem):
+    claim: _Short
+    evidence_ids: tuple[Identifier, ...] = Field(min_length=1, max_length=3)
+    qualifiers: tuple[_Qualifier, ...] = Field(default=(), max_length=2)
+    uncertainty: _Uncertainty | None = None
+
+
+class _FindingsV1(Record):
+    completeness: Literal["complete", "partial", "insufficient"]
+    findings: tuple[_Finding, ...] = Field(default=(), max_length=3)
+    gaps: tuple[_Short, ...] = Field(default=(), max_length=3)
+
+    @model_validator(mode="after")
+    def original_rules(self) -> Self:
+        ModelComparison.model_validate_json(self.model_dump_json())
+        return self
+
+
+def finish_schema(view: FinishView = "full") -> dict[str, Any]:
+    """Return an independent fixed schema; no file, model or provider access."""
+    if view == "full":
+        return ModelComparison.model_json_schema()
+    if view != "findings-v1":
+        raise ValueError("unsupported_finish_view")
+    schema = _FindingsV1.model_json_schema()
+    schema["title"] = "ModelComparison"
+    schema["description"] = (
+        "Bounded research findings and explicit gaps; original source validation still applies."
+    )
+    return schema
+
+
+def validate_finish_arguments(
+    arguments: dict[str, Any], view: FinishView = "full"
+) -> ModelComparison:
+    if view == "findings-v1":
+        bounded = _FindingsV1.model_validate_json(_json(arguments))
+        return ModelComparison.model_validate_json(bounded.model_dump_json())
+    if view != "full":
+        raise ValueError("unsupported_finish_view")
+    return ModelComparison.model_validate_json(_json(arguments))
+
+
+class FinishSchemaBinding(Record):
+    """Portable fixed view plus exact profile; it grants no execution/readiness permission."""
+
+    schema_version: Literal["finish-schema-binding-v1"] = "finish-schema-binding-v1"
+    view: Literal["findings-v1"] = "findings-v1"
+    schema_hash: Sha256
+    registry_hash: Sha256
+    profile_hash: Sha256
+    profile: dict[str, Any]
+
+    @model_validator(mode="after")
+    def exact_identity(self) -> Self:
+        from research_assistant.agent_tokens import AgentCounterProfile, agent_tool_definitions
+
+        profile = AgentCounterProfile.model_validate_json(_json(self.profile))
+        registry = agent_tool_definitions(finish_view=self.view)
+        if (
+            self.schema_hash != text_sha256(_json(finish_schema(self.view)))
+            or self.registry_hash != text_sha256(_json(registry))
+            or self.profile_hash != text_sha256(_json(self.profile))
+            or profile.tool_schema_sha256 != self.registry_hash
+            or _json(self.profile) != _json(profile.model_dump(mode="json"))
+        ):
+            raise ValueError("finish_binding_identity")
+        return self
+
+    @classmethod
+    def for_profile(cls, profile: dict[str, Any]) -> Self:
+        # Validate a detached JSON view so a caller cannot mutate the binding through its input.
+        return cls.model_validate_json(
+            _json(
+                {
+                    "schema_hash": text_sha256(_json(finish_schema("findings-v1"))),
+                    "registry_hash": profile["tool_schema_sha256"],
+                    "profile_hash": text_sha256(_json(profile)),
+                    "profile": profile,
+                }
+            )
+        )
+
+    @property
+    def identity_hash(self) -> str:
+        return text_sha256(canonical_json(self))

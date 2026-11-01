@@ -15,6 +15,7 @@ from research_assistant.adapters.tokenizer import QwenCounter
 from research_assistant.agent_variants import BoundDescriptionVariant, DescriptionVariantRecord
 from research_assistant.contracts import Identifier, Record, Sha256, text_sha256
 from research_assistant.evidence import ModelComparison
+from research_assistant.finish_schemas import FinishSchemaBinding, FinishView, finish_schema
 
 MAX_WIRE_BYTES = 1_048_576
 CONTROL = (
@@ -35,14 +36,17 @@ def _json(value: object) -> str:
 
 
 def agent_tool_definitions(
-    *, description_variant: DescriptionVariantRecord | None = None
+    *, description_variant: DescriptionVariantRecord | None = None, finish_view: FinishView = "full"
 ) -> list[dict[str, Any]]:
     from langchain_core.utils.function_calling import convert_to_openai_tool
 
     from research_assistant.langchain_tools import research_tool_definitions
 
+    if description_variant is not None and finish_view != "full":
+        raise ValueError("unsupported_mixed_variants")
+    finish = ModelComparison if finish_view == "full" else finish_schema(finish_view)
     return research_tool_definitions(description_variant=description_variant) + [
-        convert_to_openai_tool(ModelComparison)
+        convert_to_openai_tool(finish)
     ]
 
 
@@ -115,8 +119,14 @@ class AgentCounter:
         profile: Path,
         *,
         description_variant: BoundDescriptionVariant | None = None,
+        finish_view: FinishView = "full",
     ):
         try:
+            if finish_view not in ("full", "findings-v1") or (
+                finish_view != "full" and description_variant is not None
+            ):
+                raise ValueError("unsupported_finish_selection")
+            self._finish_view: FinishView = finish_view
             self.description_variant = description_variant
             if description_variant is not None:
                 description_variant.validate_source()
@@ -135,16 +145,19 @@ class AgentCounter:
                 or version("jinja2") != self.profile.jinja2_version
             ):
                 raise ValueError("profile identity")
-            self._tools_json = _json(
-                agent_tool_definitions(
-                    description_variant=description_variant.record if description_variant else None
-                )
-            )
+            self._tools_json = _json(self._registry())
             self.tool_schema_hash = text_sha256(self._tools_json)
             if self.tool_schema_hash != self.profile.tool_schema_sha256:
                 raise ValueError("tool identity")
             self.base = QwenCounter(data_dir, base_profile)
             self.profile_hash = text_sha256(_json(self.profile.model_dump(mode="json")))
+            self._finish_binding_json = (
+                FinishSchemaBinding.for_profile(
+                    self.profile.model_dump(mode="json")
+                ).model_dump_json()
+                if finish_view != "full"
+                else None
+            )
             self.name = "qwen3_agent_history_guard_v1:" + self.profile_hash[:16]
             self.model_tag = self.base.model_tag
             self.expected_digest = self.base.expected_digest
@@ -170,21 +183,31 @@ class AgentCounter:
                     raise ValueError("profile changed")
             if self.description_variant is not None:
                 self.description_variant.validate_source()
-            if (
-                text_sha256(
-                    _json(
-                        agent_tool_definitions(
-                            description_variant=self.description_variant.record
-                            if self.description_variant
-                            else None
-                        )
-                    )
-                )
-                != self.tool_schema_hash
-            ):
+            if text_sha256(_json(self._registry())) != self.tool_schema_hash:
                 raise ValueError("schema changed")
         except Exception:
             raise ModelError("agent_counter_unavailable_or_changed") from None
+
+    def _registry(self) -> list[dict[str, Any]]:
+        if self.finish_view != "full":
+            return agent_tool_definitions(finish_view=self.finish_view)
+        return agent_tool_definitions(
+            description_variant=(
+                self.description_variant.record if self.description_variant else None
+            )
+        )
+
+    @property
+    def finish_view(self) -> FinishView:
+        return self._finish_view
+
+    @property
+    def finish_binding(self) -> FinishSchemaBinding | None:
+        return (
+            FinishSchemaBinding.model_validate_json(self._finish_binding_json)
+            if self._finish_binding_json is not None
+            else None
+        )
 
     @property
     def tools(self) -> list[dict[str, Any]]:
@@ -220,7 +243,7 @@ class AgentCounter:
             ):
                 raise ValueError("options identity")
             if request.format is not None and _json(request.format) != _json(
-                ModelComparison.model_json_schema()
+                finish_schema(self.finish_view)
             ):
                 raise ValueError("finish schema")
             if any(marker in _json(body["messages"]) for marker in CONTROL):
