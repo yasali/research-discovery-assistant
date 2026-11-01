@@ -1,0 +1,22 @@
+{
+  "checkpoint": "T055_harness_only",
+  "date": "2026-11-01",
+  "code_hash": "532439113b048f2dc1ff983b9767adb1b815307a142bfae7c594d7aff4037d6c",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "driver_hash": "f91997c865a2b290e23b46e157647b1e61161de367ec4154b70d4c805e291cf4",
+  "execution_declaration_hash": "b91cadaf041026273357cc0826a740c40d509a4cd431b197755003cf1adb7759",
+  "prior_pins": 584,
+  "python_passed": 901,
+  "python_deselected": 1,
+  "new_cases": 14,
+  "ui_passed": 7,
+  "ruff": "passed",
+  "format": "passed",
+  "mypy_files": 53,
+  "preflight": "passed_with_zero_requests_and_no_sequence_claim",
+  "docker_context_allowlist": "fixed_COPY_only_build_passed",
+  "provider_requests": 0,
+  "source_requests": 0,
+  "qualification_writes": 0,
+  "public_single": "blocked"
+}

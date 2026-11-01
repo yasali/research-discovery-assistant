@@ -10,6 +10,7 @@
 !configs/
 !configs/model-profile.json
 !configs/agent-profile.json
+!configs/agent-findings-profile.json
 !configs/agent-capability-probes.json
 !configs/agent-id-copy-experiment.json
 **/__pycache__/
