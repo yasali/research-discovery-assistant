@@ -313,3 +313,10 @@ passed counter 5/5 and original research 10/10, then failed supplemental synthes
 response returned four gaps where three are allowed. The agent did not start, and inference stopped.
 The verified harness raises the software total to 1,048 Python tests and seven UI checks. T055 remains failed 8/10, and public single, the frozen comparison,
 source/semantic review, human learning and release gates remain open.
+
+The explicit [synthesis-limit guidance](docs/evidence/investigate/synthesis-limits-runtime.md)
+now passes 1,104 Python tests and seven UI checks through the installed agent, both readiness
+phases and recovery. It changes only the forced-synthesis tool description; the three-gap schema,
+research requests, original instructions, source checks and budgets remain unchanged. This is
+software verification. The [distribution and next-trial record](docs/evidence/investigate/synthesis-limits-compatibility.md)
+keeps T061's failed gate and all old charges intact; no new actual-model acceptance is claimed.

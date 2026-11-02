@@ -126,3 +126,14 @@ counter 5/5 and original research 10/10, but supplemental synthesis fails 2/3 (f
 maximum three). No agent runs; generation stops. All eighteen calls have known usage, while old
 T049 unknown consumption stays charged. The seventy new harness cases and 1,048-test suite are
 agent-run software evidence. They fill none of the eight human learning rows or scientific reviews.
+
+## Current inspection pointers — 2 November 2026
+
+The [explicit synthesis-limit description](../../evidence/investigate/synthesis-limits-compatibility.md)
+now has 1,104 passing Python tests/seven UI checks and installed wheel/offline container verification.
+Only the forced-synthesis function description changes; the original three-gap bound, research wires,
+instructions, question, criteria and budgets remain fixed. T061's 2/3 supplemental failure and T049's
+unresolved charge stay intact. The [new bounded sequence](../../investigate-synthesis-limits-trial-plan.md)
+is prepared, not run. Public single remains blocked, fifteen comparison slots stay unstarted and
+all eight human rows above remain Pending. Agent-written code and these software inspections supply
+no human prediction, observation, explanation, source judgement or semantic acceptance.

@@ -1,0 +1,167 @@
+{
+  "checkpoint": "T065",
+  "date": "2026-11-02",
+  "status": "explicit_description_software_reproduced_actual_candidate_unstarted",
+  "source_checkpoint": "7a43d64",
+  "source_suite": "T064_1104_Python_7_UI_unchanged_application_sources_no_full_rerun",
+  "code_hash": "c97fb0ee5389e2bc874eef20260b91f0125e95b45d1e6413072fc5d5bd617554",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "checkpoint_schema_hash": "d2a173b63747e2aa3c93892809c4c0feb3362f4fd7f340c0b02d8f97e642c8dd",
+  "prior_pins_unchanged": 824,
+  "python": "3.12.14",
+  "uv": "0.12.5",
+  "installed_versions": {
+    "langchain": "1.4.7",
+    "langchain-core": "1.7.0",
+    "langchain-ollama": "1.1.0",
+    "ollama": "0.6.3",
+    "jinja2": "3.1.6",
+    "pydantic": "2.14.1",
+    "mcp": "2.3.0",
+    "tokenizers": "0.23.3"
+  },
+  "python_passed": 1104,
+  "python_deselected": 1,
+  "ui_passed": 7,
+  "ruff": "passed_again",
+  "format": "passed_again",
+  "mypy_files": 55,
+  "wheel_hash": "2dbd5000767f3e9fb65f7038915085bacd887938942aef35ce50ad0a5ff47c76",
+  "wheel_build": "offline_cached_setuptools_84.2.0_final_README_metadata",
+  "wheel_install": "offline_no_deps_application_only_fresh_valid_venv",
+  "wheel_dependencies": "existing_project_locked_site_packages_via_plain_path_pth_not_a_fresh_dependency_reinstallation",
+  "wheel_origin": "verified_application_module_under_new_sys_prefix_no_editable_app",
+  "old_temporary_environment": "missing_pyvenv_cfg_externally_managed_install_refused_no_override",
+  "fresh_offline_dependency_sync": "missing_cached_langsmith_0.14.14_no_network_fallback",
+  "managed_python": "not_modified",
+  "wheel_passive": "passed_write_network_subprocess_sqlite_mkdir_denied",
+  "wheel_standard": "passed_empty_UI_explicit_temporary_migration",
+  "passive_verifier_hash": "92e682b95cb29af4dafb1af0a441028889a7f876ff7078213116bfda4921532d",
+  "container_base": "sha256:73ef44c40b2d2557815fd9dbd6e9a7794d125571b15fdffc70fbcd96d1ce0d1a",
+  "container_image": "sha256:17e2bda58dd34697e96f2b2850214832dff74c3e3ac2ca6f5d54c3a531b18457",
+  "container_architecture": "arm64",
+  "container_memory_mib": 512,
+  "container_temporary_mib": 32,
+  "container_network": "none",
+  "container_root": "read_only_with_bounded_temporary_mount",
+  "container_passive": "passed",
+  "container_standard": "passed",
+  "container_build": "offline_existing_locked_dependency_base_plus_final_wheel_not_full_repository_Dockerfile_build",
+  "local_app": {
+    "pid": 61366,
+    "port": 8002,
+    "page_http": 200,
+    "modes_http": 200,
+    "modes": {
+      "default": "fixed",
+      "fixed": {
+        "enabled": true
+      },
+      "single": {
+        "enabled": false,
+        "reason": "single_mode_not_ready"
+      }
+    }
+  },
+  "logs": {
+    "wheel_build": {
+      "path": "/tmp/rda-synthesis-limits-build-20261102.log",
+      "sha256": "a4cbb1a945b6b92094a0d6af6863c3f493ab1d9e926f981ec3c67dd42c9eb446"
+    },
+    "wheel_environment_attempt": {
+      "path": "/tmp/rda-synthesis-limits-wheel-environment-20261102.log",
+      "sha256": "1dd844572619b448ab3dcf4b8b04323e8fe98c81544f1e79c7dd112605ace367"
+    },
+    "wheel_passive": {
+      "path": "/tmp/rda-synthesis-limits-wheel-passive-20261102.log",
+      "sha256": "e4c8c395f8231a722b2979a786c398ee163123a19e0ebd50bc835856df20fbc1"
+    },
+    "wheel_standard": {
+      "path": "/tmp/rda-synthesis-limits-wheel-standard-20261102.log",
+      "sha256": "1137d99c40fa06244571daf90b51d493da32bf51df67623828c106014ea03e36"
+    },
+    "container_build": {
+      "path": "/tmp/rda-synthesis-limits-container-build-20261102.log",
+      "sha256": "2863915b129b4f6e9e8154d6e510d66c7e40b61eaff814d0a47a907e9f721d1c"
+    },
+    "container_passive": {
+      "path": "/tmp/rda-synthesis-limits-container-passive-20261102.log",
+      "sha256": "387534b623922badc986c30d6e236b8dda6af7f049f6aa065a8b4fc4d2ce5c0a"
+    },
+    "container_standard": {
+      "path": "/tmp/rda-synthesis-limits-container-standard-20261102.log",
+      "sha256": "1137d99c40fa06244571daf90b51d493da32bf51df67623828c106014ea03e36"
+    },
+    "historical_passive": {
+      "path": "/tmp/rda-synthesis-limits-compat-historical-20261102.log",
+      "sha256": "6df793855939bf43dcf907ed2411dc5040b7ae2b97e4ed7aaf0cc14ff0127036"
+    }
+  },
+  "profiles": {
+    "legacy_findings": "preserved",
+    "old_conditional": "preserved",
+    "new_explicit_description": "abc80a6d3929760a3dbbbef023c05516ba323ed1f8dfb9ef07db474ce3357287"
+  },
+  "historical_T061": {
+    "passive_roots_verified": 14,
+    "counter": "5/5",
+    "research": "10/10",
+    "synthesis": "2/3_failed_four_gaps",
+    "agent": "not_started",
+    "known_model_calls": 18,
+    "known_input": 55051,
+    "known_output": 649,
+    "tools": 11,
+    "unresolved": 0,
+    "readiness": "historical_code_stale_not_refreshed"
+  },
+  "historical_T049": "failed_bundle_preserved_two_citations_no_findings_unknown_one_input_12434",
+  "assets_and_sources": "validated_cached_original_bytes_passages_index_model_tokenizer_read_only_not_human_audit",
+  "first_research_wire_hash": "cf389d36a56fd14e89d626cbfa1d8fa104d5a4057e7ab4a0885aff779f8caf94",
+  "comparison_slots": "all_15_not_started",
+  "human_learning_rows": "all_8_pending",
+  "convergence": {
+    "requirements": 15,
+    "success_criteria": 6,
+    "scenarios": 13,
+    "task_descriptions": 65,
+    "plan_phases": 8,
+    "principles": 5,
+    "gaps": {
+      "partial": 3,
+      "missing": 0,
+      "contradicts": 0,
+      "unrequested": 0
+    },
+    "severity": {
+      "HIGH": 2,
+      "MEDIUM": 1
+    },
+    "appended": [
+      "T066"
+    ],
+    "phase": 18,
+    "existing_work": [
+      "T030",
+      "T031",
+      "T020"
+    ]
+  },
+  "next_plan": {
+    "path": "docs/evidence/investigate/synthesis-limits-trial-plan.json",
+    "sha256": "5631d614e149d97b3031cae211984ce0cdca4dd43693e76e24a05b6eb872ac16",
+    "state": "prepared_not_started",
+    "new_frozen_harness_required": true
+  },
+  "new_qualification_namespace": "absent",
+  "new_experiment_namespace": "absent",
+  "actual_provider_requests": 0,
+  "actual_qualification_writes": 0,
+  "research_source_acquisition_requests": 0,
+  "public_single": "blocked",
+  "promotion": "excluded",
+  "source_semantic_human_release": "not_accepted",
+  "github_workflows_created": 0,
+  "pushes": 0,
+  "releases": 0
+}

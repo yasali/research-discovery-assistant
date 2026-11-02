@@ -172,3 +172,28 @@ There is no new software contradiction or constitutional exception. Append only 
 explicit read-only cardinality assessment and bounded correction decision before any implementation
 or separately declared generation. T030/T031/T020, human/source/semantic/release gates and all
 fifteen T019 slots stay open/unstarted. The failed gate is not model-quality acceptance.
+
+## T065 explicit description review — 2 November 2026
+
+T062–T065 add only fixed forced-synthesis description guidance with independent profile/binding,
+sealed counted wires and inherited strict source/phase/usage/recovery authority. The raw three-gap
+schema, full research registry, SYSTEM/FINAL, original question/nine criteria/ceilings and public
+single block remain unchanged. Both mandatory native gates are candidate-scoped; old receipts
+cannot qualify changed code. Old profiles/harnesses/failures and unknown consumption remain intact.
+
+Review inventory: fifteen requirements, six success criteria, thirteen scenarios, 65 existing task
+descriptions, eight plan phases and five principles. T064's unchanged source hash supports 1,104
+Python/seven UI tests; Ruff/format/extended mypy pass again. Installed wheel and offline read-only
+512 MiB container reproduce new/old profiles, portable state, empty UI, explicit temporary migrations
+and historical failed bundle passivity. All 824 prior pins match. Source/asset verification is
+technical/read-only, not human audit. See `docs/evidence/investigate/synthesis-limits-compatibility.{md,json}`.
+
+Three partial gaps remain: HIGH INV-005/006 and SC-002/004 (new description's actual behavior and
+original-nine agent acceptance); HIGH INV-013/SC-005 (fifteen-slot comparison and actual reviewed
+inputs, already T030/T031/T020); MEDIUM INV-014/SC-006 (eight human learning rows Pending). No new
+missing/contradicting/unrequested software obligation or constitutional exception is identified.
+This is scoped review, not independent semantic acceptance of every historical claim. Convergence
+appends only T066 under Phase 18 for the prepared fresh counter-five/research-ten/synthesis-three/
+one-agent sequence. It requires a newly frozen tested harness and is not executed by T065. No
+reviewer checklist/spec/plan/constitution/dependency or scientific/release gate is changed;
+requirements checklist remains sixteen checked/zero open and no extension hooks are registered.

@@ -637,7 +637,7 @@ writes. Actual readiness/public/source/semantic/human/release gates remain open.
 
 - [X] T063 [US2] Implement only T062's passive fixed description suffix and agent-counter-synthesis-limits-v1 / findings-on-synthesis-limits-v1 pairing, explicit AgentCounter selection, sealed counted final definition and bound portable phase interpretation. Preserve exact original profile/binding/default bytes and schema/system/options/validation authority; reject cross-pairs, coercion, unknown/mixed variants, arbitrary suffixes and wrong wires. Add the independent config, exact counting/path/portable/passivity contract tests and evidence. No actual generation, real qualification write or public selector. [depends T062; INV-005–007, INV-010–012]
 - [X] T064 [US2/US3] Verify inherited installed full ToolStrategy/SDK/admitted-host-byte runtime, original-ten plus supplemental-three readiness, internal driver metadata and candidate-scoped invalidation for the explicit description variant. Test exact research parity, forced-only guidance, full plus bounded output rejection, source membership, usage/unknown/overrun/cancel/replay/recovery and old/default regressions. Add only necessary integration changes and full checks. No actual generation or acceptance. [depends T063; INV-005–012]
-- [ ] T065 Reproduce the explicit description variant in installed wheel/offline read-only container and historical/passive readers, update actual status and perform scoped consistency/convergence. Preserve T061 failure, all old receipts/unknown charges, default/frozen-T019/source/human/release gates. Prepare any justified actual candidate only as a separately bounded fresh counter-five/research-ten/synthesis-three/one-agent sequence with original expectations/question/nine criteria/ceilings; do not automatically execute it. [depends T064; INV-014–015]
+- [X] T065 Reproduce the explicit description variant in installed wheel/offline read-only container and historical/passive readers, update actual status and perform scoped consistency/convergence. Preserve T061 failure, all old receipts/unknown charges, default/frozen-T019/source/human/release gates. Prepare any justified actual candidate only as a separately bounded fresh counter-five/research-ten/synthesis-three/one-agent sequence with original expectations/question/nine criteria/ceilings; do not automatically execute it. [depends T064; INV-014–015]
 
 T063 evidence: `docs/evidence/investigate/synthesis-limits-foundation.{md,json}`. Fixed synthesis
 limit guidance is bound to its explicit profile/policy and sealed tool bytes; original schema,
@@ -656,3 +656,20 @@ application change is needed. Cross-description checkpoints reject before model 
 stale/mutated receipts cannot qualify. All 822 prior pins and old T061/T049 outcomes/charges match.
 No actual provider/source request or real qualifier refresh; new readiness is absent. T065 packages
 and converges before any separately declared fresh candidate. All human/source/release gates stay open.
+
+## Phase 18: Convergence
+
+- [ ] T066 [US2] Assess only the separately prepared `docs/investigate-synthesis-limits-trial-plan.md` explicit-description candidate after T065: implement/test/freeze/commit a new exclusive bounded harness and pin its execution declaration, code/profile/model/source/observer/wheel and prior-outcome identities before requests. Run one fresh counter-five, unchanged full-research original-ten, separate forced-synthesis supplemental-three and at most one original-root synthesis-2048-v1 agent check, only after each preceding gate passes. Preserve original question/nine criteria/ceilings/schema/instructions; the only new request delta is the fixed bounded synthesis-function description. Require both native receipts and exact producing-result linkage; retain all denominators, known/unknown charges and stop after the first failed phase or this single sequence. Never reuse T061 readiness, trim/repair/retry a response, relax the three-gap bound, change provider/model/runtime, refresh old pointers or infer public/default/frozen-T019/source/semantic/human/release acceptance. Record `docs/evidence/investigate/synthesis-limits-trial.{md,json}`. Per INV-005–008, INV-010–012, INV-SC-002/004 and T030 (partial, HIGH). [depends T065; not automatically executed by T065]
+
+T065 evidence: `docs/evidence/investigate/synthesis-limits-compatibility.{md,json}`. T064's unchanged
+application retains 1,104 Python/seven UI checks; Ruff/format/extended mypy pass again. Final wheel
+and offline read-only 512 MiB container reproduce explicit/old/legacy profiles, checkpoint identity,
+historical failed bundle, passive empty UI and explicit temporary migration. The host wheel uses a
+fresh application prefix with existing locked dependencies after a missing-cache offline sync;
+no managed-Python override or network fallback. Current loopback UI returns fixed enabled/default,
+single blocked. All 824 prior pins match; cached sources/assets verify read-only and initial
+research wire is exact. Review covers fifteen requirements/six criteria/thirteen scenarios/65 tasks/
+eight phases/five principles with no new software contradiction. Convergence appends only T066's
+prepared, unstarted fresh sequence; a new frozen tested harness precedes requests. Zero actual
+provider/source calls or real qualification writes; T061 failure/T049 unknown charge/fifteen T019
+slots/eight Pending human rows/public/source/semantic/release gates retain prior status.
