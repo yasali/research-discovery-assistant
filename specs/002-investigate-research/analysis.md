@@ -333,3 +333,30 @@ under Phase 22 for saved-artifact/native required-field representation and compl
 compatibility assessment before choosing a correction or generating again. Reviewer markers,
 spec/plan/constitution, public/default/frozen-T019/source/semantic/human/release gates remain
 unchanged; extension hooks are absent. See `docs/evidence/investigate/explicit-gaps-trial.{md,json}`.
+
+## T072 required-gap representation review — 2 November 2026
+
+Both original saved partial responses without gaps remain rejected unchanged. T072 selects a
+new forced-only native required-gap representation after T071's persistent omission. Only field
+presence/default changes; descriptions, SYSTEM/FINAL, research, source/full authority and ceilings
+remain exact. Complete [] remains representable without an invented limitation. Omitted complete
+gaps stay valid under old bound views and reject only under the new explicit representation;
+no old record is reinterpreted. The host's original incomplete non-empty rule and bounded limits
+remain strict. Provider keyword/model compliance is unmeasured; no cause is inferred from exposure.
+
+Ten synthetic inputs/thirty typed checks, three installed-SDK mock chats and one pre-dispatch
+schema mutation rejection verify feasibility only. SDK/root required-list preservation and pinned
+cached source-field projection are checked; the latter is Python, not Go/binary execution. The
+prototype has no host/source/ledger admission. All 1,148 prior pins match, including both failures,
+new trial artifacts, frozen packaging and original charges. Application/lock remain T071's values;
+1,370 Python/seven UI/Ruff/format/extended-mypy evidence remains applicable. No actual provider/
+source request, acquisition, production change or qualification write occurs during T072.
+
+The first bounded contract is T073 passive model/profile/count/portable foundation, followed by
+T074 derived-view runtime/evidence/native-assessor/reader integration and T075 distribution/status/
+convergence before any separately declared generation. These trace existing INV-005–012/014–015
+without a new requirement or constitutional exception. The inventory remains fifteen requirements/
+six success criteria/thirteen scenarios/eight plan phases/five principles, 72 assessed task
+descriptions and the three newly scoped implementation tasks. Actual-agent/public/frozen-T019/
+source/semantic/human/release gates, fifteen unstarted slots and eight Pending rows retain their
+status. Reviewer markers/spec/plan/constitution remain unchanged; extension hooks are absent.

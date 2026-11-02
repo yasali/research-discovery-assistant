@@ -170,3 +170,9 @@ charge stays charged. Source/installed-wheel checks verify fifteen roots and ori
 observation, explanation or semantic/source review. Eight learning rows remain Pending, fifteen
 comparison slots unstarted and public single blocked. Further generation is stopped; T072 is an
 offline representation assessment, not another trial.
+
+T072 update: the [offline required-gap representation decision](../../investigate-required-gaps-decision.md)
+selects explicit native field presence with complete empty-array compatibility. Ten synthetic inputs,
+thirty typed checks and three SDK mock chats establish contract/exposure only. Old views and both
+actual failures remain unchanged; no new production or model run occurs. These checks supply no
+human prediction, explanation, observation or semantic/source judgement. All eight rows stay Pending.
