@@ -330,3 +330,13 @@ now passes 1,284 Python tests and seven UI checks, preserving research/schema/in
 and source authority. These are software checks. [Distribution and next-trial evidence](docs/evidence/investigate/explicit-gaps-compatibility.md)
 keeps new actual readiness absent and public single blocked; it supplies no semantic/source/human
 or release acceptance.
+
+The [T071 actual sequence](docs/evidence/investigate/explicit-gaps-trial.md) also passes counter 5/5,
+research 10/10 and synthesis 3/3, then fails its agent for omitted gaps despite the additional
+description. No retry follows. The [required-gap native representation](docs/evidence/investigate/required-gaps-runtime.md)
+now passes 1,495 Python and seven UI checks: only its explicitly selected forced finish requires
+the gaps field, allowing an empty array for complete results while retaining original incomplete
+validation. Old views, source authority, budgets and failures remain intact. These are software
+checks; actual readiness is absent and public single stays blocked. The
+[distribution record](docs/evidence/investigate/required-gaps-compatibility.md) prepares a separately
+bounded fresh trial; it executes no model run or acceptance decision.

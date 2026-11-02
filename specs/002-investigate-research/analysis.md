@@ -403,3 +403,39 @@ native passes stay historical/code-stale; new actual readiness is absent and no 
 T075 distribution/status/convergence remains dependency-ordered. No new requirement, task or
 constitutional exception is introduced; public/comparison/source/semantic/human/release gates,
 reviewer markers, fifteen unstarted slots and eight Pending learning rows retain their status.
+
+## T075 distribution and convergence — 2 November 2026
+
+The required-gap representation reproduces in an installed wheel and offline read-only 512 MiB
+container with all previous conditional/legacy identities, phase/runtime/result interpretation,
+twenty-four typed contracts, failed bundles and fixed-default/single-blocked controls. Explicit
+migration occurs only in temporary verification storage. Application/tests remain T074's exact
+values; 1,495 Python/seven UI evidence is reused and Ruff/format/extended mypy pass again. The host
+prefix shares existing locked dependencies; the container reuses its pinned dependency base.
+Neither check is a fresh complete dependency resolution or fresh repository-Dockerfile build.
+
+All 1,161 protected files match. Both fifteen-root historical sequences verify source snapshots,
+passages, exact wires/journals, native receipts and original failed agent criteria. Four authorized
+active packaging changes are separate from exact T071 execution-intent archives. Immutable T066
+832-pin and T071 994-pin manifests retain their bytes; four packaging entries each resolve to their
+exact archived bytes. The frozen T071 execution guard correctly rejects changed live packaging;
+a separate passive auditor checks the archive without weakening that guard. Old code-bound native
+passes remain historical/stale; original agent failures and T049 unknown usage remain unchanged.
+
+Current-state review covers fifteen requirements, six success criteria, thirteen scenarios,
+seventy-five task descriptions, eight plan phases and five principles. Three partial gaps remain:
+HIGH actual-agent/public readiness (INV-005–006, INV-SC-002/004, US2/AC1), HIGH reviewed comparison
+inputs/execution (INV-013, INV-SC-005, US4/AC1–2), and MEDIUM external human learning evidence
+(INV-014, INV-SC-006, US4/AC3). There are no missing, contradicting or unrequested implementation
+findings and no constitutional exception. Existing T030/T031/T020 and eight Pending rows retain
+those acceptance/input gates; do not duplicate them or fabricate external observations.
+
+Convergence appends only T076 under Phase 24, preserving every prior task byte in that append step.
+Its declaration prepares one fresh five/ten/three/at-most-one sequence with original source/question/
+criteria/descriptions/ceilings and a new exclusive tested/frozen/committed harness before IO.
+Only forced native gaps presence/default differs from T071. Old/unforced meaning, complete [] and
+original incomplete/source validation remain strict. Both archived manifests and current packaging
+must be independently verified/archived. No actual provider/source request, model run, qualification
+refresh, asset acquisition or public/comparison/source/semantic/human/release acceptance occurs.
+T076 is not executed automatically. Reviewer markers/spec/plan/constitution and absent extension
+hooks stay unchanged; fifteen comparison slots and eight learning rows retain their status.

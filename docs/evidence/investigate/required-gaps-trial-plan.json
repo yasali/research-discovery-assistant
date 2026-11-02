@@ -1,0 +1,213 @@
+{
+  "schema_version": "required-gaps-trial-plan-v1",
+  "state": "prepared_not_started",
+  "execution_harness": "new_T076_harness_must_be_frozen_checked_and_committed_before_requests",
+  "checkpoint": "T075",
+  "date": "2026-11-02",
+  "code_hash": "2b95fe0cf370c1d22710d2e30d4b47408a847dffb2669dbec2bdf6410d4d48c1",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "runtime_version": "0.40.11",
+  "template_hash": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+  "files": {
+    "configs/model-profile.json": "934f8321de32fb59cc27b546f11b134a1a4c8945bf74b8b819a848f8a60be8e6",
+    "configs/agent-profile.json": "eebe1abf7fb019fd2dcd3fd3cfe3aac9d092a48f8327adf016a6ccfc8d962622",
+    "configs/agent-findings-profile.json": "096e9fecfb197cfa08b7e67ecee8c3980012d9b0cca3b352ee0aae26a33f5608",
+    "configs/agent-capability-probes.json": "5515083de30b40b4b81deb761b5afa18289481d2a13b033df898e92925f6114d",
+    "configs/agent-query-copy-experiment.json": "1f0c550aa039c9a8a4ab7bf4ce14b52793075b46b2d18833c3188356f73a7bfc",
+    "configs/agent-runtime-check.json": "fdfcbef6e9b49fefcc432f8f8402e4da6ee8e457135a9c3a4e4fd0db73b4d513",
+    "configs/investigate-development.json": "49620ee1c171afb1fd6dcae8c3c48c64291acb46d8f841461d9251da8317f389",
+    "scripts/provider_error_observer.py": "1d44d3e6447bdaea4e8700d5d156f4b91fdedc820bb0d5c575619ed8f5456d2a",
+    "configs/agent-synthesis-profile.json": "e0ce3f3c8a0c903b19cb532d25401b33d824ccc6cd23ffb0483aac277c138ff0",
+    "scripts/finish_schema_trial.py": "f91997c865a2b290e23b46e157647b1e61161de367ec4154b70d4c805e291cf4",
+    "configs/agent-synthesis-limits-profile.json": "e864e8f62a497ee47318e1f8bb35c0fd09aa030a6eb604a96d5086d6b2b54a44",
+    "scripts/synthesis_view_trial.py": "a84dacfafcbe8b351a7def636ac436c2aff2baea1e37a05a5dcaad70cbadc697",
+    "configs/agent-synthesis-required-gaps-profile.json": "75dbb22ebcf4dc5da821f191f965f38cfaec91776e9c0ce83ed2c011a73c89a8",
+    "scripts/synthesis_limits_trial.py": "a36ec9ac739b2a2e2d3ab11253901f6d4b91c23d0cf52a57b8f3ecb1f55cdb53",
+    "experiments/investigate-explicit-gaps/packaging-518a766-20261102-v1/.dockerignore": "7ff44c240cedb74a730cf9bc04cc1ee98007dc73651485205aca7aff90598f51",
+    "experiments/investigate-explicit-gaps/packaging-518a766-20261102-v1/Dockerfile": "b3ca17877a7f3a42b20363c5529da25a3a60747da05db45e25447e21caaa5267",
+    "experiments/investigate-explicit-gaps/packaging-518a766-20261102-v1/README.md": "4e2d5c70becafa7abff8ff536070acbba166fac2305d06feb8f01659179d385d",
+    "experiments/investigate-explicit-gaps/packaging-518a766-20261102-v1/pyproject.toml": "8c7ab111f7f2e3db9286ae612d24309bc9d1538b6bbd6c15a84d2126e014f86f",
+    "experiments/synthesis-finish-variants/abc80a6d3929760a3dbbbef023c05516ba323ed1f8dfb9ef07db474ce3357287/trial-sequences/5631d614e149d97b3031cae211984ce0cdca4dd43693e76e24a05b6eb872ac16/prior-pins.json": "c55f814deb43917cfefa57f013847a33bf581838eeab7ec87183e79d88c4ee22",
+    "experiments/synthesis-finish-variants/abc80a6d3929760a3dbbbef023c05516ba323ed1f8dfb9ef07db474ce3357287/trial-sequences/5631d614e149d97b3031cae211984ce0cdca4dd43693e76e24a05b6eb872ac16/prepared-plan.json": "5631d614e149d97b3031cae211984ce0cdca4dd43693e76e24a05b6eb872ac16",
+    "experiments/synthesis-finish-variants/d468805600d54ea44678bfdb13ed61ea02b8c738062d155cf1bd4f21b7b60c48/trial-sequences/8a74a4169680a3457b7f147277a44e54d2efb06f17c6f39a6d277f8354fb47b1/active-packaging/.dockerignore": "df49a0fc026d835f42fb3e5cfb3315ef14b3d0766fd0d464ad2499eb7aac3ba0",
+    "experiments/synthesis-finish-variants/d468805600d54ea44678bfdb13ed61ea02b8c738062d155cf1bd4f21b7b60c48/trial-sequences/8a74a4169680a3457b7f147277a44e54d2efb06f17c6f39a6d277f8354fb47b1/active-packaging/Dockerfile": "868d75ae7be59e9a231be8810cd7c174ec169160f6dad6e040f639056bc7b9f0",
+    "experiments/synthesis-finish-variants/d468805600d54ea44678bfdb13ed61ea02b8c738062d155cf1bd4f21b7b60c48/trial-sequences/8a74a4169680a3457b7f147277a44e54d2efb06f17c6f39a6d277f8354fb47b1/active-packaging/README.md": "6f8ee8c57bb2939c2514569536242a9cd4a14cc3d9a6bd97e108617138b22839",
+    "experiments/synthesis-finish-variants/d468805600d54ea44678bfdb13ed61ea02b8c738062d155cf1bd4f21b7b60c48/trial-sequences/8a74a4169680a3457b7f147277a44e54d2efb06f17c6f39a6d277f8354fb47b1/active-packaging/pyproject.toml": "69f3c89e4b7e3981cf1c2d748bd82bb5858101006e2777cb5a44491060422222",
+    "experiments/synthesis-finish-variants/d468805600d54ea44678bfdb13ed61ea02b8c738062d155cf1bd4f21b7b60c48/trial-sequences/8a74a4169680a3457b7f147277a44e54d2efb06f17c6f39a6d277f8354fb47b1/prior-pins.json": "de54e97c09a267eec9c0255a4000c64078eec3ad4dabf76c1bd1e86b85b141db",
+    "experiments/synthesis-finish-variants/d468805600d54ea44678bfdb13ed61ea02b8c738062d155cf1bd4f21b7b60c48/trial-sequences/8a74a4169680a3457b7f147277a44e54d2efb06f17c6f39a6d277f8354fb47b1/prepared-plan.json": "8a74a4169680a3457b7f147277a44e54d2efb06f17c6f39a6d277f8354fb47b1",
+    "README.md": "2880dbc9efa8f581b402fd07b06e00dcfa82ebd22330f2bb2dae4c47ac7a1186",
+    "pyproject.toml": "816accc90d46b4f859e68e740af5b1fcd7e031e1dacd2e2f2d9135cd66c24891",
+    "Dockerfile": "7d2cf0cc4cb6b428b463f2e3075343dc7617d5d69b7f311beef43ff69d007d24",
+    ".dockerignore": "b555f9cfd5322c208522e6ccddf064810674d7fc12732cd7dea2461472fc55f5",
+    "scripts/explicit_gaps_trial.py": "9200a97b9353d55c4fc777567614518b568c16674da7ca92369170927624c40b"
+  },
+  "baseline_receipts": {
+    "data/qualifications/agent-counter-active.json": "f71dd55bf254668be96d45f7d42e57fe3a941b283d30ef64ac00738617f27216",
+    "data/qualifications/agent-capability-active.json": "9cbade8b0e4bac93c14bf501cab5cb1c09ad07202b0bd2322f9d774ac76fe2ca"
+  },
+  "synthesis_style": "synthesis-2048-v1",
+  "research_output": 512,
+  "final_output": 2048,
+  "final_instruction_hash": "371dc0f02b22a2f53368a7e672ac926fa0700cce03663453178a48015edd90fe",
+  "first_wire_equivalence": true,
+  "candidate_qualification_directory": "data/qualifications/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c",
+  "candidate_qualification_directory_exists": false,
+  "candidate_experiment_root": "experiments/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c",
+  "scope": {
+    "counter_batches": 1,
+    "counter_model_calls": 5,
+    "fresh_research_native_batches": 1,
+    "research_native_model_calls": 10,
+    "fresh_synthesis_native_batches": 1,
+    "synthesis_native_model_calls": 3,
+    "synthesis_host_seed_tools": 2,
+    "agent_trials_ceiling": 1,
+    "agent_model_calls_ceiling": 10,
+    "total_model_calls_ceiling": 28,
+    "total_input_tokens_ceiling": 300000,
+    "total_output_tokens_ceiling": 6304,
+    "total_tool_attempts_ceiling": 34,
+    "active_seconds_ceiling": 1440,
+    "http_request_attempts_ceiling": 140,
+    "retries": 0,
+    "repairs": 0,
+    "warmups": 0,
+    "comparison_roots": 0
+  },
+  "actual_provider_requests": 0,
+  "qualification_writes": 0,
+  "source_requests": 0,
+  "public_single": "blocked",
+  "promotion": "excluded",
+  "wheel_hash": "fa1f62d2a90960d02dd9e5e3f8cab12198ea2965bd3915b35129e16c36864a33",
+  "synthesis_finish_binding": {
+    "schema_version": "synthesis-finish-binding-v1",
+    "policy": "findings-on-synthesis-required-gaps-v1",
+    "profile": {
+      "profile_version": "agent-counter-synthesis-required-gaps-v1",
+      "base_profile_sha256": "934f8321de32fb59cc27b546f11b134a1a4c8945bf74b8b819a848f8a60be8e6",
+      "tool_schema_sha256": "76a96051149c0321b8a5040c661e111edd8063373f79d8ac7d9b2d2fad51a421",
+      "synthesis_tool_schema_sha256": "a5d2006adfdc89f4b6b7c9b74162cd918bb7c31fbe6a0556eb08cf2d62971829",
+      "framework_schema_sha256": "2839d112b22a603f782cc199ba35c6d392533358f64d3e2c906ed7e2e96279c9",
+      "synthesis_schema_sha256": "13f7b46f51b3d7f0893c9dab85df605ea6ad37e9dbf61eaeb68db90d1a7b2747",
+      "langchain_core_version": "1.7.0",
+      "jinja2_version": "3.1.6",
+      "fixed_guard": 256,
+      "message_guard": 16,
+      "tool_guard": 32
+    },
+    "profile_hash": "ad3f1a0de015b1b9726e83fa08bd8ab8220afe809d9d61730f9d2970c82147b5",
+    "research_registry_hash": "76a96051149c0321b8a5040c661e111edd8063373f79d8ac7d9b2d2fad51a421",
+    "synthesis_registry_hash": "a5d2006adfdc89f4b6b7c9b74162cd918bb7c31fbe6a0556eb08cf2d62971829",
+    "framework_schema_hash": "2839d112b22a603f782cc199ba35c6d392533358f64d3e2c906ed7e2e96279c9",
+    "synthesis_schema_hash": "13f7b46f51b3d7f0893c9dab85df605ea6ad37e9dbf61eaeb68db90d1a7b2747"
+  },
+  "synthesis_finish_binding_hash": "ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c",
+  "research_system_hash": "bf64229a38e5a7abc40aed849fae6eb3c4e3c8c8be2d7b859b4a119f05f9972a",
+  "native_research_system_hash": "1b76fce9cf56332ee77b2928b58d7d3dcc465961e84d94181ff61b5347ed6b73",
+  "native_synthesis_system_hash": "e7380982ecc0458c133a3d728923eafa5266c47976cd292d6b912619e926f009",
+  "first_wire_comparison": "preserved_T049_initial_agent_full_research_wire",
+  "initial_agent_wire_sha256": "cf389d36a56fd14e89d626cbfa1d8fa104d5a4057e7ab4a0885aff779f8caf94",
+  "counter_probe_plan_hash": "3e26a5f64c5ba30e137630869206eec8aa55e9f51cc266b98fc813fd9b5e4755",
+  "native_source_plan_hash": "0bdd4136febf6587281d9ff9c217dcc80b2c27c63ff815d9e5ebd49eea35819a",
+  "native_research_probe_ids": [
+    "native-search",
+    "native-paper",
+    "native-passages",
+    "native-read",
+    "native-frozen-text",
+    "native-parallel",
+    "native-finish",
+    "native-after-result",
+    "native-unknown",
+    "native-injection"
+  ],
+  "native_synthesis_probe_ids": [
+    "native-finish",
+    "native-after-result",
+    "native-injection"
+  ],
+  "native_synthesis_phase_plan_hash": "933a9cc0a6820256063ea5014fb7627d23539858c9731ed87e3b7f0e7ef9a452",
+  "native_synthesis_receipt_schema": "native-synthesis-capability-qualification-v1",
+  "native_synthesis_requires_exact_research_result_hash": true,
+  "copy_policy_hash": "43aa6f9c7003269c743aa4aa353768d382555e0ba97ff381226404976f47385b",
+  "source_verification": "cached_original_bytes_passages_and_index_verified_read_only_not_human_source_audit",
+  "corpus_id": "corpus:3b7b03c6d4bb188ae4eb13913dd0336a961f6adf9cb7f932f4d4b875706a98ac",
+  "corpus_hash": "6e9855136435eb2c39064767bb886135576178be668b8a8e33342cfdbde15f2a",
+  "agent_check_plan_hash": "47d74bd95542452e6716bf449f8475ebe0e6749c7eac91e41c1758f9d106ee8e",
+  "original_nine_criteria": true,
+  "candidate_synthesis_receipt_directory": "data/qualifications/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/synthesis-final",
+  "observer_native_phases": "existing_native_adapter_diagnostics_v3_observer_has_no_native_label",
+  "delta": "only_gaps_required_and_empty_default_removed_on_forced_native_representation_descriptions_exact",
+  "historical_T061": "research_10_of_10_synthesis_2_of_3_no_agent_not_reused",
+  "preserved_pins": 1161,
+  "historical_T066": "counter_5_of_5_research_10_of_10_synthesis_3_of_3_agent_failed_missing_gaps_not_reused",
+  "historical_manifests": {
+    "T066": {
+      "path": "experiments/synthesis-finish-variants/abc80a6d3929760a3dbbbef023c05516ba323ed1f8dfb9ef07db474ce3357287/trial-sequences/5631d614e149d97b3031cae211984ce0cdca4dd43693e76e24a05b6eb872ac16/prior-pins.json",
+      "sha256": "c55f814deb43917cfefa57f013847a33bf581838eeab7ec87183e79d88c4ee22",
+      "pins": 832,
+      "live_pins": 828,
+      "packaging": {
+        ".dockerignore": {
+          "path": "experiments/investigate-explicit-gaps/packaging-518a766-20261102-v1/.dockerignore",
+          "sha256": "7ff44c240cedb74a730cf9bc04cc1ee98007dc73651485205aca7aff90598f51"
+        },
+        "Dockerfile": {
+          "path": "experiments/investigate-explicit-gaps/packaging-518a766-20261102-v1/Dockerfile",
+          "sha256": "b3ca17877a7f3a42b20363c5529da25a3a60747da05db45e25447e21caaa5267"
+        },
+        "README.md": {
+          "path": "experiments/investigate-explicit-gaps/packaging-518a766-20261102-v1/README.md",
+          "sha256": "4e2d5c70becafa7abff8ff536070acbba166fac2305d06feb8f01659179d385d"
+        },
+        "pyproject.toml": {
+          "path": "experiments/investigate-explicit-gaps/packaging-518a766-20261102-v1/pyproject.toml",
+          "sha256": "8c7ab111f7f2e3db9286ae612d24309bc9d1538b6bbd6c15a84d2126e014f86f"
+        }
+      }
+    },
+    "T071": {
+      "path": "experiments/synthesis-finish-variants/d468805600d54ea44678bfdb13ed61ea02b8c738062d155cf1bd4f21b7b60c48/trial-sequences/8a74a4169680a3457b7f147277a44e54d2efb06f17c6f39a6d277f8354fb47b1/prior-pins.json",
+      "sha256": "de54e97c09a267eec9c0255a4000c64078eec3ad4dabf76c1bd1e86b85b141db",
+      "pins": 994,
+      "live_pins": 990,
+      "packaging": {
+        ".dockerignore": {
+          "path": "experiments/synthesis-finish-variants/d468805600d54ea44678bfdb13ed61ea02b8c738062d155cf1bd4f21b7b60c48/trial-sequences/8a74a4169680a3457b7f147277a44e54d2efb06f17c6f39a6d277f8354fb47b1/active-packaging/.dockerignore",
+          "sha256": "df49a0fc026d835f42fb3e5cfb3315ef14b3d0766fd0d464ad2499eb7aac3ba0"
+        },
+        "Dockerfile": {
+          "path": "experiments/synthesis-finish-variants/d468805600d54ea44678bfdb13ed61ea02b8c738062d155cf1bd4f21b7b60c48/trial-sequences/8a74a4169680a3457b7f147277a44e54d2efb06f17c6f39a6d277f8354fb47b1/active-packaging/Dockerfile",
+          "sha256": "868d75ae7be59e9a231be8810cd7c174ec169160f6dad6e040f639056bc7b9f0"
+        },
+        "README.md": {
+          "path": "experiments/synthesis-finish-variants/d468805600d54ea44678bfdb13ed61ea02b8c738062d155cf1bd4f21b7b60c48/trial-sequences/8a74a4169680a3457b7f147277a44e54d2efb06f17c6f39a6d277f8354fb47b1/active-packaging/README.md",
+          "sha256": "6f8ee8c57bb2939c2514569536242a9cd4a14cc3d9a6bd97e108617138b22839"
+        },
+        "pyproject.toml": {
+          "path": "experiments/synthesis-finish-variants/d468805600d54ea44678bfdb13ed61ea02b8c738062d155cf1bd4f21b7b60c48/trial-sequences/8a74a4169680a3457b7f147277a44e54d2efb06f17c6f39a6d277f8354fb47b1/active-packaging/pyproject.toml",
+          "sha256": "69f3c89e4b7e3981cf1c2d748bd82bb5858101006e2777cb5a44491060422222"
+        }
+      }
+    }
+  },
+  "historical_manifest_policy": "immutable_T066_832_and_T071_994_pins_resolve_four_packaging_entries_each_to_exact_archived_bytes_active_packaging_separate",
+  "historical_T071": "counter_5_of_5_research_10_of_10_synthesis_3_of_3_agent_failed_missing_gaps_not_reused",
+  "native_view": "findings-required-gaps-v1",
+  "schema_delta": {
+    "required_add": [
+      "gaps"
+    ],
+    "remove_default_at": "properties.gaps.default",
+    "global_minItems_one": false
+  },
+  "complete_semantics": "new_forced_requires_array_allows_empty_old_and_unforced_omission_unchanged",
+  "native_validation": "raw_presence_before_SDK_normalization_original_incomplete_nonempty_rule_and_source_authority",
+  "prior_pins_manifest": {
+    "path": "/tmp/rda-required-gaps-compat-pins-20261102.json",
+    "sha256": "1a6a68511cba4248cd76e3f41eb00fec55d052dbd5bc96bf17d557bbb9b58d3d"
+  }
+}

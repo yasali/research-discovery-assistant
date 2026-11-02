@@ -188,3 +188,9 @@ passes 1,495 Python and seven UI checks. Installed-SDK fixtures distinguish raw 
 from complete empty arrays, preserve source/ledger/recovery controls and retain historical failures.
 No new actual model/source run or human prediction/execution/explanation is supplied. Fixture
 publication is not semantic/source acceptance or mastery. All eight human rows remain Pending.
+
+T075 update: [required-gap distribution](../../evidence/investigate/required-gaps-compatibility.md)
+reproduces installed wheel/offline-container software and historical failed bundles without model
+inference. T074's unchanged 1,495 Python/seven UI evidence remains software evidence. The next trial
+is prepared only; no human prediction, execution, explanation or semantic/source review is supplied.
+All eight learning rows stay Pending and fifteen comparison slots remain unstarted.
