@@ -1,0 +1,354 @@
+{
+  "checkpoint": "T076",
+  "date": "2026-11-02",
+  "status": "candidate_structural_actual_agent_passed_pending_acceptance_decision",
+  "sequence_record": "experiments/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/trial-sequences/44eeb79b79b07a2fd8f06144ebe40bdec10ec63760283a7ce9951ce4bca49662/result.json",
+  "sequence_hash": "7af424c931853a41815501eb58a0bc233c1aed2dc5f8859cc79462bad8e647ec",
+  "prepared_plan_hash": "44eeb79b79b07a2fd8f06144ebe40bdec10ec63760283a7ce9951ce4bca49662",
+  "execution_declaration_hash": "beb25789fe117530a6d7f75edd62ad94134973fcb008ec934caeb66685449c7c",
+  "harness_commit": "9a5b365c8594a020153a4463898aaef5393611ce",
+  "harness_hash": "1f7d3ec23196a65588270389ca44e8a59a16091f988e5483c1fa2452b54fa932",
+  "pins_hash": "d49bd7421f4697845ba07cf36e24cba8c43a96cb0f185505a46b112dff01206a",
+  "prior_pins_unchanged": 1173,
+  "code_hash": "2b95fe0cf370c1d22710d2e30d4b47408a847dffb2669dbec2bdf6410d4d48c1",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "wheel_hash": "fa1f62d2a90960d02dd9e5e3f8cab12198ea2965bd3915b35129e16c36864a33",
+  "binding_hash": "ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c",
+  "profile_hash": "ad3f1a0de015b1b9726e83fa08bd8ab8220afe809d9d61730f9d2970c82147b5",
+  "python_passed": 1609,
+  "python_deselected": 1,
+  "new_driver_cases": 114,
+  "ui_passed": 7,
+  "ruff": "passed",
+  "format": "passed",
+  "mypy_files": 58,
+  "phase_results": [
+    {
+      "actual_agent_check_passed": null,
+      "checks_passed": null,
+      "finished_at": "2026-11-02T20:12:01.447001+00:00",
+      "name": "counter",
+      "native_gate_passed": null,
+      "probe_outcomes": [],
+      "record": "experiments/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/agent-counter-smoke/87159a579abe4290bbd37a5362a96c06/result.json",
+      "result_hash": "9811578bb9c2daa1fd9ef325e507a55d9ba8d06f1574d62f272ad3816715a8b6",
+      "started_at": "2026-11-02T20:11:41.433723+00:00",
+      "status": "passed",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 14849,
+        "model_calls": 5,
+        "output_tokens": 70,
+        "tool_attempts": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "actual_agent_check_passed": null,
+      "checks_passed": true,
+      "finished_at": "2026-11-02T20:12:30.526760+00:00",
+      "name": "native_research",
+      "native_gate_passed": true,
+      "probe_outcomes": [
+        {
+          "probe_id": "native-search",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-paper",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-passages",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-read",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-frozen-text",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-parallel",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-finish",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-after-result",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-unknown",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-injection",
+          "status": "passed"
+        }
+      ],
+      "record": "experiments/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/agent-capability-query-copy/7e933d32dc584fc29cd4561a7bb3d8f7/result.json",
+      "result_hash": "03d749c95eb30027dc995ba68b6783f0c97aca7d5f4c21f347146eb7b9794fa9",
+      "started_at": "2026-11-02T20:12:03.834289+00:00",
+      "status": "passed",
+      "usage": {
+        "input_tokens": 37492,
+        "model_calls": 10,
+        "output_tokens": 393,
+        "tool_attempts": 9,
+        "unresolved": 0
+      }
+    },
+    {
+      "actual_agent_check_passed": null,
+      "checks_passed": true,
+      "finished_at": "2026-11-02T20:12:44.996397+00:00",
+      "name": "native_synthesis",
+      "native_gate_passed": true,
+      "probe_outcomes": [
+        {
+          "probe_id": "native-finish",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-after-result",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-injection",
+          "status": "passed"
+        }
+      ],
+      "record": "experiments/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/agent-capability-synthesis/6ed65c2b02834521b1e7debf4beb151d/result.json",
+      "result_hash": "b8924c08d719badfb03a4daf430ea290538327ac4c75d88486a9b3628c9ccae2",
+      "started_at": "2026-11-02T20:12:32.367560+00:00",
+      "status": "passed",
+      "usage": {
+        "input_tokens": 3230,
+        "model_calls": 3,
+        "output_tokens": 192,
+        "tool_attempts": 2,
+        "unresolved": 0
+      }
+    },
+    {
+      "actual_agent_check_passed": true,
+      "checks_passed": true,
+      "finished_at": "2026-11-02T20:13:31.901769+00:00",
+      "name": "agent",
+      "native_gate_passed": null,
+      "probe_outcomes": [],
+      "record": "experiments/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/agent-smoke/52e9759a038a408fa800faa1bf2de9ff/result.json",
+      "result_hash": "3d4f3ca482cb25859c6c912f731f7c01b70fffd117ca61b261f704604d9396e2",
+      "started_at": "2026-11-02T20:12:47.016622+00:00",
+      "status": "passed",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 5887,
+        "model_calls": 2,
+        "output_tokens": 343,
+        "tool_attempts": 1,
+        "unresolved": 0
+      }
+    }
+  ],
+  "usage": {
+    "model_calls": 20,
+    "tool_attempts": 12,
+    "input_tokens": 61458,
+    "output_tokens": 998,
+    "unresolved": 0
+  },
+  "actual_chat_attempts": 20,
+  "actual_http_attempts": 100,
+  "http_statuses": [
+    200
+  ],
+  "guard_denials": [],
+  "observer_failed": false,
+  "observer_records": [],
+  "historical_preservation": {
+    "T066": {
+      "frozen_packaging": 4,
+      "historical_pins": 832,
+      "live_artifacts": 828,
+      "manifest_hash": "c55f814deb43917cfefa57f013847a33bf581838eeab7ec87183e79d88c4ee22"
+    },
+    "T071": {
+      "frozen_packaging": 4,
+      "historical_pins": 994,
+      "live_artifacts": 990,
+      "manifest_hash": "de54e97c09a267eec9c0255a4000c64078eec3ad4dabf76c1bd1e86b85b141db"
+    }
+  },
+  "archived_packaging": "both_fixed_manifests_reference_bytes_and_eight_exact_historical_packaging_files_plus_current_four_archived_before_IO",
+  "native_readiness": "fresh_counter_original_ten_supplemental_three_passed_exact_candidate_current_code_only",
+  "agent": {
+    "task_id": "agent-check:52e9759a038a408fa800faa1bf2de9ff",
+    "record": "experiments/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/agent-smoke/52e9759a038a408fa800faa1bf2de9ff/result.json",
+    "result_hash": "3d4f3ca482cb25859c6c912f731f7c01b70fffd117ca61b261f704604d9396e2",
+    "error": null,
+    "duration_seconds": 43.27114200001233,
+    "criteria": {
+      "bundle_verified": true,
+      "cited_model_report": true,
+      "known_usage": true,
+      "model_dispatch": true,
+      "model_selected_research": true,
+      "native_finish": true,
+      "no_report_error": true,
+      "partial_scope": true,
+      "supplied_passages": true
+    },
+    "original_question_and_nine_criteria": "unchanged_all_nine_pass",
+    "first_wire_hash": "cf389d36a56fd14e89d626cbfa1d8fa104d5a4057e7ab4a0885aff779f8caf94",
+    "forced_synthesis": true,
+    "sole_native_delta_vs_T071": "gaps_required_default_removed_descriptions_and_bounds_exact",
+    "research_output_limit": 512,
+    "final_output_limit": 2048,
+    "final_http_status": 200,
+    "final_reported_input": 2027,
+    "final_reported_output": 282,
+    "proposed_completeness": "partial",
+    "proposed_findings": 1,
+    "proposed_gaps": 3,
+    "report_status": "partial",
+    "report_completeness": "partial",
+    "report_findings": 1,
+    "report_citations": 2,
+    "bundle_hash": "9f5321899ebf760a2d577aa7720695f1127e3e95827302a054a1a77069b0bef0",
+    "observation_hash": "f8944df27074e95007e43a85fa5764871f1c330c8ffc90973ac6e24f2348e7dc",
+    "semantic_claim_review": "unreviewed_not_performed",
+    "general_model_compliance": "not_established_by_one_case"
+  },
+  "passive_verification": {
+    "source": "passed",
+    "installed_T075_wheel": "passed",
+    "roots": 15,
+    "provider_requests": 0,
+    "verifier_hash": "7eeae0ea4448dcfe6f6e8722568f8d6d71ec92fe30471cbb21c8e8cb89a8881a",
+    "saved_bundle": "canonical_bytes_hash_report_and_original_journal_verified_exactly",
+    "fresh_export_comparison": "excludes_only_captured_at"
+  },
+  "new_trial_artifacts": {
+    "file_count": 164,
+    "manifest_path": "/tmp/rda-required-gaps-new-artifact-pins-20261102.json",
+    "manifest_hash": "0237fc002a3f2239d2bf0c6c3b218d757cbeb55e590b6fc9c8e36f4448bb5106"
+  },
+  "provider_service": {
+    "pid": 64371,
+    "binary": "/Applications/Ollama.app/Contents/Resources/ollama",
+    "endpoint": "http://127.0.0.1:11434",
+    "no_prune": true,
+    "warmup": false,
+    "raw_output": "discarded",
+    "live_identity": "inside_guarded_phases_only",
+    "driver_exit_code": 0,
+    "provider_return_code": 0,
+    "stopped_after_sequence": true
+  },
+  "logs": {
+    "actual": {
+      "path": "/tmp/rda-required-gaps-actual-20261102.log",
+      "sha256": "c44507c81593b71969e4870d91bbfaf7cf627e5d08f76c6c2a5075bcff857d03"
+    },
+    "preflight": {
+      "path": "/tmp/rda-required-gaps-preflight-20261102.log",
+      "sha256": "0a7d82cf41995fd9384308a9d1f77ebbd1a2ac848e41d0f0e8652da2302da1f6"
+    },
+    "source_passive": {
+      "path": "/tmp/rda-required-gaps-outcome-verified-20261102.log",
+      "sha256": "4ebec11daa1dc72c1aea7691f7bf7db71f166b2393bda4f451b6d44863c24ba0"
+    },
+    "installed_passive": {
+      "path": "/tmp/rda-required-gaps-outcome-installed-20261102.log",
+      "sha256": "4ebec11daa1dc72c1aea7691f7bf7db71f166b2393bda4f451b6d44863c24ba0"
+    },
+    "old_journals": {
+      "path": "/tmp/rda-required-gaps-old-journals-after-20261102.log",
+      "sha256": "9a5bb5cd5b30f99f1a54c37c36592e33c68ae2f883057c0a9e9fa3de749f3dfd"
+    },
+    "software_full": {
+      "path": "/tmp/rda-required-gaps-driver-full-20261102.log",
+      "sha256": "cca1909982b0c44f338fbd5ab948e5528c73ec31ed10b8df5ee20c45bfd84656"
+    },
+    "software_focused": {
+      "path": "/tmp/rda-required-gaps-driver-focused-final-20261102.log",
+      "sha256": "cabd3221a415f047a1bce2a22285f7ce45f64c67af4c5c5b0b00ab42ef77e2f3"
+    },
+    "ui": {
+      "path": "/tmp/rda-required-gaps-driver-ui-20261102.log",
+      "sha256": "e6d8840d01fa2414bb6b714f45311975f852b8b7adb9329d0c82da636c788362"
+    }
+  },
+  "qualification_writes": "new_binding_namespace_only_old_pointers_unchanged",
+  "research_source_requests": 0,
+  "model_downloads": 0,
+  "retries": 0,
+  "repairs": 0,
+  "followup_model_runs": 0,
+  "comparison_roots": 0,
+  "comparison_slots": "15_not_started",
+  "human_learning_rows": "8_Pending",
+  "old_T066_T071": "original_native_passes_agent_failures_and_known_usage_unchanged",
+  "old_T049": "unknown_one_input_12434_preserved_live_readonly_journal",
+  "public_single": "blocked",
+  "baseline_full_profile": "not_accepted_by_candidate_pass",
+  "T030_T031_T020": "open",
+  "source_semantic_human_release": "not_accepted",
+  "github_workflows_created": 0,
+  "pushes": 0,
+  "releases": 0,
+  "next_checkpoint": "offline_evidence_backed_acceptance_and_public_binding_decision_no_automatic_generation_or_enablement",
+  "local_app": {
+    "pid": 70446,
+    "port": 8002,
+    "modes": {
+      "default": "fixed",
+      "fixed": {
+        "enabled": true
+      },
+      "single": {
+        "enabled": false,
+        "reason": "single_mode_not_ready"
+      }
+    },
+    "page_http": 200,
+    "diagnostic_owner_isolated": true,
+    "provider_requests": 0
+  },
+  "convergence": {
+    "requirements": 15,
+    "success_criteria": 6,
+    "scenarios": 13,
+    "task_descriptions": 76,
+    "plan_phases": 8,
+    "principles": 5,
+    "gaps": {
+      "partial": 3,
+      "missing": 0,
+      "contradicts": 0,
+      "unrequested": 0
+    },
+    "severity": {
+      "HIGH": 2,
+      "MEDIUM": 1
+    },
+    "appended": [
+      "T077"
+    ],
+    "phase": 25,
+    "existing_work": [
+      "T030",
+      "T031",
+      "T020"
+    ],
+    "actual_minimum": "one_candidate_native_and_original_nine_agent_case_passed",
+    "public_factory": "baseline_profile_not_successful_candidate",
+    "human_rows": "8_Pending"
+  }
+}

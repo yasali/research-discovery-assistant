@@ -194,3 +194,9 @@ reproduces installed wheel/offline-container software and historical failed bund
 inference. T074's unchanged 1,495 Python/seven UI evidence remains software evidence. The next trial
 is prepared only; no human prediction, execution, explanation or semantic/source review is supplied.
 All eight learning rows stay Pending and fifteen comparison slots remain unstarted.
+
+T076 update: the [one actual required-gap trial](../../evidence/investigate/required-gaps-trial.md)
+passes its original nine structural agent criteria after fresh counter/research/synthesis gates.
+Its partial cited report and explicit gaps are available in the diagnostic owner's verified bundle;
+the ordinary UI owner remains isolated. One actual case supplies no human prediction, explanation,
+semantic/source review or mastery. The provider is stopped; all eight learning rows remain Pending.

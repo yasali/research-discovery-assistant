@@ -439,3 +439,40 @@ must be independently verified/archived. No actual provider/source request, mode
 refresh, asset acquisition or public/comparison/source/semantic/human/release acceptance occurs.
 T076 is not executed automatically. Reviewer markers/spec/plan/constitution and absent extension
 hooks stay unchanged; fifteen comparison slots and eight learning rows retain their status.
+
+## T076 actual candidate assessment and convergence — 2 November 2026
+
+The one prepared required-gap candidate passes fresh counter 5/5, original full research 10/10,
+supplemental synthesis 3/3 and all nine original agent criteria under frozen harness 9a5b365.
+Its partial report has one finding, two citations and three explicit gaps with semantic status
+unreviewed. Known usage totals twenty models/twelve tools, 61,458 input/998 output/zero unresolved;
+100 HTTP attempts return 200. No guard denial, observer failure, response repair, retry or replacement
+occurs. Inference stops after this one sequence and the owned provider listener is stopped.
+
+All 1,173 prior pins match; 164 new artifacts are separately hashed. Source and installed-T075-wheel
+passive checks reproduce fifteen roots, exact wires/source bytes/passages, journals, fresh separate
+native receipts/producing-result linkage, original criteria and canonical report/bundle. Both old
+manifests/eight archived packaging files and current four packaging files are copied before IO.
+T066/T071 failures/native passes and T049 unknown usage remain unchanged. Before freeze, 114 new
+harness cases, 1,609 Python/seven UI/Ruff/format/extended mypy pass. Application/lock/checkpoint
+identity stays exact. Agent software checks, this actual trace and human/source/semantic review
+remain separate; one case does not establish general compliance or comparative quality.
+
+The task-owned local app is refreshed to current code for passive reads: fixed enabled/default,
+single blocked and the diagnostic owner remains isolated from ordinary UI tasks. No owner/result
+is rewritten and no model request follows. The actual success belongs only to the exact required-
+gap binding; it neither qualifies the baseline full profile nor changes the frozen T019 protocol.
+`require_single_acceptance` still blocks public work and `_single` constructs the baseline profile.
+An acceptance decision and explicit supported routing/qualification design are still required.
+
+Current-state convergence checks fifteen requirements, six criteria, thirteen scenarios, seventy-
+six task descriptions, eight plan phases and five principles. Three partial gaps remain: HIGH
+public binding/readiness decision (INV-005–006/011, INV-SC-004, US2/AC1), HIGH reviewed comparison
+inputs (INV-013, INV-SC-005, US4/AC1–2), and MEDIUM human learning evidence (INV-014, INV-SC-006,
+US4/AC3). No missing/contradicting/unrequested implementation or constitutional exception is found.
+Existing T030/T031/T020 and eight Pending rows retain their gates. Convergence appends only T077
+under Phase 25, preserving earlier task bytes in that append step. It is an offline evidence-backed
+readiness/binding/identity decision before any source/gate change or separately declared generation;
+never flip a gate, weaken code freshness or overwrite old namespaces to promote this experiment.
+Spec/plan/constitution/reviewer markers and absent hooks remain unchanged. No comparison, source/
+semantic/human/release acceptance, acquisition, download, workflow, push or release occurs.
