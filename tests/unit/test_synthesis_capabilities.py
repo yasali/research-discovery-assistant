@@ -44,8 +44,8 @@ ROOT = Path(__file__).resolve().parents[2]
 PLAN = ROOT / "configs/agent-capability-probes.json"
 
 
-@pytest_asyncio.fixture
-async def candidate(agent_files, tmp_path, monkeypatch):
+@pytest_asyncio.fixture(params=["findings-on-synthesis-v1", "findings-on-synthesis-limits-v1"])
+async def candidate(agent_files, tmp_path, monkeypatch, request):
     import research_assistant.agent_capabilities as module
 
     monkeypatch.chdir(tmp_path)
@@ -134,13 +134,15 @@ async def candidate(agent_files, tmp_path, monkeypatch):
         )
     )
     preserved = {p: p.read_bytes() for p in (data / "qualifications").rglob("*.json")}
-    value = SynthesisCounterProfile.from_baseline(json.loads(profile.read_bytes()))
+    value = SynthesisCounterProfile.from_baseline(
+        json.loads(profile.read_bytes()), policy=request.param
+    )
     selected = profile.with_name("synthesis-profile.json")
     selected.write_text(canonical_json(value))
-    counter = AgentCounter(data, base, selected, finish_policy="findings-on-synthesis-v1")
+    counter = AgentCounter(data, base, selected, finish_policy=request.param)
     args = dict(
         experiment=query_policy,
-        finish_policy="findings-on-synthesis-v1",
+        finish_policy=request.param,
         transport=native_transport,
         qualify=True,
     )
@@ -148,7 +150,7 @@ async def candidate(agent_files, tmp_path, monkeypatch):
         settings,
         base,
         selected,
-        finish_policy="findings-on-synthesis-v1",
+        finish_policy=request.param,
         qualify=True,
         transport=transport,
     )

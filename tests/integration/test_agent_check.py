@@ -29,6 +29,7 @@ from research_assistant.corpus import source_reader
         "synthesis-2048-v1",
         "findings-v1",
         "conditional",
+        "conditional-limits",
     ],
 )
 @pytest.mark.parametrize("fault", ["none", "unknown", "publication", "cancelled"])
@@ -41,11 +42,18 @@ async def test_one_driver_root_retains_trace_report_and_usage_but_fixture_cannot
     runner, service, _, _, _, _, _ = setup
     assets, base, profile = agent_files
     finish_view = "full"
-    conditional = style == "conditional"
+    conditional = style in ("conditional", "conditional-limits")
+    selected_policy = (
+        "findings-on-synthesis-limits-v1"
+        if style == "conditional-limits"
+        else "findings-on-synthesis-v1"
+    )
     if conditional:
         from research_assistant.finish_policies import SynthesisCounterProfile
 
-        value = SynthesisCounterProfile.from_baseline(json.loads(profile.read_bytes()))
+        value = SynthesisCounterProfile.from_baseline(
+            json.loads(profile.read_bytes()), policy=selected_policy
+        )
         profile = profile.with_name("synthesis-profile.json")
         profile.write_text(canonical_json(value))
         style = "synthesis-2048-v1"
@@ -142,11 +150,11 @@ async def test_one_driver_root_retains_trace_report_and_usage_but_fixture_cannot
         transport=httpx.MockTransport(serve),
         synthesis_style=style,
         **({"finish_view": finish_view} if finish_view != "full" else {}),
-        **({"finish_policy": "findings-on-synthesis-v1"} if conditional else {}),
+        **({"finish_policy": selected_policy} if conditional else {}),
     )
     assert not result["actual_agent_check_passed"] and result["evidence_kind"] == "fixture"
     if conditional:
-        assert result["synthesis_finish_binding"]["policy"] == "findings-on-synthesis-v1"
+        assert result["synthesis_finish_binding"]["policy"] == selected_policy
         assert Path(result["record"]).parts[:3] == (
             "experiments",
             "synthesis-finish-variants",

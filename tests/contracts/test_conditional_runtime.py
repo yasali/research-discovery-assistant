@@ -18,14 +18,29 @@ from research_assistant.storage import StorageError
 from research_assistant.tracing import verify_bundle
 
 
+@pytest.fixture(params=["findings-on-synthesis-v1", "findings-on-synthesis-limits-v1"])
+def runtime_counter(policy_files, request):
+    if request.param == "findings-on-synthesis-v1":
+        return selected(policy_files)
+    from research_assistant.agent_tokens import AgentCounter
+    from research_assistant.finish_policies import SynthesisCounterProfile
+
+    profile = SynthesisCounterProfile.from_baseline(
+        json.loads(policy_files[2].read_bytes()), policy=request.param
+    )
+    path = policy_files[3].with_name("runtime-limits-profile.json")
+    path.write_text(profile.model_dump_json())
+    return AgentCounter(policy_files[0], policy_files[1], path, finish_policy=request.param)
+
+
 @pytest.mark.asyncio
 @pytest.mark.parametrize("forced", [False, True])
 async def test_real_sdk_preserves_research_and_projects_only_forced_finish(
-    setup, policy_files, forced
+    setup, runtime_counter, forced
 ):
     runner, _, replies, captured, configure, _, _ = setup
     baseline = runner.counter.tools
-    runner.counter = selected(policy_files)
+    runner.counter = runtime_counter
     runner._synthesis_style = "synthesis-2048-v1"
     configure(RootLimits(max_model_calls=1 if forced else 10))
     replies.append([finish()])
@@ -49,12 +64,12 @@ async def test_real_sdk_preserves_research_and_projects_only_forced_finish(
 @pytest.mark.asyncio
 @pytest.mark.parametrize("fault", ["none", "oversized", "unknown", "overrun", "cancelled"])
 async def test_two_phase_runtime_keeps_limits_usage_and_candidate_invalidation(
-    setup, policy_files, monkeypatch, fault
+    setup, runtime_counter, monkeypatch, fault
 ):
     import research_assistant.investigate as module
 
     runner, service, replies, captured, configure, mutate, _ = setup
-    runner.counter = selected(policy_files)
+    runner.counter = runtime_counter
     runner._synthesis_style = "synthesis-2048-v1"
     configure(RootLimits(max_model_calls=2))
     paper = service.store.get_manifest(service.context.corpus_id).papers[0].paper_id
@@ -99,14 +114,14 @@ async def test_two_phase_runtime_keeps_limits_usage_and_candidate_invalidation(
 
 
 @pytest.mark.parametrize("style", ["baseline", "compact-v1", "synthesis-1024-v1"])
-def test_unreviewed_policy_style_combinations_fail_before_readiness(setup, policy_files, style):
+def test_unreviewed_policy_style_combinations_fail_before_readiness(setup, runtime_counter, style):
     from research_assistant.investigate import InvestigationRunner
 
     runner, _, _, captured, _, _, _ = setup
     with pytest.raises(ModelError, match="invalid_agent_policy"):
         InvestigationRunner(
             runner.settings,
-            counter=selected(policy_files),
+            counter=runtime_counter,
             capability_plan=runner.capability_plan,
             policy=runner.policy_path,
             transport=runner.transport,
@@ -117,12 +132,12 @@ def test_unreviewed_policy_style_combinations_fail_before_readiness(setup, polic
 
 @pytest.mark.parametrize("fault", ["research", "synthesis", "identity"])
 def test_both_actual_native_gates_are_required_before_dispatch(
-    setup, policy_files, monkeypatch, fault
+    setup, runtime_counter, monkeypatch, fault
 ):
     import research_assistant.investigate as module
 
     runner, _, _, captured, configure, _, _ = setup
-    runner.counter = selected(policy_files)
+    runner.counter = runtime_counter
     runner._synthesis_style = "synthesis-2048-v1"
     configure()
     counting = module.load_agent_qualification(runner.settings, runner.counter)
@@ -150,12 +165,12 @@ def test_both_actual_native_gates_are_required_before_dispatch(
 @pytest.mark.asyncio
 @pytest.mark.parametrize("forced", [False, True])
 async def test_cached_schema_mutation_is_never_projected_as_if_valid(
-    setup, policy_files, monkeypatch, forced
+    setup, runtime_counter, monkeypatch, forced
 ):
     import research_assistant.investigate as module
 
     runner, service, _, captured, configure, _, _ = setup
-    runner.counter = selected(policy_files)
+    runner.counter = runtime_counter
     runner._synthesis_style = "synthesis-2048-v1"
     configure(RootLimits(max_model_calls=1 if forced else 10))
     original = module.finish_schema
@@ -172,9 +187,9 @@ async def test_cached_schema_mutation_is_never_projected_as_if_valid(
 
 
 @pytest.mark.asyncio
-async def test_unforced_finish_retains_original_full_argument_permissions(setup, policy_files):
+async def test_unforced_finish_retains_original_full_argument_permissions(setup, runtime_counter):
     runner, _, replies, captured, configure, _, _ = setup
-    runner.counter = selected(policy_files)
+    runner.counter = runtime_counter
     runner._synthesis_style = "synthesis-2048-v1"
     configure()
     decision = finish()
@@ -189,7 +204,7 @@ async def test_unforced_finish_retains_original_full_argument_permissions(setup,
 @pytest.mark.asyncio
 @pytest.mark.parametrize("point", ["decision", "tool", "finish"])
 async def test_conditional_restart_preserves_both_phases_and_spent_operations(
-    setup, policy_files, monkeypatch, point
+    setup, runtime_counter, monkeypatch, point
 ):
     from research_assistant.agent_state import AgentState
     from research_assistant.investigate import InvestigationRunner
@@ -198,7 +213,7 @@ async def test_conditional_restart_preserves_both_phases_and_spent_operations(
         pass
 
     runner, service, replies, captured, configure, _, _ = setup
-    runner.counter = selected(policy_files)
+    runner.counter = runtime_counter
     runner._synthesis_style = "synthesis-2048-v1"
     before = configure(RootLimits(max_model_calls=2))
     paper = service.store.get_manifest(service.context.corpus_id).papers[0].paper_id
@@ -241,3 +256,34 @@ async def test_conditional_restart_preserves_both_phases_and_spent_operations(
         before.limits,
     )
     assert verify_bundle(restarted.export_bundle(before.task_id, before.owner_id)) == report
+
+
+@pytest.mark.asyncio
+async def test_conditional_policy_checkpoint_cannot_cross_description_identity(
+    setup, policy_files, runtime_counter
+):
+    from research_assistant.investigate import _Session
+
+    runner, service, _, captured, configure, _, _ = setup
+    runner.counter = runtime_counter
+    runner._synthesis_style = "synthesis-2048-v1"
+    task = configure()
+    _Session(runner, task, runner.check(task)).persist()
+    if runtime_counter.finish_policy == "findings-on-synthesis-limits-v1":
+        runner.counter = selected(policy_files)
+    else:
+        from research_assistant.agent_tokens import AgentCounter
+        from research_assistant.finish_policies import SynthesisCounterProfile
+
+        profile = SynthesisCounterProfile.from_baseline(
+            json.loads(policy_files[2].read_bytes()), policy="findings-on-synthesis-limits-v1"
+        )
+        path = policy_files[3].with_name("other-description-profile.json")
+        path.write_text(profile.model_dump_json())
+        runner.counter = AgentCounter(
+            policy_files[0], policy_files[1], path, finish_policy="findings-on-synthesis-limits-v1"
+        )
+    with pytest.raises(StorageError, match="checkpoint_incompatible"):
+        await runner.resume(task.task_id, task.owner_id)
+    assert not captured
+    assert service.ledger.usage(task.task_id, task.owner_id).model_calls == 0
