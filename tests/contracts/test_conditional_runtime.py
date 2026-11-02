@@ -23,6 +23,7 @@ from research_assistant.tracing import verify_bundle
         "findings-on-synthesis-v1",
         "findings-on-synthesis-limits-v1",
         "findings-on-synthesis-gaps-v1",
+        "findings-on-synthesis-required-gaps-v1",
     ]
 )
 def runtime_counter(policy_files, request):
@@ -374,7 +375,8 @@ async def test_forced_finish_requires_explicit_gaps_and_never_repairs_a_response
     assert captured[0]["tools"] == runner.counter.tools
     assert captured[1]["tools"] == runner.counter.synthesis_tools
     assert (SYNTHESIS_GAPS_GUIDANCE in captured[1]["tools"][0]["function"]["description"]) == (
-        runner.counter.finish_policy == "findings-on-synthesis-gaps-v1"
+        runner.counter.finish_policy
+        in ("findings-on-synthesis-gaps-v1", "findings-on-synthesis-required-gaps-v1")
     )
     usage = service.ledger.usage("task:tools", "owner:tools")
     assert (usage.model_calls, usage.tool_attempts, usage.unresolved) == (2, 1, 0)
@@ -388,3 +390,94 @@ async def test_forced_finish_requires_explicit_gaps_and_never_repairs_a_response
     assert saved["synthesis_finish_binding"] == runner.counter.synthesis_binding.model_dump(
         mode="json"
     )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("forced", [False, True])
+@pytest.mark.parametrize("gap_state", ["missing", "empty"])
+async def test_complete_finish_raw_presence_is_bound_before_sdk_normalization(
+    setup, runtime_counter, monkeypatch, forced, gap_state
+):
+    import langchain_ollama.chat_models as sdk
+
+    from research_assistant.agent_state import SavedCall, history
+    from research_assistant.corpus import source_reader
+
+    runner, service, replies, captured, configure, _, _ = setup
+    runner.counter = runtime_counter
+    runner._synthesis_style = "synthesis-2048-v1"
+    task = configure(RootLimits(max_model_calls=2 if forced else 10))
+    manifest = service.store.get_manifest(service.context.corpus_id)
+    passage = next(
+        p
+        for p in service.store.list_passages(
+            manifest.corpus_id, source_reader(service.data_dir, manifest)
+        )
+        if p.source_type == "full_text"
+    )
+    arguments = dict(
+        completeness="complete",
+        findings=[
+            dict(
+                claim="Synthetic fixture only", level="full_text", evidence_ids=[passage.passage_id]
+            )
+        ],
+    )
+    if gap_state == "empty":
+        arguments["gaps"] = []
+    original = json.loads(json.dumps(arguments))
+    replies.extend(
+        [
+            [call("read_passage", dict(passage_id=passage.passage_id))],
+            [call("ModelComparison", arguments)],
+        ]
+    )
+    normalized = []
+    convert = sdk._get_tool_calls_from_response
+
+    def observed(response):
+        normalized.append(response)
+        return convert(response)
+
+    monkeypatch.setattr(sdk, "_get_tool_calls_from_response", observed)
+    proposal = await runner.propose(task.task_id, task.owner_id)
+    rejected = (
+        forced
+        and gap_state == "missing"
+        and (runtime_counter.finish_policy == "findings-on-synthesis-required-gaps-v1")
+    )
+    assert proposal.stop_code == ("agent_invalid_arguments" if rejected else None)
+    assert (proposal.finish is None) == rejected
+    assert len(captured) == 2 and len(normalized) == (1 if rejected else 2)
+    assert (
+        proposal.usage.model_calls,
+        proposal.usage.tool_attempts,
+        proposal.usage.input_tokens,
+        proposal.usage.output_tokens,
+        proposal.usage.unresolved,
+    ) == (2, 1, 200, 40, 0)
+    final = proposal.calls[-1]
+    assert final["public_response"]["tool_calls"][0]["function"]["arguments"] == original
+    assert final["sdk_matches"] is not rejected
+    saved = SavedCall.model_validate_json(json.dumps(final))
+    expected_view = runtime_counter.synthesis_binding.synthesis_view if forced else "full"
+    assert saved.finish_view == expected_view
+    messages, pending = history(proposal, task)
+    assert messages and not pending
+    assert json.loads(final["wire_json"]) == captured[-1]
+    if not rejected:
+        assert proposal.finish.completeness == "complete" and proposal.finish.gaps == ()
+    report = runner._publish(task, proposal)
+    assert report.error_code == ("agent_invalid_arguments" if rejected else None)
+    assert report.status == ("partial" if rejected else "completed")
+    assert len(report.findings) == (0 if rejected else 1)
+    assert report.semantic_review == "unreviewed"
+    bundle = runner.export_bundle(task.task_id, task.owner_id)
+
+    def denied(*a, **k):
+        pytest.fail("portable required-gap bundle verification attempted asset IO")
+
+    monkeypatch.setattr("research_assistant.agent_tokens.read_regular", denied)
+    monkeypatch.setattr("research_assistant.adapters.tokenizer.read_regular", denied)
+    assert verify_bundle(bundle) == report
+    assert len(captured) == 2  # Publication/readers cannot generate a replacement response.

@@ -553,7 +553,11 @@ class _Session:
     @property
     def finish_view(self) -> FinishView:
         if self.synthesis_finish_binding is not None:
-            return "findings-v1" if self.ticket is not None and self.ticket.synthesis else "full"
+            return (
+                self.synthesis_finish_binding.synthesis_view
+                if self.ticket is not None and self.ticket.synthesis
+                else "full"
+            )
         return self.finish_binding.view if self.finish_binding is not None else "full"
 
     def wire(self, messages: Sequence[BaseMessage], system: str, *, synthesis: bool = False) -> str:

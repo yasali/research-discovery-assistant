@@ -49,6 +49,7 @@ PLAN = ROOT / "configs/agent-capability-probes.json"
         "findings-on-synthesis-v1",
         "findings-on-synthesis-limits-v1",
         "findings-on-synthesis-gaps-v1",
+        "findings-on-synthesis-required-gaps-v1",
     ]
 )
 async def candidate(agent_files, tmp_path, monkeypatch, request):
@@ -185,6 +186,14 @@ async def test_separate_supplemental_gate_preserves_original_ten_and_never_execu
     candidate, monkeypatch, fault
 ):
     c = candidate
+    views = []
+    assess = c.module.assess_decision
+
+    def observed(*args, **kwargs):
+        views.append(kwargs["finish_view"])
+        return assess(*args, **kwargs)
+
+    monkeypatch.setattr(c.module, "assess_decision", observed)
     root = qualification_directory(c.settings, c.counter)
     # A supplemental phase cannot start from a missing or fixture-only original gate.
     for stage in ("missing", "fixture"):
@@ -214,12 +223,18 @@ async def test_separate_supplemental_gate_preserves_original_ten_and_never_execu
         ),
     )
     c.faults[0] = fault
+    views.clear()
     invalidated = []
     monkeypatch.setattr(c.module, "_blocked_counter", lambda *a: invalidated.append(a))
     final = await run_capability_probes(
         c.settings, c.base, c.profile, PLAN, synthesis_only=True, **c.args
     )
     monkeypatch.setattr(c.module, "load_capability_qualification", c.loader)
+    assert all(view == c.counter.synthesis_binding.synthesis_view for view in views)
+    if fault in {"none", "research", "oversized"}:
+        assert views
+    else:
+        assert not views
     assert [r["probe_id"] for r in final["probes"]] == list(SYNTHESIS_PROBE_IDS)
     assert final["phase_plan_hash"] == synthesis_phase_hash(
         c.plan,
@@ -312,6 +327,16 @@ async def test_reader_validates_constructed_receipt_formats_and_rejects_phase_ta
     )
     assert type(qualified) is SynthesisCapabilityQualification
     assert qualified.research_result_hash == base.result_hash
+    views = []
+    assess = c.module.assess_decision
+
+    def observed(*args, **kwargs):
+        views.append(kwargs["finish_view"])
+        return assess(*args, **kwargs)
+
+    monkeypatch.setattr(c.module, "assess_decision", observed)
+    c.loader(c.settings, c.counter, PLAN, experiment=c.args["experiment"], synthesis_only=True)
+    assert views == ["full"] * 10 + [c.counter.synthesis_binding.synthesis_view] * 3
     for fault in (
         "phase",
         "phase_plan_hash",

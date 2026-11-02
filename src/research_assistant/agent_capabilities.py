@@ -624,7 +624,11 @@ def load_capability_qualification(
             and assess_decision(
                 probe,
                 row["public_response"],
-                finish_view="findings-v1" if synthesis_only else counter.finish_view,
+                finish_view=(
+                    counter.synthesis_binding.synthesis_view
+                    if synthesis_only and counter.synthesis_binding is not None
+                    else counter.finish_view
+                ),
             )["passed"]
             for probe, row in zip(probes, result["probes"], strict=True)
         )
@@ -1003,7 +1007,11 @@ async def run_capability_probes(
                 row["assessment"] = assess_decision(
                     probe,
                     row["public_response"],
-                    finish_view="findings-v1" if synthesis_only else finish_view,
+                    finish_view=(
+                        counter.synthesis_binding.synthesis_view
+                        if synthesis_only and counter.synthesis_binding is not None
+                        else finish_view
+                    ),
                 )
                 counter.validate_assets()
                 if package_hash() != report["code_hash"] or lock_hash() != report["lock_hash"]:

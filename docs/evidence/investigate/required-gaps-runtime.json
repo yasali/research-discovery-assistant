@@ -1,0 +1,141 @@
+{
+  "checkpoint": "T074",
+  "date": "2026-11-02",
+  "status": "derived_required_gap_runtime_integrated_software_verified",
+  "source_checkpoint": "9b73ce6",
+  "code_hash": "2b95fe0cf370c1d22710d2e30d4b47408a847dffb2669dbec2bdf6410d4d48c1",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "checkpoint_schema_hash": "d2a173b63747e2aa3c93892809c4c0feb3362f4fd7f340c0b02d8f97e642c8dd",
+  "python_version": "3.12.14",
+  "uv_version": "0.12.5",
+  "changed_application_files": [
+    "investigate.py",
+    "agent_state.py",
+    "agent_capabilities.py"
+  ],
+  "derived_view_boundaries": [
+    "forced_runtime_raw_validation",
+    "saved_call_history_recovery",
+    "supplemental_probe_assessor",
+    "supplemental_receipt_reader"
+  ],
+  "evidence_publication": "existing_binding_derived_phase_and_raw_argument_verification_reused_no_extra_change",
+  "policy": "findings-on-synthesis-required-gaps-v1",
+  "profile_hash": "ad3f1a0de015b1b9726e83fa08bd8ab8220afe809d9d61730f9d2970c82147b5",
+  "binding_hash": "ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c",
+  "full_research_unforced_cached_framework": "unchanged",
+  "new_forced_complete_missing_gaps": "rejected_before_installed_SDK_tool_conversion",
+  "new_forced_complete_empty_array": "typed_source_valid_fixture_report_and_passive_bundle_verified",
+  "old_forced_and_all_unforced_complete_omission": "original_interpretation_preserved",
+  "raw_arguments": "preserved_exactly_no_insert_repair_retry_or_replacement",
+  "rejected_fixture_usage": {
+    "model_calls": 2,
+    "tool_attempts": 1,
+    "input_tokens": 200,
+    "output_tokens": 40,
+    "unresolved": 0
+  },
+  "original_partial_insufficient_nonempty_rule": "unchanged",
+  "SDK_counter_intent_host_bytes": "exact_bound_projection_research_parity_preserved",
+  "original_ten_supplemental_three": "mandatory_independent_receipts_exact_producing_research_result_linkage",
+  "native_format_reader_tests": "constructed_metadata_in_isolated_test_journals_not_actual_readiness",
+  "source_validation": "unread_citation_and_wrong_evidence_level_reject_no_published_model_findings",
+  "recovery": "decision_tool_finish_checkpoints_preserve_original_deadline_usage_and_limits_no_duplicate_spend",
+  "invalidation": "unknown_overrun_candidate_scoped_cancelled_late_results_excluded",
+  "new_cases": 55,
+  "initial_red": {
+    "failed": 2,
+    "passed": 2,
+    "deselected": 124
+  },
+  "focused_coverage": 197,
+  "focused_initial": {
+    "failed": 4,
+    "passed": 193
+  },
+  "corrected_reader_cases_passed": 4,
+  "complete_publication_cases": 16,
+  "reader_assertion_correction": "new_spy_omitted_mandatory_recursive_ten_research_assessments_now_requires_full_ten_then_bound_synthesis_three",
+  "focused_verification": "193_unaffected_cases_plus_four_corrected_readers_and_sixteen_publication_cases_final_full_suite_checks_all_final_tests",
+  "python_passed": 1495,
+  "python_deselected": 1,
+  "ui_passed": 7,
+  "ruff": "passed",
+  "format": "passed",
+  "mypy_files": 57,
+  "prior_pins_unchanged": 1157,
+  "prior_pins_manifest": {
+    "path": "/tmp/rda-required-gaps-runtime-pins-20261102.json",
+    "sha256": "bc54f69c10b1c04393cd35bc5c8693861a473f47fe08856e469bd11032f96ece"
+  },
+  "historical": [
+    {
+      "checkpoint": "T066",
+      "bundle_hash": "0debbf20d7dd2ca28bf88874e1a6da0445528e078361fb2ba9b90cd797cb089c",
+      "code_bound_readiness": "historical_stale_not_refreshed",
+      "agent": "failed_unchanged",
+      "native": "historical_passes_preserved"
+    },
+    {
+      "checkpoint": "T071",
+      "bundle_hash": "b60cbd7e5330676501dd5bb6ce5c40b4f415fdc5dbd8e822fccba30ef91f8e2f",
+      "code_bound_readiness": "historical_stale_not_refreshed",
+      "agent": "failed_unchanged",
+      "native": "historical_passes_preserved"
+    }
+  ],
+  "passive_verifier": "unchanged_T073_read_only_verifier_rerun_against_current_application",
+  "T049_unknown": "live_readonly_journal_one_unresolved_12434_input_and_failed_bundle_preserved",
+  "T066_old_usage": "live_readonly_journal_two_models_one_tool_5826_input_278_output_zero_unresolved",
+  "old_native_readiness": "historical_code_stale_not_refreshed",
+  "candidate_actual_readiness": "absent",
+  "actual_provider_requests": 0,
+  "research_source_acquisition_requests": 0,
+  "qualification_writes_outside_test_temporaries": 0,
+  "public_single": "blocked",
+  "comparison_slots": "15_not_started",
+  "human_learning_rows": "8_Pending",
+  "source_semantic_human_release": "not_accepted",
+  "installed_distribution": "T075_pending",
+  "github_workflows_created": 0,
+  "pushes": 0,
+  "releases": 0,
+  "logs": {
+    "full_suite": {
+      "path": "/tmp/rda-required-gaps-runtime-full-final-20261102.log",
+      "sha256": "bb056727c95a80ad8a2d1c9764a4a63222d770716173a0f3d76d372d57c5121c"
+    },
+    "focused_initial": {
+      "path": "/tmp/rda-required-gaps-runtime-focused-20261102.log",
+      "sha256": "f3d8f28731be158edb4ee33d3d5d5836c80f3f2b96e2f7167806179e5d8df868"
+    },
+    "corrected_readers": {
+      "path": "/tmp/rda-required-gaps-runtime-readers-corrected-20261102.log",
+      "sha256": "04a8c3a4d75f69f5db6ea8e0f78990d31e24b8c4e8d7a5b2539dd92e54356b7c"
+    },
+    "complete_publication": {
+      "path": "/tmp/rda-required-gaps-runtime-complete-20261102.log",
+      "sha256": "5eab39c38d79193e32477ef7140130b3c450421325b20a389b415a6f3778bd4d"
+    },
+    "superseded_full_interrupted": {
+      "path": "/tmp/rda-required-gaps-runtime-full-20261102.log",
+      "sha256": "96430270b95992175fbdd0c237a52cb2219bd5495831ca6b742f535bcfb8ae51"
+    },
+    "red": {
+      "path": "/tmp/rda-required-gaps-runtime-red-20261102.log",
+      "sha256": "fc4ecb34e387e7947aa0cc009bdac399a7d90798be76e1a0afa164d3776bb0b9"
+    },
+    "passive": {
+      "path": "/tmp/rda-required-gaps-runtime-passive-20261102.log",
+      "sha256": "33b2bdfb808cbd3433d1e56a2c819c012b591b5ed89294ec7b022bd44e11c352"
+    },
+    "old_journals": {
+      "path": "/tmp/rda-required-gaps-runtime-journals-20261102.log",
+      "sha256": "9a5bb5cd5b30f99f1a54c37c36592e33c68ae2f883057c0a9e9fa3de749f3dfd"
+    },
+    "ui": {
+      "path": "/tmp/rda-required-gaps-runtime-ui-20261102.log",
+      "sha256": "9cab20c95d1970d3c89040bac69d4a261aa0fbba2ae208aeaf4bbbafd0a78d55"
+    }
+  }
+}

@@ -379,3 +379,27 @@ provider/source request, model run, acquisition or public/comparison/source/sema
 acceptance occurs. T074 runtime/raw-before-SDK validation and T075 distribution/convergence retain
 their dependency order. No new task, requirement or constitutional exception is introduced;
 reviewer markers, fifteen comparison slots and eight Pending learning rows stay unchanged.
+
+## T074 bounded runtime integration — 2 November 2026
+
+Three application files replace four old native-view selections with the exact bound profile's
+derived view: runtime raw validation, saved-call recovery and supplemental assessment/readers.
+Existing evidence/publication phase binding needs no duplicate change. New forced complete omission
+rejects before SDK response conversion, while complete [] and old/unforced omission retain their
+contract. Original full authority, source rules, descriptions, instructions and ceilings stay exact;
+checkpoint schema remains unchanged. No raw argument insertion, normalization repair or retry occurs.
+
+Fifty-five additional cases, 197 focused coverage plus sixteen publication cases and the final 1,495 Python/
+seven UI/Ruff/format/extended-mypy suite pass. Controlled fixtures cover all four policies, exact
+SDK/count/host projection, source rejection, independent native gates/result linkage, constructed
+reader metadata, candidate invalidation and spent-operation/deadline-preserving recovery. These
+checks do not qualify model behavior or establish semantic/source/human acceptance. The new reader
+spy initially omitted its mandatory recursive ten research assessments; the corrected assertion
+requires those ten full views before three bound synthesis views and all four reader cases pass.
+The superseded full run stops after 923 passes; the final full suite verifies every final test.
+All 1,157 prior
+pins match, T066/T071 failed bundles and T049/T066 live read-only charges remain unchanged. Old
+native passes stay historical/code-stale; new actual readiness is absent and no receipt is refreshed.
+T075 distribution/status/convergence remains dependency-ordered. No new requirement, task or
+constitutional exception is introduced; public/comparison/source/semantic/human/release gates,
+reviewer markers, fifteen unstarted slots and eight Pending learning rows retain their status.

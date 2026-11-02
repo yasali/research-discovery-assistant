@@ -39,6 +39,7 @@ from research_assistant.finish_policies import (
 )
 from research_assistant.finish_schemas import (
     FinishSchemaBinding,
+    FinishView,
     finish_binding_for_calls,
     validate_finish_arguments,
 )
@@ -106,9 +107,9 @@ class SavedCall(Record):
         return self
 
     @property
-    def finish_view(self) -> Literal["full", "findings-v1"]:
+    def finish_view(self) -> FinishView:
         if self.synthesis_finish_binding is not None:
-            return "findings-v1" if self.synthesis_only else "full"
+            return self.synthesis_finish_binding.synthesis_view if self.synthesis_only else "full"
         return self.finish_binding.view if self.finish_binding is not None else "full"
 
 

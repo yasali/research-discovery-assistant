@@ -182,3 +182,9 @@ passes 70 new software cases, 1,440 Python and seven UI checks. Read-only import
 exact historical profiles/bundles and explicit missing-versus-empty gap contracts are verified.
 Runtime integration and actual readiness remain pending; no model/source request occurs. No human
 prediction, execution, explanation or semantic/source judgement is supplied. All eight rows stay Pending.
+
+T074 update: [required-gap runtime integration](../../evidence/investigate/required-gaps-runtime.md)
+passes 1,495 Python and seven UI checks. Installed-SDK fixtures distinguish raw required presence
+from complete empty arrays, preserve source/ledger/recovery controls and retain historical failures.
+No new actual model/source run or human prediction/execution/explanation is supplied. Fixture
+publication is not semantic/source acceptance or mastery. All eight human rows remain Pending.

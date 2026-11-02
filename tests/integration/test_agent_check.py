@@ -31,6 +31,7 @@ from research_assistant.corpus import source_reader
         "conditional",
         "conditional-limits",
         "conditional-gaps",
+        "conditional-required-gaps",
     ],
 )
 @pytest.mark.parametrize("fault", ["none", "unknown", "publication", "cancelled"])
@@ -43,10 +44,16 @@ async def test_one_driver_root_retains_trace_report_and_usage_but_fixture_cannot
     runner, service, _, _, _, _, _ = setup
     assets, base, profile = agent_files
     finish_view = "full"
-    conditional = style in ("conditional", "conditional-limits", "conditional-gaps")
+    conditional = style in (
+        "conditional",
+        "conditional-limits",
+        "conditional-gaps",
+        "conditional-required-gaps",
+    )
     selected_policy = {
         "conditional-limits": "findings-on-synthesis-limits-v1",
         "conditional-gaps": "findings-on-synthesis-gaps-v1",
+        "conditional-required-gaps": "findings-on-synthesis-required-gaps-v1",
     }.get(style, "findings-on-synthesis-v1")
     if conditional:
         from research_assistant.finish_policies import SynthesisCounterProfile
