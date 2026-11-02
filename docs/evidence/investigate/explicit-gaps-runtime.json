@@ -1,0 +1,55 @@
+{
+  "checkpoint": "T069",
+  "date": "2026-11-02",
+  "status": "explicit_gap_guidance_runtime_software_verified",
+  "source_checkpoint": "72136e7",
+  "code_hash": "8b2a8bce6504624ba4e82ccac2887b40be52f77e98d52e817ddc07c3525850af",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "checkpoint_schema_hash": "d2a173b63747e2aa3c93892809c4c0feb3362f4fd7f340c0b02d8f97e642c8dd",
+  "new_binding_hash": "d468805600d54ea44678bfdb13ed61ea02b8c738062d155cf1bd4f21b7b60c48",
+  "new_profile_hash": "1e0b77bbd6479a14e29d5d027f776278c913e5343b1e704b3c3f49c59e3c643a",
+  "new_final_registry_hash": "7d7637013e59ddf256b7cb249dbfd011f50ea66d3fed630a01c7a03a41066447",
+  "preserved_pins": 984,
+  "application_changes": 0,
+  "new_cases": 55,
+  "focused_runs": [
+    {
+      "passed": 136,
+      "scope": "runtime_native_driver"
+    },
+    {
+      "passed": 6,
+      "scope": "unread_citation_and_wrong_evidence_level"
+    }
+  ],
+  "focused_passed_total": 142,
+  "conditional_gap_and_source_cases": 24,
+  "python_passed": 1284,
+  "python_deselected": 1,
+  "ui_passed": 7,
+  "ruff": "passed",
+  "format": "passed",
+  "mypy_files": 56,
+  "profiles_tested": [
+    "findings-on-synthesis-v1",
+    "findings-on-synthesis-limits-v1",
+    "findings-on-synthesis-gaps-v1"
+  ],
+  "original_response": "saved_arguments_retained_no_gap_repair_or_retry",
+  "source_authority": "unread_citation_and_evidence_level_rejection_preserved",
+  "native_readiness": "both_original_ten_and_supplemental_three_required_constructed_metadata_test_only",
+  "restart": "original_deadline_spent_usage_and_description_identity_preserved",
+  "actual_provider_requests": 0,
+  "research_source_acquisition_requests": 0,
+  "qualification_writes_outside_test_temporaries": 0,
+  "software_transports": "controlled_HTTP_real_installed_SDK_not_model_acceptance",
+  "historical_T066": "T068_15_root_passive_verification_reused_unchanged_application_prior_pins_match",
+  "historical_T049": "unknown_charge_preserved",
+  "new_actual_readiness": "absent",
+  "installed_distribution": "T070_pending",
+  "comparison_slots": "15_not_started",
+  "human_learning_rows": "8_Pending",
+  "public_single": "blocked",
+  "source_semantic_human_release": "not_accepted",
+  "github_workflows_created": 0
+}

@@ -18,7 +18,13 @@ from research_assistant.storage import StorageError
 from research_assistant.tracing import verify_bundle
 
 
-@pytest.fixture(params=["findings-on-synthesis-v1", "findings-on-synthesis-limits-v1"])
+@pytest.fixture(
+    params=[
+        "findings-on-synthesis-v1",
+        "findings-on-synthesis-limits-v1",
+        "findings-on-synthesis-gaps-v1",
+    ]
+)
 def runtime_counter(policy_files, request):
     if request.param == "findings-on-synthesis-v1":
         return selected(policy_files)
@@ -287,3 +293,98 @@ async def test_conditional_policy_checkpoint_cannot_cross_description_identity(
         await runner.resume(task.task_id, task.owner_id)
     assert not captured
     assert service.ledger.usage(task.task_id, task.owner_id).model_calls == 0
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "completeness,gap_state",
+    [
+        ("partial", "missing"),
+        ("partial", "empty"),
+        ("partial", "present"),
+        ("insufficient", "missing"),
+        ("insufficient", "empty"),
+        ("insufficient", "present"),
+        ("partial", "unread"),
+        ("partial", "wrong_level"),
+    ],
+)
+async def test_forced_finish_requires_explicit_gaps_and_never_repairs_a_response(
+    setup, runtime_counter, completeness, gap_state
+):
+    from research_assistant.corpus import source_reader
+    from research_assistant.finish_policies import SYNTHESIS_GAPS_GUIDANCE
+    from research_assistant.investigate import FINAL, SYSTEM
+
+    runner, service, replies, captured, configure, _, _ = setup
+    runner.counter = runtime_counter
+    runner._synthesis_style = "synthesis-2048-v1"
+    configure(RootLimits(max_model_calls=2))
+    corpus = service.store.get_manifest(service.context.corpus_id)
+    passage = next(
+        p
+        for p in service.store.list_passages(
+            corpus.corpus_id, source_reader(service.data_dir, corpus)
+        )
+        if p.source_type == "full_text"
+    )
+    arguments = dict(
+        completeness=completeness,
+        findings=[]
+        if completeness == "insufficient"
+        else [
+            dict(
+                claim="Synthetic fixture only",
+                level="full_text",
+                evidence_ids=[passage.passage_id],
+                uncertainty="Fixture uncertainty does not replace explicit gaps",
+            )
+        ],
+    )
+    if gap_state != "missing":
+        arguments["gaps"] = [] if gap_state == "empty" else ["Synthetic fixture scope"]
+    if gap_state == "unread":
+        arguments["findings"][0]["evidence_ids"] = ["passage:unread"]
+    elif gap_state == "wrong_level":
+        arguments["findings"][0]["level"] = "metadata"
+    original = json.loads(json.dumps(arguments))
+    replies.extend(
+        [
+            [call("read_passage", dict(passage_id=passage.passage_id))],
+            [call("ModelComparison", arguments)],
+        ]
+    )
+    report = await runner.execute("task:tools", "owner:tools")
+    expected_error = {
+        "missing": "agent_invalid_arguments",
+        "empty": "agent_invalid_arguments",
+        "unread": "unsupplied_citation",
+        "wrong_level": "evidence_level_mismatch",
+        "present": None,
+    }[gap_state]
+    assert report.error_code == expected_error
+    if expected_error:
+        assert not report.findings
+    elif completeness == "partial":
+        assert len(report.findings) == 1
+    assert len(captured) == 2 and [r["messages"][0]["content"] for r in captured] == [
+        SYSTEM,
+        SYSTEM + FINAL,
+    ]
+    assert captured[0]["tools"] == runner.counter.tools
+    assert captured[1]["tools"] == runner.counter.synthesis_tools
+    assert (SYNTHESIS_GAPS_GUIDANCE in captured[1]["tools"][0]["function"]["description"]) == (
+        runner.counter.finish_policy == "findings-on-synthesis-gaps-v1"
+    )
+    usage = service.ledger.usage("task:tools", "owner:tools")
+    assert (usage.model_calls, usage.tool_attempts, usage.unresolved) == (2, 1, 0)
+    bundle = runner.export_bundle("task:tools", "owner:tools")
+    assert verify_bundle(bundle) == report
+    objects = {obj.digest: obj.text for obj in bundle.objects}
+    provenance = json.loads(objects[bundle.task.manifest_hash])
+    trace = json.loads(objects[provenance["agent_trace_hash"]])
+    saved = trace["calls"][1]
+    assert saved["public_response"]["tool_calls"][0]["function"]["arguments"] == original
+    assert saved["synthesis_finish_binding"] == runner.counter.synthesis_binding.model_dump(
+        mode="json"
+    )

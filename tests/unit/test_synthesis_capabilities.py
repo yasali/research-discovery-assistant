@@ -44,7 +44,13 @@ ROOT = Path(__file__).resolve().parents[2]
 PLAN = ROOT / "configs/agent-capability-probes.json"
 
 
-@pytest_asyncio.fixture(params=["findings-on-synthesis-v1", "findings-on-synthesis-limits-v1"])
+@pytest_asyncio.fixture(
+    params=[
+        "findings-on-synthesis-v1",
+        "findings-on-synthesis-limits-v1",
+        "findings-on-synthesis-gaps-v1",
+    ]
+)
 async def candidate(agent_files, tmp_path, monkeypatch, request):
     import research_assistant.agent_capabilities as module
 

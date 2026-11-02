@@ -253,3 +253,26 @@ fifteen requirements/six success criteria/thirteen scenarios/eight plan phases/f
 with 67 assessed task descriptions and the three newly scoped implementation tasks. T030/T031/T020,
 fifteen T019 slots and eight Pending human rows retain their original acceptance gates. No
 reviewer-owned checklist/spec/plan/constitution is modified and no extension hooks are registered.
+
+## T068–T069 explicit-gap implementation review — 2 November 2026
+
+The third fixed profile/policy implements exactly T067's declared additional description suffix;
+real registry/profile/binding identities match the prospective hashes. Old default/full/conditional/
+limits bytes, schemas, SYSTEM/FINAL, question/nine criteria, source rules and ceilings remain exact.
+The counter seals final/counting bytes and requires explicit matching selection; passive portable
+phase/runtime/result interpretation rejects wrong pairs and changed wires without assets. Complete
+outputs still may omit gaps; partial/insufficient without explicit gaps still reject unchanged.
+
+T069 adds no application change after T068. All three conditional variants pass installed SDK/
+framework controlled-HTTP projection, mandatory original-ten/supplemental-three gate checks,
+internal driver, candidate invalidation and durable restart boundaries. Typed unread citations and
+wrong evidence levels cannot publish claims. Rejected public arguments remain exact with no repair
+or retry. Full software verification is 1,284 Python/one actual-model deselection/seven UI/Ruff/
+format/extended mypy (56 files); 142 focused cases include six source-authority rejections. T068's
+fresh empty-directory passivity and historical fifteen-root checks remain applicable to unchanged
+application sources. All 984 prior artifact pins match; no historical receipt or unknown charge is
+changed. Checkpoint schema and lock remain unchanged. These results supply no actual-model,
+source/semantic/human/comparison/public/release acceptance. New real readiness remains absent.
+T070 retains packaging/status/convergence and any separately prepared actual candidate; no model
+request or qualification write outside test temporaries occurs here. No new architectural or
+constitutional exception is introduced; reviewer-owned markers and prior analysis remain intact.

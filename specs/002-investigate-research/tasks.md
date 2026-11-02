@@ -707,7 +707,7 @@ not qualified. Public/source/semantic/human/comparison/release gates remain open
 ## Phase 20: Explicit incomplete-comparison gaps
 
 - [X] T068 [US2] Implement only T067's fixed additional gap-condition description suffix and strict agent-counter-synthesis-gaps-v1 / findings-on-synthesis-gaps-v1 pair. Add explicit counter opt-in, sealed final/counting tools, independent config/paths and bound passive portable interpretation. Preserve all existing profile/binding/default/schema/system/options bytes and original complete/incomplete validation/source authority. Reject cross-pairs/coercion/unknowns/arbitrary suffixes and changed wires; verify exact prospective identities, first-four counting parity and passive imports/help/doctor/old-new records. Write finish_policies.py, agent_tokens.py, one new config and focused contract tests/evidence only. No runtime activation, generation or real qualification write. [depends T067; INV-005–007, INV-010–012]
-- [ ] T069 [US2/US3] Verify inherited installed full ToolStrategy/SDK/admitted-host-byte behavior, research parity and forced-only gap guidance for the new fixed variant. Exercise partial/insufficient missing/empty-gap rejection under unchanged full/bounded validators, original-ten plus supplemental-three readiness/result linkage, internal driver metadata, candidate invalidation, source membership, usage/unknown/overrun/cancel/replay/recovery and all old/default regressions. Add only necessary integration changes and full checks. No actual generation or acceptance. [depends T068; INV-005–012]
+- [X] T069 [US2/US3] Verify inherited installed full ToolStrategy/SDK/admitted-host-byte behavior, research parity and forced-only gap guidance for the new fixed variant. Exercise partial/insufficient missing/empty-gap rejection under unchanged full/bounded validators, original-ten plus supplemental-three readiness/result linkage, internal driver metadata, candidate invalidation, source membership, usage/unknown/overrun/cancel/replay/recovery and all old/default regressions. Add only necessary integration changes and full checks. No actual generation or acceptance. [depends T068; INV-005–012]
 - [ ] T070 Reproduce explicit-gap guidance in installed wheel/offline read-only container and passive historical readers; update truthful status and perform scoped consistency/convergence. Preserve T066 agent failure/native passes, all old receipts/unknown charges and default/frozen-T019/source/human/release gates. Prepare any justified actual candidate only as a separately bounded fresh counter-five/research-ten/synthesis-three/one-agent sequence with original question/nine criteria/ceilings and a new exclusive frozen harness; do not execute automatically. [depends T069; INV-014–015]
 
 T068 evidence: `docs/evidence/investigate/explicit-gaps-foundation.{md,json}`. The fixed conditional-
@@ -719,3 +719,14 @@ roots and unchanged missing-gap rejection verify passively, and T049 unknown usa
 Old code-bound readiness is stale, never refreshed; new readiness is absent. No actual provider/
 source request, real qualification write or public/source/human/release acceptance occurs. Runtime
 verification and distribution remain T069/T070.
+
+T069 evidence: `docs/evidence/investigate/explicit-gaps-runtime.{md,json}`. All three conditional
+profiles pass installed-framework controlled HTTP, exact research/forced projection, both native
+readiness gates, internal driver, invalidation and restart checks. Missing/empty gaps and typed
+unread-citation/wrong-evidence-level outputs reject without response repair or extra dispatch;
+original arguments remain exact in saved traces. Fifty-five additional cases, 142 focused cases,
+1,284 Python/seven UI/Ruff/extended mypy pass. No further application change is needed. All 984
+prior artifacts match; T068's unchanged-source historical fifteen-root verification and old unknown
+charges remain valid. No actual provider/source request or real qualifier refresh occurs; new
+actual readiness is absent. Public/source/semantic/human/comparison/release gates remain open.
+T070 reproduces distributions and converges before a separately declared fresh actual sequence.
