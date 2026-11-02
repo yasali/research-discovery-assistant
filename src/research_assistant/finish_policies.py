@@ -12,7 +12,10 @@ from research_assistant.evidence import ModelComparison
 from research_assistant.finish_schemas import FinishView, finish_schema
 
 SynthesisPolicy = Literal[
-    "findings-on-synthesis-v1", "findings-on-synthesis-limits-v1", "findings-on-synthesis-gaps-v1"
+    "findings-on-synthesis-v1",
+    "findings-on-synthesis-limits-v1",
+    "findings-on-synthesis-gaps-v1",
+    "findings-on-synthesis-required-gaps-v1",
 ]
 SYNTHESIS_LIMIT_GUIDANCE = (
     " Return at most 3 findings and at most 3 gaps. Each gap must be at most 240 characters. "
@@ -35,21 +38,32 @@ def _json(value: object) -> str:
     )
 
 
+def synthesis_finish_view(policy: SynthesisPolicy) -> FinishView:
+    """Derive the exact native view; never add a field to historical serialized bindings."""
+    if policy == "findings-on-synthesis-required-gaps-v1":
+        return "findings-required-gaps-v1"
+    if policy in (
+        "findings-on-synthesis-v1",
+        "findings-on-synthesis-limits-v1",
+        "findings-on-synthesis-gaps-v1",
+    ):
+        return "findings-v1"
+    raise ValueError("unsupported_synthesis_policy")
+
+
 def synthesis_tool_definitions(
     policy: SynthesisPolicy = "findings-on-synthesis-v1",
 ) -> list[dict[str, Any]]:
     from research_assistant.agent_tokens import agent_tool_definitions
 
-    if policy not in (
-        "findings-on-synthesis-v1",
+    tools = agent_tool_definitions(finish_view=synthesis_finish_view(policy))[-1:]
+    if policy in (
         "findings-on-synthesis-limits-v1",
         "findings-on-synthesis-gaps-v1",
+        "findings-on-synthesis-required-gaps-v1",
     ):
-        raise ValueError("unsupported_synthesis_policy")
-    tools = agent_tool_definitions(finish_view="findings-v1")[-1:]
-    if policy in ("findings-on-synthesis-limits-v1", "findings-on-synthesis-gaps-v1"):
         tools[0]["function"]["description"] += SYNTHESIS_LIMIT_GUIDANCE
-    if policy == "findings-on-synthesis-gaps-v1":
+    if policy in ("findings-on-synthesis-gaps-v1", "findings-on-synthesis-required-gaps-v1"):
         tools[0]["function"]["description"] += SYNTHESIS_GAPS_GUIDANCE
     return tools
 
@@ -59,6 +73,7 @@ class SynthesisCounterProfile(Record):
         "agent-counter-synthesis-v1",
         "agent-counter-synthesis-limits-v1",
         "agent-counter-synthesis-gaps-v1",
+        "agent-counter-synthesis-required-gaps-v1",
     ]
     base_profile_sha256: Sha256
     tool_schema_sha256: Sha256
@@ -77,7 +92,13 @@ class SynthesisCounterProfile(Record):
             return "findings-on-synthesis-v1"
         if self.profile_version == "agent-counter-synthesis-limits-v1":
             return "findings-on-synthesis-limits-v1"
+        if self.profile_version == "agent-counter-synthesis-required-gaps-v1":
+            return "findings-on-synthesis-required-gaps-v1"
         return "findings-on-synthesis-gaps-v1"
+
+    @property
+    def synthesis_view(self) -> FinishView:
+        return synthesis_finish_view(self.policy)
 
     @field_validator("fixed_guard", "message_guard", "tool_guard", mode="before")
     @classmethod
@@ -96,7 +117,8 @@ class SynthesisCounterProfile(Record):
             != text_sha256(_json(synthesis_tool_definitions(self.policy)))
             or self.framework_schema_sha256
             != text_sha256(_json(ModelComparison.model_json_schema()))
-            or self.synthesis_schema_sha256 != text_sha256(_json(finish_schema("findings-v1")))
+            or self.synthesis_schema_sha256
+            != text_sha256(_json(finish_schema(self.synthesis_view)))
         ):
             raise ValueError("conditional_profile_identity")
         return self
@@ -107,12 +129,7 @@ class SynthesisCounterProfile(Record):
     ) -> Self:
         from research_assistant.agent_tokens import AgentCounterProfile, agent_tool_definitions
 
-        if policy not in (
-            "findings-on-synthesis-v1",
-            "findings-on-synthesis-limits-v1",
-            "findings-on-synthesis-gaps-v1",
-        ):
-            raise ValueError("unsupported_synthesis_policy")
+        view = synthesis_finish_view(policy)
         baseline = AgentCounterProfile.model_validate_json(_json(profile))
         if _json(profile) != _json(
             baseline.model_dump(mode="json")
@@ -126,6 +143,9 @@ class SynthesisCounterProfile(Record):
                         "findings-on-synthesis-v1": "agent-counter-synthesis-v1",
                         "findings-on-synthesis-limits-v1": "agent-counter-synthesis-limits-v1",
                         "findings-on-synthesis-gaps-v1": "agent-counter-synthesis-gaps-v1",
+                        "findings-on-synthesis-required-gaps-v1": (
+                            "agent-counter-synthesis-required-gaps-v1"
+                        ),
                     }[policy],
                     "synthesis_tool_schema_sha256": text_sha256(
                         _json(synthesis_tool_definitions(policy))
@@ -133,7 +153,7 @@ class SynthesisCounterProfile(Record):
                     "framework_schema_sha256": text_sha256(
                         _json(ModelComparison.model_json_schema())
                     ),
-                    "synthesis_schema_sha256": text_sha256(_json(finish_schema("findings-v1"))),
+                    "synthesis_schema_sha256": text_sha256(_json(finish_schema(view))),
                 }
             )
         )
@@ -148,6 +168,10 @@ class SynthesisFinishBinding(Record):
     synthesis_registry_hash: Sha256
     framework_schema_hash: Sha256
     synthesis_schema_hash: Sha256
+
+    @property
+    def synthesis_view(self) -> FinishView:
+        return self.profile.synthesis_view
 
     @model_validator(mode="after")
     def exact_identity(self) -> Self:
@@ -247,7 +271,7 @@ def synthesis_call_view(binding: SynthesisFinishBinding, wire: str, synthesis: b
         != {"role": "system", "content": SYSTEM + (FINAL if synthesis else "")}
     ):
         raise ValueError("synthesis_phase_wire_identity")
-    return "findings-v1" if synthesis else "full"
+    return binding.synthesis_view if synthesis else "full"
 
 
 def synthesis_runtime(binding: SynthesisFinishBinding | None) -> dict[str, str]:

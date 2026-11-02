@@ -18,7 +18,7 @@ from research_assistant.contracts import (
 )
 from research_assistant.evidence import ModelComparison
 
-FinishView = Literal["full", "findings-v1"]
+FinishView = Literal["full", "findings-v1", "findings-required-gaps-v1"]
 _Short = Annotated[NonBlank, StringConstraints(max_length=240)]
 _Qualifier = Annotated[NonBlank, StringConstraints(max_length=120)]
 _Uncertainty = Annotated[NonBlank, StringConstraints(max_length=160)]
@@ -48,13 +48,18 @@ class _FindingsV1(Record):
         return self
 
 
+class _RequiredGapsV1(_FindingsV1):
+    gaps: tuple[_Short, ...] = Field(..., max_length=3)
+
+
 def finish_schema(view: FinishView = "full") -> dict[str, Any]:
     """Return an independent fixed schema; no file, model or provider access."""
     if view == "full":
         return ModelComparison.model_json_schema()
-    if view != "findings-v1":
+    if view not in ("findings-v1", "findings-required-gaps-v1"):
         raise ValueError("unsupported_finish_view")
-    schema = _FindingsV1.model_json_schema()
+    model = _RequiredGapsV1 if view == "findings-required-gaps-v1" else _FindingsV1
+    schema = model.model_json_schema()
     schema["title"] = "ModelComparison"
     schema["description"] = (
         "Bounded research findings and explicit gaps; original source validation still applies."
@@ -65,8 +70,9 @@ def finish_schema(view: FinishView = "full") -> dict[str, Any]:
 def validate_finish_arguments(
     arguments: dict[str, Any], view: FinishView = "full"
 ) -> ModelComparison:
-    if view == "findings-v1":
-        bounded = _FindingsV1.model_validate_json(_json(arguments))
+    if view in ("findings-v1", "findings-required-gaps-v1"):
+        model = _RequiredGapsV1 if view == "findings-required-gaps-v1" else _FindingsV1
+        bounded = model.model_validate_json(_json(arguments))
         return ModelComparison.model_validate_json(bounded.model_dump_json())
     if view != "full":
         raise ValueError("unsupported_finish_view")

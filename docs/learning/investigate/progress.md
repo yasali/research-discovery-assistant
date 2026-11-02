@@ -176,3 +176,9 @@ selects explicit native field presence with complete empty-array compatibility. 
 thirty typed checks and three SDK mock chats establish contract/exposure only. Old views and both
 actual failures remain unchanged; no new production or model run occurs. These checks supply no
 human prediction, explanation, observation or semantic/source judgement. All eight rows stay Pending.
+
+T073 update: the [required-gap foundation](../../evidence/investigate/required-gaps-foundation.md)
+passes 70 new software cases, 1,440 Python and seven UI checks. Read-only imports/counter/help/doctor,
+exact historical profiles/bundles and explicit missing-versus-empty gap contracts are verified.
+Runtime integration and actual readiness remain pending; no model/source request occurs. No human
+prediction, execution, explanation or semantic/source judgement is supplied. All eight rows stay Pending.

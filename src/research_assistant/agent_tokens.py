@@ -135,6 +135,7 @@ class AgentCounter:
                     "findings-on-synthesis-v1",
                     "findings-on-synthesis-limits-v1",
                     "findings-on-synthesis-gaps-v1",
+                    "findings-on-synthesis-required-gaps-v1",
                 )
                 or finish_view != "full"
                 or description_variant is not None
@@ -391,12 +392,15 @@ def counter_probe_wires(
     finish_policy: SynthesisPolicy | None = None,
 ) -> dict[str, str]:
     """Five declared public counting shapes; synthetic past calls never execute tools."""
+    if finish_view not in ("full", "findings-v1"):
+        raise ModelError("unsupported_finish_selection")
     if finish_policy is not None and (
         finish_policy
         not in (
             "findings-on-synthesis-v1",
             "findings-on-synthesis-limits-v1",
             "findings-on-synthesis-gaps-v1",
+            "findings-on-synthesis-required-gaps-v1",
         )
         or finish_view != "full"
         or description_variant is not None

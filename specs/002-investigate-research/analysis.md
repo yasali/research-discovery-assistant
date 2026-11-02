@@ -360,3 +360,22 @@ six success criteria/thirteen scenarios/eight plan phases/five principles, 72 as
 descriptions and the three newly scoped implementation tasks. Actual-agent/public/frozen-T019/
 source/semantic/human/release gates, fifteen unstarted slots and eight Pending rows retain their
 status. Reviewer markers/spec/plan/constitution remain unchanged; extension hooks are absent.
+
+## T073 bounded foundation verification — 2 November 2026
+
+T072's selected required-gap native schema and fourth strict profile/policy are implemented within
+the three declared source files, one config and focused contract tests. The native delta is field
+presence/default only; original descriptions, full authority, research, instructions and bounds stay
+exact. Complete [] remains representable; old complete omission keeps its original interpretation.
+All prospective identities match, old profile/binding/schema bytes and checkpoint identity remain
+exact, and no serialized native-view default is added. Explicit selection, sealed tools/counts and
+isolated passive portable readers deny cross-pairs, coercion, mutation and unsupported direct views.
+
+Seventy new/196 focused cases, 1,440 Python/seven UI/Ruff/format/extended mypy pass. Fresh import and
+asset-only counter/help/doctor/path checks deny provisioning. All 1,150 prior pins match; T066/T071
+failed bundles verify under their bound historical interpretation. Old native passes are code-stale
+and new actual readiness absent, with no receipt refresh or original charge change. No actual
+provider/source request, model run, acquisition or public/comparison/source/semantic/human/release
+acceptance occurs. T074 runtime/raw-before-SDK validation and T075 distribution/convergence retain
+their dependency order. No new task, requirement or constitutional exception is introduced;
+reviewer markers, fifteen comparison slots and eight Pending learning rows stay unchanged.

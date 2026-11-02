@@ -1,0 +1,104 @@
+{
+  "checkpoint": "T073",
+  "code_hash": "feedc6509e590cd2a572009491cbb149a0dff181e3bf1e06dc5de87cd3a1e5a0",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "checkpoint_schema_hash": "d2a173b63747e2aa3c93892809c4c0feb3362f4fd7f340c0b02d8f97e642c8dd",
+  "preserved_pins": 1150,
+  "profile_hash": "ad3f1a0de015b1b9726e83fa08bd8ab8220afe809d9d61730f9d2970c82147b5",
+  "binding_hash": "ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c",
+  "historical": [
+    {
+      "checkpoint": "T066",
+      "bundle_hash": "0debbf20d7dd2ca28bf88874e1a6da0445528e078361fb2ba9b90cd797cb089c",
+      "code_bound_readiness": "historical_stale_not_refreshed",
+      "agent": "failed_unchanged",
+      "native": "historical_passes_preserved"
+    },
+    {
+      "checkpoint": "T071",
+      "bundle_hash": "b60cbd7e5330676501dd5bb6ce5c40b4f415fdc5dbd8e822fccba30ef91f8e2f",
+      "code_bound_readiness": "historical_stale_not_refreshed",
+      "agent": "failed_unchanged",
+      "native": "historical_passes_preserved"
+    }
+  ],
+  "native_readiness": "absent",
+  "actual_provider_requests": 0,
+  "qualification_writes": 0,
+  "research_source_requests": 0,
+  "date": "2026-11-02",
+  "status": "passive_required_gap_schema_profile_foundation_verified",
+  "source_checkpoint": "7683bdb",
+  "python_version": "3.12.14",
+  "uv_version": "0.12.5",
+  "native_view": "findings-required-gaps-v1",
+  "policy": "findings-on-synthesis-required-gaps-v1",
+  "native_schema_hash": "13f7b46f51b3d7f0893c9dab85df605ea6ad37e9dbf61eaeb68db90d1a7b2747",
+  "native_registry_hash": "a5d2006adfdc89f4b6b7c9b74162cd918bb7c31fbe6a0556eb08cf2d62971829",
+  "native_delta": "gaps_required_default_removed_only_descriptions_and_bounds_exact",
+  "old_complete_omission": "valid_under_original_bound_views",
+  "new_complete_empty_array": "valid_no_invented_limitation",
+  "new_complete_omission": "rejected_by_raw_native_argument_helper_no_default_insertion",
+  "incomplete_nonempty_rule": "unchanged_full_authority",
+  "old_three_profiles_bindings_schemas": "exact_hashes_and_bytes_preserved",
+  "original_SYSTEM_FINAL_question_criteria_ceilings": "unchanged",
+  "standalone_new_view_and_legacy_binding": "denied_explicit_matching_conditional_pair_required",
+  "T049_old_unknown": "live_readonly_journal_one_unresolved_12434_input_and_failed_bundle_preserved",
+  "T066_old_usage": "live_readonly_journal_two_models_one_tool_5826_input_278_output_zero_unresolved",
+  "first_four_count_wires": "exact",
+  "fifth_count_wire": "new_native_presence_definition_only",
+  "new_cases": 70,
+  "initial_red": {
+    "failed": 4,
+    "passed": 27,
+    "setup_errors": 23
+  },
+  "focused_passed": 196,
+  "python_passed": 1440,
+  "python_deselected": 1,
+  "ui_passed": 7,
+  "ruff": "passed",
+  "format": "passed",
+  "mypy_files": 57,
+  "fresh_import_counter_help_doctor": "passed_with_write_network_database_process_provisioning_denied",
+  "portable_readers": "derived_view_without_new_serialized_defaults_exact_phase_and_wire_bound",
+  "runtime_integration": "T074_pending_raw_argument_validation_before_SDK_normalization_not_integrated",
+  "installed_distribution": "T075_pending",
+  "public_single": "blocked",
+  "comparison_slots": "15_not_started",
+  "human_learning_rows": "8_Pending",
+  "source_semantic_human_release": "not_accepted",
+  "github_workflows_created": 0,
+  "pushes": 0,
+  "releases": 0,
+  "prior_pins_manifest": {
+    "path": "/tmp/rda-required-gaps-foundation-pins-20261102.json",
+    "sha256": "6b1b85145a22332b44c713a6bafe93a92171a77b11b745bf43943a215bd36ab1"
+  },
+  "passive_verifier": {
+    "path": "/tmp/rda-required-gaps-foundation-passive-20261102.py",
+    "sha256": "dfd468f8c1d12b05421a1f77eb542d948beb0840d40c0815385a749e470a9cec"
+  },
+  "logs": {
+    "full_suite": {
+      "path": "/tmp/rda-required-gaps-foundation-full-20261102.log",
+      "sha256": "d9f7bc7b0fd3148fc0c42a956032c39f0f5c75487fd95f38fb03a5e50bd10217"
+    },
+    "focused": {
+      "path": "/tmp/rda-required-gaps-foundation-focused-final-20261102.log",
+      "sha256": "1922e55e606c5031477939ea78f9259c24ee3740c2adf25376f67b89c1303af2"
+    },
+    "red": {
+      "path": "/tmp/rda-required-gaps-foundation-red-20261102.log",
+      "sha256": "33a3d8a4a92d0ea9456e9c8f35f7688c04ddb9975377cb2d6f9ac0a8b1017689"
+    },
+    "passive": {
+      "path": "/tmp/rda-required-gaps-foundation-passive-20261102.log",
+      "sha256": "e766fc2e34933a6f5c57cbf674f53350911592804e2ae7d7834e1490a2d5f5d2"
+    },
+    "old_journals": {
+      "path": "/tmp/rda-required-gaps-old-journals-20261102.log",
+      "sha256": "9a5bb5cd5b30f99f1a54c37c36592e33c68ae2f883057c0a9e9fa3de749f3dfd"
+    }
+  }
+}
