@@ -147,3 +147,9 @@ the temporary service is off. The 1,179 Python/seven UI checks and passive sourc
 verification are agent-run evidence. They fill none of the eight human rows, predictions,
 explanations or semantic/source reviews. Public single and the fifteen comparison slots remain
 blocked/unstarted. T067 is a read-only contract assessment, not permission for another model run.
+
+T067 update: the [offline explicit-gap assessment](../../investigate-explicit-gaps-decision.md)
+checks original conditional validity against exposed defaults and selects a fixed description
+clarification. Eight synthetic contract inputs and three SDK mock chats are software/exposure
+checks; they do not show that the model follows the new text. No additional model/source request,
+production change, receipt refresh or human evidence is supplied. All eight rows remain Pending.

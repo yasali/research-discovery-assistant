@@ -225,3 +225,31 @@ exception is identified. Convergence appends only T067 under Phase 19 for saved-
 representation/instruction assessment and a bounded decision before any change or new generation.
 No public/default/frozen-T019/source/semantic/human/release acceptance follows. Reviewer checklist,
 spec, plan, constitution and dependencies are unchanged; no extension hooks are registered.
+
+## T067 missing-gap representation review — 2 November 2026
+
+Saved T066 arguments remain rejected unchanged. The full/bounded schemas expose gaps as optional
+with an empty default, while the original model validator requires non-empty gaps for partial or
+insufficient. SYSTEM already requests explicit gaps; the selected description-only correction
+states the condition directly without changing raw schemas, SYSTEM/FINAL, research wires,
+question/nine criteria/ceilings or complete-output validity. A global minimum would change valid
+complete outputs and is rejected. Exposure does not prove why the model omitted gaps or how it
+will behave later. Three installed-SDK mock chats, one pre-dispatch schema rejection, a direct
+serialization leaf check and eight synthetic inputs/sixteen validator checks establish feasibility
+only; prototype host/source/ledger admission is not exercised.
+
+The design uses an explicit third profile/policy pair with existing binding fields, strict sealed
+counting/phase identities and independent namespaces. Old profile/receipt/portable interpretation,
+checkpoint schema and unknown usage remain exact. Fresh counter/original-ten/supplemental-three
+qualification would be mandatory after implementation; T066 native passes cannot qualify a new
+variant. All 977 prior files match, including T066's failed agent and every new trial artifact.
+Application/lock/software sources are unchanged from T066's 1,179 Python/seven UI checks. No actual
+provider/source request, qualification write, dependency or public/default/release change occurs.
+
+The first bounded contract is T068 passive foundation; T069 verifies inherited runtime/controls,
+and T070 packages/converges before any separate actual declaration. These tasks trace to existing
+INV-005–012/014–015 without new requirements or a constitutional exception. The inventory remains
+fifteen requirements/six success criteria/thirteen scenarios/eight plan phases/five principles,
+with 67 assessed task descriptions and the three newly scoped implementation tasks. T030/T031/T020,
+fifteen T019 slots and eight Pending human rows retain their original acceptance gates. No
+reviewer-owned checklist/spec/plan/constitution is modified and no extension hooks are registered.
