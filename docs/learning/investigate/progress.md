@@ -206,3 +206,10 @@ rechecks the actual diagnostic trace but does not merge diagnostic/UI owners or 
 semantically supported. A namespace/proof prototype is engineering feasibility only; no model run
 or public activation occurs. No researcher prediction, execution or explanation is supplied.
 All eight learning rows remain Pending; source/semantic and comparison review remain separate.
+
+
+T078 update: the [passive readiness foundation](../../evidence/investigate/single-readiness-foundation.md)
+implements scope/recipe identities and compatibility helpers, with controlled software checks only.
+Five historical actual bundles remain inspectable; their failures, unresolved usage and unreviewed
+claims keep their original meaning. Current execution freshness rejects code-stale scopes; no new
+model run, qualification or public activation occurs. All eight human learning rows remain Pending.

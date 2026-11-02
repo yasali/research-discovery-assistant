@@ -1,0 +1,214 @@
+{
+  "checkpoint": "T078",
+  "date": "2026-11-02",
+  "status": "passive_foundation_implemented_and_verified_no_qualification_or_public_activation",
+  "source_checkpoint": "58d8063",
+  "code_hash": "5553b2319fdc7d5315edff0a41c383dec407150c247c73bfea801fd0376a3f85",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "checkpoint_schema_hash": "d2a173b63747e2aa3c93892809c4c0feb3362f4fd7f340c0b02d8f97e642c8dd",
+  "recipe_hash": "f0933cd6d6971099d1b1714c31841422049429b462ae6b1a49e9220c6876c92a",
+  "frozen_synthetic_scope_hash": "ebca39149746f6bdbbc3705b0f49f3ce44bd0c619a787e3996274291173f0e53",
+  "historical_scope_execution_freshness": "code_stale_rejected_not_rewritten",
+  "new_source": "src/research_assistant/single_readiness.py",
+  "new_contracts": "tests/contracts/test_single_readiness.py",
+  "source_sha256": "fc03e50eb40e4c928092c5db8612a816db2bb356c12f5cb3b94a58ef8518f231",
+  "contracts_sha256": "eeb1c3d3bbcde150a5446612284dbc5482f9ee7040f6db985951e5241fbea4f4",
+  "focused_cases": 132,
+  "focused_passed": 132,
+  "affected_api_cases_passed_after_freeze": 16,
+  "verification_script": {
+    "path": "experiments/investigate-single-readiness-foundation/20261102-v1/verify.py",
+    "sha256": "a0ee34a44c10807efb7c82548a72d84aee072dca94708c77de4be8a9e0bef0c9"
+  },
+  "verification_result": {
+    "path": "experiments/investigate-single-readiness-foundation/20261102-v1/verification.json",
+    "sha256": "835607c768937c7f310d63ad4bd67b6609e41e02015baf366960cf604bc63688"
+  },
+  "prior_pins": {
+    "path": "experiments/investigate-single-readiness-foundation/20261102-v1/prior-pins.json",
+    "sha256": "dae35a25fc83aa14e0ae5531a7186ecff8832f4a48807a483593ce13a98222e2",
+    "unchanged": 1344
+  },
+  "historical_bundles": {
+    "T043": {
+      "bundle": "experiments/agent-smoke/25662f33c37d411fab1ccc782622cafc/bundle.json",
+      "citations": 2,
+      "completeness": "insufficient",
+      "findings": 0,
+      "gaps": 1,
+      "semantic_review": "unreviewed",
+      "sha256": "01985fa8383b9c810bf95609ecce1a851daf1d5f6ee0ab1dd587e13df370503a",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 12621,
+        "model_calls": 2,
+        "output_tokens": 573,
+        "tool_attempts": 1,
+        "unresolved": 1
+      }
+    },
+    "T049": {
+      "bundle": "experiments/agent-smoke/d05824677f384c1394e2cba07c14ebe3/bundle.json",
+      "citations": 2,
+      "completeness": "insufficient",
+      "findings": 0,
+      "gaps": 1,
+      "semantic_review": "unreviewed",
+      "sha256": "9c76d8163756fc618f7447c574dc5f4126e59ce8ccc67e2c655ed47e859f49cd",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 12434,
+        "model_calls": 2,
+        "output_tokens": 2109,
+        "tool_attempts": 1,
+        "unresolved": 1
+      }
+    },
+    "T066": {
+      "bundle": "experiments/synthesis-finish-variants/abc80a6d3929760a3dbbbef023c05516ba323ed1f8dfb9ef07db474ce3357287/agent-smoke/45f9d7dccc3e47d8b0bfd42af35121bb/bundle.json",
+      "citations": 2,
+      "completeness": "insufficient",
+      "findings": 0,
+      "gaps": 1,
+      "semantic_review": "unreviewed",
+      "sha256": "0debbf20d7dd2ca28bf88874e1a6da0445528e078361fb2ba9b90cd797cb089c",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 5826,
+        "model_calls": 2,
+        "output_tokens": 278,
+        "tool_attempts": 1,
+        "unresolved": 0
+      }
+    },
+    "T071": {
+      "bundle": "experiments/synthesis-finish-variants/d468805600d54ea44678bfdb13ed61ea02b8c738062d155cf1bd4f21b7b60c48/agent-smoke/cc637812e8ab466281c929afd77f413d/bundle.json",
+      "citations": 2,
+      "completeness": "insufficient",
+      "findings": 0,
+      "gaps": 1,
+      "semantic_review": "unreviewed",
+      "sha256": "b60cbd7e5330676501dd5bb6ce5c40b4f415fdc5dbd8e822fccba30ef91f8e2f",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 5883,
+        "model_calls": 2,
+        "output_tokens": 276,
+        "tool_attempts": 1,
+        "unresolved": 0
+      }
+    },
+    "T076": {
+      "bundle": "experiments/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/agent-smoke/52e9759a038a408fa800faa1bf2de9ff/bundle.json",
+      "citations": 2,
+      "completeness": "partial",
+      "findings": 1,
+      "gaps": 3,
+      "semantic_review": "unreviewed",
+      "sha256": "9f5321899ebf760a2d577aa7720695f1127e3e95827302a054a1a77069b0bef0",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 5887,
+        "model_calls": 2,
+        "output_tokens": 343,
+        "tool_attempts": 1,
+        "unresolved": 0
+      }
+    }
+  },
+  "checks": {
+    "ruff": "passed",
+    "format": "passed_307_files",
+    "mypy": "passed_59_files",
+    "python": "1741_passed_1_actual_model_deselected",
+    "ui": "7_passed"
+  },
+  "python_version": "3.12.14",
+  "uv_version": "0.12.5",
+  "dependency_changes": 0,
+  "commands": [
+    "UV_CACHE_DIR=/tmp/research-assistant-uv-check-cache uv run --locked --no-sync ruff check .",
+    "UV_CACHE_DIR=/tmp/research-assistant-uv-check-cache uv run --locked --no-sync ruff format --check .",
+    "UV_CACHE_DIR=/tmp/research-assistant-uv-check-cache uv run --locked --no-sync mypy src/research_assistant scripts/finish_schema_trial.py scripts/synthesis_view_trial.py scripts/synthesis_limits_trial.py scripts/explicit_gaps_trial.py scripts/required_gaps_trial.py scripts/provider_error_observer.py",
+    "UV_CACHE_DIR=/tmp/research-assistant-uv-check-cache uv run --locked --no-sync pytest -q",
+    "node --test tests/ui/saved_reviews.test.cjs",
+    "node --test tests/ui/investigate_controls.test.cjs"
+  ],
+  "earlier_checks": [
+    {
+      "kind": "initial_contract_collection",
+      "outcome": "missing_module_expected_failure"
+    },
+    {
+      "kind": "first_130_focused_cases",
+      "outcome": "129_passed_1_copied_boolean_failed_then_fixed"
+    },
+    {
+      "kind": "first_130_after_fix",
+      "outcome": "130_passed"
+    },
+    {
+      "kind": "two_model_settings_contracts",
+      "outcome": "2_failed_then_fixed_132_focused_passed"
+    },
+    {
+      "kind": "mixed_source_full_suite",
+      "outcome": "interrupted_not_accepted_after_cached_code_admission_failures"
+    },
+    {
+      "kind": "fresh_affected_API",
+      "outcome": "16_passed"
+    }
+  ],
+  "fresh_process_import_help_doctor": "passed_no_writes_DB_network_subprocess_or_data_directory",
+  "legacy_paths_profiles_bindings_receipts_wires": "unchanged_no_existing_source_or_config_edit",
+  "metadata": "independent_free_dictionary_helpers_no_existing_typed_default_fields",
+  "counter_qualification_runtime_integration": "not_implemented_T079_T080",
+  "public_activation_integration": "not_implemented_T081",
+  "public_modes": {
+    "fixed": "enabled_default",
+    "single": "blocked"
+  },
+  "baseline_frozen_comparison_gate": "closed_separate",
+  "actual_provider_requests": 0,
+  "source_acquisition_requests": 0,
+  "qualification_writes": 0,
+  "activation_writes": 0,
+  "model_downloads": 0,
+  "github_workflows_created": 0,
+  "pushes": 0,
+  "releases": 0,
+  "comparison_slots": "15_not_started",
+  "human_learning_rows": "8_Pending",
+  "source_semantic_human_release": "not_accepted",
+  "first_next_task": "T079",
+  "pytest_log": {
+    "path": "experiments/investigate-single-readiness-foundation/20261102-v1/pytest-final.log",
+    "sha256": "dd252ff96f936cde471e3ba02f8fbcd0461b4db7af0c1863057a2b5e6be8fcd3"
+  },
+  "local_app": {
+    "record": "experiments/investigate-single-readiness-foundation/20261102-v1/local-app.json",
+    "sha256": "d18b504558be4ef3eead34dcf1fa84beaea7bc6276fdab448009a3942b870f20",
+    "pid": 16432,
+    "port": 8002,
+    "code_hash_at_restart": "5553b2319fdc7d5315edff0a41c383dec407150c247c73bfea801fd0376a3f85",
+    "page_http": 200,
+    "modes": {
+      "default": "fixed",
+      "fixed": {
+        "enabled": true
+      },
+      "single": {
+        "enabled": false,
+        "reason": "single_mode_not_ready"
+      }
+    },
+    "diagnostic_owner_isolated": true,
+    "active_tasks_before_restart": 0,
+    "provider_requests": 0,
+    "task_creation_requests": 0,
+    "initial_sandbox_client": "loopback_connect_denied_before_HTTP_then_same_read_only_checks_with_listener_permission"
+  },
+  "specification_checklist": "16_checked_0_open_unchanged",
+  "extension_hooks": "file_absent"
+}

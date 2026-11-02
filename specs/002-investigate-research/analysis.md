@@ -525,3 +525,41 @@ not execution. T030 remains open pending genuine fresh scoped readiness and veri
 Spec/plan/constitution/checklist markers and absent extension hooks remain unchanged; fifteen frozen
 comparison slots and eight learning rows retain their statuses. No public/default/frozen-T019/source/
 semantic/human/release acceptance, downloads, workflow, push or release occurs.
+
+
+## T078 passive readiness foundation — 2 November 2026
+
+Implemented only the first T077 contract in new `single_readiness.py`, with 132 focused boundary
+cases. One fixed recipe reproduces f0933cd6… and the explicit historical synthetic scope reproduces
+ebca3914…. All seven scope fields are required; no attempt or directory is generated. Absent scope
+preserves legacy paths/metadata exactly. Present scope requires the fixed binding, exact body/hash,
+matching declared presence and isolated readiness-epochs suffix. Copied/coerced/extra/cross-pair
+identities reject. Explicit freshness validates current code/lock/normalized settings and fixed
+model tag/digest; historical metadata interpretation requires neither current readiness nor assets.
+Original-or-stricter public ceilings revalidate Python values before JSON serialization to prevent
+copied booleans becoming numeric allowances; the shared RootLimits schema is unchanged.
+
+The module has no counter/qualifier/runtime/public factory consumer or activation writer. No old
+source/config, profile, binding, typed receipt, InvestigationResult or checkpoint field changes.
+Source identity becomes 5553b231…; lock 9a3b277e… and checkpoint d2a173b6… remain exact. Thus T076
+receipts are historical, code-stale for current execution, never refreshed or relabelled. Its one
+structural success remains partial/unreviewed and does not establish general or semantic quality.
+All 1,344 prior files match, and five saved actual bundles verify passively, including T049's
+unresolved reservation/12,434 input, T066/T071 failed reports and T076's one finding/two citations/
+three explicit gaps. The idle local app is refreshed to current code for passive page/mode/owner
+checks; fixed remains default, public single and the separate baseline/frozen-T019 gate stay closed.
+
+Verification: final frozen-source full suite 1,741 passed/one actual-model deselected, 132 focused,
+seven UI cases, Ruff/format (307 files), extended mypy (59 files). Import/helper/help/doctor run in a
+fresh process with writes, directories, database connections, network and subprocesses denied.
+Initial contracts fail for absent implementation; copied-boolean and model-settings boundary tests
+expose and then verify fixes. An earlier full run overlaps source editing, triggers cached-code
+admission failures and is interrupted without acceptance; fresh affected API cases pass 16/16 and
+the final whole suite passes on unchanged finalized source. No expectations or frozen fixtures are
+rewritten to pass. No actual provider/source request, qualification, activation or acquisition occurs.
+
+F1a's passive foundation is complete; existing T079–T082 provide the dependency-ordered remaining
+qualifier/runtime/public/distribution contracts. T079 is the next bounded checkpoint. This is not a
+convergence pass or public acceptance: T030/T031/T020, all fifteen unstarted comparison slots,
+eight Pending learning rows and source/semantic/release gates retain their status. No spec, plan,
+constitution, checklist, extension hook, workflow, push or release changes.
