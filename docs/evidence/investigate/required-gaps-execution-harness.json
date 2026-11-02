@@ -1,0 +1,48 @@
+{
+  "checkpoint": "T076_harness_prerequisite",
+  "date": "2026-11-02",
+  "status": "verified_ready_for_freeze_commit_actual_sequence_unstarted",
+  "source_checkpoint": "132e1fd",
+  "code_hash": "2b95fe0cf370c1d22710d2e30d4b47408a847dffb2669dbec2bdf6410d4d48c1",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "driver_hash": "1f7d3ec23196a65588270389ca44e8a59a16091f988e5483c1fa2452b54fa932",
+  "prepared_plan_hash": "44eeb79b79b07a2fd8f06144ebe40bdec10ec63760283a7ce9951ce4bca49662",
+  "prior_pins_unchanged": 1169,
+  "harness": "new_independent_required_gap_executor_old_harnesses_immutable",
+  "historical_preservation": "T066_832_and_T071_994_fixed_manifests_exact_eight_archived_packaging_files_separate_current_four",
+  "archive_checks": "expected_digests_checked_before_immutable_archiving_and_provider_IO",
+  "pin_checks": "each_declaration_independent_no_masking_conflicts",
+  "namespace_checks": "entire_candidate_experiment_and_qualification_namespaces_must_be_absent",
+  "initial_red": "one_collection_error_new_driver_did_not_exist",
+  "focused_cases": 114,
+  "python_passed": 1609,
+  "python_deselected": 1,
+  "ui_passed": 7,
+  "ruff": "passed",
+  "format": "passed",
+  "mypy_files": 58,
+  "actual_provider_requests": 0,
+  "research_source_requests": 0,
+  "real_qualification_writes": 0,
+  "public_single": "blocked",
+  "source_semantic_human_release": "not_accepted",
+  "github_workflows_created": 0,
+  "logs": {
+    "full": {
+      "path": "/tmp/rda-required-gaps-driver-full-20261102.log",
+      "sha256": "cca1909982b0c44f338fbd5ab948e5528c73ec31ed10b8df5ee20c45bfd84656"
+    },
+    "focused": {
+      "path": "/tmp/rda-required-gaps-driver-focused-final-20261102.log",
+      "sha256": "cabd3221a415f047a1bce2a22285f7ce45f64c67af4c5c5b0b00ab42ef77e2f3"
+    },
+    "red": {
+      "path": "/tmp/rda-required-gaps-driver-red-20261102.log",
+      "sha256": "d7894be762838695385a41f4914f40bd5f6ac65315d8f33fe36738fb62b7caa9"
+    },
+    "ui": {
+      "path": "/tmp/rda-required-gaps-driver-ui-20261102.log",
+      "sha256": "e6d8840d01fa2414bb6b714f45311975f852b8b7adb9329d0c82da636c788362"
+    }
+  }
+}
