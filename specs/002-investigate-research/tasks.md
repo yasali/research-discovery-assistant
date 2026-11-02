@@ -659,7 +659,7 @@ and converges before any separately declared fresh candidate. All human/source/r
 
 ## Phase 18: Convergence
 
-- [ ] T066 [US2] Assess only the separately prepared `docs/investigate-synthesis-limits-trial-plan.md` explicit-description candidate after T065: implement/test/freeze/commit a new exclusive bounded harness and pin its execution declaration, code/profile/model/source/observer/wheel and prior-outcome identities before requests. Run one fresh counter-five, unchanged full-research original-ten, separate forced-synthesis supplemental-three and at most one original-root synthesis-2048-v1 agent check, only after each preceding gate passes. Preserve original question/nine criteria/ceilings/schema/instructions; the only new request delta is the fixed bounded synthesis-function description. Require both native receipts and exact producing-result linkage; retain all denominators, known/unknown charges and stop after the first failed phase or this single sequence. Never reuse T061 readiness, trim/repair/retry a response, relax the three-gap bound, change provider/model/runtime, refresh old pointers or infer public/default/frozen-T019/source/semantic/human/release acceptance. Record `docs/evidence/investigate/synthesis-limits-trial.{md,json}`. Per INV-005–008, INV-010–012, INV-SC-002/004 and T030 (partial, HIGH). [depends T065; not automatically executed by T065]
+- [X] T066 [US2] Assess only the separately prepared `docs/investigate-synthesis-limits-trial-plan.md` explicit-description candidate after T065: implement/test/freeze/commit a new exclusive bounded harness and pin its execution declaration, code/profile/model/source/observer/wheel and prior-outcome identities before requests. Run one fresh counter-five, unchanged full-research original-ten, separate forced-synthesis supplemental-three and at most one original-root synthesis-2048-v1 agent check, only after each preceding gate passes. Preserve original question/nine criteria/ceilings/schema/instructions; the only new request delta is the fixed bounded synthesis-function description. Require both native receipts and exact producing-result linkage; retain all denominators, known/unknown charges and stop after the first failed phase or this single sequence. Never reuse T061 readiness, trim/repair/retry a response, relax the three-gap bound, change provider/model/runtime, refresh old pointers or infer public/default/frozen-T019/source/semantic/human/release acceptance. Record `docs/evidence/investigate/synthesis-limits-trial.{md,json}`. Per INV-005–008, INV-010–012, INV-SC-002/004 and T030 (partial, HIGH). [depends T065; not automatically executed by T065]
 
 T065 evidence: `docs/evidence/investigate/synthesis-limits-compatibility.{md,json}`. T064's unchanged
 application retains 1,104 Python/seven UI checks; Ruff/format/extended mypy pass again. Final wheel
@@ -673,3 +673,20 @@ eight phases/five principles with no new software contradiction. Convergence app
 prepared, unstarted fresh sequence; a new frozen tested harness precedes requests. Zero actual
 provider/source calls or real qualification writes; T061 failure/T049 unknown charge/fifteen T019
 slots/eight Pending human rows/public/source/semantic/release gates retain prior status.
+
+T066 assessment: `docs/evidence/investigate/synthesis-limits-trial.{md,json}`. Frozen harness d9c0e5d
+runs once after write-denied zero-provider preflight: counter 5/5, original research 10/10 and
+supplemental synthesis 3/3 pass; the original agent fails at forced finish because its partial
+finding omits explicit gaps. Both full/bounded validators reject correctly. Twenty chats/99 HTTP
+200 attempts use 61,153 input/944 output/twelve tools/zero unresolved. No retry/repair/replacement
+follows, and the temporary same-version service is stopped. Source and installed-wheel passive
+checks verify fifteen roots, exact wires/source snapshots/journals/receipts and the saved failed
+claim-free insufficient bundle; fresh-export comparison corrects only its capture timestamp, with
+saved bytes/hash/criteria unchanged. All 832 prior pins and T061/T049 outcomes/charges match.
+Seventy-five new harness cases, 1,179 Python/seven UI/Ruff/extended mypy pass before freeze. Public
+single, T030/T031/T020, fifteen T019 slots and all human/source/semantic/release gates remain open.
+Assess the missing-gap contract offline before any new production change or actual sequence.
+
+## Phase 19: Convergence
+
+- [ ] T067 [US2] Assess T066's forced-synthesis partial finding without explicit gaps using saved artifacts only. Preserve its passed original-ten/supplemental-three native receipts, failed original-nine agent criteria, known usage and every old failure/unknown charge. Verify the exact exposed gaps/default/required representation, host FINAL/description instructions, raw response and original full/bounded incomplete-comparison rule; distinguish native JSON validity, schema exposure and application/source/semantic validity without inferring the model's cause. Evaluate a narrowly declared instruction or tool-description correction that explicitly preserves necessary missing-context limitations under the existing three-gap bound and original question/criteria/ceilings. Record evidence, phase/profile/counting/qualification/portable compatibility implications and the first bounded implementation contract in `docs/investigate-explicit-gaps-decision.md` before any production change or separately scoped actual sequence. Do not invent gaps, repair/retry/normalize an old response, relax validators, switch model/provider/runtime, refresh old receipts, acquire assets or claim public/default/frozen-T019/source/semantic/human/release acceptance. Per INV-005–008, INV-010–012, INV-SC-002/004 and T030 (partial, HIGH). [depends T066; zero additional generation]

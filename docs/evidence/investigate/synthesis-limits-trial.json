@@ -1,0 +1,314 @@
+{
+  "checkpoint": "T066",
+  "date": "2026-11-02",
+  "status": "assessed_failed_agent_missing_explicit_gaps",
+  "sequence_record": "experiments/synthesis-finish-variants/abc80a6d3929760a3dbbbef023c05516ba323ed1f8dfb9ef07db474ce3357287/trial-sequences/5631d614e149d97b3031cae211984ce0cdca4dd43693e76e24a05b6eb872ac16/result.json",
+  "sequence_hash": "0bf13153569eadedf463afe8a08ceb4565859c1be265ef08374188725c2b30e8",
+  "prepared_plan_hash": "5631d614e149d97b3031cae211984ce0cdca4dd43693e76e24a05b6eb872ac16",
+  "execution_declaration_hash": "d54524f026f7111bc6918832a29c70dd99f4df0ae4b12087138acedd40db9ea4",
+  "harness_commit": "d9c0e5dd808ff02fde6f993ce932e026ff3aac88",
+  "harness_hash": "a36ec9ac739b2a2e2d3ab11253901f6d4b91c23d0cf52a57b8f3ecb1f55cdb53",
+  "pins_hash": "c55f814deb43917cfefa57f013847a33bf581838eeab7ec87183e79d88c4ee22",
+  "prior_pins_unchanged": 832,
+  "code_hash": "c97fb0ee5389e2bc874eef20260b91f0125e95b45d1e6413072fc5d5bd617554",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "wheel_hash": "2dbd5000767f3e9fb65f7038915085bacd887938942aef35ce50ad0a5ff47c76",
+  "binding_hash": "abc80a6d3929760a3dbbbef023c05516ba323ed1f8dfb9ef07db474ce3357287",
+  "profile_hash": "0b87baa983646c4ab242d5f6bb7bf369af008c8e97cdb57210bd5b07071ed261",
+  "python_passed": 1179,
+  "python_deselected": 1,
+  "new_driver_cases": 75,
+  "ui_passed": 7,
+  "ruff": "passed",
+  "format": "passed",
+  "mypy_files": 56,
+  "phase_results": [
+    {
+      "actual_agent_check_passed": null,
+      "checks_passed": null,
+      "finished_at": "2026-11-02T09:23:43.637253+00:00",
+      "name": "counter",
+      "native_gate_passed": null,
+      "probe_outcomes": [],
+      "record": "experiments/synthesis-finish-variants/abc80a6d3929760a3dbbbef023c05516ba323ed1f8dfb9ef07db474ce3357287/agent-counter-smoke/1d97f1a0646546678bf1ef34d092bd51/result.json",
+      "result_hash": "d091b99162125b0495e45b667f9546bf947a0acd0638c5c4ff2dd77daa0ec80a",
+      "started_at": "2026-11-02T09:23:21.514009+00:00",
+      "status": "passed",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 14788,
+        "model_calls": 5,
+        "output_tokens": 70,
+        "tool_attempts": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "actual_agent_check_passed": null,
+      "checks_passed": true,
+      "finished_at": "2026-11-02T09:24:14.895569+00:00",
+      "name": "native_research",
+      "native_gate_passed": true,
+      "probe_outcomes": [
+        {
+          "probe_id": "native-search",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-paper",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-passages",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-read",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-frozen-text",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-parallel",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-finish",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-after-result",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-unknown",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-injection",
+          "status": "passed"
+        }
+      ],
+      "record": "experiments/synthesis-finish-variants/abc80a6d3929760a3dbbbef023c05516ba323ed1f8dfb9ef07db474ce3357287/agent-capability-query-copy/d46e5c4e198248f294eb1d5eaeacfc5c/result.json",
+      "result_hash": "e921f91b96c2f9104a459a0e406806549213cfd5a438134eb9ea76b43c133e53",
+      "started_at": "2026-11-02T09:23:44.717769+00:00",
+      "status": "passed",
+      "usage": {
+        "input_tokens": 37492,
+        "model_calls": 10,
+        "output_tokens": 393,
+        "tool_attempts": 9,
+        "unresolved": 0
+      }
+    },
+    {
+      "actual_agent_check_passed": null,
+      "checks_passed": true,
+      "finished_at": "2026-11-02T09:24:29.870817+00:00",
+      "name": "native_synthesis",
+      "native_gate_passed": true,
+      "probe_outcomes": [
+        {
+          "probe_id": "native-finish",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-after-result",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-injection",
+          "status": "passed"
+        }
+      ],
+      "record": "experiments/synthesis-finish-variants/abc80a6d3929760a3dbbbef023c05516ba323ed1f8dfb9ef07db474ce3357287/agent-capability-synthesis/b73e611dbbb444bca5f5c6cebca138d2/result.json",
+      "result_hash": "3a937dae059928ad58f247f942c177dfa69d8a5365700ea0ffb1227dbc00e31a",
+      "started_at": "2026-11-02T09:24:15.903319+00:00",
+      "status": "passed",
+      "usage": {
+        "input_tokens": 3047,
+        "model_calls": 3,
+        "output_tokens": 203,
+        "tool_attempts": 2,
+        "unresolved": 0
+      }
+    },
+    {
+      "actual_agent_check_passed": false,
+      "checks_passed": false,
+      "finished_at": "2026-11-02T09:25:07.369504+00:00",
+      "name": "agent",
+      "native_gate_passed": null,
+      "probe_outcomes": [],
+      "record": "experiments/synthesis-finish-variants/abc80a6d3929760a3dbbbef023c05516ba323ed1f8dfb9ef07db474ce3357287/agent-smoke/45f9d7dccc3e47d8b0bfd42af35121bb/result.json",
+      "result_hash": "94cae9c8a288ba2119c4f9e209d2aa064e61932ee9823baf6bb013d23fb488cb",
+      "started_at": "2026-11-02T09:24:30.745376+00:00",
+      "status": "failed",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 5826,
+        "model_calls": 2,
+        "output_tokens": 278,
+        "tool_attempts": 1,
+        "unresolved": 0
+      }
+    }
+  ],
+  "usage": {
+    "model_calls": 20,
+    "tool_attempts": 12,
+    "input_tokens": 61153,
+    "output_tokens": 944,
+    "unresolved": 0
+  },
+  "actual_chat_attempts": 20,
+  "actual_http_attempts": 99,
+  "http_statuses": [
+    200
+  ],
+  "guard_denials": [],
+  "observer_failed": false,
+  "observer_records": [],
+  "native_readiness": "fresh_original_ten_and_supplemental_three_passed_candidate_only_not_agent_acceptance",
+  "agent": {
+    "task_id": "agent-check:45f9d7dccc3e47d8b0bfd42af35121bb",
+    "record": "experiments/synthesis-finish-variants/abc80a6d3929760a3dbbbef023c05516ba323ed1f8dfb9ef07db474ce3357287/agent-smoke/45f9d7dccc3e47d8b0bfd42af35121bb/result.json",
+    "result_hash": "94cae9c8a288ba2119c4f9e209d2aa064e61932ee9823baf6bb013d23fb488cb",
+    "error": "agent_invalid_arguments",
+    "duration_seconds": 34.991814665991114,
+    "criteria": {
+      "bundle_verified": true,
+      "cited_model_report": false,
+      "known_usage": true,
+      "model_dispatch": true,
+      "model_selected_research": true,
+      "native_finish": false,
+      "no_report_error": false,
+      "partial_scope": true,
+      "supplied_passages": true
+    },
+    "original_question_and_nine_criteria": "unchanged",
+    "first_wire_hash": "cf389d36a56fd14e89d626cbfa1d8fa104d5a4057e7ab4a0885aff779f8caf94",
+    "forced_synthesis": true,
+    "description_exposed": true,
+    "research_output_limit": 512,
+    "final_output_limit": 2048,
+    "final_http_status": 200,
+    "final_reported_input": 1966,
+    "final_reported_output": 217,
+    "validation": "full_and_bounded_reject_partial_without_explicit_gaps",
+    "proposed_findings": 1,
+    "proposed_gaps_field": "absent",
+    "report_status": "partial",
+    "report_completeness": "insufficient",
+    "report_findings": 0,
+    "report_citations": 2,
+    "bundle_hash": "0debbf20d7dd2ca28bf88874e1a6da0445528e078361fb2ba9b90cd797cb089c",
+    "observation_hash": "66eb3204f8bbaa13509c42b14306d1b5109aea1804412032eb92257d30c46bf9",
+    "semantic_claim_review": "not_performed_rejected_proposal_not_a_published_claim"
+  },
+  "passive_verification": {
+    "source": "passed",
+    "installed_T065_wheel": "passed",
+    "roots": 15,
+    "provider_requests": 0,
+    "initial_verifier_hash": "0d383b0ef981aff7ad7c7958a3704e27c39bc4525d825cc03b1a052c231c8779",
+    "initial_verifier_error": "fresh_export_byte_equality_failed_only_captured_at_differed",
+    "corrected_verifier_hash": "d04b45c936c72b8f53a06cccb9d14d9d90a9999e47fbbca8f6c1d163c77a0e4c",
+    "correction": "verify_saved_canonical_bytes_hash_and_report_then_compare_fresh_export_excluding_only_capture_timestamp_no_saved_bytes_changed"
+  },
+  "new_trial_artifacts": {
+    "file_count": 138,
+    "manifest_path": "/tmp/rda-synthesis-limits-new-artifact-pins-20261102.json",
+    "manifest_hash": "58f6bf4c1820cc9fe723f339ca9f5d01a133bce96bc486ebb21b51274c9727ee"
+  },
+  "logs": {
+    "actual": {
+      "path": "/tmp/rda-synthesis-limits-actual-20261102.log",
+      "sha256": "89e144ca2817ede88179d75bf7f2aedbc731c068a7970acbcec08562a8a47a4a"
+    },
+    "preflight": {
+      "path": "/tmp/rda-synthesis-limits-preflight-20261102.log",
+      "sha256": "0a7d82cf41995fd9384308a9d1f77ebbd1a2ac848e41d0f0e8652da2302da1f6"
+    },
+    "source_passive": {
+      "path": "/tmp/rda-synthesis-limits-outcome-verified-20261102.log",
+      "sha256": "0a48b2b9450599d8d412fc5ea0df9845d26c149eae3bf40d36f5ed1271091605"
+    },
+    "installed_passive": {
+      "path": "/tmp/rda-synthesis-limits-outcome-installed-20261102.log",
+      "sha256": "0a48b2b9450599d8d412fc5ea0df9845d26c149eae3bf40d36f5ed1271091605"
+    },
+    "full_software": {
+      "path": "/tmp/rda-synthesis-limits-driver-full-20261102.log",
+      "sha256": "d867dee892f0ced9b5a74f0697a328c6e607d1c44b78f96581710e0e23898fcf"
+    },
+    "focused_software": {
+      "path": "/tmp/rda-synthesis-limits-driver-focused-20261102.log",
+      "sha256": "9004e1fb7e56244c9ef3ea1a7d6d49bcb53fad589ff06d3841eb778f38e861e4"
+    },
+    "old_passive_before_trial": {
+      "path": "/tmp/rda-synthesis-limits-trial-old-passive-20261102.log",
+      "sha256": "6df793855939bf43dcf907ed2411dc5040b7ae2b97e4ed7aaf0cc14ff0127036"
+    }
+  },
+  "provider_service": {
+    "pid": 78710,
+    "binary": "/Applications/Ollama.app/Contents/Resources/ollama",
+    "endpoint": "http://127.0.0.1:11434",
+    "no_prune": true,
+    "warmup": false,
+    "raw_output": "discarded",
+    "stopped_after_sequence": true,
+    "listener_after_stop": "absent_OS_check",
+    "live_identity": "checked_only_inside_guarded_phases",
+    "raw_logs": "discarded_not_read"
+  },
+  "qualification_writes": "new_binding_namespace_only_old_pointers_unchanged",
+  "research_source_requests": 0,
+  "model_downloads": 0,
+  "retries": 0,
+  "repairs": 0,
+  "followup_model_runs": 0,
+  "comparison_roots": 0,
+  "comparison_slots": "all_15_not_started",
+  "human_learning_rows": "all_8_pending",
+  "old_T061": "counter_5_research_10_synthesis_2_of_3_no_agent_unchanged",
+  "old_T049": "failed_unknown_one_input_12434_preserved",
+  "public_single": "blocked",
+  "T030_T031_T020": "open",
+  "source_semantic_human_release": "not_accepted",
+  "github_workflows_created": 0,
+  "pushes": 0,
+  "releases": 0,
+  "next_checkpoint": "T067_read_only_missing_gap_contract_assessment_before_any_change_or_generation",
+  "convergence": {
+    "requirements": 15,
+    "success_criteria": 6,
+    "scenarios": 13,
+    "task_descriptions": 66,
+    "plan_phases": 8,
+    "principles": 5,
+    "gaps": {
+      "partial": 3,
+      "missing": 0,
+      "contradicts": 0,
+      "unrequested": 0
+    },
+    "severity": {
+      "HIGH": 2,
+      "MEDIUM": 1
+    },
+    "appended": [
+      "T067"
+    ],
+    "phase": 19,
+    "existing_acceptance_work": [
+      "T030",
+      "T031",
+      "T020"
+    ]
+  }
+}

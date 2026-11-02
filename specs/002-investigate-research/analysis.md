@@ -197,3 +197,31 @@ appends only T066 under Phase 18 for the prepared fresh counter-five/research-te
 one-agent sequence. It requires a newly frozen tested harness and is not executed by T065. No
 reviewer checklist/spec/plan/constitution/dependency or scientific/release gate is changed;
 requirements checklist remains sixteen checked/zero open and no extension hooks are registered.
+
+## T066 actual explicit-description review — 2 November 2026
+
+The newly frozen/tested one-shot harness preserves T065 application/lock/profile/schema/source
+identities and all original question/nine criteria/ceilings. Counter 5/5, full research 10/10 and
+supplemental synthesis 3/3 pass with linked fresh candidate receipts. The one actual agent fails:
+its forced-synthesis partial finding omits explicit gaps. Both original full and bounded validators
+reject correctly; no repair, invented gap, changed expectation or retry occurs. All twenty chats/
+99 HTTP attempts return 200, with 61,153 input/944 output/twelve tools/zero unresolved. Inference
+stops and the temporary service is off. This native pass cannot accept the failed agent or enable
+public single. The host's insufficient report retains two source citations and no model findings.
+
+Source and installed-wheel passive checks verify fifteen roots, exact wires/source manifests/
+passages/usage/receipts and saved observation/bundle/report hashes. The initial verifier's fresh-
+export equality mistake is corrected only for its changing capture timestamp; saved canonical
+bytes/hash, report and failed criteria remain unchanged. All 832 prior pins and old T061/T049
+outcomes/unknown charges match. Seventy-five new harness cases plus the full 1,179 Python/seven UI/
+Ruff/extended-mypy checks pass before freeze; no application change follows the actual trial.
+
+The existing inventory is fifteen requirements/six success criteria/thirteen scenarios/66 task
+descriptions/eight plan phases/five principles. Three partial acceptance gaps remain: HIGH
+INV-005/006 and SC-002/004 (claim-bearing incomplete finish validity); HIGH INV-013/SC-005
+(comparison/reviewed inputs, existing T030/T031/T020); MEDIUM INV-014/SC-006 (eight human rows
+Pending). No new missing, contradicting or unrequested software obligation or constitutional
+exception is identified. Convergence appends only T067 under Phase 19 for saved-artifact gaps/
+representation/instruction assessment and a bounded decision before any change or new generation.
+No public/default/frozen-T019/source/semantic/human/release acceptance follows. Reviewer checklist,
+spec, plan, constitution and dependencies are unchanged; no extension hooks are registered.

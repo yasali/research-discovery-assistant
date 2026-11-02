@@ -1,0 +1,9 @@
+{
+  "schema_version": "synthesis-limits-execution-v1",
+  "state": "frozen_not_started",
+  "prepared_plan_hash": "5631d614e149d97b3031cae211984ce0cdca4dd43693e76e24a05b6eb872ac16",
+  "driver_hash": "a36ec9ac739b2a2e2d3ab11253901f6d4b91c23d0cf52a57b8f3ecb1f55cdb53",
+  "pins_hash": "c55f814deb43917cfefa57f013847a33bf581838eeab7ec87183e79d88c4ee22",
+  "wheel_hash": "2dbd5000767f3e9fb65f7038915085bacd887938942aef35ce50ad0a5ff47c76",
+  "harness_commit": "d9c0e5dd808ff02fde6f993ce932e026ff3aac88"
+}

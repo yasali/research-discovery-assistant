@@ -137,3 +137,13 @@ unresolved charge stay intact. The [new bounded sequence](../../investigate-synt
 is prepared, not run. Public single remains blocked, fifteen comparison slots stay unstarted and
 all eight human rows above remain Pending. Agent-written code and these software inspections supply
 no human prediction, observation, explanation, source judgement or semantic acceptance.
+
+T066 update: the [one actual description trial](../../evidence/investigate/synthesis-limits-trial.md)
+passes counter 5/5, full research 10/10 and supplemental synthesis 3/3. Its agent selects the
+requested passage search but returns a partial finding without explicit gaps; original validators
+reject it. The saved report has two citations, zero model findings and insufficient completeness.
+All twenty calls have known usage; old T049 uncertainty remains charged. Generation is stopped and
+the temporary service is off. The 1,179 Python/seven UI checks and passive source/installed-wheel
+verification are agent-run evidence. They fill none of the eight human rows, predictions,
+explanations or semantic/source reviews. Public single and the fifteen comparison slots remain
+blocked/unstarted. T067 is a read-only contract assessment, not permission for another model run.
