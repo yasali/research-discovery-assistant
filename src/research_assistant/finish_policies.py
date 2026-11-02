@@ -11,13 +11,21 @@ from research_assistant.contracts import Record, Sha256, canonical_json, text_sh
 from research_assistant.evidence import ModelComparison
 from research_assistant.finish_schemas import FinishView, finish_schema
 
-SynthesisPolicy = Literal["findings-on-synthesis-v1", "findings-on-synthesis-limits-v1"]
+SynthesisPolicy = Literal[
+    "findings-on-synthesis-v1", "findings-on-synthesis-limits-v1", "findings-on-synthesis-gaps-v1"
+]
 SYNTHESIS_LIMIT_GUIDANCE = (
     " Return at most 3 findings and at most 3 gaps. Each gap must be at most 240 characters. "
     "Combine related missing-context details within those entries without dropping necessary "
     "limitations or distinctions. If the available representation cannot preserve necessary "
     "distinctions, report insufficient evidence with an explicit scope limitation. "
     "Never invent evidence or claim completion to fit a limit."
+)
+SYNTHESIS_GAPS_GUIDANCE = (
+    " When completeness is partial or insufficient, include a non-empty gaps array with 1 to 3 "
+    "explicit missing-context limitations. Qualifiers and uncertainty on a finding do not replace "
+    "the required gaps array. Preserve necessary limitations; never claim complete or invent "
+    "evidence or a gap to satisfy this requirement."
 )
 
 
@@ -32,16 +40,26 @@ def synthesis_tool_definitions(
 ) -> list[dict[str, Any]]:
     from research_assistant.agent_tokens import agent_tool_definitions
 
-    if policy not in ("findings-on-synthesis-v1", "findings-on-synthesis-limits-v1"):
+    if policy not in (
+        "findings-on-synthesis-v1",
+        "findings-on-synthesis-limits-v1",
+        "findings-on-synthesis-gaps-v1",
+    ):
         raise ValueError("unsupported_synthesis_policy")
     tools = agent_tool_definitions(finish_view="findings-v1")[-1:]
-    if policy == "findings-on-synthesis-limits-v1":
+    if policy in ("findings-on-synthesis-limits-v1", "findings-on-synthesis-gaps-v1"):
         tools[0]["function"]["description"] += SYNTHESIS_LIMIT_GUIDANCE
+    if policy == "findings-on-synthesis-gaps-v1":
+        tools[0]["function"]["description"] += SYNTHESIS_GAPS_GUIDANCE
     return tools
 
 
 class SynthesisCounterProfile(Record):
-    profile_version: Literal["agent-counter-synthesis-v1", "agent-counter-synthesis-limits-v1"]
+    profile_version: Literal[
+        "agent-counter-synthesis-v1",
+        "agent-counter-synthesis-limits-v1",
+        "agent-counter-synthesis-gaps-v1",
+    ]
     base_profile_sha256: Sha256
     tool_schema_sha256: Sha256
     synthesis_tool_schema_sha256: Sha256
@@ -55,11 +73,11 @@ class SynthesisCounterProfile(Record):
 
     @property
     def policy(self) -> SynthesisPolicy:
-        return (
-            "findings-on-synthesis-v1"
-            if self.profile_version == "agent-counter-synthesis-v1"
-            else "findings-on-synthesis-limits-v1"
-        )
+        if self.profile_version == "agent-counter-synthesis-v1":
+            return "findings-on-synthesis-v1"
+        if self.profile_version == "agent-counter-synthesis-limits-v1":
+            return "findings-on-synthesis-limits-v1"
+        return "findings-on-synthesis-gaps-v1"
 
     @field_validator("fixed_guard", "message_guard", "tool_guard", mode="before")
     @classmethod
@@ -89,6 +107,12 @@ class SynthesisCounterProfile(Record):
     ) -> Self:
         from research_assistant.agent_tokens import AgentCounterProfile, agent_tool_definitions
 
+        if policy not in (
+            "findings-on-synthesis-v1",
+            "findings-on-synthesis-limits-v1",
+            "findings-on-synthesis-gaps-v1",
+        ):
+            raise ValueError("unsupported_synthesis_policy")
         baseline = AgentCounterProfile.model_validate_json(_json(profile))
         if _json(profile) != _json(
             baseline.model_dump(mode="json")
@@ -98,11 +122,11 @@ class SynthesisCounterProfile(Record):
             _json(
                 profile
                 | {
-                    "profile_version": (
-                        "agent-counter-synthesis-v1"
-                        if policy == "findings-on-synthesis-v1"
-                        else "agent-counter-synthesis-limits-v1"
-                    ),
+                    "profile_version": {
+                        "findings-on-synthesis-v1": "agent-counter-synthesis-v1",
+                        "findings-on-synthesis-limits-v1": "agent-counter-synthesis-limits-v1",
+                        "findings-on-synthesis-gaps-v1": "agent-counter-synthesis-gaps-v1",
+                    }[policy],
                     "synthesis_tool_schema_sha256": text_sha256(
                         _json(synthesis_tool_definitions(policy))
                     ),

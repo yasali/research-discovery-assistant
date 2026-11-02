@@ -130,7 +130,12 @@ class AgentCounter:
     ):
         try:
             if finish_policy is not None and (
-                finish_policy not in ("findings-on-synthesis-v1", "findings-on-synthesis-limits-v1")
+                finish_policy
+                not in (
+                    "findings-on-synthesis-v1",
+                    "findings-on-synthesis-limits-v1",
+                    "findings-on-synthesis-gaps-v1",
+                )
                 or finish_view != "full"
                 or description_variant is not None
             ):
@@ -387,7 +392,12 @@ def counter_probe_wires(
 ) -> dict[str, str]:
     """Five declared public counting shapes; synthetic past calls never execute tools."""
     if finish_policy is not None and (
-        finish_policy not in ("findings-on-synthesis-v1", "findings-on-synthesis-limits-v1")
+        finish_policy
+        not in (
+            "findings-on-synthesis-v1",
+            "findings-on-synthesis-limits-v1",
+            "findings-on-synthesis-gaps-v1",
+        )
         or finish_view != "full"
         or description_variant is not None
     ):
