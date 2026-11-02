@@ -679,3 +679,16 @@ receipt inheritance. Host validation still rejects four gaps under maximum three
 normalization, repair or limit increase. Count actual chosen bytes, preserve SDK intent/projection/
 host forwarding and require both fresh native phases before an agent. T063 is passive foundation;
 runtime and distribution verification follow before any separately declared generation.
+
+## T067–T070 explicit incomplete-comparison gaps
+
+The separate findings-on-synthesis-gaps-v1 / agent-counter-synthesis-gaps-v1 pair adds only T067's
+fixed conditional-gap suffix after the existing limits guidance on bounded forced synthesis.
+Research, SYSTEM/FINAL, raw/full schemas and ceilings remain exact. Partial/insufficient still
+require non-empty explicit gaps; complete outputs may omit gaps. Qualifiers/uncertainty never
+repair a missing array after generation. Exact counting/phase/binding identities, mandatory
+original-ten/supplemental-three readiness, source/usage/recovery authority and old interpretations
+remain unchanged. Software and installed distribution checks are complete; new actual readiness
+is absent. Old T066 native passes cannot qualify the new profile or accept its failed agent. T071
+requires a separate fresh bounded declaration/new frozen harness; no public/default/T019 or
+source/semantic/human/release acceptance follows from T070.

@@ -320,3 +320,13 @@ phases and recovery. It changes only the forced-synthesis tool description; the 
 research requests, original instructions, source checks and budgets remain unchanged. This is
 software verification. The [distribution and next-trial record](docs/evidence/investigate/synthesis-limits-compatibility.md)
 keeps T061's failed gate and all old charges intact; no new actual-model acceptance is claimed.
+
+
+The [T066 actual trial](docs/evidence/investigate/synthesis-limits-trial.md) passes counter 5/5,
+research 10/10 and supplemental synthesis 3/3, then fails its agent because a partial finding omits
+required explicit gaps. All usage is known; the failed response and older unknown charges remain
+intact. The separately versioned [explicit-gap guidance](docs/evidence/investigate/explicit-gaps-runtime.md)
+now passes 1,284 Python tests and seven UI checks, preserving research/schema/instruction/budget
+and source authority. These are software checks. [Distribution and next-trial evidence](docs/evidence/investigate/explicit-gaps-compatibility.md)
+keeps new actual readiness absent and public single blocked; it supplies no semantic/source/human
+or release acceptance.

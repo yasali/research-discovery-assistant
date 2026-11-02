@@ -708,7 +708,7 @@ not qualified. Public/source/semantic/human/comparison/release gates remain open
 
 - [X] T068 [US2] Implement only T067's fixed additional gap-condition description suffix and strict agent-counter-synthesis-gaps-v1 / findings-on-synthesis-gaps-v1 pair. Add explicit counter opt-in, sealed final/counting tools, independent config/paths and bound passive portable interpretation. Preserve all existing profile/binding/default/schema/system/options bytes and original complete/incomplete validation/source authority. Reject cross-pairs/coercion/unknowns/arbitrary suffixes and changed wires; verify exact prospective identities, first-four counting parity and passive imports/help/doctor/old-new records. Write finish_policies.py, agent_tokens.py, one new config and focused contract tests/evidence only. No runtime activation, generation or real qualification write. [depends T067; INV-005–007, INV-010–012]
 - [X] T069 [US2/US3] Verify inherited installed full ToolStrategy/SDK/admitted-host-byte behavior, research parity and forced-only gap guidance for the new fixed variant. Exercise partial/insufficient missing/empty-gap rejection under unchanged full/bounded validators, original-ten plus supplemental-three readiness/result linkage, internal driver metadata, candidate invalidation, source membership, usage/unknown/overrun/cancel/replay/recovery and all old/default regressions. Add only necessary integration changes and full checks. No actual generation or acceptance. [depends T068; INV-005–012]
-- [ ] T070 Reproduce explicit-gap guidance in installed wheel/offline read-only container and passive historical readers; update truthful status and perform scoped consistency/convergence. Preserve T066 agent failure/native passes, all old receipts/unknown charges and default/frozen-T019/source/human/release gates. Prepare any justified actual candidate only as a separately bounded fresh counter-five/research-ten/synthesis-three/one-agent sequence with original question/nine criteria/ceilings and a new exclusive frozen harness; do not execute automatically. [depends T069; INV-014–015]
+- [X] T070 Reproduce explicit-gap guidance in installed wheel/offline read-only container and passive historical readers; update truthful status and perform scoped consistency/convergence. Preserve T066 agent failure/native passes, all old receipts/unknown charges and default/frozen-T019/source/human/release gates. Prepare any justified actual candidate only as a separately bounded fresh counter-five/research-ten/synthesis-three/one-agent sequence with original question/nine criteria/ceilings and a new exclusive frozen harness; do not execute automatically. [depends T069; INV-014–015]
 
 T068 evidence: `docs/evidence/investigate/explicit-gaps-foundation.{md,json}`. The fixed conditional-
 gap suffix is paired with its explicit profile/policy, sealed counting tools and isolated namespace.
@@ -730,3 +730,21 @@ prior artifacts match; T068's unchanged-source historical fifteen-root verificat
 charges remain valid. No actual provider/source request or real qualifier refresh occurs; new
 actual readiness is absent. Public/source/semantic/human/comparison/release gates remain open.
 T070 reproduces distributions and converges before a separately declared fresh actual sequence.
+
+## Phase 21: Convergence
+
+- [ ] T071 [US2] Assess only the separately prepared `docs/investigate-explicit-gaps-trial-plan.md` candidate after T070: implement/test/freeze/commit a new exclusive bounded harness and pin its execution declaration, code/profile/model/source/observer/wheel and historical identities before requests. Run one fresh counter-five, unchanged full-research original-ten, separate forced-synthesis supplemental-three and at most one original-root synthesis-2048-v1 agent check, only after each preceding gate passes. Preserve original question/nine criteria/ceilings/schema/SYSTEM/FINAL; the sole additional request delta versus T066 is the fixed conditional-gap function-description suffix. Require both native receipts and exact producing-result linkage; stop after the first unsuccessful phase or this one sequence, retaining all denominators and known/unknown charges. Never reuse T066 readiness, invent/move gaps into an old response, normalize/repair/retry, relax the gap rule or three-gap bound, switch provider/model/runtime, acquire assets, refresh old pointers or infer public/default/frozen-T019/source/semantic/human/release acceptance. Preserve old packaging through its frozen checkpoint bytes while new active packaging carries the new profile; never rewrite an archived trial manifest. Record `docs/evidence/investigate/explicit-gaps-trial.{md,json}`. Per INV-005–008, INV-010–012, INV-SC-002/004 and T030 (partial, HIGH). [depends T070; not automatically executed by T070]
+
+T070 evidence: `docs/evidence/investigate/explicit-gaps-compatibility.{md,json}`. T069's unchanged
+application retains 1,284 Python/seven UI verification; Ruff/format/extended mypy pass again. Final
+wheel and offline read-only 512 MiB container reproduce new/old profiles, checkpoint identity,
+T066/T049 failed bundles, passive UI reads and explicit temporary migration. Exact cached backend
+84.2.0 resolves an isolated offline cache miss; host prefix shares existing locked dependencies.
+All 982 protected artifacts match. T066's unchanged 832-pin manifest verifies 828 live artifacts
+plus four exact frozen packaging snapshots; authorized active packaging changes are separately
+hashed. Fifteen-root historical/source/asset checks remain passive and initial research wire is
+exact. Local UI returns fixed enabled/default, single blocked. Review covers fifteen requirements/
+six criteria/thirteen scenarios/seventy tasks/eight phases/five principles; convergence appends only
+T071's prepared, unstarted fresh sequence and new frozen-harness prerequisite. Zero actual provider/
+source requests or real qualifier writes; all prior failures/unknown charges, fifteen T019 slots,
+eight Pending learning rows and public/source/semantic/release gates retain their status.

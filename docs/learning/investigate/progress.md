@@ -153,3 +153,10 @@ checks original conditional validity against exposed defaults and selects a fixe
 clarification. Eight synthetic contract inputs and three SDK mock chats are software/exposure
 checks; they do not show that the model follows the new text. No additional model/source request,
 production change, receipt refresh or human evidence is supplied. All eight rows remain Pending.
+
+T068–T070 update: [explicit-gap software and distribution checks](../../evidence/investigate/explicit-gaps-compatibility.md)
+retain 1,284 Python/seven UI checks and reproduce new/old profiles plus T066/T049 failed bundles
+in installed wheel/offline container. T066 still fails for omitted gaps; old uncertainty is charged.
+The [new sequence](../../investigate-explicit-gaps-trial-plan.md) is prepared, not run. Fixed stays
+default and single blocked. These agent-run checks fill no human prediction, observation,
+explanation or semantic/source review; all eight rows remain Pending and fifteen slots unstarted.

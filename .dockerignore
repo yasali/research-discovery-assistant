@@ -13,6 +13,7 @@
 !configs/agent-findings-profile.json
 !configs/agent-synthesis-profile.json
 !configs/agent-synthesis-limits-profile.json
+!configs/agent-synthesis-gaps-profile.json
 !configs/agent-capability-probes.json
 !configs/agent-id-copy-experiment.json
 **/__pycache__/

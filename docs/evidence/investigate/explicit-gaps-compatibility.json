@@ -1,0 +1,194 @@
+{
+  "checkpoint": "T070",
+  "date": "2026-11-02",
+  "status": "explicit_gap_software_reproduced_actual_candidate_unstarted",
+  "source_checkpoint": "9ce8149",
+  "source_suite": "T069_1284_Python_7_UI_unchanged_application_sources_reused_no_full_rerun",
+  "code_hash": "8b2a8bce6504624ba4e82ccac2887b40be52f77e98d52e817ddc07c3525850af",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "checkpoint_schema_hash": "d2a173b63747e2aa3c93892809c4c0feb3362f4fd7f340c0b02d8f97e642c8dd",
+  "immutable_prior_pins_unchanged": 982,
+  "active_packaging_changes": {
+    "README.md": {
+      "before_sha256": "4e2d5c70becafa7abff8ff536070acbba166fac2305d06feb8f01659179d385d",
+      "historical_checkpoint": "518a766",
+      "archived_path": "/tmp/rda-explicit-gaps-historical-packaging-20261102/README.md",
+      "reason": "T070_authorized_packaging_or_truthful_README_update",
+      "after_sha256": "6f8ee8c57bb2939c2514569536242a9cd4a14cc3d9a6bd97e108617138b22839",
+      "historical_snapshot": "experiments/investigate-explicit-gaps/packaging-518a766-20261102-v1/README.md"
+    },
+    "pyproject.toml": {
+      "before_sha256": "8c7ab111f7f2e3db9286ae612d24309bc9d1538b6bbd6c15a84d2126e014f86f",
+      "historical_checkpoint": "518a766",
+      "archived_path": "/tmp/rda-explicit-gaps-historical-packaging-20261102/pyproject.toml",
+      "reason": "T070_authorized_packaging_or_truthful_README_update",
+      "after_sha256": "69f3c89e4b7e3981cf1c2d748bd82bb5858101006e2777cb5a44491060422222",
+      "historical_snapshot": "experiments/investigate-explicit-gaps/packaging-518a766-20261102-v1/pyproject.toml"
+    },
+    "Dockerfile": {
+      "before_sha256": "b3ca17877a7f3a42b20363c5529da25a3a60747da05db45e25447e21caaa5267",
+      "historical_checkpoint": "518a766",
+      "archived_path": "/tmp/rda-explicit-gaps-historical-packaging-20261102/Dockerfile",
+      "reason": "T070_authorized_packaging_or_truthful_README_update",
+      "after_sha256": "868d75ae7be59e9a231be8810cd7c174ec169160f6dad6e040f639056bc7b9f0",
+      "historical_snapshot": "experiments/investigate-explicit-gaps/packaging-518a766-20261102-v1/Dockerfile"
+    },
+    ".dockerignore": {
+      "before_sha256": "7ff44c240cedb74a730cf9bc04cc1ee98007dc73651485205aca7aff90598f51",
+      "historical_checkpoint": "518a766",
+      "archived_path": "/tmp/rda-explicit-gaps-historical-packaging-20261102/.dockerignore",
+      "reason": "T070_authorized_packaging_or_truthful_README_update",
+      "after_sha256": "df49a0fc026d835f42fb3e5cfb3315ef14b3d0766fd0d464ad2499eb7aac3ba0",
+      "historical_snapshot": "experiments/investigate-explicit-gaps/packaging-518a766-20261102-v1/.dockerignore"
+    }
+  },
+  "historical_T066_manifest": {
+    "unchanged": true,
+    "pins": 832,
+    "current_unchanged_artifacts": 828,
+    "exact_frozen_packaging": 4,
+    "source_checkpoint": "518a766",
+    "new_snapshots": "exact_old_expected_hashes_not_rewritten_manifest"
+  },
+  "python": "3.12.14",
+  "uv": "0.12.5",
+  "installed_versions": {
+    "langchain": "1.4.7",
+    "langchain-core": "1.7.0",
+    "langchain-ollama": "1.1.0",
+    "ollama": "0.6.3",
+    "jinja2": "3.1.6",
+    "pydantic": "2.14.1",
+    "mcp": "2.3.0",
+    "tokenizers": "0.23.3"
+  },
+  "python_passed": 1284,
+  "python_deselected": 1,
+  "ui_passed": 7,
+  "ruff": "passed_again",
+  "format": "passed_again",
+  "mypy_files": 56,
+  "wheel_hash": "bda88b74fcfaad565f35a38a81ddcebf85cd049f8410f06417c5d9c4ab6ec1c5",
+  "wheel_build": "offline_exact_cached_setuptools_84.2.0_PEP517_backend_network_and_subprocess_denied_final_README",
+  "initial_build": "isolated_offline_resolver_cache_missing_setuptools_no_network_fallback",
+  "wheel_install": "offline_no_deps_fresh_valid_app_prefix",
+  "wheel_dependencies": "existing_project_locked_site_packages_plain_path_pth_not_fresh_full_dependency_install",
+  "wheel_origin": "application_verified_under_new_sys_prefix",
+  "managed_python": "not_modified",
+  "wheel_passive": "passed_network_database_subprocess_mkdir_file_write_denied",
+  "wheel_standard": "passed_empty_UI_reads_and_explicit_temporary_migration",
+  "passive_verifier_hash": "fa7bb9e6771de935c7f2b868fea249c65c4c52b7179e8a9c701ec39be890e2c0",
+  "container_base": "sha256:73ef44c40b2d2557815fd9dbd6e9a7794d125571b15fdffc70fbcd96d1ce0d1a",
+  "container_image": "sha256:b1f7ec2b8b0c94d38cec4a9cc571dbd8ee64b7e51e3e39f255a6dead79c3a819",
+  "container_architecture": "arm64",
+  "container_memory_mib": 512,
+  "container_temporary_mib": 32,
+  "container_network": "none",
+  "container_root": "read_only_with_bounded_temporary_mount",
+  "container_build": "existing_locked_dependency_base_plus_final_wheel_not_fresh_repository_Dockerfile_build",
+  "container_passive": "passed",
+  "container_standard": "passed",
+  "local_app": {
+    "pid": 80548,
+    "port": 8002,
+    "page_http": 200,
+    "modes_http": 200,
+    "modes": {
+      "default": "fixed",
+      "fixed": {
+        "enabled": true
+      },
+      "single": {
+        "enabled": false,
+        "reason": "single_mode_not_ready"
+      }
+    }
+  },
+  "logs": {
+    "initial_offline_build": {
+      "path": "/tmp/rda-explicit-gaps-build-isolated-attempt-20261102.log",
+      "sha256": "d837f77f8a8a24371902eca2457e36cfc431c8ec8a01a9691b7962d52c60c996"
+    },
+    "wheel_build": {
+      "path": "/tmp/rda-explicit-gaps-build-20261102.log",
+      "sha256": "4788dff6241591efd1f1d62c61b3040f4b7099cbbf57f2309d521467c0c80d81"
+    },
+    "wheel_passive": {
+      "path": "/tmp/rda-explicit-gaps-wheel-passive-20261102.log",
+      "sha256": "ac7b6b39f97d0e71e9c8b60f8f8861052611a2dda33dfe3012fe9287c5e20918"
+    },
+    "wheel_standard": {
+      "path": "/tmp/rda-explicit-gaps-wheel-standard-20261102.log",
+      "sha256": "1137d99c40fa06244571daf90b51d493da32bf51df67623828c106014ea03e36"
+    },
+    "container_build": {
+      "path": "/tmp/rda-explicit-gaps-container-build-20261102.log",
+      "sha256": "55b53ef8031025b6446297c8db87c642a839a53472522b0e336af6b9ee531c42"
+    },
+    "container_passive": {
+      "path": "/tmp/rda-explicit-gaps-container-passive-20261102.log",
+      "sha256": "c19024cc8e21d6beaec8288ea42e9994fe1e2799ac33546ad4aa416fffa2200a"
+    },
+    "container_standard": {
+      "path": "/tmp/rda-explicit-gaps-container-standard-20261102.log",
+      "sha256": "1137d99c40fa06244571daf90b51d493da32bf51df67623828c106014ea03e36"
+    },
+    "historical_source": {
+      "path": "/tmp/rda-explicit-gaps-compat-historical-20261102.log",
+      "sha256": "4893be37ebce5b9a6cd65ce5242f1a788a6d304908b4f1a35789f540bd3af887"
+    },
+    "prepare": {
+      "path": "/tmp/rda-explicit-gaps-prepare-20261102.log",
+      "sha256": "d60de55f020cd999070829920429e6e67dfdaa4b024dfb5ae39808ee08fcbe48"
+    }
+  },
+  "profiles": "new_gaps_old_limits_old_conditional_legacy_findings_passively_verified",
+  "historical_T066": "15_roots_freshly_verified_native_passes_agent_missing_gap_failure_known_usage_unchanged_code_stale",
+  "historical_T049": "failed_bundle_two_citations_no_model_findings_unknown_one_input_12434_preserved",
+  "source_assets": "cached_original_bytes_passages_index_and_model_tokenizer_validated_read_only_not_human_source_audit",
+  "first_research_wire_hash": "cf389d36a56fd14e89d626cbfa1d8fa104d5a4057e7ab4a0885aff779f8caf94",
+  "comparison_slots": "15_not_started",
+  "human_learning_rows": "8_Pending",
+  "convergence": {
+    "requirements": 15,
+    "success_criteria": 6,
+    "scenarios": 13,
+    "task_descriptions": 70,
+    "plan_phases": 8,
+    "principles": 5,
+    "gaps": {
+      "partial": 3,
+      "missing": 0,
+      "contradicts": 0,
+      "unrequested": 0
+    },
+    "severity": {
+      "HIGH": 2,
+      "MEDIUM": 1
+    },
+    "appended": [
+      "T071"
+    ],
+    "phase": 21,
+    "existing_work": [
+      "T030",
+      "T031",
+      "T020"
+    ]
+  },
+  "next_plan": {
+    "path": "docs/evidence/investigate/explicit-gaps-trial-plan.json",
+    "sha256": "8a74a4169680a3457b7f147277a44e54d2efb06f17c6f39a6d277f8354fb47b1",
+    "state": "prepared_not_started",
+    "new_exclusive_tested_frozen_committed_harness_required": true
+  },
+  "new_actual_readiness": "absent",
+  "actual_provider_requests": 0,
+  "research_source_acquisition_requests": 0,
+  "real_qualification_writes": 0,
+  "public_single": "blocked",
+  "source_semantic_human_release": "not_accepted",
+  "github_workflows_created": 0,
+  "pushes": 0,
+  "releases": 0
+}

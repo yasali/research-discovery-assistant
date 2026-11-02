@@ -276,3 +276,30 @@ source/semantic/human/comparison/public/release acceptance. New real readiness r
 T070 retains packaging/status/convergence and any separately prepared actual candidate; no model
 request or qualification write outside test temporaries occurs here. No new architectural or
 constitutional exception is introduced; reviewer-owned markers and prior analysis remain intact.
+
+## T070 explicit-gap distribution review — 2 November 2026
+
+Current source/profile/binding/schema/count/phase identities remain T069's values. Installed wheel
+and offline read-only 512 MiB container reproduce the new gap policy, all legacy profiles,
+checkpoint identity, old failed bundles and passive help/doctor/UI reads. Source/test files are
+unchanged, so T069's 1,284 Python/seven UI checks remain applicable; Ruff/format/extended mypy pass
+again. Exact cached backend 84.2.0 is used after an isolated offline cache miss; host verification
+shares existing locked dependencies and container verification uses a frozen dependency base,
+not fresh complete dependency installations or a full repository Dockerfile build.
+
+All 982 protected pins match. T066's archived manifest is unchanged: 828 live artifact pins plus
+four old packaging snapshots from checkpoint 518a766 verify the same 832 expected hashes. Active
+packaging is intentionally updated with explicit before/after hashes, never relabelled as old bytes.
+The fifteen-root passive reader preserves T066's native passes/failed missing-gap agent and T049
+unknown usage. Cached source/asset checks are read-only and are not human audits. New actual
+readiness remains absent; no provider/source request or real qualifier write occurs in T070.
+
+Review inventory: fifteen requirements, six success criteria, thirteen scenarios, seventy task
+descriptions, eight plan phases and five principles. Three partial acceptance gaps remain: HIGH
+INV-005/006, SC-002/004 (new candidate actual evidence); HIGH INV-013/SC-005 (existing T030/T031/T020
+comparison/input/review work); MEDIUM INV-014/SC-006 (eight human rows Pending). No new software
+contradiction, unrequested component or constitutional exception is identified. Convergence appends
+only T071 under Phase 21 for a separately prepared fresh sequence with a new tested/frozen harness.
+T070 does not execute it. Original question/nine criteria, budgets, source/semantic/human/frozen-T019/
+public/release gates retain their status. Reviewer checklist/spec/plan/constitution are unchanged;
+no extension hooks are registered. See `docs/evidence/investigate/explicit-gaps-compatibility.{md,json}`.
