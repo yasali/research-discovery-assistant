@@ -1,0 +1,178 @@
+{
+  "checkpoint": "T077",
+  "date": "2026-11-02",
+  "status": "offline_scoped_public_pilot_support_selected_for_bounded_implementation_not_activated",
+  "source_checkpoint": "6497608",
+  "code_hash": "2b95fe0cf370c1d22710d2e30d4b47408a847dffb2669dbec2bdf6410d4d48c1",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "checkpoint_schema_hash": "d2a173b63747e2aa3c93892809c4c0feb3362f4fd7f340c0b02d8f97e642c8dd",
+  "prior_pins_unchanged": 1340,
+  "audit": "experiments/investigate-required-gaps-readiness/20261102-v1/audit.py",
+  "audit_hash": "09482f2429476667e7bde2449733d3f777807577e9f01f4d835a4df1b108f164",
+  "result": "experiments/investigate-required-gaps-readiness/20261102-v1/result.json",
+  "result_hash": "cd2414363c0c44337ae82017c665383f6c4e65ef4c6ddcd3d4fc9899cc2eb740",
+  "prior_pins_manifest": {
+    "path": "/tmp/rda-required-gaps-readiness-prior-pins-20261102.json",
+    "sha256": "958529887a92851ca7e93eb074edd31ff3ac9f1c69d89214cd52e90f829fe0d8"
+  },
+  "T076_revalidated": {
+    "criteria": 9,
+    "model_calls": 20,
+    "input_tokens": 61458,
+    "output_tokens": 998,
+    "unresolved": 0,
+    "report": "partial_unreviewed_one_finding_two_citations_three_gaps",
+    "counter_and_both_native_receipts": "current_code_valid_exact_producing_result_linkage"
+  },
+  "recipe_hash": "f0933cd6d6971099d1b1714c31841422049429b462ae6b1a49e9220c6876c92a",
+  "prospective_scope_hash": "ebca39149746f6bdbbc3705b0f49f3ce44bd0c619a787e3996274291173f0e53",
+  "prospective_second_attempt_hash": "1c60a7784efe554fb8e98e291731d10b2ff4a45c6501266f35bcc80d0e68c1d2",
+  "prospective_changed_code_hash": "3bf94686163169f346a4a5d23fcc269a8685836be3a4fb97500fa70fc2773abe",
+  "prototype_negative_checks": 16,
+  "scope_fields": [
+    "schema_version",
+    "purpose",
+    "attempt_id",
+    "code_hash",
+    "lock_hash",
+    "settings_hash",
+    "recipe_hash"
+  ],
+  "prospective_paths": [
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/qualifications/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/readiness-epochs/ebca39149746f6bdbbc3705b0f49f3ce44bd0c619a787e3996274291173f0e53",
+    "experiments/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/readiness-epochs/ebca39149746f6bdbbc3705b0f49f3ce44bd0c619a787e3996274291173f0e53"
+  ],
+  "prototype_limit": "no_runtime_provenance_recovery_public_gate_or_production_namespace_integration",
+  "old_shapes_and_wires": "unchanged",
+  "qualification_namespace": "proposed_explicit_readiness_epochs_per_attempt_and_code_no_legacy_fallback",
+  "public_choice": "explicit_mode_single_fixed_default_same_frozen_pilot_recipe_only_after_fresh_proof",
+  "public_gate": "still_blocked",
+  "baseline_comparison_gate": "remains_separate_closed_original_frozen_protocol_not_substituted",
+  "activation_record": "proposed_data_only_current_code_scoped_actual_proof_not_implemented_or_written",
+  "public_owner": "local-user",
+  "diagnostic_owner": "local-agent-check_isolated_not_rewritten",
+  "public_root_limits": "original_ceiling_or_stricter",
+  "qualification_freshness": "source_changes_stale_receipts_no_refresh_or_relabelling",
+  "first_bounded_task": "T078_passive_single_readiness_model_helpers_contracts_only",
+  "future_tasks": [
+    "T079_scoped_qualification",
+    "T080_runtime_provenance_recovery",
+    "T081_guarded_public_factory_and_activation",
+    "T082_distribution_convergence_preparation_only"
+  ],
+  "application_changes": 0,
+  "actual_provider_requests": 0,
+  "source_acquisition_requests": 0,
+  "qualification_writes": 0,
+  "activation_writes": 0,
+  "source_suite": "T076_1609_Python_7_UI_Ruff_format_mypy58_reused_unchanged_application_and_tests",
+  "human_learning_rows": "8_Pending",
+  "comparison_slots": "15_not_started",
+  "source_semantic_human_release": "not_accepted",
+  "github_workflows_created": 0,
+  "pushes": 0,
+  "releases": 0,
+  "fixed_recipe_prototype_body": {
+    "version": "public-single-required-gaps-v1",
+    "binding": {
+      "schema_version": "synthesis-finish-binding-v1",
+      "policy": "findings-on-synthesis-required-gaps-v1",
+      "profile": {
+        "profile_version": "agent-counter-synthesis-required-gaps-v1",
+        "base_profile_sha256": "934f8321de32fb59cc27b546f11b134a1a4c8945bf74b8b819a848f8a60be8e6",
+        "tool_schema_sha256": "76a96051149c0321b8a5040c661e111edd8063373f79d8ac7d9b2d2fad51a421",
+        "synthesis_tool_schema_sha256": "a5d2006adfdc89f4b6b7c9b74162cd918bb7c31fbe6a0556eb08cf2d62971829",
+        "framework_schema_sha256": "2839d112b22a603f782cc199ba35c6d392533358f64d3e2c906ed7e2e96279c9",
+        "synthesis_schema_sha256": "13f7b46f51b3d7f0893c9dab85df605ea6ad37e9dbf61eaeb68db90d1a7b2747",
+        "langchain_core_version": "1.7.0",
+        "jinja2_version": "3.1.6",
+        "fixed_guard": 256,
+        "message_guard": 16,
+        "tool_guard": 32
+      },
+      "profile_hash": "ad3f1a0de015b1b9726e83fa08bd8ab8220afe809d9d61730f9d2970c82147b5",
+      "research_registry_hash": "76a96051149c0321b8a5040c661e111edd8063373f79d8ac7d9b2d2fad51a421",
+      "synthesis_registry_hash": "a5d2006adfdc89f4b6b7c9b74162cd918bb7c31fbe6a0556eb08cf2d62971829",
+      "framework_schema_hash": "2839d112b22a603f782cc199ba35c6d392533358f64d3e2c906ed7e2e96279c9",
+      "synthesis_schema_hash": "13f7b46f51b3d7f0893c9dab85df605ea6ad37e9dbf61eaeb68db90d1a7b2747"
+    },
+    "style": "synthesis-2048-v1",
+    "research_output": 512,
+    "final_output": 2048,
+    "root_ceiling": {
+      "max_tool_attempts": 12,
+      "max_model_calls": 10,
+      "max_input_tokens": 20000,
+      "max_output_tokens": 4000,
+      "deadline_seconds": 120.0,
+      "tool_timeout_seconds": 10.0,
+      "max_retries_per_operation": 1
+    },
+    "capability_plan_hash": "0bdd4136febf6587281d9ff9c217dcc80b2c27c63ff815d9e5ebd49eea35819a",
+    "copy_policy_hash": "43aa6f9c7003269c743aa4aa353768d382555e0ba97ff381226404976f47385b",
+    "agent_plan_hash": "47d74bd95542452e6716bf449f8475ebe0e6749c7eac91e41c1758f9d106ee8e",
+    "corpus_id": "corpus:3b7b03c6d4bb188ae4eb13913dd0336a961f6adf9cb7f932f4d4b875706a98ac",
+    "corpus_hash": "6e9855136435eb2c39064767bb886135576178be668b8a8e33342cfdbde15f2a",
+    "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+    "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "runtime_version": "0.40.11",
+    "template_hash": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541"
+  },
+  "frozen_synthetic_scope_input": {
+    "schema_version": "single-readiness-scope-v1",
+    "purpose": "public-single-required-gaps-v1",
+    "attempt_id": "11111111111111111111111111111111",
+    "code_hash": "2b95fe0cf370c1d22710d2e30d4b47408a847dffb2669dbec2bdf6410d4d48c1",
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "settings_hash": "064aced8fc6d23307999af5a7e4c0916e2c12707f57b3080ecd4198c54af2f00",
+    "recipe_hash": "f0933cd6d6971099d1b1714c31841422049429b462ae6b1a49e9220c6876c92a"
+  },
+  "synthetic_scope_policy": "frozen_explicit_2b95fe0c_input_reproduces_hash_future_source_must_reject_its_freshness_not_rewrite_it",
+  "convergence": {
+    "requirements": 15,
+    "success_criteria": 6,
+    "acceptance_scenarios": 13,
+    "prior_tasks_assessed": 77,
+    "plan_phases": 8,
+    "constitution_principles": 5,
+    "findings_by_gap_type": {
+      "missing": 0,
+      "partial": 7,
+      "contradicts": 0,
+      "unrequested": 0
+    },
+    "findings_by_severity": {
+      "CRITICAL": 0,
+      "HIGH": 6,
+      "MEDIUM": 1,
+      "LOW": 0
+    },
+    "actionable_public_subfindings": [
+      "F1a",
+      "F1b",
+      "F1c",
+      "F1d",
+      "F1e"
+    ],
+    "retained_existing_gates": {
+      "F2": [
+        "T031",
+        "T020"
+      ],
+      "F3": "eight_Pending_human_rows"
+    },
+    "outcome": "tasks_appended",
+    "phase": 26,
+    "tasks_appended": [
+      "T078",
+      "T079",
+      "T080",
+      "T081",
+      "T082"
+    ],
+    "first_bounded_task": "T078",
+    "constitution_exceptions": 0,
+    "append_step_preserved_prior_task_bytes": true,
+    "extension_hooks": "file_absent"
+  }
+}

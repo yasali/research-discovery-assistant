@@ -200,3 +200,9 @@ passes its original nine structural agent criteria after fresh counter/research/
 Its partial cited report and explicit gaps are available in the diagnostic owner's verified bundle;
 the ordinary UI owner remains isolated. One actual case supplies no human prediction, explanation,
 semantic/source review or mastery. The provider is stopped; all eight learning rows remain Pending.
+
+T077 update: the [offline readiness decision](../../investigate-required-gaps-readiness-decision.md)
+rechecks the actual diagnostic trace but does not merge diagnostic/UI owners or mark its claim
+semantically supported. A namespace/proof prototype is engineering feasibility only; no model run
+or public activation occurs. No researcher prediction, execution or explanation is supplied.
+All eight learning rows remain Pending; source/semantic and comparison review remain separate.

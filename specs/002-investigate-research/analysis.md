@@ -476,3 +476,52 @@ readiness/binding/identity decision before any source/gate change or separately 
 never flip a gate, weaken code freshness or overwrite old namespaces to promote this experiment.
 Spec/plan/constitution/reviewer markers and absent hooks remain unchanged. No comparison, source/
 semantic/human/release acceptance, acquisition, download, workflow, push or release occurs.
+
+
+## T077 offline readiness decision and convergence — 2 November 2026
+
+T076's exact successful candidate revalidates read-only: all nine original agent criteria,
+partial/unreviewed report with one finding, two citations and three explicit gaps, current counter
+and both native receipts with exact producing research-result linkage. The baseline public factory
+and unconditional gate still block single mode; one structural case neither qualifies the baseline
+nor establishes general, source, semantic or human quality. Code/lock/checkpoint identities stay
+2b95fe0c… / 9a3b277e… / d2a173b6…. All 1,340 prior files and historical charges remain unchanged.
+
+The selected decision is conditional public pilot support, with fixed default and one fixed T076
+recipe, independently declared scope/attempt/code namespaces and a later genuine activation proof.
+Existing profile/binding/typed receipt shapes, old paths/pointers and owner boundaries remain exact.
+Do not add default checkpoint/result fields: new scope uses result dictionaries/free runtime
+metadata and conditionally scoped configuration hashes. Passive historical verification uses the
+recorded producing identity; new execution keeps strict current freshness. The separate baseline/
+frozen-T019 gate stays closed. Activation support must precede final code freeze, with only explicit
+data publication after fresh scoped actual evidence; no document or fixture approval can activate.
+
+The ignored offline feasibility prototype checks canonical scope/recipe identities, three separate
+attempt/code namespaces, legacy shapes/five wires, original-or-stricter root ceilings and sixteen
+negative contracts. Network/process work is denied and SQLite forced read-only. The tracked machine
+evidence preserves complete recipe and synthetic input bodies, not only hashes. Future source
+changes must reject freshness of the frozen historical 2b95fe0c synthetic scope rather than rewrite
+it. No runtime/recovery/public gate integration is claimed. Application/tests stay unchanged, so
+T076's 1,609 Python/seven UI/Ruff/format/mypy58 software evidence is reused; actual source/semantic/
+human learning review is separate. No model/source request, qualification or activation write occurs.
+
+Current-state convergence covers fifteen requirements, six success criteria, thirteen scenarios,
+seventy-seven existing task descriptions, eight plan phases and five constitutional principles.
+The former aggregate public-readiness gap decomposes into five actionable HIGH partial findings:
+F1a passive recipe/scope foundation, F1b scoped qualification integration, F1c runtime/provenance/
+recovery, F1d public factory/activation proof, and F1e distribution/passive compatibility verification
+(INV-001, INV-005–012/015, INV-SC-002/004, US2/AC1, US3/AC1–3, plan phases 4–6/8, T030).
+F2 is HIGH partial reviewed comparison inputs/execution (INV-013, INV-SC-005, US4/AC1–2), retained
+under existing T031/T020. F3 is MEDIUM partial external human learning evidence (INV-014,
+INV-SC-006, US4/AC3), retained as eight Pending rows. Thus seven partial findings, six HIGH/one
+MEDIUM; zero missing/contradicting/unrequested findings or constitutional exceptions. No duplicated
+comparison task or fabricated human observation is added.
+
+Convergence appends only Phase 26's T078–T082 with prior task bytes preserved in that append step.
+T078 is the first bounded passive foundation, followed by qualifier integration, runtime/recovery,
+guarded public support and installed distribution verification. All five remain open; none runs
+automatically from this decision. T082 prepares only a separately declared exclusive actual sequence,
+not execution. T030 remains open pending genuine fresh scoped readiness and verified routing.
+Spec/plan/constitution/checklist markers and absent extension hooks remain unchanged; fifteen frozen
+comparison slots and eight learning rows retain their statuses. No public/default/frozen-T019/source/
+semantic/human/release acceptance, downloads, workflow, push or release occurs.
