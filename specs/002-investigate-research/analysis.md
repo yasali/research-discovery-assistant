@@ -303,3 +303,33 @@ only T071 under Phase 21 for a separately prepared fresh sequence with a new tes
 T070 does not execute it. Original question/nine criteria, budgets, source/semantic/human/frozen-T019/
 public/release gates retain their status. Reviewer checklist/spec/plan/constitution are unchanged;
 no extension hooks are registered. See `docs/evidence/investigate/explicit-gaps-compatibility.{md,json}`.
+
+## T071 actual explicit-gap review — 2 November 2026
+
+The newly tested/frozen exclusive harness preserves T070 code/lock/profile/source/schema identities,
+original question/nine criteria/expectations/ceilings and all old scripts. Counter 5/5, full research
+10/10 and supplemental synthesis 3/3 pass with fresh linked receipts. The one agent again proposes
+partial findings without explicit gaps, despite the exact added description in the forced native
+wire. Both original validators reject correctly. No repair, invented/moved gap, changed criterion,
+retry, replacement or additional generation occurs. All twenty calls/99 HTTP attempts return 200,
+using 61,438 input/941 output/twelve tools/zero unresolved. This native pass does not accept the
+failed agent or enable public single. Its insufficient host report has two citations and no model
+findings; the rejected proposal has no semantic acceptance. The model's cause is not established.
+
+Source and installed-wheel passive checks verify fifteen roots, exact wires, source snapshots/
+passages, journals, receipts, criteria and saved canonical bundles. All 994 prior pins match.
+T066's unchanged 832-pin historical manifest resolves 828 artifacts plus four exact frozen files;
+the new intent archives both old and active packaging before IO. Old T066 live journal totals and
+T049 unknown usage verify read-only after this sequence. Eighty-six new harness cases plus 1,370
+Python/one actual-model deselection/seven UI/Ruff/format/extended mypy (57 files) pass before freeze.
+The temporary same-version service is stopped, and no application change follows the trial.
+
+The inventory remains fifteen requirements/six success criteria/thirteen scenarios/71 task
+descriptions/eight plan phases/five principles. Three partial gaps remain: HIGH INV-006/SC-004 and
+US2/AC1 (actual agent validity); HIGH INV-013/SC-005 (existing T030/T031/T020 input/comparison/review
+work); MEDIUM INV-014/SC-006 (eight human rows Pending). No new software contradiction, missing or
+unrequested component or constitutional exception is identified. Convergence appends only T072
+under Phase 22 for saved-artifact/native required-field representation and complete-output
+compatibility assessment before choosing a correction or generating again. Reviewer markers,
+spec/plan/constitution, public/default/frozen-T019/source/semantic/human/release gates remain
+unchanged; extension hooks are absent. See `docs/evidence/investigate/explicit-gaps-trial.{md,json}`.

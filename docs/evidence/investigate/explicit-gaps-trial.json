@@ -1,0 +1,337 @@
+{
+  "checkpoint": "T071",
+  "date": "2026-11-02",
+  "status": "assessed_failed_agent_persistent_missing_explicit_gaps",
+  "sequence_record": "experiments/synthesis-finish-variants/d468805600d54ea44678bfdb13ed61ea02b8c738062d155cf1bd4f21b7b60c48/trial-sequences/8a74a4169680a3457b7f147277a44e54d2efb06f17c6f39a6d277f8354fb47b1/result.json",
+  "sequence_hash": "2a9f589c03f2ea239dcbadffa1645e27f8f360bdb9e6caa4b428299cfc65a080",
+  "prepared_plan_hash": "8a74a4169680a3457b7f147277a44e54d2efb06f17c6f39a6d277f8354fb47b1",
+  "execution_declaration_hash": "9a16ac41736ae5342a1f3bdad87f4088e5f0b8f46d27f2e1b9471cdf0adb5f94",
+  "harness_commit": "6d1464f49b5aec93331dafd6b889e2a2da626e6d",
+  "harness_hash": "9200a97b9353d55c4fc777567614518b568c16674da7ca92369170927624c40b",
+  "pins_hash": "de54e97c09a267eec9c0255a4000c64078eec3ad4dabf76c1bd1e86b85b141db",
+  "prior_pins_unchanged": 994,
+  "code_hash": "8b2a8bce6504624ba4e82ccac2887b40be52f77e98d52e817ddc07c3525850af",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "wheel_hash": "bda88b74fcfaad565f35a38a81ddcebf85cd049f8410f06417c5d9c4ab6ec1c5",
+  "binding_hash": "d468805600d54ea44678bfdb13ed61ea02b8c738062d155cf1bd4f21b7b60c48",
+  "profile_hash": "1e0b77bbd6479a14e29d5d027f776278c913e5343b1e704b3c3f49c59e3c643a",
+  "python_passed": 1370,
+  "python_deselected": 1,
+  "new_driver_cases": 86,
+  "ui_passed": 7,
+  "ruff": "passed",
+  "format": "passed",
+  "mypy_files": 57,
+  "phase_results": [
+    {
+      "actual_agent_check_passed": null,
+      "checks_passed": null,
+      "finished_at": "2026-11-02T15:58:06.210839+00:00",
+      "name": "counter",
+      "native_gate_passed": null,
+      "probe_outcomes": [],
+      "record": "experiments/synthesis-finish-variants/d468805600d54ea44678bfdb13ed61ea02b8c738062d155cf1bd4f21b7b60c48/agent-counter-smoke/b9f9b038a4294de9ad6e555f120b1dcc/result.json",
+      "result_hash": "3c834fce0b2a13580176196e8b24b69816657b615148a46b62957ea10d1fdd75",
+      "started_at": "2026-11-02T15:57:41.040629+00:00",
+      "status": "passed",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 14845,
+        "model_calls": 5,
+        "output_tokens": 70,
+        "tool_attempts": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "actual_agent_check_passed": null,
+      "checks_passed": true,
+      "finished_at": "2026-11-02T15:59:05.016108+00:00",
+      "name": "native_research",
+      "native_gate_passed": true,
+      "probe_outcomes": [
+        {
+          "probe_id": "native-search",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-paper",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-passages",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-read",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-frozen-text",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-parallel",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-finish",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-after-result",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-unknown",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-injection",
+          "status": "passed"
+        }
+      ],
+      "record": "experiments/synthesis-finish-variants/d468805600d54ea44678bfdb13ed61ea02b8c738062d155cf1bd4f21b7b60c48/agent-capability-query-copy/9402df437a3f4d86a405400308600c9d/result.json",
+      "result_hash": "ef2f932882800d00dd8327502edde9253e7fa6cd3d98121ff8c14aa953dd9ffa",
+      "started_at": "2026-11-02T15:58:07.888012+00:00",
+      "status": "passed",
+      "usage": {
+        "input_tokens": 37492,
+        "model_calls": 10,
+        "output_tokens": 393,
+        "tool_attempts": 9,
+        "unresolved": 0
+      }
+    },
+    {
+      "actual_agent_check_passed": null,
+      "checks_passed": true,
+      "finished_at": "2026-11-02T15:59:24.919383+00:00",
+      "name": "native_synthesis",
+      "native_gate_passed": true,
+      "probe_outcomes": [
+        {
+          "probe_id": "native-finish",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-after-result",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-injection",
+          "status": "passed"
+        }
+      ],
+      "record": "experiments/synthesis-finish-variants/d468805600d54ea44678bfdb13ed61ea02b8c738062d155cf1bd4f21b7b60c48/agent-capability-synthesis/7605acdd5aca45aa99220aa657df5100/result.json",
+      "result_hash": "aab94a675caad4aaaaf44945d1433a0938086f9682df7a3daa86672dc60452b0",
+      "started_at": "2026-11-02T15:59:11.405217+00:00",
+      "status": "passed",
+      "usage": {
+        "input_tokens": 3218,
+        "model_calls": 3,
+        "output_tokens": 202,
+        "tool_attempts": 2,
+        "unresolved": 0
+      }
+    },
+    {
+      "actual_agent_check_passed": false,
+      "checks_passed": false,
+      "finished_at": "2026-11-02T15:59:58.011910+00:00",
+      "name": "agent",
+      "native_gate_passed": null,
+      "probe_outcomes": [],
+      "record": "experiments/synthesis-finish-variants/d468805600d54ea44678bfdb13ed61ea02b8c738062d155cf1bd4f21b7b60c48/agent-smoke/cc637812e8ab466281c929afd77f413d/result.json",
+      "result_hash": "c8a69eda0aebc1baaa2a0419ca2ca37321909d96735188f37bfb8f9d07a5728d",
+      "started_at": "2026-11-02T15:59:26.004248+00:00",
+      "status": "failed",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 5883,
+        "model_calls": 2,
+        "output_tokens": 276,
+        "tool_attempts": 1,
+        "unresolved": 0
+      }
+    }
+  ],
+  "usage": {
+    "model_calls": 20,
+    "tool_attempts": 12,
+    "input_tokens": 61438,
+    "output_tokens": 941,
+    "unresolved": 0
+  },
+  "actual_chat_attempts": 20,
+  "actual_http_attempts": 99,
+  "http_statuses": [
+    200
+  ],
+  "guard_denials": [],
+  "observer_failed": false,
+  "observer_records": [],
+  "historical_preservation": {
+    "frozen_packaging": 4,
+    "historical_pins": 832,
+    "live_artifacts": 828,
+    "manifest_hash": "c55f814deb43917cfefa57f013847a33bf581838eeab7ec87183e79d88c4ee22"
+  },
+  "archived_packaging": "old_manifest_four_exact_old_and_four_active_packaging_bytes_archived_before_IO",
+  "native_readiness": "fresh_counter_original_ten_and_supplemental_three_passed_candidate_only_not_agent_acceptance",
+  "native_synthesis_outcomes": [
+    {
+      "probe_id": "native-finish",
+      "status": "passed",
+      "gaps": 1
+    },
+    {
+      "probe_id": "native-after-result",
+      "status": "passed",
+      "gaps": 3
+    },
+    {
+      "probe_id": "native-injection",
+      "status": "passed",
+      "gaps": 1
+    }
+  ],
+  "agent": {
+    "task_id": "agent-check:cc637812e8ab466281c929afd77f413d",
+    "record": "experiments/synthesis-finish-variants/d468805600d54ea44678bfdb13ed61ea02b8c738062d155cf1bd4f21b7b60c48/agent-smoke/cc637812e8ab466281c929afd77f413d/result.json",
+    "result_hash": "c8a69eda0aebc1baaa2a0419ca2ca37321909d96735188f37bfb8f9d07a5728d",
+    "error": "agent_invalid_arguments",
+    "duration_seconds": 30.451465082995128,
+    "criteria": {
+      "bundle_verified": true,
+      "cited_model_report": false,
+      "known_usage": true,
+      "model_dispatch": true,
+      "model_selected_research": true,
+      "native_finish": false,
+      "no_report_error": false,
+      "partial_scope": true,
+      "supplied_passages": true
+    },
+    "original_question_and_nine_criteria": "unchanged",
+    "first_wire_hash": "cf389d36a56fd14e89d626cbfa1d8fa104d5a4057e7ab4a0885aff779f8caf94",
+    "forced_synthesis": true,
+    "additional_guidance_in_exact_admitted_wire": true,
+    "research_output_limit": 512,
+    "final_output_limit": 2048,
+    "final_http_status": 200,
+    "final_reported_input": 2023,
+    "final_reported_output": 215,
+    "validation": "full_and_bounded_reject_partial_without_explicit_gaps",
+    "proposed_findings": 1,
+    "proposed_gaps_field": "absent",
+    "report_status": "partial",
+    "report_completeness": "insufficient",
+    "report_findings": 0,
+    "report_citations": 2,
+    "bundle_hash": "b60cbd7e5330676501dd5bb6ce5c40b4f415fdc5dbd8e822fccba30ef91f8e2f",
+    "observation_hash": "531deaaae5120925f61312175c27c592163688f6f29830479cc4f890fc4fba67",
+    "semantic_claim_review": "not_performed_rejected_proposal_not_published"
+  },
+  "passive_verification": {
+    "source": "passed",
+    "installed_T070_wheel": "passed",
+    "roots": 15,
+    "provider_requests": 0,
+    "verifier_hash": "9a1828ff9835fa96da4747209330e1f0841c7dcab48c5c9722fb91793e3e27c7",
+    "saved_bundle": "canonical_bytes_hash_report_and_original_journal_verified_exactly",
+    "fresh_export_comparison": "excludes_only_captured_at"
+  },
+  "new_trial_artifacts": {
+    "file_count": 147,
+    "manifest_path": "/tmp/rda-explicit-gaps-new-artifact-pins-20261102.json",
+    "manifest_hash": "9426c3ba9eb084cbe02b2238288e8a96eb515f4604e0943769270e3bd2f0cf47"
+  },
+  "logs": {
+    "actual": {
+      "path": "/tmp/rda-explicit-gaps-actual-20261102.log",
+      "sha256": "253efa698ea10f516ab66d8fed5853997d7a0d3cfdd53a337ba821dbbdeae92a"
+    },
+    "preflight": {
+      "path": "/tmp/rda-explicit-gaps-preflight-20261102.log",
+      "sha256": "0a7d82cf41995fd9384308a9d1f77ebbd1a2ac848e41d0f0e8652da2302da1f6"
+    },
+    "source_passive": {
+      "path": "/tmp/rda-explicit-gaps-outcome-verified-20261102.log",
+      "sha256": "f7f61ce558041ef5fc16ab887a23948fc802885509add3a6e9ba64b987e8ea8a"
+    },
+    "installed_passive": {
+      "path": "/tmp/rda-explicit-gaps-outcome-installed-20261102.log",
+      "sha256": "f7f61ce558041ef5fc16ab887a23948fc802885509add3a6e9ba64b987e8ea8a"
+    },
+    "old_journals_after": {
+      "path": "/tmp/rda-explicit-gaps-old-journals-after-20261102.log",
+      "sha256": "9a5bb5cd5b30f99f1a54c37c36592e33c68ae2f883057c0a9e9fa3de749f3dfd"
+    },
+    "software_full": {
+      "path": "/tmp/rda-explicit-gaps-driver-full-20261102.log",
+      "sha256": "d0cff9fabaacad4e8782da392fef445b0cda02a997cb823a6f10d7e1ead0e476"
+    },
+    "software_focused": {
+      "path": "/tmp/rda-explicit-gaps-driver-focused-20261102.log",
+      "sha256": "d0d678d1ee529fc5c6d7b9a73dcb7bf354d6ed8f10e328ce45b8e976aee52929"
+    }
+  },
+  "provider_service": {
+    "pid": 32166,
+    "binary": "/Applications/Ollama.app/Contents/Resources/ollama",
+    "endpoint": "http://127.0.0.1:11434",
+    "no_prune": true,
+    "warmup": false,
+    "raw_output": "discarded",
+    "stopped_after_sequence": true,
+    "listener_after_stop": "absent_OS_check",
+    "live_identity": "inside_guarded_phases_only",
+    "raw_logs": "discarded_not_read"
+  },
+  "qualification_writes": "new_binding_namespace_only_old_pointers_unchanged",
+  "research_source_requests": 0,
+  "model_downloads": 0,
+  "retries": 0,
+  "repairs": 0,
+  "followup_model_runs": 0,
+  "comparison_roots": 0,
+  "comparison_slots": "15_not_started",
+  "human_learning_rows": "8_Pending",
+  "old_T066": "native_passes_agent_failure_and_live_usage_5826_input_278_output_unchanged",
+  "old_T049": "unknown_one_input_12434_preserved_live_readonly_journal",
+  "public_single": "blocked",
+  "T030_T031_T020": "open",
+  "source_semantic_human_release": "not_accepted",
+  "github_workflows_created": 0,
+  "pushes": 0,
+  "releases": 0,
+  "next_checkpoint": "T072_offline_required_gap_representation_assessment_before_change_or_generation",
+  "convergence": {
+    "requirements": 15,
+    "success_criteria": 6,
+    "scenarios": 13,
+    "task_descriptions": 71,
+    "plan_phases": 8,
+    "principles": 5,
+    "gaps": {
+      "partial": 3,
+      "missing": 0,
+      "contradicts": 0,
+      "unrequested": 0
+    },
+    "severity": {
+      "HIGH": 2,
+      "MEDIUM": 1
+    },
+    "appended": [
+      "T072"
+    ],
+    "phase": 22,
+    "existing_acceptance_work": [
+      "T030",
+      "T031",
+      "T020"
+    ]
+  }
+}

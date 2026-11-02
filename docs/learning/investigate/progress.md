@@ -160,3 +160,13 @@ in installed wheel/offline container. T066 still fails for omitted gaps; old unc
 The [new sequence](../../investigate-explicit-gaps-trial-plan.md) is prepared, not run. Fixed stays
 default and single blocked. These agent-run checks fill no human prediction, observation,
 explanation or semantic/source review; all eight rows remain Pending and fifteen slots unstarted.
+
+T071 update: the [one actual explicit-gap sequence](../../evidence/investigate/explicit-gaps-trial.md)
+passes counter 5/5, research 10/10 and synthesis 3/3; the agent again omits explicit gaps from a
+partial finding, so original validators reject it. The host retains two citations, zero model
+findings and insufficient completeness. All twenty calls have known usage, while the old unresolved
+charge stays charged. Source/installed-wheel checks verify fifteen roots and original criteria;
+1,370 Python/seven UI checks remain agent-run software evidence. None supplies human prediction,
+observation, explanation or semantic/source review. Eight learning rows remain Pending, fifteen
+comparison slots unstarted and public single blocked. Further generation is stopped; T072 is an
+offline representation assessment, not another trial.

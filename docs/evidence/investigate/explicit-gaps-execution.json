@@ -1,0 +1,9 @@
+{
+  "schema_version": "explicit-gaps-execution-v1",
+  "state": "frozen_not_started",
+  "prepared_plan_hash": "8a74a4169680a3457b7f147277a44e54d2efb06f17c6f39a6d277f8354fb47b1",
+  "driver_hash": "9200a97b9353d55c4fc777567614518b568c16674da7ca92369170927624c40b",
+  "pins_hash": "de54e97c09a267eec9c0255a4000c64078eec3ad4dabf76c1bd1e86b85b141db",
+  "wheel_hash": "bda88b74fcfaad565f35a38a81ddcebf85cd049f8410f06417c5d9c4ab6ec1c5",
+  "harness_commit": "6d1464f49b5aec93331dafd6b889e2a2da626e6d"
+}
