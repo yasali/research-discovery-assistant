@@ -610,3 +610,48 @@ needed at this checkpoint. T030/T031/T020, fifteen unstarted comparison slots an
 human learning rows retain their gates; source/semantic/release acceptance stays open. Spec, plan,
 constitution, checklist markers and absent extension hooks are unchanged. No workflow, push or
 release occurs.
+
+
+## T080 scoped runtime, provenance and recovery — 3 November 2026
+
+Implement T080 using the existing workflow_version field's single-scoped-v1 value, retaining the
+single request mode and unchanged single-v1 legacy hashes/metadata. The explicit version requires
+scope metadata and prevents stripped metadata from falling back to legacy verification. Scoped
+configuration hashes bind normalized trusted settings, the base configuration and exact declared
+scope; the runner seals original scope independently of its counter. Before dispatch, checkpoint
+publication writes an immutable per-task/owner scope/base declaration. Identical subsequent saves
+reuse exact bytes; missing/corrupt/noncanonical/cross-scope/symlinked declarations reject recovery.
+No SavedCall/InvestigationResult/InvestigationCheckpoint field/default or database schema changes;
+checkpoint schema d2a173b6… is exact. The root/configuration hash and declaration bind even empty
+checkpoints without inventing a model call. The existing free host_runtime metadata carries scope
+body/hash and base hash, validated against recorded producing code/lock/model/profile rather than
+current readiness/assets/provider or live declaration. Public saved-artifact routing recognizes the
+new version; creation/execution and the separate frozen-baseline/comparison gate remain closed.
+
+Forty-two new cases verify metadata/version/identity, immutable declaration and stripping/downgrade
+rejection, normalized scoped/unchanged unscoped configurations, empty recovery, original-scope
+restart without repeated reads, owner/code/limits/deadline denial, unknown charges and in-flight
+cancellation. A new terminal-recovery test exposes counter rebinding despite no new dispatch; an
+explicit counter-versus-sealed-scope check fixes it and preserves original scope authority. Fresh
+focused verification passes 159 new and related legacy cases before source freeze. Final whole
+suite passes 1,823 Python/one actual-model deselected, seven UI/Ruff/format (316 files), extended
+mypy (61 files). Read-only import/help/doctor coverage stays active. No test expectation, protected
+fixture or historical result is changed. One passive audit helper is corrected to handle AST None
+values for required fields without defaults; application source remains frozen throughout full run.
+
+Eight exact source preimages and 1,376 pinned files remain intact. Active source is 22a7dcce…; lock
+9a3b277e… and checkpoint d2a173b6… are unchanged. Checkpoint/call/result classes match old syntax
+trees; task/provenance fields/defaults remain exact except the allowed workflow-version enum is
+extended. Five actual historical bundles revalidate, retaining T049 unresolved usage/12,434 input,
+T066/T071 failed reports and T076 partial/unreviewed one finding/two citations/three gaps. Old
+code-bound readiness is never refreshed or reinterpreted. No actual model/source request, new real
+qualification epoch/task declaration, activation, download or provider switch occurs. The idle
+preview is refreshed at current code for passive page/mode/owner checks, without task/model creation.
+
+F1c's bounded runtime/provenance/recovery contract is complete; T081 is next for guarded public
+factory and activation-proof support, followed by T082 installed distribution/convergence and
+preparation only of a separate actual sequence. Public single remains blocked, fixed default and
+baseline/frozen-T019 gates unchanged. T030/T031/T020, fifteen unstarted comparison slots and eight
+Pending human rows keep their acceptance/input gates. Source/semantic/release acceptance is open.
+No new convergence task is needed; spec/plan/constitution/checklist markers and absent hooks remain
+unchanged. No workflow, push or release occurs.

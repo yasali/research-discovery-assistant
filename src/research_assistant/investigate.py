@@ -76,12 +76,26 @@ from research_assistant.finish_schemas import (
     validate_finish_arguments,
 )
 from research_assistant.langchain_tools import build_langchain_tools
+from research_assistant.readiness_epochs import require_readiness_plans
 from research_assistant.research_tools import (
     ARGUMENT_SCHEMAS,
     ResearchToolResult,
     ResearchTools,
     ToolContext,
     normalized_result,
+)
+from research_assistant.runtime_readiness import (
+    SCOPED_WORKFLOW,
+    TaskReadinessBinding,
+    binding_for_task,
+    load_task_readiness,
+    runtime_readiness,
+    scoped_configuration_hash,
+)
+from research_assistant.single_readiness import (
+    SingleReadinessScope,
+    require_current_scope,
+    require_scope_match,
 )
 from research_assistant.storage import ACTIVE, StorageError, Store
 from research_assistant.workflow import _exclusive_task
@@ -999,6 +1013,10 @@ class InvestigationRunner:
             raise ModelError("invalid_agent_policy")
         if counter.synthesis_binding is not None and synthesis_style != "synthesis-2048-v1":
             raise ModelError("invalid_agent_policy")
+        scope = counter.readiness_scope
+        if scope is not None:
+            require_current_scope(scope, settings)
+        self._readiness_scope_json = canonical_json(scope) if scope is not None else None
         self._synthesis_style = synthesis_style
         self.settings, self.counter = settings, counter
         self.capability_plan, self.policy_path, self.transport = capability_plan, policy, transport
@@ -1012,6 +1030,23 @@ class InvestigationRunner:
         ) != (counter.model_tag, counter.expected_digest):
             raise ModelError("invalid_agent_policy")
         self.policy_hash = text_sha256(canonical_json(selected))
+        require_readiness_plans(
+            self.readiness_scope,
+            plan_hash=text_sha256(canonical_json(plan)),
+            policy_hash=self.policy_hash,
+        )
+
+    @property
+    def readiness_scope(self) -> SingleReadinessScope | None:
+        return (
+            SingleReadinessScope.model_validate_json(self._readiness_scope_json)
+            if self._readiness_scope_json is not None
+            else None
+        )
+
+    @property
+    def workflow_version(self) -> Literal["single-v1", "single-scoped-v1"]:
+        return SCOPED_WORKFLOW if self.readiness_scope is not None else "single-v1"
 
     @property
     def synthesis_style(self) -> str:
@@ -1035,9 +1070,12 @@ class InvestigationRunner:
             return 2048
         raise ModelError("invalid_agent_policy")
 
-    def configuration_hash(self, limits: RootLimits) -> str:
+    def _base_configuration_hash(self, limits: RootLimits) -> str:
+        settings = self.settings
+        if self.readiness_scope is not None:
+            settings = settings.model_copy(update={"data_dir": settings.data_dir.resolve()})
         body = (
-            self.settings.model_dump_json()
+            settings.model_dump_json()
             + canonical_json(limits)
             + self.counter.profile_hash
             + self.policy_hash
@@ -1060,9 +1098,33 @@ class InvestigationRunner:
                 body += ":allocation:" + str(OUTPUT) + ":" + str(self.synthesis_output_limit)
         return text_sha256(body)
 
+    def configuration_hash(self, limits: RootLimits) -> str:
+        base = self._base_configuration_hash(limits)
+        scope = self.readiness_scope
+        return scoped_configuration_hash(base, scope) if scope is not None else base
+
+    def task_readiness(self, task: TaskRecord) -> TaskReadinessBinding | None:
+        return binding_for_task(
+            task, self.readiness_scope, self._base_configuration_hash(task.limits)
+        )
+
+    def check_task_readiness(self, task: TaskRecord) -> None:
+        try:
+            require_scope_match(self.counter.readiness_scope, self.readiness_scope)
+            if load_task_readiness(self.settings.data_dir, task) != self.task_readiness(task):
+                raise ValueError("task scope differs")
+        except ValueError:
+            raise StorageError("agent_readiness_scope_integrity") from None
+
     def qualify(self) -> CounterQualification:
         if package_hash() != self.code_hash or lock_hash() != self.lock_hash:
             raise ModelError("code_changed_restart_required")
+        try:
+            require_scope_match(self.counter.readiness_scope, self.readiness_scope)
+            if self.readiness_scope is not None:
+                require_current_scope(self.readiness_scope, self.settings)
+        except ValueError:
+            raise ModelError("agent_root_incompatible") from None
         self.counter.validate_assets()
         counting = load_agent_qualification(self.settings, self.counter)
         native = load_capability_qualification(
@@ -1087,7 +1149,7 @@ class InvestigationRunner:
         current = self.store.get_task(task.task_id, task.owner_id)
         if (
             current.request.mode != "single"
-            or current.workflow_version != "single-v1"
+            or current.workflow_version != self.workflow_version
             or current.configuration_hash != self.configuration_hash(current.limits)
             or current.request != task.request
             or current.limits != task.limits
@@ -1221,6 +1283,7 @@ class InvestigationRunner:
             or current.configuration_hash != self.configuration_hash(current.limits)
         ):
             raise StorageError("agent_root_incompatible")
+        self.check_task_readiness(current)
         manifest = self.store.get_manifest(task.request.corpus_id)
         book = BudgetLedger(self.store)
         with self.store.transaction() as connection:
@@ -1279,7 +1342,7 @@ class InvestigationRunner:
         )
         provenance = RunProvenance(
             schema_version="single-run-v1",
-            workflow_version="single-v1",
+            workflow_version=self.workflow_version,
             task_id=task.task_id,
             trace_id="trace:" + text_sha256(task.task_id)[:32],
             request_hash=text_sha256(canonical_json(task.request)),
@@ -1325,6 +1388,7 @@ class InvestigationRunner:
             | {"agent_evidence_kind": result.evidence_kind}
             | finish_runtime(self.counter.finish_binding)
             | synthesis_runtime(self.counter.synthesis_binding)
+            | runtime_readiness(self.task_readiness(task), binding=self.counter.synthesis_binding)
             | (
                 {"description_variant_hash": self.counter.description_variant.identity_hash}
                 if self.counter.description_variant is not None

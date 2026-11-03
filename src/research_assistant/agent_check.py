@@ -153,7 +153,7 @@ async def run_agent_check(
         created_at=now,
         deadline_at=now + timedelta(seconds=plan.limits.deadline_seconds),
         configuration_hash=config,
-        workflow_version="single-v1",
+        workflow_version=runner.workflow_version,
         execution_context=ExecutionContext(
             trace_id="trace:" + text_sha256(task_id)[:32],
             request_hash=text_sha256(canonical_json(request)),

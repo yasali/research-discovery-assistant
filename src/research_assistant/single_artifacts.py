@@ -33,7 +33,8 @@ def export_bundle(data_dir: Path, task_id: str, owner_id: str) -> PortableRunBun
     store = Store(data_dir / "state.sqlite3")
     task = store.get_task(task_id, owner_id)
     if (
-        (task.request.mode, task.workflow_version) != ("single", "single-v1")
+        (task.request.mode, task.workflow_version)
+        not in {("single", "single-v1"), ("single", "single-scoped-v1")}
         or task.report_hash is None
         or task.manifest_hash is None
         or task.status in ACTIVE

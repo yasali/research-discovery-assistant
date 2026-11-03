@@ -611,6 +611,17 @@ def verify_agent_bundle(
     result = InvestigationResult.model_validate_json(objects[provenance.agent_trace_hash])
     verify_trace(result, bundle.task, bundle.corpus, bundle.reservations)
     try:
+        from research_assistant.runtime_readiness import verify_runtime_readiness
+
+        verify_runtime_readiness(
+            provenance.host_runtime,
+            bundle.task,
+            code_hash=provenance.code_hash,
+            lock_hash=provenance.lock_hash,
+            profile_hash=provenance.counter_profile_hash,
+            expected_model_tag=provenance.expected_model_tag,
+            expected_model_digest=provenance.expected_model_digest,
+        )
         binding = binding_from_runtime(provenance.host_runtime)
         conditional = synthesis_binding_from_runtime(provenance.host_runtime)
         if (

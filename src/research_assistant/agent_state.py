@@ -44,6 +44,7 @@ from research_assistant.finish_schemas import (
     validate_finish_arguments,
 )
 from research_assistant.research_tools import ARGUMENT_SCHEMAS, normalized_result
+from research_assistant.runtime_readiness import publish_task_readiness
 from research_assistant.storage import ACTIVE, StorageError, _root
 from research_assistant.tracing import record_schema_hash
 
@@ -354,13 +355,21 @@ class AgentState:
         if len(body.encode()) > 8 * 1024 * 1024:
             raise StorageError("agent_checkpoint_capacity")
         digest = text_sha256(body)
+
+        def publish() -> None:
+            try:
+                publish_task_readiness(
+                    runner.settings.data_dir, current, runner.task_readiness(current)
+                )
+            except ValueError:
+                raise StorageError("agent_readiness_scope_integrity") from None
+            _write_atomic(runner._object(task.task_id, digest), body.encode(), immutable=True)
+
         runner.store.save_checkpoint(
             task.task_id,
             task.owner_id,
             digest,
-            lambda: _write_atomic(
-                runner._object(task.task_id, digest), body.encode(), immutable=True
-            ),
+            publish,
         )
 
     def load(self, task: TaskRecord) -> InvestigationCheckpoint:
@@ -376,7 +385,7 @@ class AgentState:
         except (ValueError, TypeError):
             raise StorageError("checkpoint_incompatible") from None
         if (
-            (task.request.mode, task.workflow_version) != ("single", "single-v1")
+            (task.request.mode, task.workflow_version) != ("single", runner.workflow_version)
             or checkpoint.task_id != task.task_id
             or checkpoint.owner_id != task.owner_id
             or checkpoint.root_hash != text_sha256(_root(task))
@@ -393,6 +402,7 @@ class AgentState:
             != ("fixture" if runner.transport is not None else "actual_local_model")
         ):
             raise StorageError("checkpoint_incompatible")
+        runner.check_task_readiness(task)
         runner.counter.validate_assets()
         if not checkpoint.terminal:
             BudgetLedger(runner.store).remaining_seconds(task.task_id, task.owner_id)

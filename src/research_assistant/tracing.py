@@ -114,7 +114,7 @@ class StageEvent(Record):
 
 class RunProvenance(Record):
     schema_version: Literal["fixed-run-v1", "fixed-run-v2", "single-run-v1"] = "fixed-run-v2"
-    workflow_version: Literal["fixed-v1", "single-v1"] = "fixed-v1"
+    workflow_version: Literal["fixed-v1", "single-v1", "single-scoped-v1"] = "fixed-v1"
     task_id: Identifier
     trace_id: Identifier
     request_hash: Sha256
@@ -159,7 +159,9 @@ class RunProvenance(Record):
 
     @model_validator(mode="after")
     def workflow_schema(self) -> "RunProvenance":
-        if (self.schema_version == "single-run-v1") != (self.workflow_version == "single-v1"):
+        if (self.schema_version == "single-run-v1") != (
+            self.workflow_version in {"single-v1", "single-scoped-v1"}
+        ):
             raise ValueError("provenance schema and workflow differ")
         if self.workflow_version == "fixed-v1" and self.agent_trace_hash is not None:
             raise ValueError("fixed provenance cannot carry agent trace")
@@ -251,7 +253,7 @@ def verify_bundle(bundle: PortableRunBundle) -> ResearchReport:
             or task.execution_context.expected_model_digest != provenance.expected_model_digest
         ):
             raise ValueError()
-        if task.workflow_version == "single-v1":
+        if task.workflow_version in {"single-v1", "single-scoped-v1"}:
             from research_assistant.agent_evidence import verify_agent_bundle
 
             return verify_agent_bundle(bundle, report, provenance, objects)

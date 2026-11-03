@@ -385,6 +385,7 @@ class TaskRecord(Record):
         return (self.request.mode, self.workflow_version) in {
             ("fixed", "fixed-v1"),
             ("single", "single-v1"),
+            ("single", "single-scoped-v1"),
         }
 
     @field_validator("created_at", "deadline_at")
@@ -395,7 +396,8 @@ class TaskRecord(Record):
     @model_validator(mode="after")
     def original_deadline(self) -> Self:
         if (
-            self.request.mode == "single" or self.workflow_version == "single-v1"
+            self.request.mode == "single"
+            or self.workflow_version in {"single-v1", "single-scoped-v1"}
         ) and not self.workflow_supported:
             raise ValueError("request mode and workflow differ")
         duration = (self.deadline_at - self.created_at).total_seconds()

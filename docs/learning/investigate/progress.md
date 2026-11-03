@@ -221,3 +221,11 @@ Fixture actual-format metadata tests only the reader boundary; it supplies no ac
 or learner observation. Five historical actual bundles retain their original failures, unknown
 usage and unreviewed claims. No real epoch, model run or activation occurs; all eight human rows
 remain Pending. Runtime scope/recovery remains T080 work.
+
+
+T080 update: [scoped runtime/recovery](../../evidence/investigate/scoped-runtime.md) binds original
+scope/configuration and preserves state/charges without replay. The new runtime version and
+immutable task declaration are engineering evidence, with fixture responses only; passive historical
+checks supply no semantic support or learner prediction/explanation. No real model run, qualification
+or activation occurs. All eight human learning rows remain Pending; source/comparison review is
+separate. Public activation remains T081 work.

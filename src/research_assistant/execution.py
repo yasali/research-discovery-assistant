@@ -118,7 +118,10 @@ class ResearchWorkflow(FixedWorkflow):
 
     def _is_single(self, task_id: str, owner_id: str) -> bool:
         task = self.store.get_task(task_id, owner_id)
-        if (task.request.mode, task.workflow_version) == ("single", "single-v1"):
+        if (task.request.mode, task.workflow_version) in {
+            ("single", "single-v1"),
+            ("single", "single-scoped-v1"),
+        }:
             return True
         if task.request.mode != "fixed":
             raise StorageError("checkpoint_incompatible")
