@@ -34,7 +34,6 @@ from research_assistant.finish_policies import (
     SynthesisFinishBinding,
     SynthesisPolicy,
     synthesis_binding_from_result,
-    synthesis_experiment_root,
     synthesis_result,
 )
 from research_assistant.finish_schemas import (
@@ -43,6 +42,17 @@ from research_assistant.finish_schemas import (
     binding_from_result,
     finish_experiment_root,
     finish_result,
+)
+from research_assistant.readiness_epochs import (
+    claim_readiness_phase,
+    readiness_experiment_root,
+    verify_readiness_result,
+)
+from research_assistant.single_readiness import (
+    SingleReadinessScope,
+    readiness_result,
+    require_current_scope,
+    scoped_readiness_root,
 )
 from research_assistant.storage import ACTIVE, Store, migrate
 
@@ -74,7 +84,13 @@ def qualification_directory(settings: Settings, counter: AgentCounter | None = N
             or variant is not None
         ):
             raise ModelError("unsupported_mixed_variants")
-        return directory / "synthesis-finish-variants" / synthesis.identity_hash
+        scope = counter.readiness_scope if counter is not None else None
+        root = directory / "synthesis-finish-variants" / synthesis.identity_hash
+        if scope is not None:
+            require_current_scope(scope, settings)
+            root = root.resolve()
+        return scoped_readiness_root(root, scope, binding=synthesis)
+
     if finish is not None:
         if not isinstance(finish, FinishSchemaBinding) or variant is not None:
             raise ModelError("unsupported_mixed_variants")
@@ -116,6 +132,14 @@ def load_agent_qualification(settings: Settings, counter: AgentCounter) -> Count
         if text_sha256(result_raw.decode()) != receipt.result_hash:
             raise ValueError("result differs")
         result = json.loads(result_raw)
+        verify_readiness_result(
+            settings,
+            counter.synthesis_binding,
+            counter.readiness_scope,
+            "counter",
+            result,
+            result_raw,
+        )
         wires = counter_probe_wires(
             counter.model_tag,
             description_variant=counter.description_variant.record
@@ -198,6 +222,7 @@ async def smoke_agent_counter(
     description_variant: BoundDescriptionVariant | None = None,
     finish_view: FinishView = "full",
     finish_policy: SynthesisPolicy | None = None,
+    readiness_scope: SingleReadinessScope | None = None,
 ) -> dict[str, object]:
     counter = AgentCounter(
         settings.data_dir,
@@ -206,8 +231,12 @@ async def smoke_agent_counter(
         description_variant=description_variant,
         finish_view=finish_view,
         finish_policy=finish_policy,
+        readiness_scope=readiness_scope,
     )
-    qualified_directory = qualification_directory(settings, counter)
+    try:
+        qualified_directory = qualification_directory(settings, counter)
+    except ValueError:
+        raise ModelError("invalid_readiness_scope") from None
     if (counter.model_tag, counter.expected_digest) != (
         settings.model_tag,
         settings.expected_model_digest,
@@ -223,11 +252,18 @@ async def smoke_agent_counter(
     now = datetime.now(UTC)
     run_id = uuid4().hex
     root = (
-        synthesis_experiment_root(counter.synthesis_binding)
+        readiness_experiment_root(counter.synthesis_binding, counter.readiness_scope)
         if counter.synthesis_binding
         else finish_experiment_root(counter.finish_binding)
     )
     directory = root / "agent-counter-smoke" / run_id
+    claim_readiness_phase(
+        settings,
+        counter.synthesis_binding,
+        counter.readiness_scope,
+        "counter",
+        str(directory / "result.json"),
+    )
     corpus_id = "counter-corpus:" + run_id
     text = "Public synthetic counter fixture only; no research evidence."
     source = SourceSnapshot(
@@ -299,6 +335,7 @@ async def smoke_agent_counter(
         report["description_variant_hash"] = description_variant.identity_hash
     report.update(finish_result(counter.finish_binding))
     report.update(synthesis_result(counter.synthesis_binding))
+    report.update(readiness_result(counter.readiness_scope, binding=counter.synthesis_binding))
 
     def persist() -> None:
         report["usage"] = ledger.usage(task.task_id, task.owner_id).model_dump(mode="json")

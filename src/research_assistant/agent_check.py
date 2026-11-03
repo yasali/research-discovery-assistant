@@ -33,11 +33,17 @@ from research_assistant.contracts import (
 )
 from research_assistant.finish_policies import (
     SynthesisPolicy,
-    synthesis_experiment_root,
     synthesis_result,
 )
 from research_assistant.finish_schemas import FinishView, finish_experiment_root, finish_result
 from research_assistant.investigate import InvestigationRunner, _Session
+from research_assistant.readiness_epochs import (
+    claim_readiness_phase,
+    readiness_experiment_root,
+    require_readiness_plans,
+    verify_readiness_result,
+)
+from research_assistant.single_readiness import SingleReadinessScope, readiness_result
 from research_assistant.storage import ACTIVE, StorageError, Store
 from research_assistant.tracing import verify_bundle
 from research_assistant.workflow import _exclusive_task
@@ -77,6 +83,7 @@ async def run_agent_check(
     synthesis_style: str = "baseline",
     finish_view: FinishView = "full",
     finish_policy: SynthesisPolicy | None = None,
+    readiness_scope: SingleReadinessScope | None = None,
 ) -> dict[str, Any]:
     plan = load_agent_check(plan_path)
     counter = AgentCounter(
@@ -85,6 +92,7 @@ async def run_agent_check(
         profile,
         finish_view=finish_view,
         finish_policy=finish_policy,
+        readiness_scope=readiness_scope,
     )
     if counter.synthesis_binding is not None and synthesis_style != "synthesis-2048-v1":
         raise ModelError("invalid_agent_policy")
@@ -92,12 +100,20 @@ async def run_agent_check(
     native = load_capability_qualification(settings, counter, capability_plan, experiment=policy)
     if counting.identity != native.identity:
         raise ModelError("agent_qualification_mismatch")
+    final = None
     if counter.synthesis_binding is not None:
         final = load_capability_qualification(
             settings, counter, capability_plan, experiment=policy, synthesis_only=True
         )
         if final.identity != counting.identity:
             raise ModelError("agent_qualification_mismatch")
+    if counter.readiness_scope is not None:
+        require_readiness_plans(
+            counter.readiness_scope,
+            plan_hash=native.plan_hash,
+            policy_hash=native.experiment_hash,
+            agent_plan_hash=text_sha256(canonical_json(plan)),
+        )
     store = Store(settings.data_dir / "state.sqlite3")
     manifest = store.get_manifest(plan.corpus_id)
     if text_sha256(canonical_json(manifest)) != plan.corpus_hash:
@@ -112,11 +128,18 @@ async def run_agent_check(
     )
     run_id = uuid4().hex
     root = (
-        synthesis_experiment_root(counter.synthesis_binding)
+        readiness_experiment_root(counter.synthesis_binding, counter.readiness_scope)
         if counter.synthesis_binding
         else finish_experiment_root(counter.finish_binding)
     )
     directory = root / "agent-smoke" / run_id
+    claim_readiness_phase(
+        settings,
+        counter.synthesis_binding,
+        counter.readiness_scope,
+        "agent",
+        str(directory / "result.json"),
+    )
     task_id = "agent-check:" + run_id
     owner = "local-agent-check"
     request = ResearchRequest(question=plan.question, corpus_id=plan.corpus_id, mode="single")
@@ -180,6 +203,17 @@ async def run_agent_check(
         envelope.update(finish_result(counter.finish_binding))
         envelope["acceptance_scope"] = "separate_candidate_not_baseline_or_frozen_comparison"
     envelope.update(synthesis_result(counter.synthesis_binding))
+    envelope.update(readiness_result(counter.readiness_scope, binding=counter.synthesis_binding))
+    if counter.readiness_scope is not None:
+        if final is None:
+            raise ModelError("agent_qualification_mismatch")
+        envelope.update(
+            counter_receipt_hash=text_sha256(canonical_json(counting)),
+            research_receipt_hash=text_sha256(canonical_json(native)),
+            research_result_hash=native.result_hash,
+            synthesis_receipt_hash=text_sha256(canonical_json(final)),
+            synthesis_result_hash=final.result_hash,
+        )
 
     def persist() -> None:
         _write_atomic(
@@ -277,3 +311,46 @@ async def run_agent_check(
             envelope["usage"] = None
         persist()
     return envelope
+
+
+def verify_agent_check_scope(
+    settings: Settings,
+    counter: AgentCounter,
+    result: dict[str, Any],
+    *,
+    capability_plan: Path,
+    policy: Path,
+) -> None:
+    """Check scope/producing qualification linkage only; this never accepts an agent or mode."""
+    raw = json.dumps(result, sort_keys=True, ensure_ascii=False, allow_nan=False).encode()
+    verify_readiness_result(
+        settings, counter.synthesis_binding, counter.readiness_scope, "agent", result, raw
+    )
+    if counter.readiness_scope is None:
+        return
+    counting = load_agent_qualification(settings, counter)
+    research = load_capability_qualification(settings, counter, capability_plan, experiment=policy)
+    synthesis = load_capability_qualification(
+        settings, counter, capability_plan, experiment=policy, synthesis_only=True
+    )
+    if not isinstance(result.get("plan_hash"), str):
+        raise ModelError("invalid_readiness_recipe_plan")
+    require_readiness_plans(
+        counter.readiness_scope,
+        plan_hash=research.plan_hash,
+        policy_hash=research.experiment_hash,
+        agent_plan_hash=result.get("plan_hash"),
+    )
+    expected = dict(
+        counter_receipt_hash=text_sha256(canonical_json(counting)),
+        research_receipt_hash=text_sha256(canonical_json(research)),
+        research_result_hash=research.result_hash,
+        synthesis_receipt_hash=text_sha256(canonical_json(synthesis)),
+        synthesis_result_hash=synthesis.result_hash,
+    )
+    if (
+        any(result.get(k) != v for k, v in expected.items())
+        or counting.identity != research.identity
+        or counting.identity != synthesis.identity
+    ):
+        raise ModelError("agent_qualification_mismatch")

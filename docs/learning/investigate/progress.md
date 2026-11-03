@@ -213,3 +213,11 @@ implements scope/recipe identities and compatibility helpers, with controlled so
 Five historical actual bundles remain inspectable; their failures, unresolved usage and unreviewed
 claims keep their original meaning. Current execution freshness rejects code-stale scopes; no new
 model run, qualification or public activation occurs. All eight human learning rows remain Pending.
+
+
+T079 update: [scoped qualification integration](../../evidence/investigate/scoped-qualifications.md)
+adds one-time attempt/phase records and strict linkage/invalidation, with controlled software checks.
+Fixture actual-format metadata tests only the reader boundary; it supplies no actual-model result
+or learner observation. Five historical actual bundles retain their original failures, unknown
+usage and unreviewed claims. No real epoch, model run or activation occurs; all eight human rows
+remain Pending. Runtime scope/recovery remains T080 work.

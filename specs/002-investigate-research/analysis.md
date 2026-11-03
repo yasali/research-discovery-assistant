@@ -563,3 +563,50 @@ qualifier/runtime/public/distribution contracts. T079 is the next bounded checkp
 convergence pass or public acceptance: T030/T031/T020, all fifteen unstarted comparison slots,
 eight Pending learning rows and source/semantic/release gates retain their status. No spec, plan,
 constitution, checklist, extension hook, workflow, push or release changes.
+
+
+## T079 scoped qualification integration — 3 November 2026
+
+Implement only T079: AgentCounter seals the explicit scope outside old profile/binding schemas,
+and counter/native research/native synthesis/agent-check producers use independent epoch paths.
+Counter start exclusively claims both scope roots; each phase claims an immutable exact producing
+record once. Occupied historical parents remain valid, while occupied or incomplete epochs/phases
+are never reset. Scope, model/settings/code/lock, fixed native/copy/agent plans and path/symlink
+checks precede scoped claims. Readers require exact scope presence, original producing bytes,
+phase intent and existing receipt/result linkage, never a legacy fallback. Native publication also
+refuses wrong scoped/legacy/phase targets. Unknown/overrun/cancelled usage preserves charges and
+invalidates only the selected attempt; a qualified sibling and old active pointers remain intact.
+
+Scoped agent-check envelopes bind counter and both native receipt/result hashes. Their verifier
+checks only scope/producer linkage, including failed diagnostics; it is not agent acceptance or an
+activation publisher. No runtime configuration/provenance/recovery scope claim is made: that is
+T080. Without scope, all old paths/dictionaries/typed schemas keep their interpretation. No scope
+enters counted wires, prompts or tool authority. No new CLI/API request field, model/provider switch,
+acquisition, runtime topology, memory store, public routing or baseline/frozen-comparison acceptance
+is introduced. Fixed remains default and single remains blocked.
+
+Forty new cases and the unchanged agent driver pass together (80 focused). The final source is
+frozen before the complete run: 1,781 Python passed/one actual-model deselected, seven UI cases,
+Ruff/format (311 files), extended mypy (60 files). Fresh import/help/doctor denies writes, directories,
+database, network and subprocess work. Controlled temporary actual-format records exercise readers
+only; fixtures never establish actual quality. Early new tests cover missing scope support, exact
+namespace mapping, and a corrected preservation snapshot that initially included the selected
+attempt; the strengthened check also preserves a separate qualified sibling. One intermediate
+focused run overlapped source editing and was rejected for code staleness; the final fresh focused
+and full runs use frozen source. No protected fixture, expectation or historical result is rewritten.
+
+Five exact source preimages are archived; 1,353 pinned files remain exact. Active source identity is
+a2a5cc01…; lock 9a3b277e… and checkpoint d2a173b6… remain unchanged. Legacy record classes and
+counting methods match old syntax trees; profiles/registries/plans and actual artifacts remain
+pinned. Five actual historical bundles verify read-only, preserving T049's unresolved reservation/
+12,434 input, T066/T071 failures and T076's partial/unreviewed one finding/two citations/three gaps.
+Old code-bound qualification is not refreshed or reinterpreted as current readiness. The idle local
+preview is refreshed at current code for passive page/mode/owner checks, with no task/model creation.
+No real qualification epoch, provider/source request or activation occurs.
+
+F1b's bounded qualifier integration is complete; T080 is the next first contract, then T081 public
+activation support and T082 distribution/convergence/preparation. No new convergence tasks are
+needed at this checkpoint. T030/T031/T020, fifteen unstarted comparison slots and eight Pending
+human learning rows retain their gates; source/semantic/release acceptance stays open. Spec, plan,
+constitution, checklist markers and absent extension hooks are unchanged. No workflow, push or
+release occurs.

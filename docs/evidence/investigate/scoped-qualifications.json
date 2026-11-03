@@ -1,0 +1,209 @@
+{
+  "checkpoint": "T079",
+  "date": "2026-11-03",
+  "status": "scoped_qualification_software_verified_no_real_qualification_or_public_activation",
+  "source_checkpoint": "6d5bc13",
+  "code_hash": "a2a5cc01e8ec52eccf1223a1e3a3ed71d8194de12c770d2ad568894686b88728",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "checkpoint_schema_hash": "d2a173b63747e2aa3c93892809c4c0feb3362f4fd7f340c0b02d8f97e642c8dd",
+  "recipe_hash": "f0933cd6d6971099d1b1714c31841422049429b462ae6b1a49e9220c6876c92a",
+  "frozen_scope_hash": "ebca39149746f6bdbbc3705b0f49f3ce44bd0c619a787e3996274291173f0e53",
+  "source_freeze": {
+    "path": "experiments/investigate-scoped-qualifications/20261103-v1/source-freeze.json",
+    "sha256": "55617e33fd3702e40ec77050d2a03600c4257bc25d53f70df0f95fea8e9298d4"
+  },
+  "source_and_test_files": {
+    "src/research_assistant/agent_capabilities.py": "9c4bcfb02233f9ee693ceb42cbbcc1a352c89b75208ecb130663d61d0392c165",
+    "src/research_assistant/agent_check.py": "797d544564694f6826682c5b02521d9fe7b289cce229448e7e28be77fb0be07f",
+    "src/research_assistant/agent_readiness.py": "2b0f908f2327148d3a0eb00674e54201bf8481f7d7c6cebdcd6cd4b70332f1db",
+    "src/research_assistant/agent_tokens.py": "c755e89f6e177a9ae90f2487afd7746b1bf77de0cb791f3c771f54c3315562d8",
+    "src/research_assistant/readiness_epochs.py": "1c010c2e47cd8d3e941ce68012e00847eb144a52be1dceb55a7fca84ef583d86",
+    "src/research_assistant/single_readiness.py": "986375ff24a72e56c95fadf21784aa3749a7bd5529d712778830b0326b8d23a0",
+    "tests/contracts/test_readiness_epochs.py": "8f033a7507b63a60b0ac3cfa45e9106b3b057fc22777e1c4a2ae271e6b4c813c",
+    "tests/unit/test_scoped_qualifications.py": "8e44ed0fbc98685da7ff9561f93cac9c54c699f74e71b4f0af181ffbdc58a279"
+  },
+  "prior_pins": {
+    "path": "experiments/investigate-scoped-qualifications/20261103-v1/prior-pins.json",
+    "sha256": "38bb2e0ae9f1214c53746c91ab6e4b48d62f448af863fc3c8721c07bd2188029",
+    "unchanged": 1353
+  },
+  "source_preimages": {
+    "path": "experiments/investigate-scoped-qualifications/20261103-v1/archived-source.json",
+    "sha256": "83f160bb33ff1198661ad3ba3319fcb3e3a2cf3088f0ca6f13fef419cdf2b294",
+    "count": 5
+  },
+  "verification_script": {
+    "path": "experiments/investigate-scoped-qualifications/20261103-v1/verify.py",
+    "sha256": "a0f13e169ab9b9bf1284cb0e7584e42986bb40904e8d43b2da3ec6184cde393a"
+  },
+  "verification_result": {
+    "path": "experiments/investigate-scoped-qualifications/20261103-v1/verification.json",
+    "sha256": "0e5f8b8b4deb5bffa516ca09181efe7fad26ee7413c87380fdd4003519febadd"
+  },
+  "legacy_schemas_and_counter_methods": "AST_identity_preserved",
+  "historical_actual_bundles": {
+    "T043": {
+      "bundle": "experiments/agent-smoke/25662f33c37d411fab1ccc782622cafc/bundle.json",
+      "citations": 2,
+      "completeness": "insufficient",
+      "findings": 0,
+      "gaps": 1,
+      "semantic_review": "unreviewed",
+      "sha256": "01985fa8383b9c810bf95609ecce1a851daf1d5f6ee0ab1dd587e13df370503a",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 12621,
+        "model_calls": 2,
+        "output_tokens": 573,
+        "tool_attempts": 1,
+        "unresolved": 1
+      }
+    },
+    "T049": {
+      "bundle": "experiments/agent-smoke/d05824677f384c1394e2cba07c14ebe3/bundle.json",
+      "citations": 2,
+      "completeness": "insufficient",
+      "findings": 0,
+      "gaps": 1,
+      "semantic_review": "unreviewed",
+      "sha256": "9c76d8163756fc618f7447c574dc5f4126e59ce8ccc67e2c655ed47e859f49cd",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 12434,
+        "model_calls": 2,
+        "output_tokens": 2109,
+        "tool_attempts": 1,
+        "unresolved": 1
+      }
+    },
+    "T066": {
+      "bundle": "experiments/synthesis-finish-variants/abc80a6d3929760a3dbbbef023c05516ba323ed1f8dfb9ef07db474ce3357287/agent-smoke/45f9d7dccc3e47d8b0bfd42af35121bb/bundle.json",
+      "citations": 2,
+      "completeness": "insufficient",
+      "findings": 0,
+      "gaps": 1,
+      "semantic_review": "unreviewed",
+      "sha256": "0debbf20d7dd2ca28bf88874e1a6da0445528e078361fb2ba9b90cd797cb089c",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 5826,
+        "model_calls": 2,
+        "output_tokens": 278,
+        "tool_attempts": 1,
+        "unresolved": 0
+      }
+    },
+    "T071": {
+      "bundle": "experiments/synthesis-finish-variants/d468805600d54ea44678bfdb13ed61ea02b8c738062d155cf1bd4f21b7b60c48/agent-smoke/cc637812e8ab466281c929afd77f413d/bundle.json",
+      "citations": 2,
+      "completeness": "insufficient",
+      "findings": 0,
+      "gaps": 1,
+      "semantic_review": "unreviewed",
+      "sha256": "b60cbd7e5330676501dd5bb6ce5c40b4f415fdc5dbd8e822fccba30ef91f8e2f",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 5883,
+        "model_calls": 2,
+        "output_tokens": 276,
+        "tool_attempts": 1,
+        "unresolved": 0
+      }
+    },
+    "T076": {
+      "bundle": "experiments/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/agent-smoke/52e9759a038a408fa800faa1bf2de9ff/bundle.json",
+      "citations": 2,
+      "completeness": "partial",
+      "findings": 1,
+      "gaps": 3,
+      "semantic_review": "unreviewed",
+      "sha256": "9f5321899ebf760a2d577aa7720695f1127e3e95827302a054a1a77069b0bef0",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 5887,
+        "model_calls": 2,
+        "output_tokens": 343,
+        "tool_attempts": 1,
+        "unresolved": 0
+      }
+    }
+  },
+  "new_software_cases": 40,
+  "focused_cases_passed": 80,
+  "focused_log": {
+    "path": "experiments/investigate-scoped-qualifications/20261103-v1/focused.log",
+    "sha256": "f5d7941f852f8107c550ca2e7ed6b4c20c386678065e162a8ac25d65789d4e6f"
+  },
+  "checks": {
+    "ruff": "passed",
+    "format": "passed_311_files",
+    "mypy": "passed_60_files",
+    "ui": "7_passed",
+    "python": "1781_passed_1_actual_model_deselected"
+  },
+  "python_version": "3.12.14",
+  "uv_version": "0.12.5",
+  "dependency_changes": 0,
+  "scope_entrypoints": "explicit_trusted_constructor_and_three_diagnostic_producers_no_public_flags",
+  "lifecycle": "exclusive_counter_epoch_creation_and_one_claim_per_counter_research_synthesis_agent_phase_no_reset",
+  "scope_result_proof": "body_hash_current_identities_original_producer_bytes_and_immutable_phase_intent",
+  "typed_receipt_profile_binding_defaults": "unchanged_scope_only_in_free_result_metadata",
+  "invalidation": "selected_epoch_only_sibling_and_unscoped_pointers_preserved_unknown_charges_retained",
+  "agent_scope_verifier": "linkage_only_not_acceptance_including_failed_diagnostics",
+  "runtime_configuration_portable_provenance_recovery": "not_scope_bound_until_T080",
+  "fixture_metadata": "temporary_actual_format_reader_tests_are_not_actual_model_evidence",
+  "earlier_focused_checks": "missing_keyword_then_namespace_mapping_and_fixture_snapshot_corrections_one_mixed_source_code_stale_run_not_accepted_final_80_frozen_source_pass",
+  "actual_provider_requests": 0,
+  "source_acquisition_requests": 0,
+  "real_qualification_writes": 0,
+  "real_readiness_epochs_created": 0,
+  "fixture_qualification_writes": "controlled_temporary_directories_only",
+  "activation_writes": 0,
+  "model_downloads": 0,
+  "provider_switches": 0,
+  "github_workflows_created": 0,
+  "pushes": 0,
+  "releases": 0,
+  "local_app": {
+    "path": "experiments/investigate-scoped-qualifications/20261103-v1/local-app.json",
+    "sha256": "208929fd4d21d096068f95236027ecb5649c27cd0583a8244a6b61e9a8ed9e02",
+    "pid": 69519,
+    "port": 8002,
+    "code_hash_at_restart": "a2a5cc01e8ec52eccf1223a1e3a3ed71d8194de12c770d2ad568894686b88728",
+    "active_tasks_before_restart": 0,
+    "page_http": 200,
+    "modes": {
+      "default": "fixed",
+      "fixed": {
+        "enabled": true
+      },
+      "single": {
+        "enabled": false,
+        "reason": "single_mode_not_ready"
+      }
+    },
+    "diagnostic_owner_isolated": true,
+    "task_creation_requests": 0,
+    "provider_requests": 0,
+    "source_requests": 0
+  },
+  "public_single": "blocked_fixed_default",
+  "baseline_frozen_comparison": "closed_separate",
+  "comparison_slots": "15_not_started",
+  "human_learning_rows": "8_Pending",
+  "source_semantic_human_release": "not_accepted",
+  "next_bounded_task": "T080",
+  "commands": [
+    "UV_CACHE_DIR=/tmp/research-assistant-uv-check-cache uv run --locked --no-sync ruff check .",
+    "UV_CACHE_DIR=/tmp/research-assistant-uv-check-cache uv run --locked --no-sync ruff format --check .",
+    "UV_CACHE_DIR=/tmp/research-assistant-uv-check-cache uv run --locked --no-sync mypy src/research_assistant scripts/finish_schema_trial.py scripts/synthesis_view_trial.py scripts/synthesis_limits_trial.py scripts/explicit_gaps_trial.py scripts/required_gaps_trial.py scripts/provider_error_observer.py",
+    "UV_CACHE_DIR=/tmp/research-assistant-uv-check-cache uv run --locked --no-sync pytest -q",
+    "node --test tests/ui/*.test.cjs"
+  ],
+  "pytest_log": {
+    "path": "experiments/investigate-scoped-qualifications/20261103-v1/pytest-final.log",
+    "sha256": "2859dae724d29ecd2e39add6eb0376f8bfedef2ccaf4fca033e8e7560d7ccef0"
+  },
+  "specification_checklist": "16_checked_0_open_unchanged",
+  "extension_hooks": "file_absent"
+}

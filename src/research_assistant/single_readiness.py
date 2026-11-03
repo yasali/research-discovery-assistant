@@ -1,7 +1,7 @@
 """Passive fixed pilot/scope contracts, without qualification or public activation authority.
 
 Historical metadata checks deliberately do not check current code or model assets. Only the
-explicit freshness helper does. No caller uses these helpers for admission until later tasks.
+explicit freshness helper does. Public activation remains a separate guarded contract.
 """
 
 from pathlib import Path

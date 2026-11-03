@@ -13,7 +13,7 @@ from research_assistant.acquisition import _json_object, _reject_constant, read_
 from research_assistant.adapters.model import ModelError
 from research_assistant.adapters.tokenizer import QwenCounter
 from research_assistant.agent_variants import BoundDescriptionVariant, DescriptionVariantRecord
-from research_assistant.contracts import Identifier, Record, Sha256, text_sha256
+from research_assistant.contracts import Identifier, Record, Sha256, canonical_json, text_sha256
 from research_assistant.evidence import ModelComparison
 from research_assistant.finish_policies import (
     SynthesisCounterProfile,
@@ -22,6 +22,7 @@ from research_assistant.finish_policies import (
     synthesis_tool_definitions,
 )
 from research_assistant.finish_schemas import FinishSchemaBinding, FinishView, finish_schema
+from research_assistant.single_readiness import SingleReadinessScope, readiness_result
 
 MAX_WIRE_BYTES = 1_048_576
 CONTROL = (
@@ -127,8 +128,14 @@ class AgentCounter:
         description_variant: BoundDescriptionVariant | None = None,
         finish_view: FinishView = "full",
         finish_policy: SynthesisPolicy | None = None,
+        readiness_scope: SingleReadinessScope | None = None,
     ):
         try:
+            if (
+                readiness_scope is not None
+                and finish_policy != "findings-on-synthesis-required-gaps-v1"
+            ):
+                raise ValueError("unsupported_readiness_policy")
             if finish_policy is not None and (
                 finish_policy
                 not in (
@@ -182,7 +189,6 @@ class AgentCounter:
             self.tool_schema_hash = text_sha256(self._tools_json)
             if self.tool_schema_hash != self.profile.tool_schema_sha256:
                 raise ValueError("tool identity")
-            self.base = QwenCounter(data_dir, base_profile)
             self.profile_hash = text_sha256(_json(self.profile.model_dump(mode="json")))
             self._finish_binding_json = (
                 FinishSchemaBinding.for_profile(
@@ -196,6 +202,10 @@ class AgentCounter:
                 if isinstance(self.profile, SynthesisCounterProfile)
                 else None
             )
+            readiness_result(readiness_scope, binding=self.synthesis_binding)
+            self._readiness_scope_json = (
+                canonical_json(readiness_scope) if readiness_scope is not None else None
+            )
             self._synthesis_tools_json = (
                 _json(
                     synthesis_tool_definitions()
@@ -205,6 +215,7 @@ class AgentCounter:
                 if finish_policy is not None
                 else None
             )
+            self.base = QwenCounter(data_dir, base_profile)
             if (
                 isinstance(self.profile, SynthesisCounterProfile)
                 and text_sha256(self._synthesis_tools_json or "")
@@ -265,6 +276,14 @@ class AgentCounter:
         return (
             SynthesisFinishBinding.model_validate_json(self._synthesis_binding_json)
             if self._synthesis_binding_json is not None
+            else None
+        )
+
+    @property
+    def readiness_scope(self) -> SingleReadinessScope | None:
+        return (
+            SingleReadinessScope.model_validate_json(self._readiness_scope_json)
+            if self._readiness_scope_json is not None
             else None
         )
 

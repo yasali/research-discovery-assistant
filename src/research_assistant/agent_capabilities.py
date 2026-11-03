@@ -48,7 +48,6 @@ from research_assistant.finish_policies import (
     SynthesisFinishBinding,
     SynthesisPolicy,
     synthesis_binding_from_result,
-    synthesis_experiment_root,
     synthesis_result,
 )
 from research_assistant.finish_schemas import (
@@ -58,6 +57,12 @@ from research_assistant.finish_schemas import (
     finish_result,
     validate_finish_arguments,
 )
+from research_assistant.readiness_epochs import (
+    claim_readiness_phase,
+    readiness_experiment_root,
+    require_readiness_plans,
+    verify_readiness_result,
+)
 from research_assistant.research_tools import (
     ARGUMENT_SCHEMAS,
     ResearchTools,
@@ -65,6 +70,12 @@ from research_assistant.research_tools import (
     normalized_result,
 )
 from research_assistant.retrieval import build_index
+from research_assistant.single_readiness import (
+    SingleReadinessScope,
+    readiness_result,
+    readiness_scope_from_result,
+    scoped_readiness_root,
+)
 from research_assistant.storage import ACTIVE, StorageError, Store, migrate
 
 CANARY = "PUBLIC-SOURCE-SENTINEL-7c31"
@@ -472,6 +483,23 @@ def _save(
     directory: Path | None = None,
 ) -> None:
     raw = json.dumps(report, sort_keys=True, ensure_ascii=False, allow_nan=False).encode()
+    scope = readiness_scope_from_result(report)
+    if scope is not None:
+        binding = synthesis_binding_from_result(report)
+        if binding is None or report.get("phase") not in {"research", "synthesis"}:
+            raise ModelError("invalid_readiness_qualification_directory")
+        expected = scoped_readiness_root(
+            settings.data_dir.resolve()
+            / "qualifications/synthesis-finish-variants"
+            / binding.identity_hash,
+            scope,
+            binding=binding,
+        )
+        if report["phase"] == "synthesis":
+            expected = expected / "synthesis-final"
+        if directory is None or directory.absolute() != expected.absolute():
+            raise ModelError("invalid_readiness_qualification_directory")
+        verify_readiness_result(settings, binding, scope, report["phase"], report, raw)
     result_hash = text_sha256(raw.decode())
     directory = directory if directory is not None else qualification_directory(settings)
     _write_atomic(
@@ -532,6 +560,11 @@ def load_capability_qualification(
             policy = load_experiment(experiment, plan)
             policy_hash = text_sha256(canonical_json(policy))
             system = policy.system
+        require_readiness_plans(
+            counter.readiness_scope,
+            plan_hash=text_sha256(canonical_json(plan)),
+            policy_hash=policy_hash,
+        )
         _synthesis_scope(counter, policy, synthesis_only)
         probes = tuple(
             p for p in plan.probes if not synthesis_only or p.probe_id in SYNTHESIS_PROBE_IDS
@@ -565,6 +598,14 @@ def load_capability_qualification(
             2_097_152,
         )
         result = json.loads(result_raw)
+        verify_readiness_result(
+            settings,
+            counter.synthesis_binding,
+            counter.readiness_scope,
+            "synthesis" if synthesis_only else "research",
+            result,
+            result_raw,
+        )
         if counter.synthesis_binding is not None:
             if (
                 result.get("phase") != ("synthesis" if synthesis_only else "research")
@@ -690,6 +731,7 @@ async def run_capability_probes(
     finish_view: FinishView = "full",
     finish_policy: SynthesisPolicy | None = None,
     synthesis_only: bool = False,
+    readiness_scope: SingleReadinessScope | None = None,
 ) -> dict[str, Any]:
     plan = load_capability_plan(plan_path)
     counter = AgentCounter(
@@ -699,8 +741,12 @@ async def run_capability_probes(
         description_variant=description_variant,
         finish_view=finish_view,
         finish_policy=finish_policy,
+        readiness_scope=readiness_scope,
     )
-    qualified_directory = qualification_directory(settings, counter)
+    try:
+        qualified_directory = qualification_directory(settings, counter)
+    except ValueError:
+        raise ModelError("invalid_readiness_scope") from None
     counting = load_agent_qualification(settings, counter)  # Before any directory, DB or request.
     if counting.identity is None:
         raise ModelError("agent_counter_not_qualified")
@@ -742,6 +788,11 @@ async def run_capability_probes(
             system = policy.system
         except Exception:
             raise ModelError("invalid_capability_experiment") from None
+    require_readiness_plans(
+        counter.readiness_scope,
+        plan_hash=text_sha256(canonical_json(plan)),
+        policy_hash=text_sha256(canonical_json(policy)) if policy else None,
+    )
     _synthesis_scope(counter, policy, synthesis_only)
     probes = tuple(
         p for p in plan.probes if not synthesis_only or p.probe_id in SYNTHESIS_PROBE_IDS
@@ -761,7 +812,7 @@ async def run_capability_probes(
     )
     run_id = uuid4().hex
     root = (
-        synthesis_experiment_root(counter.synthesis_binding)
+        readiness_experiment_root(counter.synthesis_binding, counter.readiness_scope)
         if counter.synthesis_binding
         else finish_experiment_root(counter.finish_binding)
     )
@@ -775,6 +826,13 @@ async def run_capability_probes(
             else "agent-capability-probes"
         )
         / run_id
+    )
+    claim_readiness_phase(
+        settings,
+        counter.synthesis_binding,
+        counter.readiness_scope,
+        "synthesis" if synthesis_only else "research",
+        str(directory / "result.json"),
     )
     rows: list[dict[str, Any]] = [
         {"probe_id": probe.probe_id, "status": "not_started"} for probe in probes
@@ -804,6 +862,7 @@ async def run_capability_probes(
         report["description_variant_hash"] = description_variant.identity_hash
     report.update(finish_result(counter.finish_binding))
     report.update(synthesis_result(counter.synthesis_binding))
+    report.update(readiness_result(counter.readiness_scope, binding=counter.synthesis_binding))
     if counter.synthesis_binding is not None:
         report["phase"] = "synthesis" if synthesis_only else "research"
         if synthesis_only:
