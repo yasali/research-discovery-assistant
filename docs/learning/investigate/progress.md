@@ -237,3 +237,12 @@ Actual-format fixture metadata is not actual-model evidence or a human predictio
 No real qualification, activation or generation occurs; old outcomes/charges keep their meaning.
 All eight human learning rows remain Pending; source/semantic/comparison/release gates stay open.
 T082 retains distribution verification and preparation only of a separately declared actual sequence.
+
+
+T082 update: [scoped distribution verification](../../evidence/investigate/scoped-distribution.md)
+reproduces software in the installed wheel and offline read-only container; 206 controlled installed
+cases and passive historical/control checks provide engineering evidence only. The current shared
+architecture diagram distinguishes fixed, conditional single and later worker scope. The separately
+prepared scoped qualification declaration supplies no human prediction/explanation or new actual
+model/source evidence. All eight rows remain Pending; fifteen comparison slots remain not_started.
+No actual sequence/activation or scientific/source/semantic/human/release acceptance occurs.

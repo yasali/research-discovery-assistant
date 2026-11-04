@@ -7,13 +7,22 @@ and the [Discover](specs/001-discover-research/spec.md) and active
 
 ## Current implementation
 
-The latest [finish-schema software checkpoint](docs/evidence/investigate/finish-compatibility.md)
-passes 901 Python and seven UI checks, with installed wheel/container reproduction of the unchanged application. Its explicit
-`findings-v1` diagnostic view keeps full typed/source validation and isolated profile/receipt/trace
-identities. The [one actual candidate trial](docs/evidence/investigate/finish-schema-trial.md) passed its
-counter 5/5 but failed native readiness 8/10; the agent was not started. Inference stopped; fixed
-remains default and public single remains disabled. No model-quality, source,
-human-learning or frozen-comparison acceptance follows from these software checks.
+The [guarded single-mode checkpoint](docs/evidence/investigate/public-single.md) passes 1,855
+Python cases (one actual-model case deselected), seven UI cases and local lint/typing checks.
+Discover's fixed workflow remains the default. Investigate's LangChain agent, task-scoped recovery
+and explicit required-gap factory are implemented; public single stays disabled because no genuine
+fresh scoped activation proof exists. Check configured availability without starting work:
+
+```bash
+uv run --locked --no-sync research-discovery-assistant modes --json
+```
+
+The [scoped readiness guide](docs/investigate-scoped-readiness.md) explains the separate proof,
+current qualification/source checks and owner/budget boundaries. [Distribution evidence](docs/evidence/investigate/scoped-distribution.md)
+records installed-wheel and offline read-only container checks. T076's [one actual candidate](docs/evidence/investigate/required-gaps-trial.md)
+passed its original structural criteria with a partial, semantically unreviewed report. It does not
+supply current scoped qualification, baseline/comparison acceptance, scientific review or human
+learning evidence. Later qualification is [prepared separately](docs/investigate-scoped-qualification-plan.md).
 
 The package, evidence/control services, bounded source adapters, frozen search and fixed cited
 comparison interface are implemented. Available commands:
@@ -24,6 +33,7 @@ uv run research-discovery-assistant --help
 uv run research-discovery-assistant --version
 uv run research-discovery-assistant doctor
 uv run research-discovery-assistant doctor --json
+uv run research-discovery-assistant modes --json
 uv run research-discovery-assistant collect --config configs/topic.json --limit 5 --json
 uv run research-discovery-assistant freeze --collection collection-bf407630f98303bfeffed1b1
 # Use the corpus_id printed by freeze:
@@ -64,9 +74,10 @@ API reads and Python imports do not. Fixed comparisons are available through **C
 citations**. The interface displays status/usage, cancellation, exact citations and a Markdown download.
 Reloading a saved `?run=TASK_ID` URL reads its result without starting work. Explicit compatible crash
 resume is available in the interface and CLI. Single-agent controls and saved reads are implemented;
-new single execution stays disabled pending actual-agent acceptance. Coordinated workers and
+new single execution requires the fixed scoped recipe and a verified current activation proof,
+which is absent. Coordinated workers and
 preferences remain later features.
-The [architecture diagrams](docs/architecture.md) describe those intended research flows.
+The [architecture diagrams](docs/architecture.md) distinguish implemented guarded routes from later work.
 
 ## Explicit configuration
 
@@ -97,10 +108,11 @@ uv run mypy src/research_assistant
 uv run pytest -q
 ```
 
-The current checkpoint has **252 passing checks**, including read-only diagnostics, evidence/record
-integrity, ownership, migrations, reservation races, retries, cancellation and actual child-process
-exit recovery. See [model transport verification](docs/evidence/discover/model-transport.md)
-and the [original foundation checkpoint](docs/evidence/discover/foundation.md).
+The current application-source suite passes **1,855 cases**, including strict record identities,
+source/owner/budget admission, revocation, cancellation and child-process recovery. Seven UI cases
+and Ruff/format/mypy pass. See [current source evidence](docs/evidence/investigate/public-single.md)
+and [distribution verification](docs/evidence/investigate/scoped-distribution.md). Software checks
+remain separate from actual-model adequacy, source/semantic review and human learning.
 Actual-model and live-source tests are separately marked and excluded by default.
 
 ## Specification and progress

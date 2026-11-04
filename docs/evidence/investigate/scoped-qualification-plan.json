@@ -1,0 +1,198 @@
+{
+  "schema_version": "prepared-scoped-qualification-plan-v1",
+  "prepared_date": "2026-11-04",
+  "status": "prepared_only_not_executed",
+  "preparation_task": "T082",
+  "source_checkpoint": "0b6262c",
+  "producing_code_hash": "96f68f67977119dbf7a0719467200686b31744613042d1ec7fbbea69c719286e",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "recipe_hash": "f0933cd6d6971099d1b1714c31841422049429b462ae6b1a49e9220c6876c92a",
+  "recipe": {
+    "version": "public-single-required-gaps-v1",
+    "binding": {
+      "schema_version": "synthesis-finish-binding-v1",
+      "policy": "findings-on-synthesis-required-gaps-v1",
+      "profile": {
+        "profile_version": "agent-counter-synthesis-required-gaps-v1",
+        "base_profile_sha256": "934f8321de32fb59cc27b546f11b134a1a4c8945bf74b8b819a848f8a60be8e6",
+        "tool_schema_sha256": "76a96051149c0321b8a5040c661e111edd8063373f79d8ac7d9b2d2fad51a421",
+        "synthesis_tool_schema_sha256": "a5d2006adfdc89f4b6b7c9b74162cd918bb7c31fbe6a0556eb08cf2d62971829",
+        "framework_schema_sha256": "2839d112b22a603f782cc199ba35c6d392533358f64d3e2c906ed7e2e96279c9",
+        "synthesis_schema_sha256": "13f7b46f51b3d7f0893c9dab85df605ea6ad37e9dbf61eaeb68db90d1a7b2747",
+        "langchain_core_version": "1.7.0",
+        "jinja2_version": "3.1.6",
+        "fixed_guard": 256,
+        "message_guard": 16,
+        "tool_guard": 32
+      },
+      "profile_hash": "ad3f1a0de015b1b9726e83fa08bd8ab8220afe809d9d61730f9d2970c82147b5",
+      "research_registry_hash": "76a96051149c0321b8a5040c661e111edd8063373f79d8ac7d9b2d2fad51a421",
+      "synthesis_registry_hash": "a5d2006adfdc89f4b6b7c9b74162cd918bb7c31fbe6a0556eb08cf2d62971829",
+      "framework_schema_hash": "2839d112b22a603f782cc199ba35c6d392533358f64d3e2c906ed7e2e96279c9",
+      "synthesis_schema_hash": "13f7b46f51b3d7f0893c9dab85df605ea6ad37e9dbf61eaeb68db90d1a7b2747"
+    },
+    "style": "synthesis-2048-v1",
+    "research_output": 512,
+    "final_output": 2048,
+    "root_ceiling": {
+      "max_tool_attempts": 12,
+      "max_model_calls": 10,
+      "max_input_tokens": 20000,
+      "max_output_tokens": 4000,
+      "deadline_seconds": 120.0,
+      "tool_timeout_seconds": 10.0,
+      "max_retries_per_operation": 1
+    },
+    "capability_plan_hash": "0bdd4136febf6587281d9ff9c217dcc80b2c27c63ff815d9e5ebd49eea35819a",
+    "copy_policy_hash": "43aa6f9c7003269c743aa4aa353768d382555e0ba97ff381226404976f47385b",
+    "agent_plan_hash": "47d74bd95542452e6716bf449f8475ebe0e6749c7eac91e41c1758f9d106ee8e",
+    "corpus_id": "corpus:3b7b03c6d4bb188ae4eb13913dd0336a961f6adf9cb7f932f4d4b875706a98ac",
+    "corpus_hash": "6e9855136435eb2c39064767bb886135576178be668b8a8e33342cfdbde15f2a",
+    "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+    "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "runtime_version": "0.40.11",
+    "template_hash": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541"
+  },
+  "scope": {
+    "schema_version": "single-readiness-scope-v1",
+    "purpose": "public-single-required-gaps-v1",
+    "attempt_id": "c8080f26e0c6466fb978585f79d5327f",
+    "code_hash": "96f68f67977119dbf7a0719467200686b31744613042d1ec7fbbea69c719286e",
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "settings_hash": "064aced8fc6d23307999af5a7e4c0916e2c12707f57b3080ecd4198c54af2f00",
+    "recipe_hash": "f0933cd6d6971099d1b1714c31841422049429b462ae6b1a49e9220c6876c92a"
+  },
+  "scope_hash": "a99f6a7644e32beb01426320ed9d3e368d59816dd280ad1245adc7289fc724cc",
+  "settings": {
+    "data_dir": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data",
+    "model_endpoint": "http://127.0.0.1:11434",
+    "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+    "expected_model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0"
+  },
+  "planned_experiment_root": "experiments/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/readiness-epochs/a99f6a7644e32beb01426320ed9d3e368d59816dd280ad1245adc7289fc724cc",
+  "planned_qualification_root": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/qualifications/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/readiness-epochs/a99f6a7644e32beb01426320ed9d3e368d59816dd280ad1245adc7289fc724cc",
+  "roots_occupied_at_preparation": false,
+  "execution_authority": "separate_declaration_required_not_automatic_from_T082",
+  "harness_prerequisite": {
+    "path": "scripts/scoped_readiness_trial.py",
+    "status": "new_exclusive_implementation_tests_freeze_commit_and_hash_required_before_IO",
+    "old_executors": "preserve_never_modify_or_repurpose_T055_T061_T066_T071_T076",
+    "required_pin_set": "plan_scope_producing_code_lock_assets_pilot_observer_wheel_historical_packaging_current_packaging_prior_manifests",
+    "runtime_code_changes": "abort_on_drift_no_silent_scope_or_nonce_refresh",
+    "sequence_directory_parent": "experiments/scoped-readiness-sequences",
+    "directory_key": "sha256_of_exact_plan_file",
+    "pre_counter_epoch_roots": "must_remain_absent_until_counter_producer_claims_both_roots"
+  },
+  "phases": [
+    {
+      "name": "counter",
+      "model_calls": 5,
+      "input_tokens": 20000,
+      "output_tokens": 640,
+      "tool_attempts": 0,
+      "active_seconds": 120,
+      "required_outcomes": 5
+    },
+    {
+      "name": "research_native",
+      "model_calls": 10,
+      "input_tokens": 200000,
+      "output_tokens": 1280,
+      "tool_attempts": 20,
+      "active_seconds": 600,
+      "required_outcomes": 10
+    },
+    {
+      "name": "synthesis_native",
+      "model_calls": 3,
+      "input_tokens": 60000,
+      "output_tokens": 384,
+      "tool_attempts": 2,
+      "active_seconds": 600,
+      "required_outcomes": 3
+    },
+    {
+      "name": "original_diagnostic_agent",
+      "maximum_roots": 1,
+      "model_calls": 10,
+      "input_tokens": 20000,
+      "output_tokens": 4000,
+      "tool_attempts": 12,
+      "active_seconds": 120,
+      "original_criteria": 9,
+      "owner": "local-agent-check",
+      "public_owner_smoke": false
+    }
+  ],
+  "maximum_envelope": {
+    "model_calls": 28,
+    "input_tokens": 300000,
+    "output_tokens": 6304,
+    "tool_attempts": 34,
+    "active_seconds": 1440,
+    "identity_and_chat_HTTP_attempts": 140,
+    "retries_repairs_warmups_replacements": 0
+  },
+  "invariants": [
+    "unchanged_T076_counted_native_and_SDK_wires_scope_metadata_is_host_only",
+    "original_question_nine_criteria_SYSTEM_FINAL_descriptions_bounds_and_ceilings",
+    "separate_scoped_five_original_ten_supplemental_three_receipts_exact_research_link",
+    "fresh_qualifications_never_copy_or_refresh_old_receipts",
+    "exclusive_scope_and_phase_intents_no_reset_retry_or_auto_nonce",
+    "stop_after_first_unsuccessful_phase_or_after_one_sequence",
+    "retain_all_planned_not_started_failed_cancelled_denominators_and_known_unknown_charges",
+    "no_source_acquisition_model_download_provider_runtime_switch_comparison_public_owner_smoke",
+    "original_deadlines_remain_conservative_across_suspension"
+  ],
+  "activation": {
+    "status": "not_prepared_as_real_proof_not_published",
+    "permission": "separate_explicit_data_only_operator_action_after_genuine_current_evidence",
+    "requirements": "strict_T081_22_references_current_qualifiers_sources_journal_bundle_original_nine",
+    "not_authorized_by_preparation": [
+      "generation",
+      "real_qualification",
+      "real_activation",
+      "baseline_or_frozen_T019_acceptance",
+      "semantic_source_human_release_acceptance"
+    ]
+  },
+  "current_files": {
+    "pyproject.toml": "816accc90d46b4f859e68e740af5b1fcd7e031e1dacd2e2f2d9135cd66c24891",
+    "uv.lock": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    ".python-version": "f50159fad3f4319868eb38717b91d55843c41e9803014c8de05e116a6d0bcfdc",
+    "Dockerfile": "7d2cf0cc4cb6b428b463f2e3075343dc7617d5d69b7f311beef43ff69d007d24",
+    "README.md": "dbe2bde816c0747bc7758354276a14728104608e9b132f258e24d23afd4456a2",
+    "configs/model-profile.json": "934f8321de32fb59cc27b546f11b134a1a4c8945bf74b8b819a848f8a60be8e6",
+    "configs/agent-synthesis-required-gaps-profile.json": "75dbb22ebcf4dc5da821f191f965f38cfaec91776e9c0ce83ed2c011a73c89a8",
+    "configs/agent-capability-probes.json": "5515083de30b40b4b81deb761b5afa18289481d2a13b033df898e92925f6114d",
+    "configs/agent-query-copy-experiment.json": "1f0c550aa039c9a8a4ab7bf4ce14b52793075b46b2d18833c3188356f73a7bfc",
+    "configs/agent-runtime-check.json": "fdfcbef6e9b49fefcc432f8f8402e4da6ee8e457135a9c3a4e4fd0db73b4d513",
+    "scripts/provider_error_observer.py": "1d44d3e6447bdaea4e8700d5d156f4b91fdedc820bb0d5c575619ed8f5456d2a",
+    "scripts/required_gaps_trial.py": "1f7d3ec23196a65588270389ca44e8a59a16091f988e5483c1fa2452b54fa932"
+  },
+  "prior_pins": {
+    "path": "experiments/investigate-scoped-distribution/20261104-v1/prior-pins.json",
+    "sha256": "85c3af6f9d3180cd8fea9d951624c7aba3abbefe20a6a3b849d9414420bde8be",
+    "count": 1435
+  },
+  "historical_evidence": {
+    "docs/evidence/investigate/synthesis-limits-trial.json": "73ba9dfa7a64f5a7c193028dd8cd9369ae927aeed09a4f4a17c5d85379568ed2",
+    "docs/evidence/investigate/explicit-gaps-trial.json": "0ef1fc97821e0fb20eca9d31ed3f0dda59345c0dc1891c4bd1c49595ff775207",
+    "docs/evidence/investigate/required-gaps-trial.json": "b93590e60b5713e0935515729f41c3d46b666bbff7ac28fd9cc89dbec6c3ad5e"
+  },
+  "software_prerequisites": {
+    "source_suite": "T081_1855_passed_1_real_model_deselected",
+    "installed_scoped_cases": 206,
+    "offline_readonly_container": "passed_zero_side_effect_attempts",
+    "wheel": {
+      "path": "experiments/investigate-scoped-distribution/20261104-v1/dist/research_discovery_assistant-0.1.0-py3-none-any.whl",
+      "sha256": "246735f90a8b67f6cd82bac87bf71f4f1cd62bbda2a2ddbf8323db1155ec6427"
+    },
+    "container_image": "sha256:a059c46a14f53d52283342f69dfe67eba9b56b50c0c3f92c8ec172829154bca5"
+  },
+  "actual_provider_requests": 0,
+  "actual_qualification_writes": 0,
+  "activation_writes": 0,
+  "comparison_slots": "15_not_started",
+  "learning_rows": "8_Pending"
+}

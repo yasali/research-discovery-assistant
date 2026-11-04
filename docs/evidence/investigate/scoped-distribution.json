@@ -1,0 +1,330 @@
+{
+  "checkpoint": "T082",
+  "date": "2026-11-04",
+  "status": "software_reproduced_convergence_prepared_actual_scoped_sequence_unstarted",
+  "source_checkpoint": "0b6262c",
+  "code_hash": "96f68f67977119dbf7a0719467200686b31744613042d1ec7fbbea69c719286e",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "checkpoint_schema_hash": "d2a173b63747e2aa3c93892809c4c0feb3362f4fd7f340c0b02d8f97e642c8dd",
+  "application_code_changed": false,
+  "source_checks": {
+    "checkpoint": "T081",
+    "python": "1855_passed_1_actual_model_deselected",
+    "source_suite_repeated": false,
+    "reason": "application_and_UI_bytes_unchanged_packaging_docs_verifier_only"
+  },
+  "checks": {
+    "installed_scoped_cases": 206,
+    "installed_source_imports": "excluded_and_prefix_guarded",
+    "installed_passive": "passed_writes_assets_database_network_subprocess_denied",
+    "container_passive": "passed_same_guard_and_identities",
+    "ruff": "passed",
+    "format": "328_files_passed",
+    "mypy": "64_files_passed_including_7_scripts",
+    "ui": "7_T081_cases_current_unchanged_UI_bytes",
+    "source_wheel_container_identity": "equal"
+  },
+  "versions": {
+    "jinja2": "3.1.6",
+    "langchain": "1.4.7",
+    "langchain-core": "1.7.0",
+    "langchain-ollama": "1.1.0",
+    "langgraph": "1.2.18",
+    "mcp": "2.3.0",
+    "ollama": "0.6.3",
+    "pydantic": "2.14.1",
+    "tokenizers": "0.23.3",
+    "python": "3.12.14",
+    "uv": "0.12.5"
+  },
+  "identity_snapshot": {
+    "binding_hash": "ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c",
+    "code_hash": "96f68f67977119dbf7a0719467200686b31744613042d1ec7fbbea69c719286e",
+    "legacy_wires": {
+      "finish_only_history": "fae805a011d4c73d342661d90662b4bee1050ebb82d26debcf47f719d63fc6ac",
+      "one_result": "6c9c5eda9051726d7dd4f6e61b9436d112d98b720acec7b1e20b72db71cc425b",
+      "parallel_results": "83163df265a9c11e8ee9b9b4c89ea6da5d7ffaf527a0973edcca03727ab721bd",
+      "repeated_context_format": "25415720a21c31378333f240569982c631b47db920f1e3946e123740b518d32c",
+      "simple_tools": "1b6171e27271104df7f52566120c572eec1d8c4a7dd33a8feaf0578a5f14ea77"
+    },
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "packaged_files": {
+      "agent_plan": "fdfcbef6e9b49fefcc432f8f8402e4da6ee8e457135a9c3a4e4fd0db73b4d513",
+      "copy_policy": "1f0c550aa039c9a8a4ab7bf4ce14b52793075b46b2d18833c3188356f73a7bfc",
+      "legacy_agent": "eebe1abf7fb019fd2dcd3fd3cfe3aac9d092a48f8327adf016a6ccfc8d962622",
+      "model": "934f8321de32fb59cc27b546f11b134a1a4c8945bf74b8b819a848f8a60be8e6",
+      "native_plan": "5515083de30b40b4b81deb761b5afa18289481d2a13b033df898e92925f6114d",
+      "required_gaps": "75dbb22ebcf4dc5da821f191f965f38cfaec91776e9c0ce83ed2c011a73c89a8"
+    },
+    "profile_hash": "ad3f1a0de015b1b9726e83fa08bd8ab8220afe809d9d61730f9d2970c82147b5",
+    "recipe_hash": "f0933cd6d6971099d1b1714c31841422049429b462ae6b1a49e9220c6876c92a",
+    "schemas": {
+      "CapabilityQualification": "d83f12ad0c763a51f9e844db0f8a175c4b1f428b024cdaad311f4406880d77cc",
+      "CounterQualification": "32ed9e9fda5d9d829028e4d6901a88756ff7c0976f0c18654885aae56db5317e",
+      "InvestigationCheckpoint": "d2a173b63747e2aa3c93892809c4c0feb3362f4fd7f340c0b02d8f97e642c8dd",
+      "InvestigationResult": "86545ecc389a58eaa7e87f6918ed53a6712ffbed9f613662a174afa5c9e7ce02",
+      "RunProvenance": "afb63fd52747b6b9f89cdda77eb1090257c4a22416e6c8fa55a7b42d2c2ef0e0",
+      "SavedCall": "0622248984be2ffe1f92f7e9a747bf8422fe6a4cfb044fc584a5a09b028b5372",
+      "SynthesisCapabilityQualification": "6db2db49e26e900cc75909955eae3ac785bf50aae6f2c2b1df9d0c4891f3b832",
+      "TaskRecord": "8d05a67e181e4b64218668cf32817ac3d74f9ef721d3632f72cc8ff34552d5be"
+    },
+    "versions": {
+      "jinja2": "3.1.6",
+      "langchain": "1.4.7",
+      "langchain-core": "1.7.0",
+      "langchain-ollama": "1.1.0",
+      "langgraph": "1.2.18",
+      "mcp": "2.3.0",
+      "ollama": "0.6.3",
+      "pydantic": "2.14.1",
+      "tokenizers": "0.23.3"
+    },
+    "wires": {
+      "finish_only_history": "ffbff0978dbd6ee51c9dd44e250925ae72f01daa84ed0b87061ec2cc662798ad",
+      "one_result": "6c9c5eda9051726d7dd4f6e61b9436d112d98b720acec7b1e20b72db71cc425b",
+      "parallel_results": "83163df265a9c11e8ee9b9b4c89ea6da5d7ffaf527a0973edcca03727ab721bd",
+      "repeated_context_format": "25415720a21c31378333f240569982c631b47db920f1e3946e123740b518d32c",
+      "simple_tools": "1b6171e27271104df7f52566120c572eec1d8c4a7dd33a8feaf0578a5f14ea77"
+    }
+  },
+  "wheel": {
+    "path": "experiments/investigate-scoped-distribution/20261104-v1/dist/research_discovery_assistant-0.1.0-py3-none-any.whl",
+    "sha256": "246735f90a8b67f6cd82bac87bf71f4f1cd62bbda2a2ddbf8323db1155ec6427"
+  },
+  "build_log": {
+    "path": "experiments/investigate-scoped-distribution/20261104-v1/wheel-build-final.log",
+    "sha256": "2eb7107358b5782ff1aaa13b75a7a3d4ebfb56cb384a93f2a2087e1a228461fa"
+  },
+  "wheel_install_log": {
+    "path": "experiments/investigate-scoped-distribution/20261104-v1/wheel-install-final.log",
+    "sha256": "129a1a8fd067dca2158f2a745313dfa0b9ff3766f9dc393402a43748bd1b906b"
+  },
+  "installed_passive_result": {
+    "path": "experiments/investigate-scoped-distribution/20261104-v1/installed-passive-final.json",
+    "sha256": "30bdb157e6abc33d95b9eb3c8829b7dbd39c89daab58238af3944d27ff481959"
+  },
+  "installed_scoped_log": {
+    "path": "experiments/investigate-scoped-distribution/20261104-v1/installed-fixtures-final.log",
+    "sha256": "cd1aa001588d34de7e3986a03f37b2f43839eac591562a16cedd3991f376e2be"
+  },
+  "container_passive_result": {
+    "path": "experiments/investigate-scoped-distribution/20261104-v1/container-passive-final.json",
+    "sha256": "30bdb157e6abc33d95b9eb3c8829b7dbd39c89daab58238af3944d27ff481959"
+  },
+  "container_build_log": {
+    "path": "experiments/investigate-scoped-distribution/20261104-v1/container-build-final.log",
+    "sha256": "ca2a4c9db7387221532b502854fef1d77e0f7519729f9a0dbf0d2d0baa8e2a52"
+  },
+  "container": {
+    "base": "sha256:73ef44c40b2d2557815fd9dbd6e9a7794d125571b15fdffc70fbcd96d1ce0d1a",
+    "image": "sha256:a059c46a14f53d52283342f69dfe67eba9b56b50c0c3f92c8ec172829154bca5",
+    "architecture": "arm64",
+    "build": "offline_existing_locked_dependency_base_plus_application_wheel_not_fresh_registry_build",
+    "runtime": {
+      "network": "none",
+      "root": "read_only",
+      "user": "65534:65534",
+      "memory_mib": 512,
+      "cpu": 1,
+      "pids": 64,
+      "capabilities": "all_dropped",
+      "new_privileges": false,
+      "temporary_space_mib": 64
+    }
+  },
+  "environment": {
+    "path": "/private/tmp/rda-scoped-wheel-check-20261104",
+    "construction": "cloned_disposable_shell_then_materialized_existing_locked_dependencies_removed_source_dependency_pth_application_only_wheel_reinstall",
+    "dependency_versions": {
+      "path": "experiments/investigate-scoped-distribution/20261104-v1/installed-versions.json",
+      "sha256": "d1104ddc3e8b09449030d9cd2b9afd2a52e81af602d1134cebb95a61b6864a29"
+    },
+    "source_versions": {
+      "path": "experiments/investigate-scoped-distribution/20261104-v1/source-versions.json",
+      "sha256": "d1104ddc3e8b09449030d9cd2b9afd2a52e81af602d1134cebb95a61b6864a29"
+    },
+    "dependency_version_differences": {},
+    "network_acquisition": false
+  },
+  "harness_setup_corrections": [
+    "first_temporary_build_cache_lacked_pinned_backend_existing_user_cache_used_offline",
+    "fresh_offline_resolution_lacked_distro_index_metadata_reused_and_materialized_exact_existing_locked_dependencies",
+    "audit_guard_distinguishes_tokenizers_models_code_from_data_model_assets",
+    "runtime_metadata_probe_merges_existing_synthesis_binding_before_scope_validation",
+    "final_README_metadata_rebuild_preserves_all_application_resource_bytes",
+    "final_passive_audit_uses_explicit_plan_path_after_geometry_loop_local_variable_shadow"
+  ],
+  "prior_pins": {
+    "path": "experiments/investigate-scoped-distribution/20261104-v1/prior-pins.json",
+    "sha256": "85c3af6f9d3180cd8fea9d951624c7aba3abbefe20a6a3b849d9414420bde8be",
+    "unchanged": 1435
+  },
+  "archived_documents": {
+    "path": "experiments/investigate-scoped-distribution/20261104-v1/archived-documents.json",
+    "sha256": "bd62c61db7e82f84a3991b0605524bf0d5c3ff6bbb63cdcc45e1ff78732d1612",
+    "count": 3
+  },
+  "historical_bundles": {
+    "T043": {
+      "citations": 2,
+      "completeness": "insufficient",
+      "findings": 0,
+      "gaps": 1,
+      "semantic_review": "unreviewed",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 12621,
+        "model_calls": 2,
+        "output_tokens": 573,
+        "tool_attempts": 1,
+        "unresolved": 1
+      }
+    },
+    "T049": {
+      "citations": 2,
+      "completeness": "insufficient",
+      "findings": 0,
+      "gaps": 1,
+      "semantic_review": "unreviewed",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 12434,
+        "model_calls": 2,
+        "output_tokens": 2109,
+        "tool_attempts": 1,
+        "unresolved": 1
+      }
+    },
+    "T066": {
+      "citations": 2,
+      "completeness": "insufficient",
+      "findings": 0,
+      "gaps": 1,
+      "semantic_review": "unreviewed",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 5826,
+        "model_calls": 2,
+        "output_tokens": 278,
+        "tool_attempts": 1,
+        "unresolved": 0
+      }
+    },
+    "T071": {
+      "citations": 2,
+      "completeness": "insufficient",
+      "findings": 0,
+      "gaps": 1,
+      "semantic_review": "unreviewed",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 5883,
+        "model_calls": 2,
+        "output_tokens": 276,
+        "tool_attempts": 1,
+        "unresolved": 0
+      }
+    },
+    "T076": {
+      "citations": 2,
+      "completeness": "partial",
+      "findings": 1,
+      "gaps": 3,
+      "semantic_review": "unreviewed",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 5887,
+        "model_calls": 2,
+        "output_tokens": 343,
+        "tool_attempts": 1,
+        "unresolved": 0
+      }
+    }
+  },
+  "diagram": {
+    "path": "docs/diagrams/investigate-scoped-flow.svg",
+    "source": "docs/diagrams/generate_investigate.py",
+    "connectors": "orthogonal_asserted",
+    "visual_qa": "full_canvas_preview_inspected_all_nodes_bottom_labels_no_clipping",
+    "original_diagrams": "unchanged",
+    "preview": {
+      "path": "experiments/investigate-scoped-distribution/20261104-v1/diagram-preview/full-canvas.svg.png",
+      "sha256": "874531e58472b78222ffb1e7b4bd6d5d5a3e70844fb9507630068238fa90428c"
+    },
+    "sha256": "971c81b019ce20a644182025854aeccdda3cf9df7e4ac8f4bd07ac707ab19c44",
+    "source_sha256": "f7b83e0134ffba364fe08dd929406ce63bdc542b43b6410c286f4649fd42b449",
+    "regeneration": "byte_identical"
+  },
+  "prepared_qualification_plan": {
+    "path": "docs/evidence/investigate/scoped-qualification-plan.json",
+    "sha256": "72e3067c1153daa04d475d4fd455da7ea9259aafbf8dba3772fbed47e2290962",
+    "scope_hash": "a99f6a7644e32beb01426320ed9d3e368d59816dd280ad1245adc7289fc724cc",
+    "attempt_id": "c8080f26e0c6466fb978585f79d5327f",
+    "actual_execution": false,
+    "new_exclusive_tested_frozen_committed_harness": "required_future_prerequisite"
+  },
+  "convergence": {
+    "outcome": "tasks_appended",
+    "requirements": 15,
+    "success_statements": 6,
+    "acceptance_scenarios": 13,
+    "existing_tasks": 82,
+    "plan_phases": 8,
+    "constitution_principles": 5,
+    "findings": {
+      "missing": 0,
+      "partial": 1,
+      "contradicts": 0,
+      "unrequested": 0
+    },
+    "severity": {
+      "HIGH": 1
+    },
+    "new_task": "T083",
+    "new_phase": 27,
+    "append_only_prefix_bytes": 118534,
+    "append_only_before_sha256": "a95ffca3cbdc4011d215aeb5f7d21f7bc0692e30e84590eeddd8b433db8c909b",
+    "post_append_sha256": "e3052581c596f96bba54f957089cbcdb047c2c4789b6f4d910ec410574b11fc2",
+    "remaining": "genuine_current_scoped_assessment_after_new_frozen_harness_and_separate_execution_authority",
+    "existing_gates": [
+      "T030_original_baseline",
+      "T031_T020_comparison",
+      "8_Pending_learning_rows"
+    ]
+  },
+  "optional_legacy_smoke": {
+    "path": "experiments/investigate-scoped-distribution/20261104-v1/optional-standard-smoke.json",
+    "sha256": "1b73115cbb1c0e905627c32f79e2327ee3c1754ecd2cc3bccd71d510afbe073f"
+  },
+  "optional_legacy_migration": "not_run_auto_review_rejected_required_readonly_alternative_passed_no_bypass",
+  "real_single": "blocked_absent_genuine_activation_proof",
+  "fixed_default": true,
+  "actual_provider_requests": 0,
+  "source_requests": 0,
+  "real_qualification_writes": 0,
+  "real_task_readiness_declarations": 0,
+  "activation_writes": 0,
+  "actual_comparison_slots": "15_not_started",
+  "human_learning_rows": "8_Pending",
+  "source_semantic_release_gates": "open",
+  "model_provider_runtime_switches": 0,
+  "downloads": 0,
+  "github_workflows_created": 0,
+  "pushes": 0,
+  "releases": 0,
+  "specification_checklist": "16_checked_0_open_unchanged",
+  "extension_hooks": "file_absent",
+  "verification_script": {
+    "path": "experiments/investigate-scoped-distribution/20261104-v1/verify.py",
+    "sha256": "f1fe16b630803ac546a9453062463ca791c2ae55a7e60bd0eedd6fe7d4811858"
+  },
+  "verification_result": {
+    "path": "experiments/investigate-scoped-distribution/20261104-v1/verification.json",
+    "sha256": "de12148af160ff0b28c006bf13eda1362eac4f1f09a22fea50c330b8082bd44f"
+  },
+  "passive_verifier": {
+    "path": "scripts/verify_scoped_installation.py",
+    "sha256": "2caf301484d2de27c8a956c03ccaeb8f996dd518b39ae03c7004d582dadd31ca"
+  },
+  "documentation_links": "checked_local_links_exist"
+}

@@ -707,3 +707,56 @@ No sequence/public-owner smoke/activation runs automatically. T030/T031/T020, fi
 comparison slots and eight Pending human rows retain their gates. Source/semantic/human/release
 acceptance remains open. Constitution/checklist markers and absent hooks stay unchanged. No GitHub
 workflow, push, release, model/provider/runtime switch or source/model acquisition is introduced.
+
+
+## T082 scoped distribution and convergence — 4 November 2026
+
+Application/UI bytes remain T081 source96f68f67…, lock9a3b277e… and checkpointd2a173b6…. Current
+source1855/one real-model deselected and seven UI results remain applicable; packaging/docs/verifier
+work does not repeat an unchanged application suite. The final offline wheel matches source bytes,
+packaged profiles/plans/lock and updated README metadata. A new disposable verification environment
+materializes exact existing locked libraries, removes its source dependency path and installs only
+the app wheel; versions match source. All206 installed scope/metadata/limits/legacy/declaration/
+proof/owner/source/assets/revocation/restart cases pass, with a prefix guard excluding source imports.
+Offline cache misses do not trigger acquisition or upgrades. The final derived arm64 image adds
+only that wheel to the existing locked dependency base, not a fresh registry build of Dockerfile.
+Read-only root, networknone, non-root65534, 1CPU/512MiB/64PIDs, dropped capabilities/no-new-privileges
+and bounded64MiB temporary space preserve deployment bounds. The new passive verifier denies and
+records writes, model assets, database/network/subprocess access, including swallowed attempts.
+Source/installed/container recipe/profile/wire/schema/version identities and five actual historical
+reports agree; missing/stale/corrupt proof leaves fixed default/single blocked and creates no data.
+
+Automatic approval review rejects the optional legacy smoke for its explicit temporary migration.
+It is not run or bypassed. The new read-only verifier covers required CLI/API/UI/identity/history
+checks without any database access. Audit-harness setup fixes distinguish tokenizers.models Python
+code from data/model assets and merge existing synthesis metadata before scoped runtime validation;
+no product validation or expectation is weakened. The first and final wheels differ only in updated
+README metadata; final206 installed cases and passive container checks run on the final wheel.
+Ruff/format328/extended mypy64 pass; CPython3.12.14, uv0.12.5 and dependencies remain unchanged.
+
+README/runbook/current readiness/architecture/evidence now describe actual fixed/guarded-single
+routes. The new shared SVG names technologies, decisions and host-owned model/tool admission,
+shows tool observations returning to the LangChain/LangGraph agent runtime, and preserves the old
+roadmap/fixed diagrams unchanged. Full portrait QA checks bottom/narrow labels via a temporary
+square canvas after Quick Look crops the initial portrait thumbnail. Every connector segment is
+orthogonal. Three exact document preimages and all1435 prior/T081 pins remain intact; old failures,
+unknown charges and T076 partial/unreviewed one finding/two citations/three gaps keep their meaning.
+No old qualification is refreshed and no real scoped epoch, task declaration or proof is created.
+
+T082 prepares only a separate explicit fresh scoped5/10/3/at-most-one original-agent declaration,
+with original question/nine criteria/SYSTEM/FINAL/descriptions/ceilings, expected model/profile/code/
+lock/settings/pilot and a new exclusive tested/frozen/committed harness prerequisite. Its harness
+sequence directory stays outside unclaimed producer epochs so the counter can claim both roots.
+No actual sequence/public-owner smoke/activation/source or model request is performed; later data-only
+publication requires a separate explicit operator action and genuine current T081 proof conditions.
+
+Scoped convergence assesses all15 functional requirements,6 success statements,13 acceptance
+scenarios,82 existing tasks by resulting behavior,8 plan phases and5 constitutional principles.
+No new contradiction/unrequested capability/permission expansion is found. OneHIGH/partial current
+scoped actual-readiness finding traces to INV-006/SC-004, US2/AC1 and T030's scoped subset. The
+converge-only write appends Phase27/T083, preserving all118534 prior task bytes at that operation
+(beforeSHA a95ffca3…, after e3052581…). Implementation then marks T082 complete separately. Existing
+T030 original-baseline and T031/T020 comparison obligations are not duplicated or rewritten; all15
+comparison slots and8 Pending learning rows keep their gates. No source/semantic/human/release pass
+or baseline/frozen-T019 acceptance is inferred. Sixteen checklist markers and absent hooks remain
+unchanged. No workflow, push, release, download or provider/model/runtime switch occurs.

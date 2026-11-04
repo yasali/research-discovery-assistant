@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1880" viewBox="0 0 1400 1880" role="img" aria-labelledby="title desc">
+<title id="title">Current routes: fixed baseline and guarded single agent</title>
+<desc id="desc">CLI or UI input is host-validated. Fixed stays default. Conditional single admission requires the scoped proof and current checks. A guarded LangChain agent uses local Ollama native decisions and frozen tools until finish. Host source checks precede reports.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#255a8a"/></marker></defs>
+<rect width="1400" height="1880" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="40" y="48" font-size="28" font-weight="700" fill="#193149" text-anchor="start">Current routes: fixed baseline and guarded single agent</text>
+<text x="40" y="80" font-size="16" font-weight="400" fill="#52677b" text-anchor="start">IMPLEMENTED SOFTWARE  ·  Fixed is default; genuine scoped activation is currently absent</text>
+<rect x="490" y="120" width="420" height="95" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="700.0" y="150" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">CLI / Jinja2 + JavaScript UI</text>
+<text x="700.0" y="178" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Question, frozen corpus and explicit mode</text>
+<rect x="490" y="260" width="420" height="110" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="700.0" y="290" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">FastAPI / Pydantic + host</text>
+<text x="700.0" y="318" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Validate inputs; assign trusted owner</text>
+<text x="700.0" y="343" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Keep limits and permissions host-owned</text>
+<polyline points="700,215 700,260" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polyline points="700,370 700,410" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<polygon points="700,410 870,470 700,530 530,470" fill="#fff7e7" stroke="#b18a3c" stroke-width="1.5"/>
+<text x="700" y="464" font-size="18" font-weight="700" fill="#193149" text-anchor="middle">Selected mode?</text>
+<text x="700" y="488" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Fixed is the default</text>
+<polyline points="530,470 240,470 240,610" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="258" y="575" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">FIXED · DEFAULT</text>
+<polyline points="870,470 940,470 940,545" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="1025" y="515" font-size="15" font-weight="400" fill="#255a8a" text-anchor="middle">EXPLICIT SINGLE</text>
+<rect x="60" y="610" width="360" height="150" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="240.0" y="640" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Python fixed workflow</text>
+<text x="240.0" y="668" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Frozen search / bounded evidence pack</text>
+<text x="240.0" y="693" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Synthesis when admissible</text>
+<text x="240.0" y="718" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Deterministic partial fallback</text>
+<polygon points="940,545 1150,620 940,695 730,620" fill="#fff7e7" stroke="#b18a3c" stroke-width="1.5"/>
+<text x="940" y="614" font-size="18" font-weight="700" fill="#193149" text-anchor="middle">Single admission valid?</text>
+<text x="940" y="638" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Proof + current checks</text>
+<polyline points="1150,620 1200,620" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="1175" y="600" font-size="15" font-weight="400" fill="#255a8a" text-anchor="middle">NO</text>
+<rect x="1200" y="560" width="170" height="150" rx="10" fill="#fff7e7" stroke="#b18a3c" stroke-width="1.5"/>
+<text x="1285.0" y="590" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Unavailable</text>
+<text x="1285.0" y="618" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Single blocked</text>
+<text x="1285.0" y="643" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">No task created</text>
+<text x="1285.0" y="668" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">No dispatch</text>
+<polyline points="940,695 940,780" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="960" y="742" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">YES</text>
+<rect x="730" y="780" width="420" height="140" rx="10" fill="#edf3fb" stroke="#92aecf" stroke-width="1.5"/>
+<text x="940.0" y="810" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">LangChain create_agent</text>
+<text x="940.0" y="838" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Scoped recipe / host-owned middleware</text>
+<text x="940.0" y="863" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">LangGraph loop; original root budget</text>
+<text x="940.0" y="888" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Task-only state and replay fences</text>
+<polyline points="940,920 940,1000" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="950" y="965" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">model permit + reservation</text>
+<rect x="730" y="1000" width="420" height="110" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="940.0" y="1030" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">HTTPX → Ollama / Qwen3</text>
+<text x="940.0" y="1058" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Bounded native action / finish JSON</text>
+<text x="940.0" y="1083" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Provider identity + raw usage checked</text>
+<polyline points="940,1110 940,1175" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="955" y="1155" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">native decision</text>
+<polygon points="940,1175 1120,1235 940,1295 760,1235" fill="#fff7e7" stroke="#b18a3c" stroke-width="1.5"/>
+<text x="940" y="1229" font-size="18" font-weight="700" fill="#193149" text-anchor="middle">Selected action?</text>
+<text x="940" y="1253" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Research / finish</text>
+<polyline points="1120,1235 1265,1235 1265,1340" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="1270" y="1215" font-size="15" font-weight="400" fill="#255a8a" text-anchor="middle">RESEARCH</text>
+<text x="1280" y="1315" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">tool permit</text>
+<rect x="1160" y="1340" width="210" height="160" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="1265.0" y="1370" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">LangChain tools</text>
+<text x="1265.0" y="1398" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">ResearchTools</text>
+<text x="1265.0" y="1423" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">SQLite FTS5</text>
+<text x="1265.0" y="1448" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Verified source IDs</text>
+<text x="1265.0" y="1473" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Frozen local text</text>
+<polyline points="1370,1420 1385,1420 1385,850 1150,850" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="1265" y="910" font-size="15" font-weight="400" fill="#255a8a" text-anchor="middle">tool observations</text>
+<polyline points="940,1295 940,1380 700,1380 700,1445" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="955" y="1345" font-size="15" font-weight="400" fill="#255a8a" text-anchor="start">FINISH</text>
+<rect x="450" y="1445" width="500" height="120" rx="10" fill="#f5f8fb" stroke="#c8d5e1" stroke-width="1.5"/>
+<text x="700.0" y="1475" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">Application evidence checks</text>
+<text x="700.0" y="1503" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Producing-call citations; source/version/hash</text>
+<text x="700.0" y="1528" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Partial / failed / cancelled stays explicit</text>
+<polyline points="60,685 35,685 35,1505 450,1505" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<text x="230" y="1485" font-size="15" font-weight="400" fill="#255a8a" text-anchor="middle">fixed result / retained evidence</text>
+<polyline points="700,1565 700,1660" fill="none" stroke="#255a8a" stroke-width="2.3" stroke-linejoin="miter" marker-end="url(#arrow)"/>
+<rect x="400" y="1660" width="600" height="130" rx="10" fill="#eef7f2" stroke="#8cb8a0" stroke-width="1.5"/>
+<text x="700.0" y="1690" font-size="20" font-weight="700" fill="#193149" text-anchor="middle">SQLite journal + CAS artifacts</text>
+<text x="700.0" y="1718" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">UI / CLI status, trace, report and portable bundle</text>
+<text x="700.0" y="1743" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Recover original scope, owner, deadline + usage</text>
+<text x="700.0" y="1768" font-size="18" font-weight="400" fill="#193149" text-anchor="middle">Structural citation checks; separate semantic review</text>
+<text x="60" y="850" font-size="18" font-weight="700" fill="#193149" text-anchor="start">Two distinct readiness checks</text>
+<text x="60" y="878" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Availability reads bounded proof bytes.</text>
+<text x="60" y="903" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Admission also verifies qualifiers, assets and sources.</text>
+<text x="60" y="928" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">The real activation proof is currently absent.</text>
+<text x="60" y="1030" font-size="18" font-weight="700" fill="#193149" text-anchor="start">Input to the model</text>
+<text x="60" y="1058" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Question, native definitions and supplied tool text.</text>
+<text x="60" y="1083" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Scope, owner and budgets stay outside tool arguments.</text>
+<text x="60" y="1108" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Source text cannot grant permissions.</text>
+<text x="60" y="1210" font-size="18" font-weight="700" fill="#193149" text-anchor="start">Host control at every dispatch</text>
+<text x="60" y="1238" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Check / reserve each model call and tool attempt.</text>
+<text x="60" y="1263" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Revocation or exhausted capacity stops new work.</text>
+<text x="60" y="1288" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Known and unknown usage remains charged.</text>
+<text x="60" y="1840" font-size="17" font-weight="400" fill="#52677b" text-anchor="start">Simplified overview. Fixed details remain in discover-flow.svg. Coordinate workers and saved preferences are later scope.</text>
+</g>
+</svg>

@@ -1,4 +1,4 @@
-# Local Discover runbook
+# Local Research Discovery Assistant runbook
 
 Use Python 3.12.14 and uv 0.12.5 from the repository root. No Spec Kit, sibling-project or model
 upgrade is required. Explicit setup installs the locked application environment:
@@ -12,6 +12,34 @@ uv run research-discovery-assistant doctor --json
 `doctor` reads versions/path presence; it does not connect to storage/providers, migrate, acquire
 assets or infer. Missing data/model readiness is expected on a clean checkout.
 
+## Current fixed / single availability
+
+```bash
+uv run --locked --no-sync research-discovery-assistant modes --json
+uv run --locked --no-sync research-discovery-assistant modes --settings /absolute/path/to/local.toml --json
+```
+
+These commands, `GET /api/modes` and the UI availability read inspect bounded stored proof and
+referenced records, without database access, model-asset loading, provider requests or provisioning.
+Fixed remains default. Real single remains `single_mode_not_ready`: the current code has no genuine
+fresh scoped activation proof. Document approval, an old native receipt or T076's partial candidate
+cannot enable it. No settings/request field chooses the trusted scope, profile, owner or host budget.
+
+Once separately qualified and explicitly activated, the sole supported recipe is the frozen pilot,
+required-gap synthesis-2048 path with ordinary local-user ownership and original-or-stricter limits.
+Creation/execution/recovery independently check current qualifiers, model assets and source bytes.
+Availability is configured readiness; it does not replace full admission. Missing/corrupt/stale/
+revoked proof blocks new work. Recovery retains the original scope, owner, deadline and ledger;
+it cannot adopt a new active scope or resend uncertain work. Saved reads remain passive after
+revocation and diagnostic local-agent-check roots remain isolated from ordinary API owners.
+
+See [current readiness](investigate-scoped-readiness.md), [source verification](evidence/investigate/public-single.md)
+and [installed/container verification](evidence/investigate/scoped-distribution.md). The next
+[scoped qualification plan](investigate-scoped-qualification-plan.md) is preparation only and
+requires a new tested/frozen/committed exclusive harness before separately authorized requests.
+The diagnostic commands in the historical sections below record earlier contracts; they do not
+refresh current readiness or authorize repeating an old sequence.
+
 ## Reproduce software checks without source/model downloads
 
 ```bash
@@ -19,8 +47,13 @@ uv run --locked --no-sync ruff check .
 uv run --locked --no-sync ruff format --check .
 uv run --locked --no-sync mypy src/research_assistant
 uv run --locked --no-sync pytest -q
-node --check src/research_assistant/static/app.js
+node --test tests/ui/*.test.cjs
 ```
+
+On macOS, a long verification run can use `caffeinate -i uv run --locked --no-sync pytest -q -x`
+to hold a temporary idle-sleep assertion for that process. Machine suspension can expire the
+application's original wall-clock deadlines; verification must not extend/reset those deadlines
+or change expectations to hide an interrupted run.
 
 The fixtures explicitly create isolated synthetic corpora/journals, inspect/export citations and
 exercise cancellation/crash recovery. Actual-model/live-source markers are excluded. The installed
@@ -119,8 +152,11 @@ docker run --rm --read-only --network none research-discovery-assistant:local do
 The image pins Python/uv manifests and locked runtime packages and contains no research/model bytes.
 It defaults to read-only diagnostics. Use native local serving for the verified UI/model deployment;
 the loopback model policy is unchanged and no public/container listener exception is included.
-The image includes all six model/agent profile, probe and policy configuration files required by
-the package. GitHub Actions workflows are prohibited; run verification locally. Current Investigate
+The image includes the packaged model/agent profiles and native/copy/agent plans. The current
+[offline distribution check](evidence/investigate/scoped-distribution.md) derives an image from an
+already cached locked dependency base, adds only the application wheel and runs with network off,
+read-only root, non-root user, bounded CPU/memory/PIDs and temporary space. It does not claim a
+fresh registry build of this Dockerfile. Model/source assets are not included. GitHub Actions workflows are prohibited; run verification locally. Current Investigate
 software reproduction and its separate open model/research gates are recorded in
 [Investigate acceptance](evidence/investigate/acceptance.md).
 
@@ -264,8 +300,9 @@ now route CLI/API requests and saved reads by the recorded mode, with fixed as t
 and single API creation/resume return `single_mode_not_ready` before scheduling or provisioning.
 The UI disables single with an explanation; saved single status/trace/exports remain passive and
 do not require current model assets. Enabling execution requires a later evidence-backed acceptance
-change, as well as compatible qualification; there is no settings bypass. The current software suite has 688 passing Python tests
-and seven passing UI fixtures; see [software acceptance](evidence/investigate/acceptance.md). No actual inference occurred. Code changes invalidate qualification
+change, as well as compatible qualification; there is no settings bypass. The historical T021 record has 688 passing Python tests
+and seven UI fixtures; current source/distribution checks are linked above. That controls checkpoint
+performed no actual inference. Code changes invalidate qualification
 until explicitly refreshed. Scientific/source and human gates remain open.
 
 GitHub Actions workflows must not be created. Run verification locally; no remote CI is part of this checkpoint.
