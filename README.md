@@ -22,7 +22,9 @@ current qualification/source checks and owner/budget boundaries. [Distribution e
 records installed-wheel and offline read-only container checks. T076's [one actual candidate](docs/evidence/investigate/required-gaps-trial.md)
 passed its original structural criteria with a partial, semantically unreviewed report. It does not
 supply current scoped qualification, baseline/comparison acceptance, scientific review or human
-learning evidence. Later qualification is [prepared separately](docs/investigate-scoped-qualification-plan.md).
+learning evidence. The first [scoped assessment](docs/evidence/investigate/scoped-qualification-trial.md)
+was rejected after an original native root deadline was missed. Qualification now checks original
+owned journals as well as producer records; a separately declared fresh assessment is still required.
 
 The package, evidence/control services, bounded source adapters, frozen search and fixed cited
 comparison interface are implemented. Available commands:

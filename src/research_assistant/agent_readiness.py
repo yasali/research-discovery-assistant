@@ -54,7 +54,7 @@ from research_assistant.single_readiness import (
     require_current_scope,
     scoped_readiness_root,
 )
-from research_assistant.storage import ACTIVE, Store, migrate
+from research_assistant.storage import ACTIVE, StorageError, Store, migrate
 
 
 class CounterQualification(Record):
@@ -207,6 +207,10 @@ def load_agent_qualification(settings: Settings, counter: AgentCounter) -> Count
             )
         ):
             raise ValueError("stale counter qualification")
+        if counter.readiness_scope is not None:
+            from research_assistant.qualification_deadlines import verify_counter_deadlines
+
+            verify_counter_deadlines(result)
         return receipt
     except Exception:
         raise ModelError("agent_counter_not_qualified") from None
@@ -451,6 +455,11 @@ async def smoke_agent_counter(
                     )
                 except BudgetError as error:
                     probes[index].update(status="failed", reconciliation_error=error.code)
+                if probes[index]["status"] == "passed":
+                    try:
+                        ledger.remaining_seconds(task.task_id, task.owner_id)
+                    except BudgetError as error:
+                        probes[index].update(status="failed", error=error.code)
             probes[index].update(
                 actual_input=actual_input,
                 actual_output=actual_output,
@@ -468,12 +477,23 @@ async def smoke_agent_counter(
     cancelled = cancelled or current.status == "cancelled"
     passed = passed and not cancelled
     if current.status in ACTIVE:
-        store.transition_task(
-            task.task_id,
-            task.owner_id,
-            "cancelled" if cancelled else "partial" if passed else "failed",
-            code="counter_probe_only" if passed else "counter_probe_failed",
-        )
+        try:
+            store.transition_task(
+                task.task_id,
+                task.owner_id,
+                "cancelled" if cancelled else "partial" if passed else "failed",
+                code="counter_probe_only" if passed else "counter_probe_failed",
+                requires_active_deadline=passed,
+            )
+        except StorageError as error:
+            if not passed:
+                raise
+            passed = False
+            probes[-1].update(status="failed", error=error.code)
+            current = store.get_task(task.task_id, task.owner_id)
+            cancelled = current.status == "cancelled"
+            if current.status in ACTIVE:
+                store.transition_task(task.task_id, task.owner_id, "failed", code=error.code)
     report.update(
         status="cancelled" if cancelled else "passed" if passed else "failed",
         qualification_saved=passed and qualify,

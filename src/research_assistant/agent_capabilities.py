@@ -713,6 +713,10 @@ def load_capability_qualification(
             )
         ):
             raise ValueError("unqualified native capability")
+        if counter.readiness_scope is not None:
+            from research_assistant.qualification_deadlines import verify_native_deadlines
+
+            verify_native_deadlines(result)
         return receipt
     except Exception:
         raise ModelError("agent_native_capability_not_qualified") from None
@@ -1131,6 +1135,14 @@ async def run_capability_probes(
                 except BudgetError as error:
                     row.update(status="failed", reconciliation_error=error.code)
                     report["stop_code"] = error.code
+                if row["status"] != "cancelled":
+                    try:
+                        book.remaining_seconds(task.task_id, task.owner_id)
+                    except BudgetError as error:
+                        if row.get("error"):
+                            row["preceding_error"] = row["error"]
+                        row.update(status="failed", error=error.code)
+                        report["stop_code"] = error.code
             row["unknown_usage"] = reserved and (actual_input is None or actual_output is None)
             if row["unknown_usage"] and report["stop_code"] is None:
                 report["stop_code"] = "model_usage_unavailable"
@@ -1139,18 +1151,28 @@ async def run_capability_probes(
                 row.update(status="cancelled", error="task_inactive")
                 report["stop_code"] = "task_inactive"
             if current.status in ACTIVE:
-                service.store.transition_task(
-                    task.task_id,
-                    task.owner_id,
-                    "partial"
-                    if row["status"] == "passed"
-                    else "cancelled"
-                    if row["status"] == "cancelled"
-                    else "failed",
-                    code="capability_probe_only"
-                    if row["status"] == "passed"
-                    else "capability_probe_failed",
-                )
+                try:
+                    service.store.transition_task(
+                        task.task_id,
+                        task.owner_id,
+                        "partial"
+                        if row["status"] == "passed"
+                        else "cancelled"
+                        if row["status"] == "cancelled"
+                        else "failed",
+                        code="capability_probe_only"
+                        if row["status"] == "passed"
+                        else "capability_probe_failed",
+                        requires_active_deadline=row["status"] == "passed",
+                    )
+                except StorageError as error:
+                    row.update(status="failed", error=error.code)
+                    report["stop_code"] = error.code
+                    current = service.store.get_task(task.task_id, task.owner_id)
+                    if current.status in ACTIVE:
+                        service.store.transition_task(
+                            task.task_id, task.owner_id, "failed", code=error.code
+                        )
             row.update(
                 actual_input=actual_input,
                 actual_output=actual_output,

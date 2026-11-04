@@ -515,10 +515,21 @@ class Store:
         )
 
     def transition_task(
-        self, task_id: str, owner_id: str, status: TaskStatus, *, code: str | None = None
+        self,
+        task_id: str,
+        owner_id: str,
+        status: TaskStatus,
+        *,
+        code: str | None = None,
+        requires_active_deadline: bool = False,
     ) -> TaskRecord:
         with self.transaction(write=True) as connection:
             task = self._task(connection, task_id, owner_id)
+            if requires_active_deadline:
+                if task.status not in ACTIVE or task.status == "queued":
+                    raise StorageError("task_inactive")
+                if datetime.now(UTC) >= task.deadline_at:
+                    raise StorageError("deadline_exhausted")
             if task.status == status:
                 return task
             if status not in TRANSITIONS.get(task.status, set()):

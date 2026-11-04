@@ -641,6 +641,8 @@ def publish_single_activation(
         require_current_scope(scope, settings)
         if _read_refs(settings, proof) != raw:
             raise ValueError("activation_changed_during_verification")
+        # Recheck original owned probe journals after all other potentially slow verification.
+        runner.qualify()
         # All verification precedes either proof write; publication never changes source/code.
         body = canonical_json(proof).encode()
         pointer = activation_path(settings)
