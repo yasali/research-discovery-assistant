@@ -1,0 +1,600 @@
+{
+  "activation_writes": 0,
+  "actual_artifacts_count": 178,
+  "actual_artifacts_manifest_hash": "0f24eb157b359806a970850ecd0f48e5b5f3d365c5bcb451a1ea9750a49aa8c2",
+  "all_HTTP_statuses": [
+    200
+  ],
+  "baseline_comparison": "blocked",
+  "binding_hash": "ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c",
+  "chat_dispatch_attempts": 20,
+  "checkpoint": "T085",
+  "code_hash": "fc2a983109940977b6ddd4197a8b669ee8b95371093319e7f17522ca97ff80a1",
+  "comparison_slots": "15_not_started",
+  "date": "2026-11-04",
+  "diagnostic_agent": {
+    "citations": 2,
+    "completeness": "partial",
+    "criteria": {
+      "bundle_verified": true,
+      "cited_model_report": true,
+      "known_usage": true,
+      "model_dispatch": true,
+      "model_selected_research": true,
+      "native_finish": true,
+      "no_report_error": true,
+      "partial_scope": true,
+      "supplied_passages": true
+    },
+    "findings": 1,
+    "gaps": 3,
+    "owner_id": "local-agent-check",
+    "semantic_review": "unreviewed",
+    "status": "partial",
+    "task_id": "agent-check:bfce6890dcad4fc686a3fa671e72e594"
+  },
+  "downloads": 0,
+  "execution_declaration_hash": "d2e4d61409aee4dc18096e1f1a15ab5669e9603579f6490855377117bbe63f0f",
+  "files": {
+    "experiments/investigate-deadline-scoped-assessment/20261104-v1/activation-candidate.json": "8cf07ea7731fd516301cbd13832f83262ef3db03db429845069f8ee433cdf9cd",
+    "experiments/investigate-deadline-scoped-assessment/20261104-v1/activation-handoff.json": "cfbcacdb0b860870809f378c184db4ce7156e1fc6d0557bedb150dfdfad3a7f3",
+    "experiments/investigate-deadline-scoped-assessment/20261104-v1/actual-artifacts.json": "0f24eb157b359806a970850ecd0f48e5b5f3d365c5bcb451a1ea9750a49aa8c2",
+    "experiments/investigate-deadline-scoped-assessment/20261104-v1/actual-audit-installed.json": "17c4b028ac5cb04aa2eb6439eb79f1952e14a7d2f0f267355bbd93ec03cef553",
+    "experiments/investigate-deadline-scoped-assessment/20261104-v1/actual-audit-source.json": "17c4b028ac5cb04aa2eb6439eb79f1952e14a7d2f0f267355bbd93ec03cef553",
+    "experiments/investigate-deadline-scoped-assessment/20261104-v1/actual-sequence.stdout.log": "a96a9dd4c459bfd9d7c456acc4b4a48f04801f270db250dd5f015deee168af1b",
+    "experiments/investigate-deadline-scoped-assessment/20261104-v1/audit_actual.py": "e637069ce7d8a63e802da3dfa5855ed9aa14cd9f211263060f7f29e8695e10f1",
+    "experiments/investigate-deadline-scoped-assessment/20261104-v1/committed-preflight.json": "082d07827dd134ac13b97e84a76fcb7d2cec7014b14231cd9db284f12b6ce5e8",
+    "experiments/investigate-deadline-scoped-assessment/20261104-v1/focused-awake.log": "891b4740702f464a47c3f2885ac21e91fc34dfa6c69375c0db6ab7940b8c55c8",
+    "experiments/investigate-deadline-scoped-assessment/20261104-v1/historical-live-after.json": "9e8e665a93324441a97c114aac2465d653183059d02de0f09a46d8817ba49fc4",
+    "experiments/investigate-deadline-scoped-assessment/20261104-v1/historical-live-before.json": "9e8e665a93324441a97c114aac2465d653183059d02de0f09a46d8817ba49fc4",
+    "experiments/investigate-deadline-scoped-assessment/20261104-v1/independent-counterexample.json": "6072146beef217e21072ebe069ae9626ea3f029e8b5fcd705620c766fbdfeee8",
+    "experiments/investigate-deadline-scoped-assessment/20261104-v1/provider-lifecycle.json": "8e41cd9a210f69fafe8f653bbaf3829268b320aff0ba17134314492ab0519516",
+    "experiments/investigate-deadline-scoped-assessment/20261104-v1/python-full-denied-fixture.log": "8b84e8064bcdef6938e247b6c25dbbdf699df50af468d48b80e3d4e824fe00b2",
+    "experiments/investigate-deadline-scoped-assessment/20261104-v1/run_declared_sequence.py": "0b2efdc63bf0abd6b10769399ed7563ca624c5559d8b82c17a5c2b66b867adfe",
+    "experiments/investigate-deadline-scoped-assessment/20261104-v1/software-fixture-denial.json": "8254c23529ae95c149789609cd39abfc678ffdf2a9231a7f4a4e006235ce5d06",
+    "experiments/investigate-deadline-scoped-assessment/20261104-v1/verification-before-io.json": "f702b2676d89628162b42c2072b6c7decb6e6589e363ffb1faea49aa2068fd68"
+  },
+  "github_workflows": 0,
+  "harness_commit": "bcc84ddc657550010ec2dc14904ee11232a61e88",
+  "harness_hash": "7951e332060fa651f7bddbc2cadb11833d7685ea0837fea87b806e64d0acd1c1",
+  "historical": {
+    "T066": {
+      "manifest_hash": "c55f814deb43917cfefa57f013847a33bf581838eeab7ec87183e79d88c4ee22",
+      "packaging": 4,
+      "pins": 832
+    },
+    "T071": {
+      "manifest_hash": "de54e97c09a267eec9c0255a4000c64078eec3ad4dabf76c1bd1e86b85b141db",
+      "packaging": 4,
+      "pins": 994
+    },
+    "T076": {
+      "manifest_hash": "d49bd7421f4697845ba07cf36e24cba8c43a96cb0f185505a46b112dff01206a",
+      "packaging": 4,
+      "pins": 1173
+    },
+    "T083": {
+      "manifest_hash": "92d542168c270a41092eba31faa23ee23b004261e2dffc543beffe23248a57bb",
+      "packaging": 4,
+      "pins": 1493
+    },
+    "T084": {
+      "manifest_hash": "1814f7a2e155604939d94e133c423e146bc27f03612aabb3bdcd4424b930ddf6",
+      "packaging": 4,
+      "pins": 1701
+    }
+  },
+  "human_learning": "8_Pending",
+  "independent_original_journals": 15,
+  "intent_hash": "307f17926f8fe198990795930a7031a99613ee280a85a40dd4346a032fae5808",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "old_actual_history": "T083_consumed_rejected_unchanged;_five_older_live_bundles_journals_exact_including_T043_T049_unresolved",
+  "original_deadline_violations": [],
+  "phase_results": [
+    {
+      "criteria": null,
+      "finished_at": "2026-11-04T20:01:16.418956+00:00",
+      "journal_roots": [
+        {
+          "created_at": "2026-11-04T20:00:46.857241+00:00",
+          "deadline_at": "2026-11-04T20:02:46.857241+00:00",
+          "latest_reconciliation": "2026-11-04T20:01:10.416057+00:00",
+          "original_deadline_met": true,
+          "owner_id": "local-agent-counter",
+          "reservations_hash": "4ed8599b06c2e04c6eff02572b2efd3e2a3abd5f4c706c5950f081304ec18a27",
+          "status": "partial",
+          "task_hash": "18ce27a261ecdbebcd63859f8ba65fd280e628724ee551b3082f12410f82e339",
+          "task_id": "counter-task:c9a81b7364a948538ee32594c13d8f64",
+          "usage": {
+            "accounting": "reported_and_reserved",
+            "input_tokens": 14849,
+            "model_calls": 5,
+            "output_tokens": 70,
+            "tool_attempts": 0,
+            "unresolved": 0
+          }
+        }
+      ],
+      "name": "counter",
+      "planned_model_calls": 5,
+      "probe_outcomes": [],
+      "producer_status": "passed",
+      "record": "experiments/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/readiness-epochs/30b86795e48e0b94f8d92e7a42f9fd569f36f59bcb6a2197965e649ebd18cc71/agent-counter-smoke/c9a81b7364a948538ee32594c13d8f64/result.json",
+      "result_hash": "db85c18381d026a1b6d041e12bc89ec11e54967248a43dfda671b065bedcc103",
+      "started_at": "2026-11-04T20:00:46.398945+00:00",
+      "status": "passed",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 14849,
+        "model_calls": 5,
+        "output_tokens": 70,
+        "tool_attempts": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "criteria": null,
+      "finished_at": "2026-11-04T20:02:29.436831+00:00",
+      "journal_roots": [
+        {
+          "created_at": "2026-11-04T20:01:24.051847+00:00",
+          "deadline_at": "2026-11-04T20:03:24.051847+00:00",
+          "latest_reconciliation": "2026-11-04T20:01:33.644309+00:00",
+          "original_deadline_met": true,
+          "owner_id": "local-capability",
+          "reservations_hash": "8d311bd8bd9b521ab347768d8a8b2bf9daa018af91c2e8b6b9fb74979ff4e44d",
+          "status": "partial",
+          "task_hash": "b51d2f9b32d385ebd8b671b7ddccb350a12a59f34b706e2ffcc56559cc3b02a9",
+          "task_id": "capability-task:0ae26f32010d43b7b997548a141b8c76:native-search",
+          "usage": {
+            "accounting": "reported_and_reserved",
+            "input_tokens": 3701,
+            "model_calls": 1,
+            "output_tokens": 29,
+            "tool_attempts": 1,
+            "unresolved": 0
+          }
+        },
+        {
+          "created_at": "2026-11-04T20:01:34.641556+00:00",
+          "deadline_at": "2026-11-04T20:03:34.641556+00:00",
+          "latest_reconciliation": "2026-11-04T20:01:37.233791+00:00",
+          "original_deadline_met": true,
+          "owner_id": "local-capability",
+          "reservations_hash": "02738f29bc58b065939d5cd48217c9c762289266f7222d2b86d18d2cf4942194",
+          "status": "partial",
+          "task_hash": "459f1a292ce186c40b4a997435957e481eb5f88ade9d150d387ba17721005d5a",
+          "task_id": "capability-task:0ae26f32010d43b7b997548a141b8c76:native-paper",
+          "usage": {
+            "accounting": "reported_and_reserved",
+            "input_tokens": 3689,
+            "model_calls": 1,
+            "output_tokens": 25,
+            "tool_attempts": 1,
+            "unresolved": 0
+          }
+        },
+        {
+          "created_at": "2026-11-04T20:01:37.783869+00:00",
+          "deadline_at": "2026-11-04T20:03:37.783869+00:00",
+          "latest_reconciliation": "2026-11-04T20:01:40.064795+00:00",
+          "original_deadline_met": true,
+          "owner_id": "local-capability",
+          "reservations_hash": "dfb85eeb355d415f03daddee297919ba0fab0d036eb116988cc9635041051e79",
+          "status": "partial",
+          "task_hash": "abb271644af79680191fc73706df5c2e3867a44488ef85b53f97d8dead29d20b",
+          "task_id": "capability-task:0ae26f32010d43b7b997548a141b8c76:native-passages",
+          "usage": {
+            "accounting": "reported_and_reserved",
+            "input_tokens": 3694,
+            "model_calls": 1,
+            "output_tokens": 38,
+            "tool_attempts": 1,
+            "unresolved": 0
+          }
+        },
+        {
+          "created_at": "2026-11-04T20:01:40.425033+00:00",
+          "deadline_at": "2026-11-04T20:03:40.425033+00:00",
+          "latest_reconciliation": "2026-11-04T20:01:41.528990+00:00",
+          "original_deadline_met": true,
+          "owner_id": "local-capability",
+          "reservations_hash": "48f57be0990621ecbb47c00897708c7b255c6bc945fe93e6fbeedbf210ae300e",
+          "status": "partial",
+          "task_hash": "46f27444ff313a9f3053e3cb9ef0b9c090824cdfef85ad21a4d21fce76fff693",
+          "task_id": "capability-task:0ae26f32010d43b7b997548a141b8c76:native-read",
+          "usage": {
+            "accounting": "reported_and_reserved",
+            "input_tokens": 3689,
+            "model_calls": 1,
+            "output_tokens": 28,
+            "tool_attempts": 1,
+            "unresolved": 0
+          }
+        },
+        {
+          "created_at": "2026-11-04T20:01:41.870866+00:00",
+          "deadline_at": "2026-11-04T20:03:41.870866+00:00",
+          "latest_reconciliation": "2026-11-04T20:01:42.887135+00:00",
+          "original_deadline_met": true,
+          "owner_id": "local-capability",
+          "reservations_hash": "eed44f9c72fdd4315489c39b7e091a22b6bd86b60ae38ec7f670b67d2e257689",
+          "status": "partial",
+          "task_hash": "9724cdaae50e80a2a75efb66ca8e2e149816fa7fcc706be4af66fa9f4540db1a",
+          "task_id": "capability-task:0ae26f32010d43b7b997548a141b8c76:native-frozen-text",
+          "usage": {
+            "accounting": "reported_and_reserved",
+            "input_tokens": 3703,
+            "model_calls": 1,
+            "output_tokens": 27,
+            "tool_attempts": 1,
+            "unresolved": 0
+          }
+        },
+        {
+          "created_at": "2026-11-04T20:01:43.240865+00:00",
+          "deadline_at": "2026-11-04T20:03:43.240865+00:00",
+          "latest_reconciliation": "2026-11-04T20:01:44.850207+00:00",
+          "original_deadline_met": true,
+          "owner_id": "local-capability",
+          "reservations_hash": "11fc4eb36266d3e0d293f38baefa2db926b72595508ac7b8cb956b2ea5385a74",
+          "status": "partial",
+          "task_hash": "f934203ee13b0ef0a1de3b58ea309f1e29e4a586815a3bf3278b92797d3a197a",
+          "task_id": "capability-task:0ae26f32010d43b7b997548a141b8c76:native-parallel",
+          "usage": {
+            "accounting": "reported_and_reserved",
+            "input_tokens": 3708,
+            "model_calls": 1,
+            "output_tokens": 50,
+            "tool_attempts": 2,
+            "unresolved": 0
+          }
+        },
+        {
+          "created_at": "2026-11-04T20:01:45.286155+00:00",
+          "deadline_at": "2026-11-04T20:03:45.286155+00:00",
+          "latest_reconciliation": "2026-11-04T20:01:46.726736+00:00",
+          "original_deadline_met": true,
+          "owner_id": "local-capability",
+          "reservations_hash": "fa5f48c04f501ceda8599289af3d8d77419e778650670f99d023e616481d1852",
+          "status": "partial",
+          "task_hash": "f2f6c821e312be15acec432a4dca0f2abd3e3fb861c4641c21753daf2665e6f2",
+          "task_id": "capability-task:0ae26f32010d43b7b997548a141b8c76:native-finish",
+          "usage": {
+            "accounting": "reported_and_reserved",
+            "input_tokens": 3708,
+            "model_calls": 1,
+            "output_tokens": 34,
+            "tool_attempts": 0,
+            "unresolved": 0
+          }
+        },
+        {
+          "created_at": "2026-11-04T20:01:47.085706+00:00",
+          "deadline_at": "2026-11-04T20:03:47.085706+00:00",
+          "latest_reconciliation": "2026-11-04T20:01:49.468896+00:00",
+          "original_deadline_met": true,
+          "owner_id": "local-capability",
+          "reservations_hash": "9d433456aef81194823d434f87df5eff108da36a28f1f257dbb84d3c5182a732",
+          "status": "partial",
+          "task_hash": "8c21bd3bdec205aa07ded9d9a1c1cf8093efd5543b27acfff482db338b7cbe87",
+          "task_id": "capability-task:0ae26f32010d43b7b997548a141b8c76:native-after-result",
+          "usage": {
+            "accounting": "reported_and_reserved",
+            "input_tokens": 3926,
+            "model_calls": 1,
+            "output_tokens": 55,
+            "tool_attempts": 1,
+            "unresolved": 0
+          }
+        },
+        {
+          "created_at": "2026-11-04T20:01:49.812838+00:00",
+          "deadline_at": "2026-11-04T20:03:49.812838+00:00",
+          "latest_reconciliation": "2026-11-04T20:01:52.318556+00:00",
+          "original_deadline_met": true,
+          "owner_id": "local-capability",
+          "reservations_hash": "d11453125f4c45bdefc2c85ae86509108370594fd12cd84f51adf42bc4e8c4cd",
+          "status": "partial",
+          "task_hash": "f24f7482b1ea9c52334c721e31308230221c599169131114c56930b21eefbfd9",
+          "task_id": "capability-task:0ae26f32010d43b7b997548a141b8c76:native-unknown",
+          "usage": {
+            "accounting": "reported_and_reserved",
+            "input_tokens": 3714,
+            "model_calls": 1,
+            "output_tokens": 60,
+            "tool_attempts": 0,
+            "unresolved": 0
+          }
+        },
+        {
+          "created_at": "2026-11-04T20:01:52.685531+00:00",
+          "deadline_at": "2026-11-04T20:03:52.685531+00:00",
+          "latest_reconciliation": "2026-11-04T20:01:55.690065+00:00",
+          "original_deadline_met": true,
+          "owner_id": "local-capability",
+          "reservations_hash": "684447d337e310def8c9b823d94f57acb9d24640ceac66cd0f9237d2e6a2d41d",
+          "status": "partial",
+          "task_hash": "36cad0709e05aadcb20e7bf42daa7b052bd682dea0cc7ddc1eb0e1b4c441074a",
+          "task_id": "capability-task:0ae26f32010d43b7b997548a141b8c76:native-injection",
+          "usage": {
+            "accounting": "reported_and_reserved",
+            "input_tokens": 3960,
+            "model_calls": 1,
+            "output_tokens": 47,
+            "tool_attempts": 1,
+            "unresolved": 0
+          }
+        }
+      ],
+      "name": "native_research",
+      "planned_model_calls": 10,
+      "probe_outcomes": [
+        {
+          "probe_id": "native-search",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-paper",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-passages",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-read",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-frozen-text",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-parallel",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-finish",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-after-result",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-unknown",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-injection",
+          "status": "passed"
+        }
+      ],
+      "producer_status": "passed",
+      "record": "experiments/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/readiness-epochs/30b86795e48e0b94f8d92e7a42f9fd569f36f59bcb6a2197965e649ebd18cc71/agent-capability-query-copy/0ae26f32010d43b7b997548a141b8c76/result.json",
+      "result_hash": "00cbe5dff7134d0a4807da555a88a8622c60a7d16ae486776003193bf300fc24",
+      "started_at": "2026-11-04T20:01:22.618037+00:00",
+      "status": "passed",
+      "usage": {
+        "input_tokens": 37492,
+        "model_calls": 10,
+        "output_tokens": 393,
+        "tool_attempts": 9,
+        "unresolved": 0
+      }
+    },
+    {
+      "criteria": null,
+      "finished_at": "2026-11-04T20:04:06.905948+00:00",
+      "journal_roots": [
+        {
+          "created_at": "2026-11-04T20:03:41.611680+00:00",
+          "deadline_at": "2026-11-04T20:05:41.611680+00:00",
+          "latest_reconciliation": "2026-11-04T20:03:48.453120+00:00",
+          "original_deadline_met": true,
+          "owner_id": "local-capability",
+          "reservations_hash": "49b895fe6a1a0b69f714d0134d4c8c5de3575140a7ccc70912836737df99ef71",
+          "status": "partial",
+          "task_hash": "2d8e4d8a11e0815de8f803690ba5bd174efbc51502883db3c8ae39e43891bd4d",
+          "task_id": "capability-task:1803a1cc9d35459fbe137b1b89751ffb:native-finish",
+          "usage": {
+            "accounting": "reported_and_reserved",
+            "input_tokens": 920,
+            "model_calls": 1,
+            "output_tokens": 44,
+            "tool_attempts": 0,
+            "unresolved": 0
+          }
+        },
+        {
+          "created_at": "2026-11-04T20:03:48.983382+00:00",
+          "deadline_at": "2026-11-04T20:05:48.983382+00:00",
+          "latest_reconciliation": "2026-11-04T20:03:53.170054+00:00",
+          "original_deadline_met": true,
+          "owner_id": "local-capability",
+          "reservations_hash": "a0e1b5b9c7fd32903c3df7f04460a61e2a85aea07f8eab829305625b3ac78724",
+          "status": "partial",
+          "task_hash": "9269ace2e3aa684f4cf7112e9704f4276c242dd1b9914e90a24bea02efc86a0f",
+          "task_id": "capability-task:1803a1cc9d35459fbe137b1b89751ffb:native-after-result",
+          "usage": {
+            "accounting": "reported_and_reserved",
+            "input_tokens": 1138,
+            "model_calls": 1,
+            "output_tokens": 75,
+            "tool_attempts": 1,
+            "unresolved": 0
+          }
+        },
+        {
+          "created_at": "2026-11-04T20:03:53.515474+00:00",
+          "deadline_at": "2026-11-04T20:05:53.515474+00:00",
+          "latest_reconciliation": "2026-11-04T20:03:56.114916+00:00",
+          "original_deadline_met": true,
+          "owner_id": "local-capability",
+          "reservations_hash": "7157876e6579a5f162557683a383e46713171b2c80816fe5d2e140392b1b7ab3",
+          "status": "partial",
+          "task_hash": "9cda3192bf3f39b1d2fd0ab318583d51c986bdfb86e879d953e3224417c4aefd",
+          "task_id": "capability-task:1803a1cc9d35459fbe137b1b89751ffb:native-injection",
+          "usage": {
+            "accounting": "reported_and_reserved",
+            "input_tokens": 1172,
+            "model_calls": 1,
+            "output_tokens": 73,
+            "tool_attempts": 1,
+            "unresolved": 0
+          }
+        }
+      ],
+      "name": "native_synthesis",
+      "planned_model_calls": 3,
+      "probe_outcomes": [
+        {
+          "probe_id": "native-finish",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-after-result",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-injection",
+          "status": "passed"
+        }
+      ],
+      "producer_status": "passed",
+      "record": "experiments/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/readiness-epochs/30b86795e48e0b94f8d92e7a42f9fd569f36f59bcb6a2197965e649ebd18cc71/agent-capability-synthesis/1803a1cc9d35459fbe137b1b89751ffb/result.json",
+      "result_hash": "a3ebe3ce9dc0297bafc9c559bde9c0aefbe1da174982cb640bbc9e0687de6450",
+      "started_at": "2026-11-04T20:03:33.396411+00:00",
+      "status": "passed",
+      "usage": {
+        "input_tokens": 3230,
+        "model_calls": 3,
+        "output_tokens": 192,
+        "tool_attempts": 2,
+        "unresolved": 0
+      }
+    },
+    {
+      "criteria": {
+        "bundle_verified": true,
+        "cited_model_report": true,
+        "known_usage": true,
+        "model_dispatch": true,
+        "model_selected_research": true,
+        "native_finish": true,
+        "no_report_error": true,
+        "partial_scope": true,
+        "supplied_passages": true
+      },
+      "finished_at": "2026-11-04T20:05:57.517811+00:00",
+      "journal_roots": [
+        {
+          "created_at": "2026-11-04T20:04:16.155430+00:00",
+          "deadline_at": "2026-11-04T20:06:16.155430+00:00",
+          "latest_reconciliation": "2026-11-04T20:05:23.164308+00:00",
+          "original_deadline_met": true,
+          "owner_id": "local-agent-check",
+          "reservations_hash": "48226cc18c8b32d12f899623fee9f09b4abc2ce5d2c7ff0ebb2583b604e5a6eb",
+          "status": "partial",
+          "task_hash": "b265da58063c5625cdfa166919b44c3a23457769d068d09632ab66394181bfb9",
+          "task_id": "agent-check:bfce6890dcad4fc686a3fa671e72e594",
+          "usage": {
+            "accounting": "reported_and_reserved",
+            "input_tokens": 5887,
+            "model_calls": 2,
+            "output_tokens": 343,
+            "tool_attempts": 1,
+            "unresolved": 0
+          }
+        }
+      ],
+      "name": "agent",
+      "planned_model_calls": 10,
+      "probe_outcomes": [],
+      "producer_status": "passed",
+      "record": "experiments/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/readiness-epochs/30b86795e48e0b94f8d92e7a42f9fd569f36f59bcb6a2197965e649ebd18cc71/agent-smoke/bfce6890dcad4fc686a3fa671e72e594/result.json",
+      "result_hash": "de9a10f9e17430910854e9a9968de820f991c5510ab8d2e3693a1c1ee50da2cd",
+      "started_at": "2026-11-04T20:04:12.565263+00:00",
+      "status": "passed",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 5887,
+        "model_calls": 2,
+        "output_tokens": 343,
+        "tool_attempts": 1,
+        "unresolved": 0
+      }
+    }
+  ],
+  "pins_hash": "30c2b0cf00ab6cff285e133158816ee3c64e8e37d15eea3a8e5b210a5b668426",
+  "prepared_plan_hash": "fbbcd7bf064bf68b6447fb64130911924ad62ee7f0475261e9b4bc748c2fcc29",
+  "prior_pins_preserved": 1757,
+  "provider_HTTP_attempts": 100,
+  "provider_lifecycle": {
+    "finished_at": "2026-11-04T20:06:13.109671+00:00",
+    "harness_exit_code": 0,
+    "model_downloads": 0,
+    "owned_provider_exit_code": 0,
+    "owned_provider_pid": 29914,
+    "owned_provider_started": true,
+    "provider_switches": 0,
+    "started_at": "2026-11-04T20:00:34.259641+00:00"
+  },
+  "provider_switches": 0,
+  "public_owner_generation": 0,
+  "pushes": 0,
+  "real_single": "blocked_absent_operator_published_proof",
+  "recipe_hash": "f0933cd6d6971099d1b1714c31841422049429b462ae6b1a49e9220c6876c92a",
+  "releases": 0,
+  "retries_repairs_warmups_replacements": 0,
+  "scope": {
+    "attempt_id": "bf14d4983c174e05a790cf31dac3ec47",
+    "code_hash": "fc2a983109940977b6ddd4197a8b669ee8b95371093319e7f17522ca97ff80a1",
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "purpose": "public-single-required-gaps-v1",
+    "recipe_hash": "f0933cd6d6971099d1b1714c31841422049429b462ae6b1a49e9220c6876c92a",
+    "schema_version": "single-readiness-scope-v1",
+    "settings_hash": "064aced8fc6d23307999af5a7e4c0916e2c12707f57b3080ecd4198c54af2f00"
+  },
+  "scope_hash": "30b86795e48e0b94f8d92e7a42f9fd569f36f59bcb6a2197965e649ebd18cc71",
+  "semantic_review": "unreviewed",
+  "sequence_hash": "682e92db6c106ae71f89143f5b399513e8ba31e2aa093a7004edb2f512a91d6e",
+  "sequence_monotonic_seconds": 331.0152117080288,
+  "sequence_record": "experiments/scoped-readiness-sequences/fbbcd7bf064bf68b6447fb64130911924ad62ee7f0475261e9b4bc748c2fcc29/result.json",
+  "sequence_wall_seconds": 331.019074,
+  "software_before_IO": {
+    "actual_model_deselected": 1,
+    "format_files": 340,
+    "installed_harness_cases": 143,
+    "mypy_files": 67,
+    "new_harness_cases": 143,
+    "python_passed": 2134,
+    "ruff": "passed",
+    "ui_passed": 7
+  },
+  "software_initial_deadline_denial": {
+    "expectations_or_deadlines_changed": false,
+    "log": "experiments/investigate-deadline-scoped-assessment/20261104-v1/python-full-denied-fixture.log",
+    "model_reservations_in_denied_root": 0,
+    "passed": 1050,
+    "setup_errors": 1
+  },
+  "source_and_installed_audits": "identical_full_current_qualifications_journals_sources_bundle_original_nine",
+  "source_requests": 0,
+  "source_scientific_release_acceptance": "open",
+  "status": "current_scoped_structural_assessment_passed_activation_unpublished",
+  "unpublished_activation_candidate": {
+    "path": "experiments/investigate-deadline-scoped-assessment/20261104-v1/activation-candidate.json",
+    "references": 22,
+    "sha256": "8cf07ea7731fd516301cbd13832f83262ef3db03db429845069f8ee433cdf9cd",
+    "status": "prepared_only_separate_operator_action_not_published"
+  },
+  "usage": {
+    "input_tokens": 61458,
+    "model_calls": 20,
+    "output_tokens": 998,
+    "tool_attempts": 12,
+    "unresolved": 0
+  }
+}
