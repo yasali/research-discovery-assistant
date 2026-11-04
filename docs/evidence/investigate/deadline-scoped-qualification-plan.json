@@ -1,0 +1,223 @@
+{
+  "activation": {
+    "not_authorized_by_preparation": [
+      "generation",
+      "real_qualification",
+      "real_activation",
+      "baseline_or_frozen_T019_acceptance",
+      "semantic_source_human_release_acceptance"
+    ],
+    "permission": "separate_explicit_data_only_operator_action_after_genuine_current_evidence",
+    "requirements": "strict_T081_22_references_current_qualifiers_sources_journal_bundle_original_nine",
+    "status": "not_prepared_as_real_proof_not_published"
+  },
+  "activation_writes": 0,
+  "actual_provider_requests": 0,
+  "actual_qualification_writes": 0,
+  "comparison_slots": "15_not_started",
+  "current_files": {
+    ".python-version": "f50159fad3f4319868eb38717b91d55843c41e9803014c8de05e116a6d0bcfdc",
+    "Dockerfile": "7d2cf0cc4cb6b428b463f2e3075343dc7617d5d69b7f311beef43ff69d007d24",
+    "README.md": "62822ff81575c687e6435b76d3ed98f77257de99acd8a41934731e7dda47cb89",
+    "configs/agent-capability-probes.json": "5515083de30b40b4b81deb761b5afa18289481d2a13b033df898e92925f6114d",
+    "configs/agent-query-copy-experiment.json": "1f0c550aa039c9a8a4ab7bf4ce14b52793075b46b2d18833c3188356f73a7bfc",
+    "configs/agent-runtime-check.json": "fdfcbef6e9b49fefcc432f8f8402e4da6ee8e457135a9c3a4e4fd0db73b4d513",
+    "configs/agent-synthesis-required-gaps-profile.json": "75dbb22ebcf4dc5da821f191f965f38cfaec91776e9c0ce83ed2c011a73c89a8",
+    "configs/model-profile.json": "934f8321de32fb59cc27b546f11b134a1a4c8945bf74b8b819a848f8a60be8e6",
+    "pyproject.toml": "816accc90d46b4f859e68e740af5b1fcd7e031e1dacd2e2f2d9135cd66c24891",
+    "scripts/provider_error_observer.py": "1d44d3e6447bdaea4e8700d5d156f4b91fdedc820bb0d5c575619ed8f5456d2a",
+    "scripts/required_gaps_trial.py": "1f7d3ec23196a65588270389ca44e8a59a16091f988e5483c1fa2452b54fa932",
+    "scripts/scoped_readiness_trial.py": "86334e01b5ef3f7fd704794202ad0550fffe4868a07e2972cb5125c1c127d560",
+    "src/research_assistant/agent_capabilities.py": "a6dd8b6723505830cf08a027bcaa473b845607f836d2cd7a239bd45fcef688c8",
+    "src/research_assistant/agent_readiness.py": "5339a5419453fa75ae0e48b5336f90707d6fac84cdde892e316a80d9c86c7196",
+    "src/research_assistant/qualification_deadlines.py": "66c25d41aff18f4b43c609c8ab7b5088c4a76224c96e8305e22c6abd7d1dfd24",
+    "src/research_assistant/single_activation.py": "4ff179c14427bed1ab707957cae0eef2c478d6316d57e14b3886149a4935bc48",
+    "src/research_assistant/storage.py": "2924403ac7e64d6a99ffac403336755f50538d14832eb11c95be71c960f0e6cb",
+    "uv.lock": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7"
+  },
+  "execution_authority": "user_approve_and_continue_after_T084_checkpoint_20261104_one_T085_assessment_only",
+  "harness_prerequisite": {
+    "directory_key": "sha256_of_exact_plan_file",
+    "old_executors": "preserve_never_modify_import_as_executor_or_rerun_T055_T061_T066_T071_T076_T083",
+    "path": "scripts/deadline_scoped_readiness_trial.py",
+    "pre_counter_epoch_roots": "must_remain_absent_until_counter_producer_claims_both_roots",
+    "required_pin_set": "plan_scope_producing_code_lock_assets_pilot_observer_wheel_historical_packaging_current_packaging_prior_manifests",
+    "runtime_code_changes": "abort_on_drift_no_silent_scope_or_nonce_refresh",
+    "sequence_directory_parent": "experiments/scoped-readiness-sequences",
+    "status": "new_exclusive_deadline_harness_tests_freeze_commit_hash_required_before_IO"
+  },
+  "historical_evidence": {
+    "docs/evidence/investigate/deadline-finalization.json": "6f523691389e734584977921033b0edf44bc18423b984d479f8ce72c66ca4dfb",
+    "docs/evidence/investigate/explicit-gaps-trial.json": "0ef1fc97821e0fb20eca9d31ed3f0dda59345c0dc1891c4bd1c49595ff775207",
+    "docs/evidence/investigate/required-gaps-trial.json": "b93590e60b5713e0935515729f41c3d46b666bbff7ac28fd9cc89dbec6c3ad5e",
+    "docs/evidence/investigate/scoped-qualification-trial.json": "1c4ec039a5ab791da0f3a14593449bcd615952f814e34a9ad2978204f8a515b1",
+    "docs/evidence/investigate/synthesis-limits-trial.json": "73ba9dfa7a64f5a7c193028dd8cd9369ae927aeed09a4f4a17c5d85379568ed2"
+  },
+  "independent_deadline_gates": {
+    "late_known_unknown_charges_retained": true,
+    "monotonic_and_non_decreasing_wall": true,
+    "post_phase_original_owned_journals": true,
+    "pre_HTTP_original_active_root": true,
+    "stop_before_dependent_phase": true,
+    "strict_phase_wall_seconds": [
+      120,
+      600,
+      600,
+      120
+    ],
+    "strict_sequence_wall_seconds": 1440
+  },
+  "invariants": [
+    "unchanged_T076_counted_native_and_SDK_wires_scope_metadata_is_host_only",
+    "original_question_nine_criteria_SYSTEM_FINAL_descriptions_bounds_and_ceilings",
+    "separate_scoped_five_original_ten_supplemental_three_receipts_exact_research_link",
+    "fresh_qualifications_never_copy_or_refresh_old_receipts",
+    "exclusive_scope_and_phase_intents_no_reset_retry_or_auto_nonce",
+    "stop_after_first_unsuccessful_phase_or_after_one_sequence",
+    "retain_all_planned_not_started_failed_cancelled_denominators_and_known_unknown_charges",
+    "no_source_acquisition_model_download_provider_runtime_switch_comparison_public_owner_smoke",
+    "original_deadlines_remain_conservative_across_suspension",
+    "T083_rejected_scope_preserved_never_retried_or_refreshed",
+    "independent_pre_IO_active_root_and_post_phase_journal_deadline_gates",
+    "phase_and_sequence_wall_limits_are_stricter_fences_not_extensions"
+  ],
+  "learning_rows": "8_Pending",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "maximum_envelope": {
+    "active_seconds": 1440,
+    "identity_and_chat_HTTP_attempts": 140,
+    "input_tokens": 300000,
+    "model_calls": 28,
+    "output_tokens": 6304,
+    "retries_repairs_warmups_replacements": 0,
+    "tool_attempts": 34
+  },
+  "phases": [
+    {
+      "active_seconds": 120,
+      "input_tokens": 20000,
+      "model_calls": 5,
+      "name": "counter",
+      "output_tokens": 640,
+      "required_outcomes": 5,
+      "tool_attempts": 0
+    },
+    {
+      "active_seconds": 600,
+      "input_tokens": 200000,
+      "model_calls": 10,
+      "name": "research_native",
+      "output_tokens": 1280,
+      "required_outcomes": 10,
+      "tool_attempts": 20
+    },
+    {
+      "active_seconds": 600,
+      "input_tokens": 60000,
+      "model_calls": 3,
+      "name": "synthesis_native",
+      "output_tokens": 384,
+      "required_outcomes": 3,
+      "tool_attempts": 2
+    },
+    {
+      "active_seconds": 120,
+      "input_tokens": 20000,
+      "maximum_roots": 1,
+      "model_calls": 10,
+      "name": "original_diagnostic_agent",
+      "original_criteria": 9,
+      "output_tokens": 4000,
+      "owner": "local-agent-check",
+      "public_owner_smoke": false,
+      "tool_attempts": 12
+    }
+  ],
+  "planned_experiment_root": "experiments/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/readiness-epochs/30b86795e48e0b94f8d92e7a42f9fd569f36f59bcb6a2197965e649ebd18cc71",
+  "planned_qualification_root": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/qualifications/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/readiness-epochs/30b86795e48e0b94f8d92e7a42f9fd569f36f59bcb6a2197965e649ebd18cc71",
+  "preparation_task": "T085",
+  "prepared_date": "2026-11-04",
+  "prior_pins": {
+    "count": 1757,
+    "path": "experiments/investigate-deadline-scoped-assessment/20261104-v1/prior-pins.json",
+    "sha256": "30c2b0cf00ab6cff285e133158816ee3c64e8e37d15eea3a8e5b210a5b668426"
+  },
+  "producing_code_hash": "fc2a983109940977b6ddd4197a8b669ee8b95371093319e7f17522ca97ff80a1",
+  "recipe": {
+    "agent_plan_hash": "47d74bd95542452e6716bf449f8475ebe0e6749c7eac91e41c1758f9d106ee8e",
+    "binding": {
+      "framework_schema_hash": "2839d112b22a603f782cc199ba35c6d392533358f64d3e2c906ed7e2e96279c9",
+      "policy": "findings-on-synthesis-required-gaps-v1",
+      "profile": {
+        "base_profile_sha256": "934f8321de32fb59cc27b546f11b134a1a4c8945bf74b8b819a848f8a60be8e6",
+        "fixed_guard": 256,
+        "framework_schema_sha256": "2839d112b22a603f782cc199ba35c6d392533358f64d3e2c906ed7e2e96279c9",
+        "jinja2_version": "3.1.6",
+        "langchain_core_version": "1.7.0",
+        "message_guard": 16,
+        "profile_version": "agent-counter-synthesis-required-gaps-v1",
+        "synthesis_schema_sha256": "13f7b46f51b3d7f0893c9dab85df605ea6ad37e9dbf61eaeb68db90d1a7b2747",
+        "synthesis_tool_schema_sha256": "a5d2006adfdc89f4b6b7c9b74162cd918bb7c31fbe6a0556eb08cf2d62971829",
+        "tool_guard": 32,
+        "tool_schema_sha256": "76a96051149c0321b8a5040c661e111edd8063373f79d8ac7d9b2d2fad51a421"
+      },
+      "profile_hash": "ad3f1a0de015b1b9726e83fa08bd8ab8220afe809d9d61730f9d2970c82147b5",
+      "research_registry_hash": "76a96051149c0321b8a5040c661e111edd8063373f79d8ac7d9b2d2fad51a421",
+      "schema_version": "synthesis-finish-binding-v1",
+      "synthesis_registry_hash": "a5d2006adfdc89f4b6b7c9b74162cd918bb7c31fbe6a0556eb08cf2d62971829",
+      "synthesis_schema_hash": "13f7b46f51b3d7f0893c9dab85df605ea6ad37e9dbf61eaeb68db90d1a7b2747"
+    },
+    "capability_plan_hash": "0bdd4136febf6587281d9ff9c217dcc80b2c27c63ff815d9e5ebd49eea35819a",
+    "copy_policy_hash": "43aa6f9c7003269c743aa4aa353768d382555e0ba97ff381226404976f47385b",
+    "corpus_hash": "6e9855136435eb2c39064767bb886135576178be668b8a8e33342cfdbde15f2a",
+    "corpus_id": "corpus:3b7b03c6d4bb188ae4eb13913dd0336a961f6adf9cb7f932f4d4b875706a98ac",
+    "final_output": 2048,
+    "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+    "research_output": 512,
+    "root_ceiling": {
+      "deadline_seconds": 120.0,
+      "max_input_tokens": 20000,
+      "max_model_calls": 10,
+      "max_output_tokens": 4000,
+      "max_retries_per_operation": 1,
+      "max_tool_attempts": 12,
+      "tool_timeout_seconds": 10.0
+    },
+    "runtime_version": "0.40.11",
+    "style": "synthesis-2048-v1",
+    "template_hash": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+    "version": "public-single-required-gaps-v1"
+  },
+  "recipe_hash": "f0933cd6d6971099d1b1714c31841422049429b462ae6b1a49e9220c6876c92a",
+  "roots_occupied_at_preparation": false,
+  "schema_version": "prepared-deadline-scoped-qualification-plan-v1",
+  "scope": {
+    "attempt_id": "bf14d4983c174e05a790cf31dac3ec47",
+    "code_hash": "fc2a983109940977b6ddd4197a8b669ee8b95371093319e7f17522ca97ff80a1",
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "purpose": "public-single-required-gaps-v1",
+    "recipe_hash": "f0933cd6d6971099d1b1714c31841422049429b462ae6b1a49e9220c6876c92a",
+    "schema_version": "single-readiness-scope-v1",
+    "settings_hash": "064aced8fc6d23307999af5a7e4c0916e2c12707f57b3080ecd4198c54af2f00"
+  },
+  "scope_hash": "30b86795e48e0b94f8d92e7a42f9fd569f36f59bcb6a2197965e649ebd18cc71",
+  "settings": {
+    "data_dir": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data",
+    "expected_model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "model_endpoint": "http://127.0.0.1:11434",
+    "model_tag": "qwen3:4b-instruct-2507-q4_K_M"
+  },
+  "software_prerequisites": {
+    "container_image": "sha256:bdff0116bff792d30f93dc96432a2d78b1d5c397939af914b525eb85c7289271",
+    "installed_scoped_cases": 244,
+    "offline_readonly_container": "passed_zero_side_effect_attempts",
+    "source_suite": "T084_1991_passed_1_real_model_deselected",
+    "wheel": {
+      "path": "experiments/investigate-deadline-finalization/20261104-v1/dist/research_discovery_assistant-0.1.0-py3-none-any.whl",
+      "sha256": "e62a393473022be80490fa6545b1630e678458d98ac2d9e09e802b05288a4c60"
+    }
+  },
+  "source_checkpoint": "77ec5ac",
+  "status": "authorized_declared_not_executed"
+}
