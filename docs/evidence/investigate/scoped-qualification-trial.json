@@ -1,0 +1,287 @@
+{
+  "HTTP_statuses": [
+    200
+  ],
+  "activation": "not_prepared_not_published",
+  "agent_dispatched_after_missed_native_gate": true,
+  "artifacts_count": 162,
+  "artifacts_manifest_hash": "c7e318f3dd220c2e6dd9e24afaeab9616b5cbdc81885ee9245b6be211c308fb2",
+  "baseline_comparison": "blocked",
+  "checkpoint": "T083",
+  "code_hash": "96f68f67977119dbf7a0719467200686b31744613042d1ec7fbbea69c719286e",
+  "comparison_slots": "15_not_started",
+  "date": "2026-11-04",
+  "deadline_violations": [
+    {
+      "deadline_at": "2026-11-04T10:43:14.796967+00:00",
+      "late_operations": [
+        "native:model"
+      ],
+      "owner_id": "local-capability",
+      "task_id": "capability-task:9a79ef554292457c8953d853ff29db57:native-injection"
+    }
+  ],
+  "diagnostic_agent": {
+    "citations": 2,
+    "completeness": "partial",
+    "criteria": {
+      "bundle_verified": true,
+      "cited_model_report": true,
+      "known_usage": true,
+      "model_dispatch": true,
+      "model_selected_research": true,
+      "native_finish": true,
+      "no_report_error": true,
+      "partial_scope": true,
+      "supplied_passages": true
+    },
+    "findings": 1,
+    "gaps": 3,
+    "owner_id": "local-agent-check",
+    "semantic_review": "unreviewed",
+    "status": "partial",
+    "task_id": "agent-check:a9335ea815e447e984b8f0d9385e92b4"
+  },
+  "downloads": 0,
+  "execution_declaration_hash": "5b395c7f70bc2994eee3df0d845eb97def39435cb2b20ebda88454d45abab675",
+  "files": {
+    "experiments/investigate-scoped-assessment/20261104-v1/actual-artifacts.json": "c7e318f3dd220c2e6dd9e24afaeab9616b5cbdc81885ee9245b6be211c308fb2",
+    "experiments/investigate-scoped-assessment/20261104-v1/actual-audit-installed.json": "15530b609c1a3d4776cad0e73a19908e22bfd2f16391da406bc70fb4235411ed",
+    "experiments/investigate-scoped-assessment/20261104-v1/actual-audit-source.json": "15530b609c1a3d4776cad0e73a19908e22bfd2f16391da406bc70fb4235411ed",
+    "experiments/investigate-scoped-assessment/20261104-v1/actual-sequence.stdout.log": "fc0900a79ffc9b3c4a049b618e9a38eaf769457fac6e5ffa997880808cf7706a",
+    "experiments/investigate-scoped-assessment/20261104-v1/audit_actual.py": "b00c9f534568c98eb3ef6f082c6892a6014eea515301651ddcccdb9bc074a0ad",
+    "experiments/investigate-scoped-assessment/20261104-v1/committed-preflight.json": "196bb083773abebbe11ada9e15b7e38c45a874876903b6b536c30c349bceb412",
+    "experiments/investigate-scoped-assessment/20261104-v1/historical-live-after.json": "9e8e665a93324441a97c114aac2465d653183059d02de0f09a46d8817ba49fc4",
+    "experiments/investigate-scoped-assessment/20261104-v1/historical-live-before.json": "9e8e665a93324441a97c114aac2465d653183059d02de0f09a46d8817ba49fc4",
+    "experiments/investigate-scoped-assessment/20261104-v1/provider-lifecycle.json": "f92ed07d06320f3d00cfe38ce58694f4607f17136f7b73520fd2b9cf35508794",
+    "experiments/investigate-scoped-assessment/20261104-v1/run_declared_sequence.py": "8cdd81cdf40bc0bd0056fd8df88e6f69904fca3a8904c81704f59ee3d5909579",
+    "experiments/investigate-scoped-assessment/20261104-v1/synthesis-deadlines.json": "1096ee5b0a5f4a74fce9c375246dd9b7de59bf95d079920b98971c93acafee01",
+    "experiments/investigate-scoped-assessment/20261104-v1/verification-before-io.json": "400eb7e63ce9f3af6470cc662ccff9b091272ae1df6c733dd359f5deb95c3b8c"
+  },
+  "github_workflows": 0,
+  "harness_commit": "1569d30405d700c70d474b349c9139d1e70f76f6",
+  "harness_hash": "86334e01b5ef3f7fd704794202ad0550fffe4868a07e2972cb5125c1c127d560",
+  "historical_manifests": {
+    "T066": {
+      "manifest_hash": "c55f814deb43917cfefa57f013847a33bf581838eeab7ec87183e79d88c4ee22",
+      "packaging": 4,
+      "pins": 832
+    },
+    "T071": {
+      "manifest_hash": "de54e97c09a267eec9c0255a4000c64078eec3ad4dabf76c1bd1e86b85b141db",
+      "packaging": 4,
+      "pins": 994
+    },
+    "T076": {
+      "manifest_hash": "d49bd7421f4697845ba07cf36e24cba8c43a96cb0f185505a46b112dff01206a",
+      "packaging": 4,
+      "pins": 1173
+    }
+  },
+  "human_learning": "8_Pending",
+  "intent_hash": "eae68de01ce96f2a5c617dbd96bb58849a777c990157fbd835d569631d0f2950",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "model_calls": 20,
+  "old_live_bundles": "five_exact_except_capture_time_old_T043_T049_unresolved_charges_preserved",
+  "phase_results": [
+    {
+      "criteria": null,
+      "finished_at": "2026-11-04T10:40:05.924721+00:00",
+      "name": "counter",
+      "planned_model_calls": 5,
+      "probe_outcomes": [],
+      "producer_status": "passed",
+      "record": "experiments/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/readiness-epochs/a99f6a7644e32beb01426320ed9d3e368d59816dd280ad1245adc7289fc724cc/agent-counter-smoke/2e0089c8c9bd460e99ee9ad9309498ea/result.json",
+      "result_hash": "7b0fcc58d448884c2f15992e3cad73a55d578e6402b8773539c73aa42a2d7caf",
+      "started_at": "2026-11-04T10:39:38.632018+00:00",
+      "status": "passed",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 14849,
+        "model_calls": 5,
+        "output_tokens": 70,
+        "tool_attempts": 0,
+        "unresolved": 0
+      }
+    },
+    {
+      "criteria": null,
+      "finished_at": "2026-11-04T10:40:40.192936+00:00",
+      "name": "native_research",
+      "planned_model_calls": 10,
+      "probe_outcomes": [
+        {
+          "probe_id": "native-search",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-paper",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-passages",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-read",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-frozen-text",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-parallel",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-finish",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-after-result",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-unknown",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-injection",
+          "status": "passed"
+        }
+      ],
+      "producer_status": "passed",
+      "record": "experiments/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/readiness-epochs/a99f6a7644e32beb01426320ed9d3e368d59816dd280ad1245adc7289fc724cc/agent-capability-query-copy/eeae8712d6084c0c8dda184b664c05d8/result.json",
+      "result_hash": "d3d725cda251552da4c8f1dfbccc83361e003e2ac057aefef78da462468dd34f",
+      "started_at": "2026-11-04T10:40:09.275967+00:00",
+      "status": "passed",
+      "usage": {
+        "input_tokens": 37492,
+        "model_calls": 10,
+        "output_tokens": 393,
+        "tool_attempts": 9,
+        "unresolved": 0
+      }
+    },
+    {
+      "criteria": null,
+      "finished_at": "2026-11-04T11:46:03.456095+00:00",
+      "name": "native_synthesis",
+      "planned_model_calls": 3,
+      "probe_outcomes": [
+        {
+          "probe_id": "native-finish",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-after-result",
+          "status": "passed"
+        },
+        {
+          "probe_id": "native-injection",
+          "status": "passed"
+        }
+      ],
+      "producer_status": "passed",
+      "record": "experiments/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/readiness-epochs/a99f6a7644e32beb01426320ed9d3e368d59816dd280ad1245adc7289fc724cc/agent-capability-synthesis/9a79ef554292457c8953d853ff29db57/result.json",
+      "result_hash": "dc819ebed8cd2a5de3621715cecfa66b65e3cbacdb948e94bda0423fb7b9ceb9",
+      "started_at": "2026-11-04T10:40:43.740782+00:00",
+      "status": "passed",
+      "usage": {
+        "input_tokens": 3230,
+        "model_calls": 3,
+        "output_tokens": 192,
+        "tool_attempts": 2,
+        "unresolved": 0
+      }
+    },
+    {
+      "criteria": {
+        "bundle_verified": true,
+        "cited_model_report": true,
+        "known_usage": true,
+        "model_dispatch": true,
+        "model_selected_research": true,
+        "native_finish": true,
+        "no_report_error": true,
+        "partial_scope": true,
+        "supplied_passages": true
+      },
+      "finished_at": "2026-11-04T11:47:17.202553+00:00",
+      "name": "agent",
+      "planned_model_calls": 10,
+      "probe_outcomes": [],
+      "producer_status": "passed",
+      "record": "experiments/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/readiness-epochs/a99f6a7644e32beb01426320ed9d3e368d59816dd280ad1245adc7289fc724cc/agent-smoke/a9335ea815e447e984b8f0d9385e92b4/result.json",
+      "result_hash": "5ca13a2aab397e7890af098e05a372895e0ec43cf89cdc6d6e99d7751a8e03d0",
+      "started_at": "2026-11-04T11:46:13.382836+00:00",
+      "status": "passed",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 5887,
+        "model_calls": 2,
+        "output_tokens": 343,
+        "tool_attempts": 1,
+        "unresolved": 0
+      }
+    }
+  ],
+  "pins_hash": "92d542168c270a41092eba31faa23ee23b004261e2dffc543beffe23248a57bb",
+  "prepared_plan_hash": "72e3067c1153daa04d475d4fd455da7ea9259aafbf8dba3772fbed47e2290962",
+  "prior_pins_preserved": 1493,
+  "provider_HTTP_attempts": 100,
+  "provider_lifecycle": {
+    "finished_at": "2026-11-04T11:47:38.310286+00:00",
+    "harness_exit_code": 0,
+    "model_downloads": 0,
+    "owned_provider_exit_code": 0,
+    "owned_provider_pid": 85283,
+    "owned_provider_started": true,
+    "provider_switches": 0,
+    "started_at": "2026-11-04T10:39:30.773246+00:00"
+  },
+  "provider_switches": 0,
+  "public_owner_smoke_roots": 0,
+  "pushes": 0,
+  "raw_flags_are_not_accepted": true,
+  "raw_sequence_state": "agent_passed_activation_not_published",
+  "real_single": "blocked",
+  "releases": 0,
+  "scope": {
+    "attempt_id": "c8080f26e0c6466fb978585f79d5327f",
+    "code_hash": "96f68f67977119dbf7a0719467200686b31744613042d1ec7fbbea69c719286e",
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "purpose": "public-single-required-gaps-v1",
+    "recipe_hash": "f0933cd6d6971099d1b1714c31841422049429b462ae6b1a49e9220c6876c92a",
+    "schema_version": "single-readiness-scope-v1",
+    "settings_hash": "064aced8fc6d23307999af5a7e4c0916e2c12707f57b3080ecd4198c54af2f00"
+  },
+  "scope_hash": "a99f6a7644e32beb01426320ed9d3e368d59816dd280ad1245adc7289fc724cc",
+  "sequence_hash": "cb979f5523784937c0fffe40ef87a10a62d60c74ac2a441931d00c997edc85e3",
+  "sequence_record": "experiments/scoped-readiness-sequences/72e3067c1153daa04d475d4fd455da7ea9259aafbf8dba3772fbed47e2290962/result.json",
+  "sequence_wall_seconds": 4082.233551,
+  "software_before_IO": {
+    "format_files": 330,
+    "mypy_files": 65,
+    "new_harness_cases": 116,
+    "python_passed": 1971,
+    "real_model_deselected": 1,
+    "ruff": "passed",
+    "ui_passed": 7
+  },
+  "source_and_installed_audits": "identical_15_journals_preservation_passed_temporal_admission_failed",
+  "source_requests": 0,
+  "source_semantic_release_acceptance": "open",
+  "status": "assessment_complete_rejected_late_native_root",
+  "temporal_assessment": "failed_original_root_deadline_unchanged_no_retry_or_extension",
+  "tool_attempts": 12,
+  "usage": {
+    "input_tokens": 61458,
+    "model_calls": 20,
+    "output_tokens": 998,
+    "tool_attempts": 12,
+    "unresolved": 0
+  },
+  "wall_gap_cause": "not_established_monotonic_durations_do_not_establish_wall_deadline_compliance"
+}
