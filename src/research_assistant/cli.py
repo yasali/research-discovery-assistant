@@ -130,6 +130,10 @@ def parser() -> argparse.ArgumentParser:
     search.add_argument("--corpus", required=True)
     search.add_argument("--query", required=True)
     search.add_argument("--limit", type=int, default=10)
+    modes = commands.add_parser(
+        "modes", help="Read configured fixed/single mode availability without model work"
+    )
+    modes.add_argument("--json", action="store_true", help="Print JSON availability")
     serve = commands.add_parser("serve", help="Serve the local search and evidence interface")
     serve.add_argument("--port", type=int, default=8002)
     text_import = commands.add_parser("import-text", help="Import explicitly permitted BioC text")
@@ -262,6 +266,7 @@ def parser() -> argparse.ArgumentParser:
         freeze,
         index,
         search,
+        modes,
         serve,
         text_import,
         rights,
@@ -292,6 +297,7 @@ def main(argv: list[str] | None = None) -> int:
         "freeze",
         "build-index",
         "search",
+        "modes",
         "serve",
         "import-text",
         "inspect-rights",
@@ -398,6 +404,11 @@ def _library_command(arguments: argparse.Namespace) -> int:
 
     try:
         settings = load_settings(arguments.settings)
+        if arguments.command == "modes":
+            from research_assistant.execution import public_modes
+
+            print(json.dumps(public_modes(settings), sort_keys=True))
+            return 0
         if arguments.command in {"comparison-check", "comparison-run"}:
             from research_assistant.investigate_comparison import (
                 ComparisonError,

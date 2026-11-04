@@ -655,3 +655,55 @@ baseline/frozen-T019 gates unchanged. T030/T031/T020, fifteen unstarted comparis
 Pending human rows keep their acceptance/input gates. Source/semantic/release acceptance is open.
 No new convergence task is needed; spec/plan/constitution/checklist markers and absent hooks remain
 unchanged. No workflow, push or release occurs.
+
+
+## T081 guarded public factory and activation proof — 4 November 2026
+
+Complete F1d's bounded software contract with the fixed public-single-required-gaps-v1 factory and
+an independent candidate acceptance gate. The original no-argument baseline/frozen-T019 gate and
+nine agent criteria retain exact syntax-tree identity. Proof schema requires 22 canonical bounded
+references across scoped active/immutable receipts, qualification/producing results, declarations,
+phase intents and agent artifacts. Publication verifies full current qualifiers, pilot sources and
+live journal/bundle, rechecks scope/referenced bytes after verification, and rejects symlinked
+output destinations before data-only writes. No automatic publication, qualification, source/model
+request, provisioning or real activation occurs. Passive CLI/API/UI proof checks read neither model
+assets nor database. Availability is configured readiness; admission separately checks current
+assets, source integrity, frozen pilot, ordinary owner and original-or-stricter root ceilings.
+Requests gain no trusted owner/profile/scope/host-budget fields and cannot use comparison bindings.
+Creation publishes original task scope inside its existing transaction. Execution/recovery retain
+that declaration, configuration, owner, deadline and ledger; a new activation cannot substitute a
+scope. Per-dispatch proof/immutable/active-receipt checks stop new work after revocation while
+preserving charges and unknown usage. Saved artifact access remains passive and owner-isolated.
+
+The first complete regression exposed six old comparison fixtures without a readiness_scope
+attribute. A missing-attribute fallback restores their legacy internal path behind the unchanged
+closed baseline gate. Seventy-five comparison/API checks pass after correction; the first failed
+log and prior source freeze are preserved. No existing test is changed. The unchanged-source rerun then spans 8.9 hours of wall time but
+reports 21 minutes elapsed; original deadline checks reject new and old cases, consistent with
+machine suspension. The interrupted log/clock observation are retained. The new restart case
+passes unchanged in isolation; final verification uses a process-scoped idle-sleep prevention
+command with no limit/expectation change. A further run exposes a fixture selecting an unrelated
+copy of a duplicate source hash. The fixture now resolves the recorded corpus origin like the
+production reader; the SourceError expectation is unchanged, and its focused check passes.
+The interrupted log includes the intentional stop/cancellation and is retained. Final full
+verification uses fail-fast without skipping cases or changing admission expectations.
+
+Thirty-two new software cases use temporary synthetic assets/HTTP and explicit test-only identity
+substitutions. They test normal producer/qualification/bundle/publisher mechanics, every referenced
+hash, rehashed bad actual/criteria/owner/linkage metadata, missing/stale/symlinked records, source/
+asset denial, publication-time drift, pilot/limit/owner denial, dispatch revocation and restart
+without repeated reads or a new allowance. Fixture consistency fixes preserve the original evidence
+checks; no expectation, validator, protected fixture or historical result is weakened. Final frozen
+suite passes 1,855 Python/one actual-model deselected, seven UI/Ruff/format323/extended mypy63.
+CPython3.12.14, uv0.12.5 and lock9a3b277e… remain unchanged. Source is 96f68f67…; checkpoint schema
+d2a173b6… and old record models remain exact. All 1,402 pins/seven preimages and five historical
+actual bundles revalidate, preserving T049's unresolved charge/12,434 input, T066/T071 failures and
+T076 partial/unreviewed one finding/two citations/three gaps. No old pointer or receipt is refreshed.
+The idle preview is refreshed for passive page/mode/owner checks only, retaining single blocked.
+
+F1e/T082 remains next for installed wheel/container/passive checks, documentation/convergence and
+preparation only of a separately declared actual sequence with a new frozen harness prerequisite.
+No sequence/public-owner smoke/activation runs automatically. T030/T031/T020, fifteen not_started
+comparison slots and eight Pending human rows retain their gates. Source/semantic/human/release
+acceptance remains open. Constitution/checklist markers and absent hooks stay unchanged. No GitHub
+workflow, push, release, model/provider/runtime switch or source/model acquisition is introduced.

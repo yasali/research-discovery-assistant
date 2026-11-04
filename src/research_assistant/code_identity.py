@@ -93,3 +93,13 @@ def default_agent_policy() -> Path:
         if source.is_file()
         else Path(sys.prefix) / "share" / "research-discovery-assistant" / name
     )
+
+
+def default_required_gaps_profile() -> Path:
+    name = "agent-synthesis-required-gaps-profile.json"
+    source = Path(__file__).resolve().parent.parent.parent / "configs" / name
+    return (
+        source
+        if source.is_file()
+        else Path(sys.prefix) / "share/research-discovery-assistant" / name
+    )

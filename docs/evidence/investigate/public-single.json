@@ -1,0 +1,240 @@
+{
+  "checkpoint": "T081",
+  "date": "2026-11-04",
+  "status": "guarded_public_single_software_verified_real_activation_absent",
+  "source_checkpoint": "88f28cb",
+  "code_hash": "96f68f67977119dbf7a0719467200686b31744613042d1ec7fbbea69c719286e",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "checkpoint_schema_hash": "d2a173b63747e2aa3c93892809c4c0feb3362f4fd7f340c0b02d8f97e642c8dd",
+  "source_freeze": {
+    "path": "experiments/investigate-public-single/20261103-v1/source-freeze.json",
+    "sha256": "6967aa07f94942dfb476bc040c77b20ab8c8a91ce23c0221fea994e73cff27b0"
+  },
+  "source_and_test_files": {
+    "src/research_assistant/agent_check.py": "984427b6ff3f415f0845bf47c05a9ddcac550e98d5241b8d3b2bbaddd4adb6a6",
+    "src/research_assistant/api.py": "8bd36ac7d00b4164dcab06d661f73789b98883bd4578ebaf9b0259d2e361e84f",
+    "src/research_assistant/cli.py": "eeb780c68ebefc1297fe8390b78911416066ee2be96c3db1110c11d6a85c0d0d",
+    "src/research_assistant/code_identity.py": "4f5781398a1998f528b40de10106d25d75e707f7fd8102df5b0277180c923e09",
+    "src/research_assistant/execution.py": "da39dec69c2897eb6dba0a7c29144a9ee98dfc0f3442e35893bf0200b8a48384",
+    "src/research_assistant/investigate.py": "f7b1572d9b829459765c10c8479300068eb12f2186108408872bb76acc7655b1",
+    "src/research_assistant/public_single.py": "ceb48533a2a34a183189d1cda0c9875726a853fd29f45cb8153a84f225594389",
+    "src/research_assistant/single_activation.py": "58507fbb924b0b2d96c092ac54c23415327b3b703c47a55f2c573a8ae7652c63",
+    "src/research_assistant/storage.py": "8951b78175d6c4b6ed5047469c84899cebfdd183f3b5b2f18d8d871142241dd5",
+    "tests/contracts/test_single_activation.py": "72e9ddc6d7dcdb09cb300455f80918f855c05431b7642468be964be52b657540",
+    "tests/integration/test_public_single.py": "d05ca691df1e7b5b4fb8a49000f0040a2f90a75a22f005c59e588685794deab2"
+  },
+  "prior_pins": {
+    "path": "experiments/investigate-public-single/20261103-v1/prior-pins.json",
+    "sha256": "30089fe17e2f55fe30b2adafc285c060d3d21729e902430999601a9299f2bc8f",
+    "unchanged": 1402
+  },
+  "source_preimages": {
+    "path": "experiments/investigate-public-single/20261103-v1/archived-source.json",
+    "sha256": "5fa544eb58d03a5b7e33e10f0229dfd64953b3fcbae0037fd4d947bb505d99d5",
+    "count": 7
+  },
+  "verification_script": {
+    "path": "experiments/investigate-public-single/20261103-v1/verify.py",
+    "sha256": "fa38136a9ce51278a0071ca9d81f08c4a6e144340c7e9b4546972d1f9d03bc1d"
+  },
+  "verification_result": {
+    "path": "experiments/investigate-public-single/20261103-v1/verification.json",
+    "sha256": "1795210236805a9fd224ed74d78f763023f8e0046319b71e29357857c3199963"
+  },
+  "checkpoint_call_result_models": "AST_identity_unchanged",
+  "original_agent_criteria": "AST_identity_unchanged",
+  "no_argument_baseline_barrier": "AST_identity_unchanged_closed",
+  "historical_actual_bundles": {
+    "T043": {
+      "bundle": "experiments/agent-smoke/25662f33c37d411fab1ccc782622cafc/bundle.json",
+      "citations": 2,
+      "completeness": "insufficient",
+      "findings": 0,
+      "gaps": 1,
+      "semantic_review": "unreviewed",
+      "sha256": "01985fa8383b9c810bf95609ecce1a851daf1d5f6ee0ab1dd587e13df370503a",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 12621,
+        "model_calls": 2,
+        "output_tokens": 573,
+        "tool_attempts": 1,
+        "unresolved": 1
+      }
+    },
+    "T049": {
+      "bundle": "experiments/agent-smoke/d05824677f384c1394e2cba07c14ebe3/bundle.json",
+      "citations": 2,
+      "completeness": "insufficient",
+      "findings": 0,
+      "gaps": 1,
+      "semantic_review": "unreviewed",
+      "sha256": "9c76d8163756fc618f7447c574dc5f4126e59ce8ccc67e2c655ed47e859f49cd",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 12434,
+        "model_calls": 2,
+        "output_tokens": 2109,
+        "tool_attempts": 1,
+        "unresolved": 1
+      }
+    },
+    "T066": {
+      "bundle": "experiments/synthesis-finish-variants/abc80a6d3929760a3dbbbef023c05516ba323ed1f8dfb9ef07db474ce3357287/agent-smoke/45f9d7dccc3e47d8b0bfd42af35121bb/bundle.json",
+      "citations": 2,
+      "completeness": "insufficient",
+      "findings": 0,
+      "gaps": 1,
+      "semantic_review": "unreviewed",
+      "sha256": "0debbf20d7dd2ca28bf88874e1a6da0445528e078361fb2ba9b90cd797cb089c",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 5826,
+        "model_calls": 2,
+        "output_tokens": 278,
+        "tool_attempts": 1,
+        "unresolved": 0
+      }
+    },
+    "T071": {
+      "bundle": "experiments/synthesis-finish-variants/d468805600d54ea44678bfdb13ed61ea02b8c738062d155cf1bd4f21b7b60c48/agent-smoke/cc637812e8ab466281c929afd77f413d/bundle.json",
+      "citations": 2,
+      "completeness": "insufficient",
+      "findings": 0,
+      "gaps": 1,
+      "semantic_review": "unreviewed",
+      "sha256": "b60cbd7e5330676501dd5bb6ce5c40b4f415fdc5dbd8e822fccba30ef91f8e2f",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 5883,
+        "model_calls": 2,
+        "output_tokens": 276,
+        "tool_attempts": 1,
+        "unresolved": 0
+      }
+    },
+    "T076": {
+      "bundle": "experiments/synthesis-finish-variants/ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c/agent-smoke/52e9759a038a408fa800faa1bf2de9ff/bundle.json",
+      "citations": 2,
+      "completeness": "partial",
+      "findings": 1,
+      "gaps": 3,
+      "semantic_review": "unreviewed",
+      "sha256": "9f5321899ebf760a2d577aa7720695f1127e3e95827302a054a1a77069b0bef0",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 5887,
+        "model_calls": 2,
+        "output_tokens": 343,
+        "tool_attempts": 1,
+        "unresolved": 0
+      }
+    }
+  },
+  "recipe_hash": "f0933cd6d6971099d1b1714c31841422049429b462ae6b1a49e9220c6876c92a",
+  "checks": {
+    "ruff": "passed",
+    "format": "323_files_passed",
+    "mypy": "63_files_passed_including_six_existing_scripts",
+    "ui": "7_passed",
+    "focused": "32_new_before_compatibility_fix_75_related_after_final_full_includes_all_32",
+    "python": "1855_passed_1_actual_model_deselected"
+  },
+  "versions": {
+    "python": "3.12.14",
+    "uv": "0.12.5"
+  },
+  "local_app": {
+    "path": "experiments/investigate-public-single/20261103-v1/local-app.json",
+    "sha256": "22d27f24bf9fed38187f16ceb100ec4bf58a47fcd7d80185f1ecd4d23c3698c8"
+  },
+  "real_single": "blocked_absent_activation",
+  "fixed_default": true,
+  "activation_contract": {
+    "schema": "public-single-activation-v1",
+    "references": 22,
+    "public_owner": "local-user",
+    "diagnostic_owner": "local-agent-check",
+    "scope": "public-single-required-gaps-v1",
+    "requirements": "fresh_scoped_5_counter_10_research_3_synthesis_original_9_agent_criteria",
+    "publisher": "explicit_data_only_full_current_qualification_pilot_source_journal_checks",
+    "passive_availability": "bounded_hash_schema_bundle_checks_no_model_assets_database_provisioning",
+    "requests": "existing_mode_and_task_inputs_only",
+    "recovery": "original_task_scope_owner_configuration_deadline_and_ledger",
+    "revocation": "proof_immutable_copy_and_active_receipt_hashes_checked_before_dispatch"
+  },
+  "actual_provider_requests": 0,
+  "source_requests": 0,
+  "real_qualification_writes": 0,
+  "real_task_readiness_declarations": 0,
+  "activation_writes": 0,
+  "comparison_slots": "15_not_started",
+  "human_learning": "8_Pending",
+  "source_semantic_release": "open",
+  "specification_checklist": "16_checked_0_open_unchanged",
+  "extension_hooks": "file_absent",
+  "next_bounded_task": "T082",
+  "compatibility_log": {
+    "path": "experiments/investigate-public-single/20261103-v1/compatibility-focused.log",
+    "sha256": "421a21f48660ab870473a700239f78236aeeab04f1742bf8608cd8f705437f57"
+  },
+  "initial_regression_log": {
+    "path": "experiments/investigate-public-single/20261103-v1/pytest-before-compatibility.log",
+    "sha256": "5d8aa20e680903b9aa84b9dc1f852122763fb1af1da93556e98d635ce3650753"
+  },
+  "prior_source_freeze": {
+    "path": "experiments/investigate-public-single/20261103-v1/source-freeze-before-compatibility.json",
+    "sha256": "a5bf418230ba1d36cd6f6d5a19b077d4a720df1ffca85689afd7f6da071d07b6"
+  },
+  "initial_regression": "1849_passed_6_legacy_fixture_attribute_failures_1_deselected",
+  "correction": "legacy_injected_runner_missing_scope_compatibility_behind_unchanged_closed_gate",
+  "started_date": "2026-11-03",
+  "interrupted_regression": {
+    "source_unchanged": true,
+    "code_hash": "96f68f67977119dbf7a0719467200686b31744613042d1ec7fbbea69c719286e",
+    "file_created_utc": "2026-11-03T22:58:51.579883+00:00",
+    "file_updated_utc": "2026-11-04T07:52:47.610432+00:00",
+    "wall_span_seconds": 32036.030549049377,
+    "pytest_summary": "13 failed, 1838 passed, 1 deselected, 4 errors in 1257.18s (0:20:57)",
+    "diagnosis": "deadline_exhausted_across_new_and_existing_tests_with_wall_monotonic_discontinuity_suspension_inferred",
+    "isolated_new_restart": "1_passed_unchanged_78_26_seconds",
+    "production_limits_or_expectations_changed": false
+  },
+  "interrupted_regression_log": {
+    "path": "experiments/investigate-public-single/20261103-v1/pytest-suspension-interrupted.log",
+    "sha256": "f7d12ad7bbc160bd072a2464d7cbbb323e7e56cf4d77631feb8a78fc1bbfccac"
+  },
+  "suspension_observation": {
+    "path": "experiments/investigate-public-single/20261103-v1/suspension-observation.json",
+    "sha256": "278ad55705f69ea677c822c7690f996719537f444ed0923eb95c364819f91745"
+  },
+  "restart_isolation_log": {
+    "path": "experiments/investigate-public-single/20261103-v1/restart-isolation.log",
+    "sha256": "1bd5e430d58d20eb3499600ef2526b301e5aef6aaa7c15d9b81c02e06ec606a5"
+  },
+  "verification_process": "temporary_caffeinate_idle_sleep_assertion_for_pytest_child_only",
+  "fixture_correction": "source_corruption_targets_recorded_corpus_origin_not_first_duplicate_hash_match_assertions_unchanged",
+  "fixture_path_regression_log": {
+    "path": "experiments/investigate-public-single/20261103-v1/pytest-fixture-path-interrupted.log",
+    "sha256": "d6d3c3b59f609d91b16c4f47cec8133d42356375dccda4ecce466d04ab0e7187"
+  },
+  "prior_fixture_source_freeze": {
+    "path": "experiments/investigate-public-single/20261103-v1/source-freeze-before-fixture-path.json",
+    "sha256": "00bb5bbb21c71fe36a94854b5eb509700719ac4eaa7a29d722c894a7e58d8ae2"
+  },
+  "source_origin_focused": {
+    "path": "experiments/investigate-public-single/20261103-v1/source-origin-focused.log",
+    "sha256": "729c66bb68eb86174af1856d74da9407667a7b41323db24206f896293837c643",
+    "result": "1_passed_expectations_unchanged"
+  },
+  "verification_command": "UV_CACHE_DIR=/tmp/research-assistant-uv-check-cache caffeinate -i uv run --locked --no-sync pytest -q -x",
+  "focused_log": {
+    "path": "experiments/investigate-public-single/20261103-v1/focused.log",
+    "sha256": "1c687d30bd6125a8f5ca46863ef71f0078ccec23c9d2907d6e175a77323ba823"
+  },
+  "pytest_log": {
+    "path": "experiments/investigate-public-single/20261103-v1/pytest-final.log",
+    "sha256": "5346de11d87c3ffba8fe302616a3da1792506b8e97f7f6663b536bcc35608a28"
+  },
+  "completion_date": "2026-11-04"
+}

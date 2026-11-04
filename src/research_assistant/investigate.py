@@ -1003,6 +1003,7 @@ class InvestigationRunner:
         policy: Path,
         transport: httpx.AsyncBaseTransport | None = None,
         synthesis_style: str = "baseline",
+        admission_check: Callable[[], None] | None = None,
     ):
         if synthesis_style not in (
             "baseline",
@@ -1017,6 +1018,7 @@ class InvestigationRunner:
         if scope is not None:
             require_current_scope(scope, settings)
         self._readiness_scope_json = canonical_json(scope) if scope is not None else None
+        self._admission_check = admission_check
         self._synthesis_style = synthesis_style
         self.settings, self.counter = settings, counter
         self.capability_plan, self.policy_path, self.transport = capability_plan, policy, transport
@@ -1117,6 +1119,8 @@ class InvestigationRunner:
             raise StorageError("agent_readiness_scope_integrity") from None
 
     def qualify(self) -> CounterQualification:
+        if self._admission_check is not None:
+            self._admission_check()
         if package_hash() != self.code_hash or lock_hash() != self.lock_hash:
             raise ModelError("code_changed_restart_required")
         try:

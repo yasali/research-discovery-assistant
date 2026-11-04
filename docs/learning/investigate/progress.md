@@ -229,3 +229,11 @@ immutable task declaration are engineering evidence, with fixture responses only
 checks supply no semantic support or learner prediction/explanation. No real model run, qualification
 or activation occurs. All eight human learning rows remain Pending; source/comparison review is
 separate. Public activation remains T081 work.
+
+
+T081 update: [guarded public admission](../../evidence/investigate/public-single.md) verifies proof,
+publication, ownership, limits, revocation and recovery with controlled temporary fixtures only.
+Actual-format fixture metadata is not actual-model evidence or a human prediction/explanation.
+No real qualification, activation or generation occurs; old outcomes/charges keep their meaning.
+All eight human learning rows remain Pending; source/semantic/comparison/release gates stay open.
+T082 retains distribution verification and preparation only of a separately declared actual sequence.

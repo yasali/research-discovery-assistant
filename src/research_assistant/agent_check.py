@@ -24,6 +24,7 @@ from research_assistant.contracts import (
     ExecutionContext,
     Identifier,
     Record,
+    ResearchReport,
     ResearchRequest,
     RootLimits,
     Sha256,
@@ -272,20 +273,7 @@ async def run_agent_check(
                 manifest_hash=bundle.task.manifest_hash,
                 error=report.error_code,
             )
-            criteria = {
-                "known_usage": observation.usage.unresolved == 0,
-                "model_dispatch": observation.usage.model_calls > 0,
-                "model_selected_research": any(
-                    t["result"]["status"] == "ok" for t in observation.tools
-                ),
-                "supplied_passages": any(p.passages for p in observation.evidence_packets),
-                "native_finish": observation.finish is not None and observation.stop_code is None,
-                "cited_model_report": bool(report.citations)
-                and all(c.producer_id.startswith("model:") for c in report.citations),
-                "partial_scope": report.completeness in {"partial", "insufficient"},
-                "no_report_error": report.error_code is None,
-                "bundle_verified": True,
-            }
+            criteria = agent_check_criteria(observation, report)
             envelope["criteria"] = criteria
             envelope["checks_passed"] = all(criteria.values())
             envelope["actual_agent_check_passed"] = envelope["checks_passed"] and transport is None
@@ -354,3 +342,20 @@ def verify_agent_check_scope(
         or counting.identity != synthesis.identity
     ):
         raise ModelError("agent_qualification_mismatch")
+
+
+def agent_check_criteria(
+    observation: InvestigationResult, report: "ResearchReport"
+) -> dict[str, bool]:
+    return {
+        "known_usage": observation.usage.unresolved == 0,
+        "model_dispatch": observation.usage.model_calls > 0,
+        "model_selected_research": any(t["result"]["status"] == "ok" for t in observation.tools),
+        "supplied_passages": any(p.passages for p in observation.evidence_packets),
+        "native_finish": observation.finish is not None and observation.stop_code is None,
+        "cited_model_report": bool(report.citations)
+        and all(c.producer_id.startswith("model:") for c in report.citations),
+        "partial_scope": report.completeness in {"partial", "insufficient"},
+        "no_report_error": report.error_code is None,
+        "bundle_verified": True,
+    }

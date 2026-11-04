@@ -308,7 +308,7 @@ def create_app(
 
     @application.get("/api/modes")
     def modes() -> dict[str, object]:
-        return public_modes()
+        return public_modes(settings)
 
     @application.post("/api/search")
     async def search(request: Request) -> JSONResponse:

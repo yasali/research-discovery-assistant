@@ -458,7 +458,9 @@ class Store:
             self._event(connection, task_id, "report_published")
             return changed
 
-    def create_task(self, task: TaskRecord) -> TaskRecord:
+    def create_task(
+        self, task: TaskRecord, *, publish: Callable[[], None] | None = None
+    ) -> TaskRecord:
         body, digest = _encoded(task)
         if task.status != "queued" or task.step != 0:
             raise StorageError("invalid_initial_task")
@@ -478,6 +480,8 @@ class Store:
                 task.execution_context.corpus_hash != text_sha256(canonical_json(manifest))
             ):
                 raise StorageError("root_context_mismatch")
+            if publish is not None:
+                publish()
             connection.execute(
                 text(
                     "INSERT INTO tasks(task_id,owner_id,corpus_id,status,record,record_hash) "

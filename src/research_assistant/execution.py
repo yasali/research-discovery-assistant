@@ -15,7 +15,19 @@ from research_assistant.contracts import (
     canonical_json,
     text_sha256,
 )
+from research_assistant.public_single import (
+    build_supported_runner,
+    require_public_single_acceptance,
+    validate_public_single,
+)
+from research_assistant.runtime_readiness import (
+    SCOPED_WORKFLOW,
+    load_task_readiness,
+    publish_task_readiness,
+)
+from research_assistant.single_activation import SingleActivationProof
 from research_assistant.single_artifacts import export_bundle
+from research_assistant.single_readiness import SingleReadinessScope, require_scope_match
 from research_assistant.storage import StorageError
 from research_assistant.tracing import (
     PortableRunBundle,
@@ -36,11 +48,20 @@ def require_single_acceptance() -> None:
     raise StorageError("single_mode_not_ready")
 
 
-def public_modes() -> dict[str, object]:
+def public_modes(settings: Settings | None = None) -> dict[str, object]:
+    enabled = False
+    if settings is not None:
+        try:
+            require_public_single_acceptance(settings)
+            enabled = True
+        except StorageError:
+            pass
     return {
         "default": "fixed",
         "fixed": {"enabled": True},
-        "single": {"enabled": False, "reason": "single_mode_not_ready"},
+        "single": {"enabled": True}
+        if enabled
+        else {"enabled": False, "reason": "single_mode_not_ready"},
     }
 
 
@@ -51,26 +72,46 @@ class ResearchWorkflow(FixedWorkflow):
             raise ValueError("workflow_settings_mismatch")
         self._investigation = investigation
 
-    def _single(self) -> "InvestigationRunner":
-        if self._investigation is None:
-            from research_assistant.agent_tokens import AgentCounter
-            from research_assistant.code_identity import (
-                default_agent_policy,
-                default_agent_profile,
-                default_capability_plan,
-                default_model_profile,
-            )
-            from research_assistant.investigate import InvestigationRunner
+    def _single(
+        self,
+        scope: SingleReadinessScope | None = None,
+        activation: SingleActivationProof | None = None,
+    ) -> "InvestigationRunner":
+        if scope is not None:
+            runner = build_supported_runner(self.settings, scope, activation=activation)
+            require_scope_match(runner.readiness_scope, scope)
+            return runner
+        # Legacy injected engineering fixtures still require the separate closed baseline gate.
+        if (
+            self._investigation is not None
+            and getattr(self._investigation, "readiness_scope", None) is None
+        ):
+            return self._investigation
+        raise StorageError("single_mode_not_ready")
 
-            self._investigation = InvestigationRunner(
-                self.settings,
-                counter=AgentCounter(
-                    self.settings.data_dir, default_model_profile(), default_agent_profile()
-                ),
-                capability_plan=default_capability_plan(),
-                policy=default_agent_policy(),
-            )
-        return self._investigation
+    def _public_runner(self, task: TaskRecord) -> "InvestigationRunner":
+        proof = require_public_single_acceptance(self.settings)
+        if task.workflow_version != SCOPED_WORKFLOW:
+            raise StorageError("single_mode_not_ready")
+        try:
+            declared = load_task_readiness(self.settings.data_dir, task)
+            if declared is None:
+                raise ValueError("missing original scope")
+            require_scope_match(declared.scope, proof.scope)
+        except ValueError:
+            raise StorageError("single_mode_not_ready") from None
+        validate_public_single(
+            self.settings,
+            self.store,
+            task.request,
+            task.owner_id,
+            task.limits,
+            task.execution_context.evaluation if task.execution_context else None,
+        )
+        runner = self._single(declared.scope, proof)
+        runner.qualify()
+        runner.check_task_readiness(task)
+        return runner
 
     def create_task(
         self,
@@ -84,37 +125,60 @@ class ResearchWorkflow(FixedWorkflow):
         if request.mode == "fixed":
             return super().create_task(request, owner_id, limits=limits, evaluation=evaluation)
         self._assert_code()
-        require_single_acceptance()
-        runner = self._single()
+        legacy = (
+            self._investigation is not None
+            and getattr(self._investigation, "readiness_scope", None) is None
+        )
+        if legacy:
+            require_single_acceptance()
+            runner = self._single()
+            ceilings = limits or RootLimits()
+        else:
+            proof = require_public_single_acceptance(self.settings)
+            ceilings = validate_public_single(
+                self.settings, self.store, request, owner_id, limits or RootLimits(), evaluation
+            )
+            runner = self._single(proof.scope, proof)
         runner.qualify()
         manifest = self.store.get_manifest(request.corpus_id)
-        ceilings = limits or RootLimits()
         now = datetime.now(UTC)
         task_id = "task:" + uuid4().hex
         config = runner.configuration_hash(ceilings)
-        return self.store.create_task(
-            TaskRecord(
-                task_id=task_id,
-                owner_id=owner_id,
-                request=request,
-                limits=ceilings,
-                created_at=now,
-                deadline_at=now + timedelta(seconds=ceilings.deadline_seconds),
+        task = TaskRecord(
+            task_id=task_id,
+            owner_id=owner_id,
+            request=request,
+            limits=ceilings,
+            created_at=now,
+            deadline_at=now + timedelta(seconds=ceilings.deadline_seconds),
+            configuration_hash=config,
+            workflow_version=runner.workflow_version,
+            execution_context=ExecutionContext(
+                trace_id="trace:" + text_sha256(task_id)[:32],
+                request_hash=text_sha256(canonical_json(request)),
                 configuration_hash=config,
-                workflow_version="single-v1",
-                execution_context=ExecutionContext(
-                    trace_id="trace:" + text_sha256(task_id)[:32],
-                    request_hash=text_sha256(canonical_json(request)),
-                    configuration_hash=config,
-                    code_hash=runner.code_hash,
-                    lock_hash=runner.lock_hash,
-                    corpus_hash=text_sha256(canonical_json(manifest)),
-                    expected_model_tag=self.settings.model_tag,
-                    expected_model_digest=self.settings.expected_model_digest,
-                    evaluation=evaluation,
-                ),
-            )
+                code_hash=runner.code_hash,
+                lock_hash=runner.lock_hash,
+                corpus_hash=text_sha256(canonical_json(manifest)),
+                expected_model_tag=self.settings.model_tag,
+                expected_model_digest=self.settings.expected_model_digest,
+                evaluation=evaluation,
+            ),
         )
+        if legacy:
+            return self.store.create_task(task)
+
+        def publish() -> None:
+            # Recheck revocation inside the create transaction before publishing the declaration.
+            from research_assistant.single_activation import require_same_activation
+
+            require_same_activation(self.settings, proof)
+            try:
+                publish_task_readiness(self.settings.data_dir, task, runner.task_readiness(task))
+            except ValueError:
+                raise StorageError("single_mode_not_ready") from None
+
+        return self.store.create_task(task, publish=publish)
 
     def _is_single(self, task_id: str, owner_id: str) -> bool:
         task = self.store.get_task(task_id, owner_id)
@@ -130,6 +194,9 @@ class ResearchWorkflow(FixedWorkflow):
     async def execute(self, task_id: str, owner_id: str) -> ResearchReport:
         if not self._is_single(task_id, owner_id):
             return await super().execute(task_id, owner_id)
+        task = self.store.get_task(task_id, owner_id)
+        if task.workflow_version == SCOPED_WORKFLOW:
+            return await self._public_runner(task).execute(task_id, owner_id)
         require_single_acceptance()
         return await self._single().execute(task_id, owner_id)
 
@@ -137,8 +204,12 @@ class ResearchWorkflow(FixedWorkflow):
         if not self._is_single(task_id, owner_id):
             return super().validate_resume(task_id, owner_id)
         self._assert_code()
-        require_single_acceptance()
-        runner = self._single()
+        task = self.store.get_task(task_id, owner_id)
+        if task.workflow_version == SCOPED_WORKFLOW:
+            runner = self._public_runner(task)
+        else:
+            require_single_acceptance()
+            runner = self._single()
         from research_assistant.agent_state import AgentState
 
         with _exclusive_task(self.directory(task_id) / "execution.lock"):
@@ -150,6 +221,9 @@ class ResearchWorkflow(FixedWorkflow):
     async def resume(self, task_id: str, owner_id: str) -> ResearchReport:
         if not self._is_single(task_id, owner_id):
             return await super().resume(task_id, owner_id)
+        task = self.store.get_task(task_id, owner_id)
+        if task.workflow_version == SCOPED_WORKFLOW:
+            return await self._public_runner(task).resume(task_id, owner_id)
         require_single_acceptance()
         return await self._single().resume(task_id, owner_id)
 
