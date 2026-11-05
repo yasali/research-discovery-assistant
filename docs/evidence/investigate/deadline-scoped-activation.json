@@ -1,0 +1,219 @@
+{
+  "T083": "consumed_rejected_unchanged",
+  "activation_files": {
+    "data/qualifications/public-single-active.json": "8cf07ea7731fd516301cbd13832f83262ef3db03db429845069f8ee433cdf9cd",
+    "data/qualifications/public-single/8cf07ea7731fd516301cbd13832f83262ef3db03db429845069f8ee433cdf9cd.json": "8cf07ea7731fd516301cbd13832f83262ef3db03db429845069f8ee433cdf9cd"
+  },
+  "authorization": "user approve and continue after T085 1f88525; 2026-11-05 Europe/Stockholm",
+  "candidate": {
+    "path": "experiments/investigate-deadline-scoped-assessment/20261104-v1/activation-candidate.json",
+    "published_bytes": "exact",
+    "sha256": "8cf07ea7731fd516301cbd13832f83262ef3db03db429845069f8ee433cdf9cd"
+  },
+  "checkpoint": "T086",
+  "comparison_slots": "15_not_started",
+  "current_journal_snapshot_match": "exact_T085_all_fifteen_original_roots_deadlines_settlements_owners_usage",
+  "current_live_source_journal_bundle": "exact_except_capture_time",
+  "current_original_journals": 15,
+  "date": "2026-11-05",
+  "diagnostic_public_owner_routes": [
+    {
+      "method": "GET",
+      "path": "/api/tasks/agent-check:bfce6890dcad4fc686a3fa671e72e594",
+      "status": 404
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/agent-check:bfce6890dcad4fc686a3fa671e72e594/export",
+      "status": 404
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/agent-check:bfce6890dcad4fc686a3fa671e72e594/trace",
+      "status": 404
+    }
+  ],
+  "files": {
+    "experiments/investigate-single-activation/20261105-v1/after-audit-installed.json": "1f7d3e99bf6b4e55ab49581f1c3fb1e73c08f3568e2e52861d92d426b6f79a85",
+    "experiments/investigate-single-activation/20261105-v1/after-audit-source.json": "1f7d3e99bf6b4e55ab49581f1c3fb1e73c08f3568e2e52861d92d426b6f79a85",
+    "experiments/investigate-single-activation/20261105-v1/atomic-guard-corrected.json": "2a03683ed71f4433d1796e16b92b66566fa5cde04cef2575cfef9a235ae8aec1",
+    "experiments/investigate-single-activation/20261105-v1/atomic-guard-old.json": "8a8c0089c3ad12df08105d7346cff6af54f33108345ba5b086f35c1d83180ae3",
+    "experiments/investigate-single-activation/20261105-v1/cli-after.json": "16bffc3c85c2da1dabc5ebb494d1b27d47bc1440144fa7fdc1221d547c272793",
+    "experiments/investigate-single-activation/20261105-v1/historical-after.json": "9e8e665a93324441a97c114aac2465d653183059d02de0f09a46d8817ba49fc4",
+    "experiments/investigate-single-activation/20261105-v1/historical-before.json": "9e8e665a93324441a97c114aac2465d653183059d02de0f09a46d8817ba49fc4",
+    "experiments/investigate-single-activation/20261105-v1/interfaces-after-installed.json": "0f0d17e80a28c1261d432263529aa51d450f8dd9fc7ff73c3a48e86c49048e3d",
+    "experiments/investigate-single-activation/20261105-v1/interfaces-after.json": "0f0d17e80a28c1261d432263529aa51d450f8dd9fc7ff73c3a48e86c49048e3d",
+    "experiments/investigate-single-activation/20261105-v1/operator-declaration.json": "0d09762fbc63f2c03d948211758dcc32e6a7af0ec274671610978ecd41660950",
+    "experiments/investigate-single-activation/20261105-v1/prior-pins.json": "798481ce1289e4a2858296c16b8f110c01dbada91049d6798c7fd36a75d65c86",
+    "experiments/investigate-single-activation/20261105-v1/publication-diagnostic.json": "c4cd58591d4270d967bd692d0afed3428115810131763f0ed4b52fc39ab242ff",
+    "experiments/investigate-single-activation/20261105-v1/publication-failed.json": "d5ea65f1425a8a7fd71d42f1e71668e3e381b91d1964dc59a83be14b0ef697f7",
+    "experiments/investigate-single-activation/20261105-v1/publication-resumed.json": "e9ac908324fcfa655bae045ebfb65291c7a3d82b12f2284542be9007ba826c11",
+    "experiments/investigate-single-activation/20261105-v1/publish_prepared.py": "067289f3e4c8d5d3b1fe0edf586c1823474a0179b5ad7496bde1f4a23c7e2ef3",
+    "experiments/investigate-single-activation/20261105-v1/resumed-audit-installed.json": "17c4b028ac5cb04aa2eb6439eb79f1952e14a7d2f0f267355bbd93ec03cef553",
+    "experiments/investigate-single-activation/20261105-v1/resumed-audit-source.json": "17c4b028ac5cb04aa2eb6439eb79f1952e14a7d2f0f267355bbd93ec03cef553",
+    "experiments/investigate-single-activation/20261105-v1/test_atomic_guard.py": "16b8a3efac860738ee8c1b55ad8ea4d7f356552f2bd9b6999fdf60a40e527d00",
+    "experiments/investigate-single-activation/20261105-v1/ui-after.json": "704c7706f270c9e138e3819a7fdf939ba872d89256ba2c0a3d8dd0137a9a95bd",
+    "experiments/investigate-single-activation/20261105-v1/ui-before.json": "44dfea3ba08fd3efe4eeba7da11e30b44c98f1af656e15bb29a8ddbaa5d97699"
+  },
+  "generation_attempts": 0,
+  "historical_live_bundles": "five_exact_before_after_including_known_and_unknown_charges",
+  "human_learning_rows": "8_Pending",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "model_source_requests": 0,
+  "modes": {
+    "default": "fixed",
+    "fixed": {
+      "enabled": true
+    },
+    "single": {
+      "enabled": true
+    }
+  },
+  "operator_artifacts_count": 45,
+  "operator_artifacts_manifest": {
+    "path": "experiments/investigate-single-activation/20261105-v1/activation-artifacts.json",
+    "sha256": "2a5c16a83266b11460edca8222bc572686c60de16dd70e2e137592b517b8c45a"
+  },
+  "operator_failures_preserved": {
+    "application_qualification_expectation_or_model_changes": false,
+    "data_publication_sessions": {
+      "failed_before_proof_file_creation": 1,
+      "succeeded_exact_candidate": 1
+    },
+    "preflight_SQL_hook": {
+      "application_or_inputs_changed": false,
+      "cause": "sqlite3.connect/handle fires before Connection initialization; set_authorizer raises ProgrammingError",
+      "correction": "install query_only plus identical DML authorizer at SQLAlchemy Engine connect after initialization",
+      "first_preflight": "failed before any publication; zero SQL connections/writes",
+      "isolated_memory_database_reproduction": true,
+      "preserved_declaration": "experiments/investigate-single-activation/20261105-v1/source-before/operator-declaration-audit-hook.json",
+      "preserved_script": "experiments/investigate-single-activation/20261105-v1/source-before/publish_prepared-audit-hook.py"
+    },
+    "publication_temporary_file_guard": {
+      "application_or_qualifications_changed": false,
+      "correction": "allow only NamedTemporaryFile code-object nominal w+ directory event; actual O_EXCL pending writes and exact destinations/body remain guarded",
+      "failed_attempt": "native validations complete; wrapper rejected tempfile nominal directory open before any proof file creation",
+      "preserved_declaration": "experiments/investigate-single-activation/20261105-v1/source-before/operator-declaration-before-opener-fix.json",
+      "preserved_script": "experiments/investigate-single-activation/20261105-v1/source-before/publish_prepared-before-opener-fix.py",
+      "read_only_validation_diagnostic": "experiments/investigate-single-activation/20261105-v1/publication-diagnostic.json"
+    },
+    "read_only_publisher_diagnostic": "every_validation_passes_stopped_on_first_atomic_writer_entry_zero_writes"
+  },
+  "original_baseline_frozen_T019_gate": "closed",
+  "passive_UI": {
+    "availability_text": "Choose a fixed comparison or let a single agent choose approved searches and reads.",
+    "generation_submitted": false,
+    "note": "Observed with cua_repl after publication; no selection or form submission.",
+    "options": [
+      {
+        "disabled": false,
+        "selected": true,
+        "text": "Fixed comparison",
+        "value": "fixed"
+      },
+      {
+        "disabled": false,
+        "selected": false,
+        "text": "Single agent",
+        "value": "single"
+      }
+    ],
+    "selected": "fixed",
+    "surface": "native browser accessibility snapshot plus read-only DOM control properties",
+    "url": "http://127.0.0.1:8002/"
+  },
+  "preserved_pins": 1960,
+  "prior_T085_model_usage_unchanged": {
+    "input_tokens": 61458,
+    "model_calls": 20,
+    "output_tokens": 998,
+    "tool_attempts": 12,
+    "unresolved": 0
+  },
+  "producing_code_hash": "fc2a983109940977b6ddd4197a8b669ee8b95371093319e7f17522ca97ff80a1",
+  "proof_hash": "8cf07ea7731fd516301cbd13832f83262ef3db03db429845069f8ee433cdf9cd",
+  "provider_switches_downloads_paid_services": 0,
+  "public_owner_tasks_created": 0,
+  "publication": {
+    "active_path": "data/qualifications/public-single-active.json",
+    "all_temporary_files_removed": true,
+    "checkpoint": "T086",
+    "code_hash": "fc2a983109940977b6ddd4197a8b669ee8b95371093319e7f17522ca97ff80a1",
+    "database_sha256_before_and_after": "8de3ca1d3e93d7998111cc1f113f605fd20f0a13b1175d57633bba4256f4a6a8",
+    "denied_SQL_writes": [],
+    "finished_at": "2026-11-05T13:17:36.118908+00:00",
+    "forbidden_side_effect_attempts": [],
+    "immutable_path": "data/qualifications/public-single/8cf07ea7731fd516301cbd13832f83262ef3db03db429845069f8ee433cdf9cd.json",
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "model_source_requests": 0,
+    "modes": {
+      "default": "fixed",
+      "fixed": {
+        "enabled": true
+      },
+      "single": {
+        "enabled": true
+      }
+    },
+    "new_tasks": 0,
+    "original_baseline_gate": "closed",
+    "prior_pins_verified": 1960,
+    "proof_hash": "8cf07ea7731fd516301cbd13832f83262ef3db03db429845069f8ee433cdf9cd",
+    "proof_writes": [
+      "immutable",
+      "active"
+    ],
+    "qualification_writes": 0,
+    "references": 22,
+    "scope_hash": "30b86795e48e0b94f8d92e7a42f9fd569f36f59bcb6a2197965e649ebd18cc71",
+    "semantic_review": "unreviewed",
+    "sql_connections_read_only_authorized": 122,
+    "started_at": "2026-11-05T13:17:19.302494+00:00",
+    "status": "published_exact_prepared_candidate",
+    "temporary_paths": [
+      "data/qualifications/.pending-4hu98ny5",
+      "data/qualifications/public-single/.pending-qpueat2f"
+    ]
+  },
+  "qualification_refreshes": 0,
+  "recipe_hash": "f0933cd6d6971099d1b1714c31841422049429b462ae6b1a49e9220c6876c92a",
+  "references": 22,
+  "report": {
+    "citations": 2,
+    "completeness": "partial",
+    "criteria": {
+      "bundle_verified": true,
+      "cited_model_report": true,
+      "known_usage": true,
+      "model_dispatch": true,
+      "model_selected_research": true,
+      "native_finish": true,
+      "no_report_error": true,
+      "partial_scope": true,
+      "supplied_passages": true
+    },
+    "findings": 1,
+    "gaps": 3,
+    "owner": "local-agent-check",
+    "semantic_review": "unreviewed",
+    "status": "partial"
+  },
+  "resume_authorization": "user continue after pause; 2026-11-05 Europe/Stockholm",
+  "schema_version": "data-only-scoped-activation-evidence-v1",
+  "scope_hash": "30b86795e48e0b94f8d92e7a42f9fd569f36f59bcb6a2197965e649ebd18cc71",
+  "software_checks": {
+    "format_files": 342,
+    "fresh_focused_passed": 94,
+    "fresh_focused_seconds": 690.82,
+    "full_suite": "unchanged_T085_2134_passed_one_real_model_deselected_not_repeated_for_data_only_publication",
+    "isolated_atomic_guard": "old_failure_reproduced_corrected_two_writes_eight_rejections",
+    "mypy_source_files": 58,
+    "ruff": "passed",
+    "ui_fixtures_passed": 7
+  },
+  "source_installed_after_audits": "identical",
+  "source_installed_cli_api_after": "identical",
+  "source_semantic_scientific_human_release_acceptance": "open",
+  "status": "prepared_scoped_recipe_published_default_fixed",
+  "workflow_push_release": 0
+}
