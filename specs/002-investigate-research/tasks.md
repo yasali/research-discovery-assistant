@@ -1058,3 +1058,27 @@ partial/unreviewed one finding/two citations/three gaps and T085's 20 models/12 
 usage are unchanged. Original baseline/frozen T019/T030/T020/T031/source/semantic/scientific/human/
 release gates stay open or blocked as before; fifteen slots remain not_started and eight learning
 rows Pending. The 45 operator artifacts and exact active/immutable proof hashes are recorded.
+
+
+## Phase 30: Convergence
+
+- [X] T087 [US4] Prepare the current offline comparison-readiness handoff after T086 in `docs/investigate-comparison-readiness.md` and `docs/evidence/investigate/comparison-readiness.{md,json}`. Distinguish the activated 512-research/2048-synthesis required-gap scoped recipe from unchanged T019's matched-512 original-baseline/one-description protocol; never reuse scoped receipts or open `require_single_acceptance` for it. Inspect the existing executor's admission order and enumerate current implementation versus actual protocol qualification, attributed prediction/source/cache inputs and future claim/task review. Prepare a blank, plan/corpus/task-bound reviewer worksheet outside the executable comparison-input directory, retaining null human fields and all fifteen not_started slots. Verify passive CLI/source/installed admission behavior, existing activation, original files/proofs/journals and no side effects; preserve old plan/records/charges and document preimages where needed. No application/config/lock/schema change, new actual scope/nonce, inference, warmup, qualification refresh, acquisition, provider switch, comparison execution, workflow, push or release. This completes preparation only; T030/T020/T031 and human/source/scientific/release conditions remain independent. Per INV-013–015, INV-SC-005/006, US4/AC1–3 and plan phases 7–8 (partial, MEDIUM; F1). [depends T086; offline preparation only]
+
+
+T087 evidence: `docs/investigate-comparison-readiness.md` and
+`docs/evidence/investigate/comparison-readiness.{md,json}`. Current offline handoff and blank
+parent/corpus/five-task worksheet distinguish activated 512/2048 required-gap Single from frozen
+T019 matched-512 original baseline/description protocol. Source and installed observers agree: all
+public frozen dependencies/protocol/variant/schedule verify; fifteen slots stay not_started and the
+execution directory is unclaimed. Baseline acceptance stays closed; manifest-free CLI exits 1 with
+comparison_manifest_required, zero provider requests. Old baseline counter metadata is failed/code-
+stale; native is code-stale and both variant receipts absent; metadata is never qualification.
+The worksheet stays outside executable inputs, with null human answers/attribution/date/readiness/
+results/reviews/explanation. All four evidence/manifest schemas reject it. The user's actual three-
+part prediction was requested, not supplied by the agent or inferred from approval. Existing
+activation/source/journal/bundle and fifteen original timely journals reproduce read-only. All
+2,011 pins and both proofs remain exact; 99 comparison/variant/control cases, Ruff/format343/mypy58
+pass. No application/config/lock/schema change, model/source request, task/scope/nonce, warmup,
+qualification/activation write, acquisition, provider switch, comparison, workflow, push or release
+occurs. This closes preparation only; T030/T020/T031, eight human rows and scientific/source/semantic/
+release gates retain their original conditions.

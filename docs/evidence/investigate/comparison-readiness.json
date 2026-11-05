@@ -1,0 +1,260 @@
+{
+  "activation_proof_hash": "8cf07ea7731fd516301cbd13832f83262ef3db03db429845069f8ee433cdf9cd",
+  "application_config_lock_schema_changes": 0,
+  "artifacts_count": 13,
+  "artifacts_manifest": {
+    "path": "experiments/investigate-comparison-handoff/20261105-v1/artifacts.json",
+    "sha256": "4f2998f55b97774f63a703e19c8b033dc969c5ddeb444d758a30c70989d68c9a"
+  },
+  "assessment": {
+    "activation_proof_hash": "8cf07ea7731fd516301cbd13832f83262ef3db03db429845069f8ee433cdf9cd",
+    "actual_human_inputs_authored": 0,
+    "baseline_acceptance_error": "single_mode_not_ready",
+    "blank_inputs_rejected": [
+      "execution_manifest",
+      "prediction",
+      "source_review",
+      "cache_backend"
+    ],
+    "cli_exit_code_expected": 1,
+    "code_hash": "fc2a983109940977b6ddd4197a8b669ee8b95371093319e7f17522ca97ff80a1",
+    "comparison_check": {
+      "current_code_hash": "fc2a983109940977b6ddd4197a8b669ee8b95371093319e7f17522ca97ff80a1",
+      "current_lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+      "parent_plan_hash": "49620ee1c171afb1fd6dcae8c3c48c64291acb46d8f841461d9251da8317f389",
+      "provider_requests": 0,
+      "reason": "comparison_manifest_required",
+      "status": "blocked"
+    },
+    "comparison_receipt_metadata": {
+      "baseline_counter": {
+        "metadata": {
+          "checked_at": "2026-11-01T15:57:54.661181Z",
+          "code_hash": "71c03f8d0aff8563dd4d92e786f0efc85e280703e95c18ad1cfa4c441de76756",
+          "counter_profile_hash": "07cf2585226ddf8f5b93671635ce4246e4e1a3314035981ef8c7176d2ee5cef9",
+          "passed": false,
+          "result_hash": "fa02fd2f12165438143341057ecbc558069c128e9668b806522fbb5828acdc1b"
+        },
+        "path": "data/qualifications/agent-counter-active.json",
+        "present": true,
+        "qualification": "metadata_only_not_an_execution_qualification",
+        "sha256": "f71dd55bf254668be96d45f7d42e57fe3a941b283d30ef64ac00738617f27216"
+      },
+      "baseline_native": {
+        "metadata": {
+          "checked_at": "2026-11-01T15:27:29.933857Z",
+          "code_hash": "71c03f8d0aff8563dd4d92e786f0efc85e280703e95c18ad1cfa4c441de76756",
+          "counter_profile_hash": "07cf2585226ddf8f5b93671635ce4246e4e1a3314035981ef8c7176d2ee5cef9",
+          "passed": true,
+          "result_hash": "bb4cfbeaa5c9a75cc5e525c65f94f319935ff9df48a883a693f493f0a199b037"
+        },
+        "path": "data/qualifications/agent-capability-active.json",
+        "present": true,
+        "qualification": "metadata_only_not_an_execution_qualification",
+        "sha256": "9cbade8b0e4bac93c14bf501cab5cb1c09ad07202b0bd2322f9d774ac76fe2ca"
+      },
+      "fixed": {
+        "metadata": {
+          "checked_at": "2026-10-27T21:47:11.334759Z",
+          "code_hash": null,
+          "counter_profile_hash": "d0797739b5802e1a0573a25e1741a2d5c29915f25e30ef7968a8a0ee2394d984",
+          "passed": true,
+          "result_hash": null
+        },
+        "path": "data/models/research-qualification.json",
+        "present": true,
+        "qualification": "metadata_only_not_an_execution_qualification",
+        "sha256": "d3317f530ae27ddbb2ad4413510725614e79513c915f54e9e37d2ce335bfc209"
+      },
+      "variant_counter": {
+        "path": "data/qualifications/comparison-variants/49620ee1c171afb1fd6dcae8c3c48c64291acb46d8f841461d9251da8317f389/507c8645d0ed8f943fd10e356f85566f4a44d476c5fa3f0ec701dce993aea2e2/agent-counter-active.json",
+        "present": false,
+        "qualification": "not_established"
+      },
+      "variant_native": {
+        "path": "data/qualifications/comparison-variants/49620ee1c171afb1fd6dcae8c3c48c64291acb46d8f841461d9251da8317f389/507c8645d0ed8f943fd10e356f85566f4a44d476c5fa3f0ec701dce993aea2e2/agent-capability-active.json",
+        "present": false,
+        "qualification": "not_established"
+      }
+    },
+    "database_connections": 0,
+    "execution_directory_claimed": false,
+    "forbidden_side_effect_attempts": [],
+    "frozen_protocol": "exact",
+    "frozen_public_bindings": "all_verified",
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "model_source_requests": 0,
+    "modes": {
+      "default": "fixed",
+      "fixed": {
+        "enabled": true
+      },
+      "single": {
+        "enabled": true
+      }
+    },
+    "new_tasks": 0,
+    "parent_plan_hash": "49620ee1c171afb1fd6dcae8c3c48c64291acb46d8f841461d9251da8317f389",
+    "preserved_pins": 2011,
+    "protocols": {
+      "activated": {
+        "profile_hash": "ad3f1a0de015b1b9726e83fa08bd8ab8220afe809d9d61730f9d2970c82147b5",
+        "research_output": 512,
+        "synthesis_output": 2048
+      },
+      "comparison": {
+        "baseline_profile_hash": "07cf2585226ddf8f5b93671635ce4246e4e1a3314035981ef8c7176d2ee5cef9",
+        "per_call_output": 512,
+        "variant_profile_hash": "e347ee33d0822610197e0be3ebd0cae4e0fae127d2e669d1f68e9a90574b2712"
+      }
+    },
+    "qualification_activation_writes": 0,
+    "scheduled_slots": [
+      {
+        "slot": "matched_fixed:dev-01:1",
+        "status": "not_started"
+      },
+      {
+        "slot": "single_baseline:dev-01:1",
+        "status": "not_started"
+      },
+      {
+        "slot": "single_baseline:dev-04:1",
+        "status": "not_started"
+      },
+      {
+        "slot": "matched_fixed:dev-04:1",
+        "status": "not_started"
+      },
+      {
+        "slot": "matched_fixed:dev-06:1",
+        "status": "not_started"
+      },
+      {
+        "slot": "single_baseline:dev-06:1",
+        "status": "not_started"
+      },
+      {
+        "slot": "single_baseline:dev-11:1",
+        "status": "not_started"
+      },
+      {
+        "slot": "matched_fixed:dev-11:1",
+        "status": "not_started"
+      },
+      {
+        "slot": "matched_fixed:dev-13:1",
+        "status": "not_started"
+      },
+      {
+        "slot": "single_baseline:dev-13:1",
+        "status": "not_started"
+      },
+      {
+        "slot": "single_description_variant:dev-01:1",
+        "status": "not_started"
+      },
+      {
+        "slot": "single_description_variant:dev-04:1",
+        "status": "not_started"
+      },
+      {
+        "slot": "single_description_variant:dev-06:1",
+        "status": "not_started"
+      },
+      {
+        "slot": "single_description_variant:dev-11:1",
+        "status": "not_started"
+      },
+      {
+        "slot": "single_description_variant:dev-13:1",
+        "status": "not_started"
+      }
+    ],
+    "status": "offline_handoff_verified_comparison_blocked",
+    "task_ids": [
+      "dev-01",
+      "dev-04",
+      "dev-06",
+      "dev-11",
+      "dev-13"
+    ]
+  },
+  "checkpoint": "T087",
+  "code_hash": "fc2a983109940977b6ddd4197a8b669ee8b95371093319e7f17522ca97ff80a1",
+  "comparison_slots": "15_not_started",
+  "convergence": {
+    "acceptance_scenarios": 13,
+    "append_preserved_prior_task_bytes": true,
+    "constitution_principles": 5,
+    "existing_external_protocol_work": [
+      "T030",
+      "T020",
+      "T031"
+    ],
+    "existing_tasks_assessed": 86,
+    "extension_hooks": "absent",
+    "functional_requirements": 15,
+    "new_actionable_findings": [
+      {
+        "description": "current comparison readiness handoff after scoped activation",
+        "id": "F1",
+        "severity": "MEDIUM",
+        "source": "INV-013-015_US4_AC1-3",
+        "type": "partial"
+      }
+    ],
+    "new_task": "T087",
+    "outcome": "tasks_appended",
+    "phase": 30,
+    "plan_phases": 8,
+    "success_criteria": 6
+  },
+  "date": "2026-11-05",
+  "files": {
+    "docs/evidence/investigate/comparison-readiness.md": "b68e25ad3b28181a5b08777b9f56f3be4e0a91aaecb5a03ff13003b52b5cd962",
+    "docs/investigate-comparison-readiness.md": "2d7142b171f2f4d49d1fc2cb3241ef47cf55ef02802f3bfb2025eeaead8fcbd5",
+    "experiments/investigate-comparison-handoff/20261105-v1/README.md": "9221efb3c85216d11f990f2b04357ee0d1213c9eacce665ee3a191bac72bc4a1",
+    "experiments/investigate-comparison-handoff/20261105-v1/activation-preservation.json": "1f7d3e99bf6b4e55ab49581f1c3fb1e73c08f3568e2e52861d92d426b6f79a85",
+    "experiments/investigate-comparison-handoff/20261105-v1/check_readiness.py": "dbfe39855798d50edd96c3101e64e91f7848f4a731cf7b7a7760df392d26c915",
+    "experiments/investigate-comparison-handoff/20261105-v1/comparison-software.log": "2eb8f62a4abfb47ce35084e2c362cac2fe208e1f289a666b5b44041014c4b144",
+    "experiments/investigate-comparison-handoff/20261105-v1/format.log": "c7fc3473adb15a67b7499b1ec44759d67517fac73fcb31dc04d5026810292ad3",
+    "experiments/investigate-comparison-handoff/20261105-v1/mypy.log": "8797c60315242ee16057cb107ea1ec62e2678d358c86bc2be797e23d87e87578",
+    "experiments/investigate-comparison-handoff/20261105-v1/prior-pins.json": "4a5d3029115309a553e2182625b975ff27ff781abd6e4299c713648bf6934bb9",
+    "experiments/investigate-comparison-handoff/20261105-v1/readiness-installed.json": "a7e4ed5ef2738c83e81b34646b7a143126b54308c4593068289bf39c44c3e405",
+    "experiments/investigate-comparison-handoff/20261105-v1/readiness-source.json": "a7e4ed5ef2738c83e81b34646b7a143126b54308c4593068289bf39c44c3e405",
+    "experiments/investigate-comparison-handoff/20261105-v1/reviewer-worksheet.json": "9222c1b4fb4efed7b8cf6b111e7a62de08d63f2a5794e95d482b2851bc260e79",
+    "experiments/investigate-comparison-handoff/20261105-v1/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "generation_warmup_acquisition_switch_workflow_push_release": 0,
+  "human_inputs_status": "null_blank_at_verification",
+  "human_learning_rows": "8_Pending",
+  "human_prediction": "requested_in_chat_not_supplied_or_authored",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "model_source_requests": 0,
+  "new_scope_nonce": 0,
+  "new_task_roots": 0,
+  "original_baseline_acceptance": "blocked_single_mode_not_ready",
+  "parent_plan_hash": "49620ee1c171afb1fd6dcae8c3c48c64291acb46d8f841461d9251da8317f389",
+  "preserved_pins": 2011,
+  "protected_evaluation_paths_read": 0,
+  "qualification_activation_writes": 0,
+  "retained_tasks": [
+    "T030",
+    "T020",
+    "T031"
+  ],
+  "reviewer_packet": "experiments/investigate-comparison-handoff/20261105-v1/README.md",
+  "reviewer_worksheet": "experiments/investigate-comparison-handoff/20261105-v1/reviewer-worksheet.json",
+  "schema_version": "comparison-readiness-handoff-evidence-v1",
+  "software": {
+    "comparison_variant_control_cases": 99,
+    "format_files": 343,
+    "full_suite": "T085_2134_passed_one_actual_model_deselected_reused_unchanged_application",
+    "mypy_source_files": 58,
+    "ruff": "passed",
+    "seconds": 11.88
+  },
+  "source_installed_observers": "identical",
+  "status": "offline_preparation_complete_comparison_blocked"
+}
