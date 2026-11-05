@@ -1,0 +1,122 @@
+{
+  "activation_proof_hash": "8cf07ea7731fd516301cbd13832f83262ef3db03db429845069f8ee433cdf9cd",
+  "allocation_policy": "host_stage_maxima_512_ordinary_2048_dedicated_synthesis",
+  "application_hash": "fc2a983109940977b6ddd4197a8b669ee8b95371093319e7f17522ca97ff80a1",
+  "artifacts_count": 19,
+  "artifacts_manifest": {
+    "path": "experiments/investigate-supported-comparison-proposal/20261105-v1/artifacts.json",
+    "sha256": "d16453038aadf416734bde525cf332da5e8fa22b8b3aca25b50f8d247aaed992"
+  },
+  "causal_inference": "configured_systems_only_no_framework_or_latency_causality",
+  "checkpoint": "T088",
+  "convergence": {
+    "acceptance_scenarios": 13,
+    "constitution_principles": 5,
+    "existing_tasks_assessed": 87,
+    "extension_hooks": "none",
+    "functional_requirements": 15,
+    "phase": 31,
+    "plan_phases": 8,
+    "prior_task_bytes_preserved": true,
+    "severity": "HIGH",
+    "source": "INV-013-015_INV-SC-005-006_US4_AC1-3_plan7-8",
+    "success_criteria": 6,
+    "task": "T088",
+    "type": "partial"
+  },
+  "date": "2026-11-05",
+  "early_native_finish": "original_512_turn_cap_no_reclassification_retry_or_added_synthesis",
+  "files": {
+    "docs/evidence/investigate/supported-comparison-proposal.md": "234bfebb84b1d7d0bb50dad2edec2e9a9276025b4049dfd7ef98cd3de823b066",
+    "docs/investigate-supported-comparison-proposal.md": "fdc06f756ce7a2f21dd599b6de56008019e7a5164246ed0fe67820f304e2fcb8",
+    "experiments/investigate-supported-comparison-proposal/20261105-v1/activation-preservation.json": "1f7d3e99bf6b4e55ab49581f1c3fb1e73c08f3568e2e52861d92d426b6f79a85",
+    "experiments/investigate-supported-comparison-proposal/20261105-v1/before-implementation.log": "1f529969ee4b61c64350901fc584f9b0eccf06cbb8517e342e4f76be970cbc59",
+    "experiments/investigate-supported-comparison-proposal/20261105-v1/final-format.log": "d73e6121174069db95c8e4f96b6bd23ecbaee8f2874b0b46ac6ed85492e2b0a7",
+    "experiments/investigate-supported-comparison-proposal/20261105-v1/final-mypy.log": "960745a059df2e6bf5556b518f6404c7707247bf3da084d48c3008145eb95a5d",
+    "experiments/investigate-supported-comparison-proposal/20261105-v1/final-ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "experiments/investigate-supported-comparison-proposal/20261105-v1/passivity-installed.json": "b2ea8eccc51099de3a915f8f4fb5ada17f3052a262d9a253eb2445459303b5c4",
+    "experiments/investigate-supported-comparison-proposal/20261105-v1/passivity-source.json": "b2ea8eccc51099de3a915f8f4fb5ada17f3052a262d9a253eb2445459303b5c4",
+    "experiments/investigate-supported-comparison-proposal/20261105-v1/prior-pins.json": "fa914657569d42feadcbf88962fc7e3db0fe6610e7680934a74dc716750bf4dc",
+    "experiments/investigate-supported-comparison-proposal/20261105-v1/verified-tests.log": "754658f27e47f69437f75258d9f244b96e6ae162ae342886b2358a15b0839a48",
+    "experiments/supported-comparison-proposals/20261105-v1/proposal.json": "92e27c4b1c6c62080bae975e3dd8a3b890dc28c2c9aa8eac7ef9fea8cfab05ec",
+    "scripts/supported_comparison_proposal.py": "77126aafba98e8adcd37231aea11464bd56a3436afa1b2fe9f5dc39ac10c3a9c",
+    "tests/contracts/test_supported_comparison_proposal.py": "1c7ceaa0b82bacfeea9e00d7c26528a94318dc5467d7551ce832806895a8d967"
+  },
+  "future_runtime_work": [
+    "trusted_fixed_report2048_binding_without_changing_default_or_legacy512",
+    "conditional_description_variant_binding_counting_and_exact_delta",
+    "distinct_qualification_and_original_journal_linkage_for_each_arm",
+    "separate_prospective_manifest_admission_and_scope_bound_recovery",
+    "original_ledger_reservations_deadlines_unknown_usage_and_one_shot_slots",
+    "source_freeze_then_explicit_qualification_and_attributed_inputs_before_execution"
+  ],
+  "generation_warmup_acquisition_provider_switch_workflow_push_release": 0,
+  "human_learning": "8_Pending",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "modes": {
+    "default": "fixed",
+    "fixed": {
+      "enabled": true
+    },
+    "single": {
+      "enabled": true
+    }
+  },
+  "new_model_source_requests": 0,
+  "new_planned_slots": 15,
+  "new_planned_slots_are_results": false,
+  "new_readiness_scope_nonce": 0,
+  "new_research_task_roots": 0,
+  "old_parent_hash": "49620ee1c171afb1fd6dcae8c3c48c64291acb46d8f841461d9251da8317f389",
+  "original_comparison_disposition": "unchanged_15_not_started_T030_T020_T031_retained",
+  "original_journals_reproduced": 15,
+  "package_config_lock_dependency_schema_changes": 0,
+  "passivity": {
+    "assessment": {
+      "application_reference_current": true,
+      "execution_authorized": false,
+      "execution_supported": false,
+      "lock_reference_current": true,
+      "planner_reference_current": true,
+      "proposal_hash": "92e27c4b1c6c62080bae975e3dd8a3b890dc28c2c9aa8eac7ef9fea8cfab05ec",
+      "provider_requests": 0,
+      "status": "proposal_valid_execution_unsupported"
+    },
+    "database_connections": 0,
+    "forbidden_side_effect_attempts": [],
+    "model_asset_reads_required": false,
+    "model_source_requests": 0,
+    "planned_slots": 15,
+    "planned_slots_are_execution_results": false,
+    "planner_sha256": "77126aafba98e8adcd37231aea11464bd56a3436afa1b2fe9f5dc39ac10c3a9c",
+    "preserved_pins": 2028,
+    "proposal_sha256": "92e27c4b1c6c62080bae975e3dd8a3b890dc28c2c9aa8eac7ef9fea8cfab05ec",
+    "qualification_activation_writes": 0,
+    "qualification_execution_and_human_fields": "null",
+    "readiness_scopes_created": 0,
+    "status": "proposal_import_describe_check_passive",
+    "task_roots_created": 0
+  },
+  "planner_hash": "77126aafba98e8adcd37231aea11464bd56a3436afa1b2fe9f5dc39ac10c3a9c",
+  "preserved_pins": 2028,
+  "proposal_hash": "92e27c4b1c6c62080bae975e3dd8a3b890dc28c2c9aa8eac7ef9fea8cfab05ec",
+  "proposal_runtime_support": "not_implemented",
+  "prototype_planning_path": "experiments/supported-comparison-proposals/20261105-v1/proposal.json",
+  "qualification_activation_writes": 0,
+  "qualification_execution_human_cache_review_fields": "null",
+  "schema_version": "supported-comparison-proposal-evidence-v1",
+  "software": {
+    "existing_comparison_cases": 99,
+    "focused_passed": 130,
+    "format_files": 347,
+    "full_suite": "unchanged_T085_2134_passed_one_actual_model_deselected_not_repeated_for_external_passive_tool",
+    "mypy_files_application_plus_planner": 59,
+    "new_proposal_cases": 31,
+    "pre_implementation": "one_test_failed_missing_script_preserved",
+    "ruff": "passed",
+    "seconds": 10.86
+  },
+  "source_installed_passivity": "identical",
+  "source_semantic_scientific_release_acceptance": "open",
+  "status": "offline_proposal_tool_implemented_execution_unsupported"
+}

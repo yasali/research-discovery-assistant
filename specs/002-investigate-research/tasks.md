@@ -1082,3 +1082,31 @@ pass. No application/config/lock/schema change, model/source request, task/scope
 qualification/activation write, acquisition, provider switch, comparison, workflow, push or release
 occurs. This closes preparation only; T030/T020/T031, eight human rows and scientific/source/semantic/
 release gates retain their original conditions.
+
+
+## Phase 31: Convergence
+
+- [X] T088 [US4] Design and implement a separate offline supported-recipe comparison proposal tool in `scripts/supported_comparison_proposal.py`, with boundary tests in `tests/contracts/test_supported_comparison_proposal.py` and design/evidence in `docs/investigate-supported-comparison-proposal.md` and `docs/evidence/investigate/supported-comparison-proposal.{md,json}`. Preserve immutable T019 and its fifteen unstarted slots; the new artifact is a prospective proposal, not its execution manifest, replacement results or acceptance of T030/T020/T031. Declare common stage allocations (512 for action selection where present; 2048 for report synthesis in all arms), unchanged original root ceilings/model/corpus/five questions and exactly one description delta for the Single repeat. Disclose architecture/prompt/schema differences and that this compares configured systems rather than isolating framework causality. Provide bounded strict/canonical describe/explicit-exclusive-prepare/read-only-check operations; reject duplicate/extra/coerced fields, changed parent/deltas/limits, symlinks/traversal, overwritten output and any executable/approved record. Leave all qualification/execution/human/source/cache/review inputs null, generate no actual scope/nonce and expose no run operation. Document current missing trusted Fixed-2048 support, conditional description-binding/qualification, distinct prospective manifest/recovery admission and future source-freeze/qualification accounting before any implementation or inference. Keep this planning tool outside the application package so current activation and producing code/lock stay exact. Verify imports/checks with denied writes/network/DB/process effects, source/installed readers, relevant tests and preserved proofs/journals/files. No application or existing configuration/lock/schema changes, inference/warmup/acquisition/qualification/activation, provider switch, comparison execution, workflow, push or release. Per INV-013–015, INV-SC-005/006, US4/AC1–3, plan phases 7–8 and T087 protocol gap (partial, HIGH; F1). [depends T087; proposal tooling/design only]
+
+
+T088 evidence: `docs/investigate-supported-comparison-proposal.md` and
+`docs/evidence/investigate/supported-comparison-proposal.{md,json}`. Checkout-only planning tool
+implements passive describe/check and explicit exclusive preparation of strict canonical proposal
+92e27c4b…; no run operation or execution authority exists. Same five public questions/model/corpus/
+root ceilings, 512 ordinary-turn and 2048 dedicated-synthesis maxima, alternating fifteen-slot
+schedule and exactly one description delta are declared separately from unchanged T019. Early
+native finishes remain within their original 512 turn; no post-result reclassification/retry is
+proposed. Prompt/schema/routing/exposure differences are disclosed as configured-system comparison,
+not causal framework superiority. Qualification/execution/human/source/cache/results/review fields
+remain null; original executor rejects the format. A pre-implementation missing-script failure is
+preserved; 31 new plus 99 existing checks pass (130), with Ruff/format347/mypy59. Exact canonical/
+coercion/duplicate/extra/delta/limit/path/symlink/exclusive/hash/reference-drift/runtime-denial
+boundaries pass. Source and installed observers agree under denied writes/network/DB/process
+effects; 2,028 pins and both actual activation proofs stay exact. Fifteen original timely journals
+and current source/journal/bundle reproduce read-only. Application fc2a9831…/lock9a3b277e… and Fixed
+default/scoped Single enabled are unchanged. Missing Fixed2048, conditional description binding/
+qualification and distinct comparison/recovery admission remain future runtime work; coherent
+integration/source freeze and separately declared qualification/accounting precede any inference.
+No model/source request, real root/scope/nonce, qualification/activation, acquisition/warmup/switch,
+comparison, workflow, push or release occurs. Original T030/T020/T031, old failures/unknown charges,
+fifteen original slots, eight human rows and source/semantic/scientific/release gates are retained.
