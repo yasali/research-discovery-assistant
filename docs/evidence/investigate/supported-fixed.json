@@ -1,0 +1,191 @@
+{
+  "acquisition_warmup_provider_switch_workflow_push_release": 0,
+  "actual_proofs": "unchanged_stale_under_new_code",
+  "artifacts_count": 33,
+  "artifacts_manifest": {
+    "path": "experiments/investigate-supported-fixed/20261105-v1/artifacts.json",
+    "sha256": "164ce5333f18e922db15cc97ccc457f4ae219233640ffc39ad55aaf78c1cae76"
+  },
+  "binding": {
+    "generation_policy": "one-report-no-retry-v1",
+    "proposal_hash": "92e27c4b1c6c62080bae975e3dd8a3b890dc28c2c9aa8eac7ef9fea8cfab05ec",
+    "report_output": 2048,
+    "schema_version": "supported-fixed-report-v1"
+  },
+  "build_cache": "task_cache_missing_pinned_backend_then_existing_user_cache_offline_success_no_upgrade",
+  "checkpoint": "T089",
+  "code_hash": "fc239ddbebd1e0bc6bd90eba7f9592fcc48de256b5823c4d9966ceaa8bf2b5b9",
+  "configuration": "canonical_complete_binding_root_bound_old_default_legacy_bytes_preserved",
+  "convergence": {
+    "appended_tasks": [
+      "T089",
+      "T090",
+      "T091",
+      "T092",
+      "T093"
+    ],
+    "extension_hooks": "none",
+    "first_bounded_task": "T089",
+    "old_tasks_preserved": true,
+    "phase": 32,
+    "severity": "HIGH",
+    "source": "INV-007-015_INV-SC-003-005_US3_US4_T088",
+    "type": "partial"
+  },
+  "current_modes": {
+    "default": "fixed",
+    "fixed": {
+      "enabled": true
+    },
+    "single": {
+      "enabled": false,
+      "reason": "single_mode_not_ready"
+    }
+  },
+  "date": "2026-11-05",
+  "files": {
+    "docs/evidence/investigate/supported-fixed.md": "3cdc46ae06438d1ba331be13335b8c7481b8947bfe2c765e14126e1d4127b614",
+    "experiments/investigate-supported-fixed/20261105-v1/before-activation.json": "1f7d3e99bf6b4e55ab49581f1c3fb1e73c08f3568e2e52861d92d426b6f79a85",
+    "experiments/investigate-supported-fixed/20261105-v1/before-implementation.log": "cd73e81303067a9d72ead329c751962e15bd72df98295347d0b2ae265d2fc12f",
+    "experiments/investigate-supported-fixed/20261105-v1/cli-current.json": "ed71e4bee56f4cd4a6a1f0aedcf3f92601e5bddd09ca81c0a89912d6bd0213bf",
+    "experiments/investigate-supported-fixed/20261105-v1/cli-installed.json": "ed71e4bee56f4cd4a6a1f0aedcf3f92601e5bddd09ca81c0a89912d6bd0213bf",
+    "experiments/investigate-supported-fixed/20261105-v1/current-installed.json": "9dbaaa5d281e8655217b563e1e2d7f983a41b86cb68146a4bea390d358b11d78",
+    "experiments/investigate-supported-fixed/20261105-v1/current-source.json": "9dbaaa5d281e8655217b563e1e2d7f983a41b86cb68146a4bea390d358b11d78",
+    "experiments/investigate-supported-fixed/20261105-v1/focused-tests.log": "4ab7e327c502d9da1b579780bc675616aaa1e5b2e11cd6af9de43b2c1878aecd",
+    "experiments/investigate-supported-fixed/20261105-v1/format.log": "3d736e9c840da15d71442e75a0708d5f0d15af1a1676497eda0949f349af47aa",
+    "experiments/investigate-supported-fixed/20261105-v1/installed-tests.log": "a995d2c39343f7c0d8125b2a1cc7f7e719492f83ba0a0bc6858d98d5dc672160",
+    "experiments/investigate-supported-fixed/20261105-v1/mypy.log": "960745a059df2e6bf5556b518f6404c7707247bf3da084d48c3008145eb95a5d",
+    "experiments/investigate-supported-fixed/20261105-v1/preview-observation.json": "1c872fcda3d4b44ea6786ddc6ade90568d458a4c49488e67cbce58d16d62bca3",
+    "experiments/investigate-supported-fixed/20261105-v1/preview-owner.json": "1be0d9fd9de8ad51a8499cedc50ec3cced11373bcc3041028edf581d8b0a84eb",
+    "experiments/investigate-supported-fixed/20261105-v1/preview-preflight.json": "35fcd6e37c131a7881487901a94e7385141f11c98931fb1a816a482882e3292b",
+    "experiments/investigate-supported-fixed/20261105-v1/prior-pins.json": "4763832fd26f855bc975e84792d7e2e7344c3cf262adbe197ff0222079a7da9c",
+    "experiments/investigate-supported-fixed/20261105-v1/proposal-reference-after.json": "d43243e58a9aa631558fe77fa19574312b36f87ee84196a9c43799b20b9aa583",
+    "experiments/investigate-supported-fixed/20261105-v1/python-full.log": "99087df09b8ed9e9cb43ff61ff40ebc8ab31726309b7f39ba294f4f1ff2a7fbc",
+    "experiments/investigate-supported-fixed/20261105-v1/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "experiments/investigate-supported-fixed/20261105-v1/source-freeze.json": "b42dfd94bba5a7451c1f3da1f9d57388638acedc94f1ccabe892b593724efb7a",
+    "experiments/investigate-supported-fixed/20261105-v1/ui.log": "779cc3b616a30145b3213c26bfb90b7124859f242765e0f1abcd31e90adf25b8",
+    "experiments/investigate-supported-fixed/20261105-v1/wheel.json": "73c50c69b76f800231a4f3114c9d9e4f94355b1c7573f7bb4300e1ed21c7fdb7",
+    "src/research_assistant/supported_fixed.py": "d13824616bba5476349354e22ab04635382bd35095da87c706ad89d4f5b2337e",
+    "tests/contracts/test_supported_fixed.py": "a1fe8e014a5f2aeb907be4b6428240b6bf879b5d9b5f75ef364f1c13b94c4487"
+  },
+  "five_old_live_bundles_journals": "exact_except_capture_time",
+  "historical_journals_timely": 15,
+  "human_learning": "8_Pending",
+  "latest_diagnostic": {
+    "citations": 2,
+    "completeness": "partial",
+    "findings": 1,
+    "gaps": 3,
+    "semantic_review": "unreviewed",
+    "status": "partial"
+  },
+  "latest_diagnostic_usage": {
+    "accounting": "reported_and_reserved",
+    "input_tokens": 5887,
+    "model_calls": 2,
+    "output_tokens": 343,
+    "tool_attempts": 1,
+    "unresolved": 0
+  },
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "model_output_caps": {
+    "default": 4000,
+    "legacy": 512,
+    "supported": 2048
+  },
+  "new_actual_model_source_requests": 0,
+  "new_research_scopes_nonces": 0,
+  "old_application_files_preserved": 61,
+  "original_T019_T030_T020_T031": "unchanged_unaccepted_15_not_started",
+  "preserved_pins": 2053,
+  "preview": {
+    "code_hash": "fc239ddbebd1e0bc6bd90eba7f9592fcc48de256b5823c4d9966ceaa8bf2b5b9",
+    "cwd": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant",
+    "host": "127.0.0.1",
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "modes": {
+      "default": "fixed",
+      "fixed": {
+        "enabled": true
+      },
+      "single": {
+        "enabled": false,
+        "reason": "single_mode_not_ready"
+      }
+    },
+    "pid": 52084,
+    "port": 8002,
+    "provider_requests": 0,
+    "started_at": "2026-11-05T14:54:37.596218+00:00"
+  },
+  "preview_browser": {
+    "availability_text": "Single agent is unavailable while its model execution checks remain unresolved. Saved runs can still be inspected. Fixed comparison remains available.",
+    "code_hash": "fc239ddbebd1e0bc6bd90eba7f9592fcc48de256b5823c4d9966ceaa8bf2b5b9",
+    "collection": "50 papers \u00b7 5 full texts",
+    "fixed_selected": true,
+    "live_public_roots_before_reload": 0,
+    "model_requests": 0,
+    "no_selection_search_generation_resume_submitted": true,
+    "old_pid": 58127,
+    "old_pid_cwd_and_command_verified": true,
+    "owner_pid": 52084,
+    "single_disabled": true,
+    "single_text": "Single agent \u00b7 unavailable",
+    "surface": "native browser accessibility snapshot",
+    "url": "http://127.0.0.1:8002/"
+  },
+  "prior_code_hash": "fc2a983109940977b6ddd4197a8b669ee8b95371093319e7f17522ca97ff80a1",
+  "private_diagnostic_public_routes": [
+    404,
+    404,
+    404
+  ],
+  "qualification_activation_writes": 0,
+  "readonly_audit_forbidden_attempts": [],
+  "remaining_runtime_tasks": [
+    "T090",
+    "T091",
+    "T092",
+    "T093"
+  ],
+  "retained_proof_hash": "8cf07ea7731fd516301cbd13832f83262ef3db03db429845069f8ee433cdf9cd",
+  "runtime_exposure": "trusted_Python_library_only_no_public_comparison_option",
+  "schema_version": "supported-fixed-binding-evidence-v1",
+  "software": {
+    "TDD_red": "missing_module_before_implementation_preserved",
+    "actual_model_deselected": 1,
+    "focused_passed": 155,
+    "focused_seconds": 18.26,
+    "format_files": 351,
+    "full_seconds": 1675.04,
+    "installed_fixed_control_passed": 43,
+    "installed_seconds": 7.65,
+    "mypy_application_files": 59,
+    "new_binding_cases": 25,
+    "python_full_passed": 2190,
+    "ruff": "passed",
+    "ui_passed": 7
+  },
+  "source_installed_readonly_audits": "identical",
+  "source_semantic_scientific_release_acceptance": "open",
+  "source_test_freeze": "exact_through_full_suite_and_final_audits",
+  "status": "trusted_fixed_binding_implemented_offline_verified",
+  "versions": {
+    "httpx": "0.28.1",
+    "langchain": "1.4.7",
+    "langchain-core": "1.7.0",
+    "langchain-ollama": "1.1.0",
+    "pydantic": "2.14.1",
+    "python": "3.12.14"
+  },
+  "wheel": {
+    "application_resource_files_matched": 62,
+    "dependency_changes": 0,
+    "dependency_shell_source": "/private/tmp/rda-deadline-wheel-check-20261104",
+    "installed_shell": "/private/tmp/rda-supported-fixed-wheel-check-20261105",
+    "new_module_included": true,
+    "offline": true,
+    "sha256": "1eff85d49ee1cb0b0f755a7d82498ba09f0bc7a6974492809a853ac519fb917d",
+    "wheel": "experiments/investigate-supported-fixed/20261105-v1/dist/research_discovery_assistant-0.1.0-py3-none-any.whl"
+  }
+}

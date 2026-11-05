@@ -1110,3 +1110,39 @@ integration/source freeze and separately declared qualification/accounting prece
 No model/source request, real root/scope/nonce, qualification/activation, acquisition/warmup/switch,
 comparison, workflow, push or release occurs. Original T030/T020/T031, old failures/unknown charges,
 fifteen original slots, eight human rows and source/semantic/scientific/release gates are retained.
+
+
+## Phase 32: Convergence
+
+The user approved continuation after the concrete T088 proposal/tool checkpoint. Implement this
+prospective protocol separately; original T019/T030/T020/T031 and all historical results retain
+their meaning. This is offline runtime engineering, not permission to execute either comparison.
+Package changes intentionally stale the retained T086 activation proof. Complete the runtime
+chain and verify producing identities before preparing any separately declared actual work.
+
+- [X] T089 [US4] Implement only a distinct trusted Fixed report-2048 binding/workflow in `src/research_assistant/supported_fixed.py`, with meaningful fixture boundary tests in `tests/contracts/test_supported_fixed.py` and evidence in `docs/evidence/investigate/supported-fixed.{md,json}`. Bind the adopted T088 proposal hash, exact report allocation and one-report/no-retry policy into configuration/checkpoint identity. Preserve ordinary Fixed4000 and legacy comparison512 constructor/configuration/wires, original root ceilings or stricter requested limits, ownership/source/evidence policy, one reservation before actual model IO, known/unknown accounting and original-deadline/replay fences. Reject invalid/copied/coerced bindings, widened roots, mismatched queued/recovered roots and rehashed over-cap packets before dispatch; verify actual controlled wire/reservation/provenance and failures without a second generation. Constructors/imports/doctor stay passive. Expose no CLI/API comparison option or acceptance bypass. Preserve prior files/proofs/journals/charges, record current code/lock, run relevant standard checks and reload only the owned preview after verification for Fixed usability and stale Single reporting. No actual model/source request, new qualification/activation/scope/nonce, acquisition/warmup/switch, comparison, workflow, push or release. Per INV-007–015, INV-SC-003/005, US3/AC1–3, US4/AC1–2 and T088 matched-synthesis design (partial, HIGH; F1a). [depends T088; first bounded runtime task]
+- [ ] T090 [US4] Add a separately typed conditional research-description variant and its complete-wire/counting/profile/qualification identities for the T088 prospective protocol. Preserve all legacy mixed-variant refusals, public recipe constants and baseline wires; exactly one research-description leaf may differ between candidate arms, with forced synthesis schema/allocations/expectations unchanged. Use distinct comparison scope/linkage and no copied receipt or namespace-only fake policy. Test exact deltas, strict identity, source drift, original owned journal/deadline checks, cancellation/unknown charges and zero dependent scheduling on failure. Keep imports/readiness passive and perform no actual qualification, inference, public activation or original-plan rewrite. Per INV-005–012/013, INV-SC-002/003/005 and T088 (partial, HIGH; F1b). [depends T089]
+- [ ] T091 [US4] Implement distinct prospective manifest/factory/admission, provenance and scope-bound recovery for the T088 comparison using T089/T090. Authenticate immutable plan/current producing code/lock/settings/assets/sources, per-arm actual qualifications and attributed prediction/source/cache records before claiming any slot and again before dependent roots. Preserve public Single rejection of evaluation bindings and the original baseline barrier/executor. Exclusively record fifteen slots/creation intents and retain failures/partials/unstarted/unknowns; reject uncertain resend, replacement proof/scope, hidden retry/repair and late publication. Verify scheduler/recovery/report/claim denominators with fixtures only; no real execution or invented reviewer inputs. Per INV-007–015, INV-SC-003–006 and US3/US4 (partial, HIGH; F1c). [depends T090]
+- [ ] T092 [US4] Verify the completed offline prospective integration with standard full checks, relevant installed-wheel/read-only packaging and historical readers; record actual producing identities and truthful availability, preserving all prior assets/proofs/results/receipts/charges and original T019 status. No actual model/source request, qualification/activation, comparison, workflow, push or release. Per INV-001/011–015 and plan phase 8 (partial, HIGH; F1d). [depends T091]
+- [ ] T093 [US4] Prepare only the separately reviewable bounded qualification/execution prerequisites for the final verified prospective runtime: exact frozen source/lock/wires/settings/assets/pilot and distinct per-arm qualification scopes/ceilings/accounting/stop conditions, original journal/deadline checks and attributed human/source/cache records. Declare no readiness from old receipts, fixtures, approval or preparation; leave missing inputs null and stop before IO. Original T030/T020/T031/held-out/scientific/learning/release conditions remain independent. Any later real qualification, data-only activation or research execution needs its concrete separate declaration; none follows automatically from this task. Per INV-005/007–015, INV-SC-002–006 and T088 (partial, HIGH; F1e). [depends T092; preparation only]
+
+
+T089 evidence: `docs/evidence/investigate/supported-fixed.{md,json}`. New library-only strict
+FixedReportBinding/SupportedFixedWorkflow bind adopted proposal 92e27c4b…, exact 2048 maximum and
+one-report/no-retry policy into configuration/checkpoint identity. No existing application file
+is edited; default4000 and legacy512 configuration/wire/reader behavior remains exact. Lower root
+limits are honored; invalid/copied/coerced/mixed/widened bindings, wrong queued/recovered roots,
+rehashed over-cap packets and binding drift reject before dispatch/publication. Controlled calls
+verify reservations/provenance and no second generation after unknown failure, cancellation or
+uncertain recovery; original usage/deadlines persist. Full frozen suite: 2,190 passed/one actual-
+model deselected (1675.04s); 155 focused, seven UI, Ruff/format351/mypy59 and 43 installed cases pass.
+Offline wheel source/resources match; existing cached pinned build backend succeeds after a task
+cache miss, with no dependency change. Source/installed read-only audits agree, preserving all
+2,053 files, five old live bundles/journals, latest bundle and fifteen original timely journals.
+Application fc239ddb… intentionally stales the retained 8cf07ea7… proof; lock9a3b277e… is unchanged.
+CLI/API/UI show Fixed default/enabled and Single blocked; no refresh or copied qualification is
+made. Owned preview PID58127 was verified/no live public root then replaced by PID52084 serving
+verified frozen source on loopback8002; diagnostic routes remain public-owner404. No actual model/
+source request, research root/scope/nonce, qualification/activation, acquisition/warmup/switch,
+comparison, workflow, push or release occurs. T090–T093 remain; original T019/T030/T020/T031 and
+human/source/semantic/scientific/release conditions are unchanged.
