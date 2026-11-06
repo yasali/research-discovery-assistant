@@ -1,0 +1,153 @@
+{
+  "actual_model_source_requests": 0,
+  "actual_qualification_activation_writes": 0,
+  "artifacts": {
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-verification/20261106-v1/check_current.py": "72f02a64df35fc1171cb268d7f8fadedf555a5adaec97b4bf67ab02ecffd1b76",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-verification/20261106-v1/check_imports.py": "0a5005b8874f5ba02b208b72767ed3d9b263c3b7ba7fc773c3b00c1fe47fdfdf",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-verification/20261106-v1/check_preview.py": "fdc06765272cad8213a9d8ffa759c6be811b1a2e585499bcce7c89ac8a70706b",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-verification/20261106-v1/container-build-green.log": "3d5116eeae7663b1b5ea432e93ac27458c17de19f451009ddf08defe7f83f24c",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-verification/20261106-v1/container-build-red.log": "d746d27929676cf8cae1840be5008f9ee5070208ad1b30a2a6e7696a0d6d7241",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-verification/20261106-v1/container-context-green.json": "82b7f23a935234f9be2debe12e25287283f8c860803da5c91bdac430e1500a74",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-verification/20261106-v1/container-context-red.json": "b2b642141197a9fc31c315034901438a2241439d9a7ea4a03a6b3af3c4e4046c",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-verification/20261106-v1/imports-installed.json": "341ebd98a736df5b42e945701e9ae6d86277ac9f7b9de3d575e0518cd10da1e6",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-verification/20261106-v1/imports-source.json": "341ebd98a736df5b42e945701e9ae6d86277ac9f7b9de3d575e0518cd10da1e6",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-verification/20261106-v1/installed-audit.json": "43f7e7aef58b6b9f537051ced04251a3c83469b45ccfde6a6d9662ee542c14cb",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-verification/20261106-v1/mypy.log": "a734d82216576d140b6330546b1d6097a6ff28ab45d0a3f71bb6f364fa137aba",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-verification/20261106-v1/prepare_checks.py": "d67c471bdf3ec7358253e40c5e6e37b2414e51e415877745126f26f70e11c956",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-verification/20261106-v1/preview-smoke.json": "9255c75ad06b233c82315abe3b7bea94657aea46b001c334d976d8d5c93a8a54",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-verification/20261106-v1/prior-pins.json": "c7d4752550dcb30d02510a65b3359f1458bea90249d522e0bdcf03d2471c7770",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-verification/20261106-v1/record_checkpoint.py": "38823f7860d02a58b0e7c5aa8faf2e1d8dc85a505a18cd675aa90e946ff06ceb",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-verification/20261106-v1/ruff-check.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-verification/20261106-v1/ruff-format.log": "5365fd90dbf9a59e4547035afae05a4ef2f3af1483412125bb66acbaac38c9eb",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-verification/20261106-v1/source-audit.json": "43f7e7aef58b6b9f537051ced04251a3c83469b45ccfde6a6d9662ee542c14cb",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-verification/20261106-v1/source-freeze.json": "e398383ee504089c1fe3ce7ce982c7579c8e7833e13f1c538363f9baba8fc991",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-verification/20261106-v1/ui.log": "ac0fcfe9ae0dbc84e52c89747fb9419da5cb373e23d705a186bee6499c3a406d",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-verification/20261106-v1/wheel-verification.json": "23a2cd5670f239b047223468de09f9cb9b508c321da14b7d7d3ba5a8fede3278"
+  },
+  "checkpoint": "T092",
+  "default_suite_evidence_reused_unchanged": {
+    "interrupted_attempt": {
+      "deselected": 1,
+      "failed": 1,
+      "failure": "concurrent fixture expired after retained 1082.918606-second wall-clock interval against original 120-second root; no deadline was changed",
+      "passed": 1852,
+      "seconds": 2017.76
+    },
+    "passed_prefix": 1851,
+    "real_model_deselected": 1,
+    "remaining_passed": 464,
+    "remaining_seconds": 695.41,
+    "selected": 2315,
+    "unchanged_isolated_rerun": {
+      "deselected": 0,
+      "passed": 1,
+      "seconds": 125.32
+    },
+    "unique_default_nodes_passed": 2315,
+    "verification": "unchanged_frozen_source_across_verified_prefix_and_remainder"
+  },
+  "dependency_changes": 0,
+  "github_workflows_created": 0,
+  "installed_test_evidence_reused_unchanged": {
+    "deselected": 0,
+    "passed": 71,
+    "seconds": 785.49
+  },
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "modes": {
+    "default": "fixed",
+    "fixed": {
+      "enabled": true
+    },
+    "single": {
+      "enabled": false,
+      "reason": "single_mode_not_ready"
+    }
+  },
+  "new_actual_roots_scopes_nonces": 0,
+  "original_T019_status": "open_unchanged",
+  "packaging_fix": [
+    "Dockerfile COPY includes comparison-public-fixtures.json",
+    ".dockerignore permits comparison-public-fixtures.json"
+  ],
+  "passive_help_doctor_imports_equal": true,
+  "preservation": {
+    "diagnostic_usage": {
+      "accounting": "reported_and_reserved",
+      "input_tokens": 5887,
+      "model_calls": 2,
+      "output_tokens": 343,
+      "tool_attempts": 1,
+      "unresolved": 0
+    },
+    "forbidden_side_effect_attempts": [],
+    "old_application_files_preserved": 72,
+    "old_journals_timely": 15,
+    "preserved_pins": 2219,
+    "read_only_database_connections": 47,
+    "report": {
+      "citations": 2,
+      "completeness": "partial",
+      "findings": 1,
+      "gaps": 3,
+      "semantic_review": "unreviewed",
+      "status": "partial"
+    },
+    "retained_proof_hash": "8cf07ea7731fd516301cbd13832f83262ef3db03db429845069f8ee433cdf9cd"
+  },
+  "preview": {
+    "code_hash": "de40b96b23d0963b311e73bcf04fae41ca0d345aa52a282ee8a796cf0ce74024",
+    "diagnostic_public_routes": [
+      404,
+      404,
+      404
+    ],
+    "host": "127.0.0.1",
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "method": "GET only",
+    "model_source_requests": 0,
+    "modes": {
+      "default": "fixed",
+      "fixed": {
+        "enabled": true
+      },
+      "single": {
+        "enabled": false,
+        "reason": "single_mode_not_ready"
+      }
+    },
+    "owned_pid": 62853,
+    "page": 200,
+    "port": 8002,
+    "status": "passed"
+  },
+  "prior_evidence_sha256": "713f72b9939982aac2cc2b9e73f1e87ad82835a71e3fa72f44729724b2bf3d9b",
+  "push_release": false,
+  "recorded_on": "2026-11-06",
+  "remaining": [
+    "T093"
+  ],
+  "runtime_commit": "f2170b0fa91f682fe72c257207d470bf083fb343",
+  "runtime_source_changes": 0,
+  "scientific_source_semantic_human_learning_acceptance": "not_established",
+  "source_hash": "de40b96b23d0963b311e73bcf04fae41ca0d345aa52a282ee8a796cf0ce74024",
+  "source_installed_audits_equal": true,
+  "standard_checks_fresh": {
+    "format": "373 files",
+    "mypy": "69 source files",
+    "ruff": "passed",
+    "ui_tests": 3
+  },
+  "status": "offline_integration_verified",
+  "wheel": {
+    "application_resources_matched_checkout_and_installed": 72,
+    "installed_prefix_unchanged": "/private/tmp/rda-supported-comparison-wheel-check-20261105",
+    "linux_container_image_built": false,
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "offline": true,
+    "sha256": "ada1d65883fa2bc74f01f54111069eb3ac538f765375b661f16f9788f12e16c2",
+    "shared_inputs_matched_checkout_and_installed": 14,
+    "source_hash": "de40b96b23d0963b311e73bcf04fae41ca0d345aa52a282ee8a796cf0ce74024",
+    "wheel": "experiments/investigate-prospective-verification/20261106-v1/dist/research_discovery_assistant-0.1.0-py3-none-any.whl"
+  }
+}

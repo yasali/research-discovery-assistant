@@ -22,3 +22,4 @@
 **/*.egg-info/
 !configs/agent-query-copy-experiment.json
 !configs/agent-runtime-check.json
+!configs/comparison-public-fixtures.json
