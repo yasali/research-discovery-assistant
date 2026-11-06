@@ -1124,7 +1124,7 @@ chain and verify producing identities before preparing any separately declared a
 - [x] T090 [US4] Add a separately typed conditional research-description variant and its complete-wire/counting/profile/qualification identities for the T088 prospective protocol. Preserve all legacy mixed-variant refusals, public recipe constants and baseline wires; exactly one research-description leaf may differ between candidate arms, with forced synthesis schema/allocations/expectations unchanged. Use distinct comparison scope/linkage and no copied receipt or namespace-only fake policy. Test exact deltas, strict identity, source drift, original owned journal/deadline checks, cancellation/unknown charges and zero dependent scheduling on failure. Keep imports/readiness passive and perform no actual qualification, inference, public activation or original-plan rewrite. Per INV-005–012/013, INV-SC-002/003/005 and T088 (partial, HIGH; F1b). [depends T089]
 - [x] T091 [US4] Implement distinct prospective manifest/factory/admission, provenance and scope-bound recovery for the T088 comparison using T089/T090. Authenticate immutable plan/current producing code/lock/settings/assets/sources, per-arm actual qualifications and attributed prediction/source/cache records before claiming any slot and again before dependent roots. Preserve public Single rejection of evaluation bindings and the original baseline barrier/executor. Exclusively record fifteen slots/creation intents and retain failures/partials/unstarted/unknowns; reject uncertain resend, replacement proof/scope, hidden retry/repair and late publication. Verify scheduler/recovery/report/claim denominators with fixtures only; no real execution or invented reviewer inputs. Per INV-007–015, INV-SC-003–006 and US3/US4 (partial, HIGH; F1c). [depends T090]
 - [x] T092 [US4] Verify the completed offline prospective integration with standard full checks, relevant installed-wheel/read-only packaging and historical readers; record actual producing identities and truthful availability, preserving all prior assets/proofs/results/receipts/charges and original T019 status. No actual model/source request, qualification/activation, comparison, workflow, push or release. Per INV-001/011–015 and plan phase 8 (partial, HIGH; F1d). [depends T091]
-- [ ] T093 [US4] Prepare only the separately reviewable bounded qualification/execution prerequisites for the final verified prospective runtime: exact frozen source/lock/wires/settings/assets/pilot and distinct per-arm qualification scopes/ceilings/accounting/stop conditions, original journal/deadline checks and attributed human/source/cache records. Declare no readiness from old receipts, fixtures, approval or preparation; leave missing inputs null and stop before IO. Original T030/T020/T031/held-out/scientific/learning/release conditions remain independent. Any later real qualification, data-only activation or research execution needs its concrete separate declaration; none follows automatically from this task. Per INV-005/007–015, INV-SC-002–006 and T088 (partial, HIGH; F1e). [depends T092; preparation only]
+- [x] T093 [US4] Prepare only the separately reviewable bounded qualification/execution prerequisites for the final verified prospective runtime: exact frozen source/lock/wires/settings/assets/pilot and distinct per-arm qualification scopes/ceilings/accounting/stop conditions, original journal/deadline checks and attributed human/source/cache records. Declare no readiness from old receipts, fixtures, approval or preparation; leave missing inputs null and stop before IO. Original T030/T020/T031/held-out/scientific/learning/release conditions remain independent. Any later real qualification, data-only activation or research execution needs its concrete separate declaration; none follows automatically from this task. Per INV-005/007–015, INV-SC-002–006 and T088 (partial, HIGH; F1e). [depends T092; preparation only]
 
 
 T089 evidence: `docs/evidence/investigate/supported-fixed.{md,json}`. New library-only strict
@@ -1195,3 +1195,23 @@ Fixed default/enabled and Single blocked stale; private diagnostic routes404. No
 qualification/activation/comparison/scope/nonce, workflow, push or release.
 [Evidence](../../docs/evidence/investigate/prospective-integration-verification.md).
 T093 preparation remains; original research/human/source/learning/release gates stay open.
+
+
+### T093 prerequisite preparation — 6 November 2026
+
+Prepared the checkout-only prospective prerequisite declaration and explanatory contract against
+verified runtime f2170b0/integration3dd3d40, unchanged application de40b96b…/lock9a3b277e…. Pins exact
+resolved settings, four local assets, current 50-paper/50metadata/42abstract/5full-text pilot and
+index, protocols/bindings/profiles,36 exact native wires and distinct null-attempt scope templates.
+Records original qualification/trial/execution ceilings, 128-vs-512/2048 allocations, original
+journal/producer/deadline checks and all fifteen slots with stop/accounting conditions. Source and
+isolated installed passive checks agree:36 wire files,6 incomplete templates rejected,2,245 prior
+pins intact,zero forbidden effects/provider-source requests/runtime scopes. Missing actual native
+chains/trials/current identity, human prediction/source/cache attribution and execution freeze stay
+null; authorization/readinessfalse. No actual qualification/activation/comparison, hidden warmup,
+workflow,push or release. [Contract](../../docs/prospective-comparison-prerequisites.md) and
+[evidence](../../docs/evidence/investigate/prospective-prerequisites.md).
+T089–T093 offline engineering/preparation is complete. Original T019/T030/T020/T031, protected
+held-out work and source/semantic/scientific/human-learning/release gates remain open. Further
+actual work needs its concrete separate declaration and missing inputs; it never follows from
+preparation or blanket approval.

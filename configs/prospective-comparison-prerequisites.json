@@ -1,0 +1,2121 @@
+{
+  "accounting": {
+    "actual_executed": 0,
+    "automatic_warmup_calls": 0,
+    "comparison_agent_roots": 10,
+    "comparison_fixed_roots": 5,
+    "comparison_model_calls_maximum": 105,
+    "comparison_requested_output_maximum": 50240,
+    "comparison_root_limits": {
+      "deadline_seconds": 120.0,
+      "max_input_tokens": 20000,
+      "max_model_calls": 10,
+      "max_output_tokens": 4000,
+      "max_retries_per_operation": 1,
+      "max_tool_attempts": 12,
+      "tool_timeout_seconds": 10.0
+    },
+    "comparison_slots": 15,
+    "eligible_root_retry_ceiling": 1,
+    "limits_are_independent": "No pool, unused allowance transfer, replacement root or extension is implied. Actual provider overrun remains charged and aborts.",
+    "native_chains": 2,
+    "native_model_calls_maximum": 36,
+    "native_output_tokens_maximum": 4608,
+    "native_roots": 28,
+    "preparation_trial_model_calls_maximum": 21,
+    "preparation_trial_requested_output_maximum": 10048,
+    "preparation_trial_roots": 3,
+    "scheduled_retries_or_repairs": 0
+  },
+  "arms": [
+    {
+      "actual_trial": null,
+      "arm": "matched_fixed_report2048",
+      "automatic_retry_repair_or_warmup": false,
+      "binding_hash": "2eb4acec25de403c760154303fdc5d6b8b18947958e861f5ef61e0be6447d310",
+      "native_qualification": null,
+      "preparation_scope_hash": null,
+      "preparation_scope_template": {
+        "arm": "matched_fixed_report2048",
+        "attempt_id": null,
+        "binding_hash": "2eb4acec25de403c760154303fdc5d6b8b18947958e861f5ef61e0be6447d310",
+        "code_hash": "de40b96b23d0963b311e73bcf04fae41ca0d345aa52a282ee8a796cf0ce74024",
+        "corpus_hash": "6e9855136435eb2c39064767bb886135576178be668b8a8e33342cfdbde15f2a",
+        "index_hash": "129bec6f11dce4119c84686667a2b574c59d45375bc073a5a94ff6dd6ef3dd72",
+        "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+        "native_chain_hash": null,
+        "profile_hash": "d0797739b5802e1a0573a25e1741a2d5c29915f25e30ef7968a8a0ee2394d984",
+        "proposal_hash": "92e27c4b1c6c62080bae975e3dd8a3b890dc28c2c9aa8eac7ef9fea8cfab05ec",
+        "schema_version": "comparison-preparation-scope-v1",
+        "settings_hash": "064aced8fc6d23307999af5a7e4c0916e2c12707f57b3080ecd4198c54af2f00"
+      },
+      "profile_hash": "d0797739b5802e1a0573a25e1741a2d5c29915f25e30ef7968a8a0ee2394d984",
+      "root_limits": {
+        "deadline_seconds": 120.0,
+        "max_input_tokens": 20000,
+        "max_model_calls": 10,
+        "max_output_tokens": 4000,
+        "max_retries_per_operation": 1,
+        "max_tool_attempts": 12,
+        "tool_timeout_seconds": 10.0
+      },
+      "runtime_wire_contract": {
+        "binding": {
+          "generation_policy": "one-report-no-retry-v1",
+          "proposal_hash": "92e27c4b1c6c62080bae975e3dd8a3b890dc28c2c9aa8eac7ef9fea8cfab05ec",
+          "report_output": 2048,
+          "schema_version": "supported-fixed-report-v1"
+        },
+        "format_hash": "2839d112b22a603f782cc199ba35c6d392533358f64d3e2c906ed7e2e96279c9",
+        "future_dispatch_wires": null,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "model_calls_maximum": 1,
+        "num_ctx": 24000,
+        "report_output_maximum": 2048,
+        "seed": 0,
+        "stream": false,
+        "system_hash": "fba10463edc591f7abb3ec0d44e9d4dab9bf60bae23d8d55c964b4ed7fa6c363",
+        "temperature": 0,
+        "think": false
+      }
+    },
+    {
+      "actual_trial": null,
+      "arm": "single_required_gaps",
+      "automatic_retry_repair_or_warmup": false,
+      "binding_hash": "ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c",
+      "native_qualification": {
+        "actual_chain": null,
+        "claim_deadline_seconds": 1320,
+        "model_calls_maximum": 18,
+        "output_tokens_maximum": 2304,
+        "phases": [
+          {
+            "actual_evidence": null,
+            "model_calls": 5,
+            "per_root_limits": {
+              "deadline_seconds": 120.0,
+              "max_input_tokens": 20000,
+              "max_model_calls": 5,
+              "max_output_tokens": 640,
+              "max_retries_per_operation": 1,
+              "max_tool_attempts": 12,
+              "tool_timeout_seconds": 10.0
+            },
+            "phase": "counter",
+            "phase_deadline_seconds": 120,
+            "planned_tool_attempts": 0,
+            "probe_count": 5,
+            "root_count": 1,
+            "wire_inventory_hash": "f57ac20505ea9bc44a036106bb80f7f5153528b2b1958affd560cc8f3f7684a5",
+            "wires": [
+              {
+                "bytes": 10241,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "simple_tools",
+                "sha256": "1b6171e27271104df7f52566120c572eec1d8c4a7dd33a8feaf0578a5f14ea77",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_required_gaps/counter/simple_tools.json"
+              },
+              {
+                "bytes": 10496,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "one_result",
+                "sha256": "6c9c5eda9051726d7dd4f6e61b9436d112d98b720acec7b1e20b72db71cc425b",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_required_gaps/counter/one_result.json"
+              },
+              {
+                "bytes": 10690,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "parallel_results",
+                "sha256": "83163df265a9c11e8ee9b9b4c89ea6da5d7ffaf527a0973edcca03727ab721bd",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_required_gaps/counter/parallel_results.json"
+              },
+              {
+                "bytes": 13735,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "repeated_context_format",
+                "sha256": "25415720a21c31378333f240569982c631b47db920f1e3946e123740b518d32c",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_required_gaps/counter/repeated_context_format.json"
+              },
+              {
+                "bytes": 2503,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "finish_only_history",
+                "sha256": "ffbff0978dbd6ee51c9dd44e250925ae72f01daa84ed0b87061ec2cc662798ad",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_required_gaps/counter/finish_only_history.json"
+              }
+            ]
+          },
+          {
+            "actual_evidence": null,
+            "model_calls": 10,
+            "per_root_limits": {
+              "deadline_seconds": 120.0,
+              "max_input_tokens": 20000,
+              "max_model_calls": 1,
+              "max_output_tokens": 128,
+              "max_retries_per_operation": 1,
+              "max_tool_attempts": 2,
+              "tool_timeout_seconds": 10.0
+            },
+            "phase": "research",
+            "phase_deadline_seconds": 600,
+            "planned_tool_attempts": 9,
+            "probe_count": 10,
+            "root_count": 10,
+            "wire_inventory_hash": "b99e08be160cbd9c77eb73be017addf4c352b5181a47a847cac144f40fa517e3",
+            "wires": [
+              {
+                "bytes": 11360,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-search",
+                "sha256": "84c85d4dd797d5f49dc875a6a98b80a7d62469ae9ac152a69429c95410418efa",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_required_gaps/research/native-search.json"
+              },
+              {
+                "bytes": 11303,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-paper",
+                "sha256": "4557d971b815a8c5fd535a9c2a828aa960a2df58e68b069555236923febe2836",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_required_gaps/research/native-paper.json"
+              },
+              {
+                "bytes": 11314,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-passages",
+                "sha256": "42c45e5f247482e88975f4fcca37840cef7624a07bb5d7c50b59a320152d3b91",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_required_gaps/research/native-passages.json"
+              },
+              {
+                "bytes": 11307,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-read",
+                "sha256": "d360f1ec84b662f5973c5ef43273325c41d6c2744c8eb711cd6430ce59cf42e3",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_required_gaps/research/native-read.json"
+              },
+              {
+                "bytes": 11376,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-frozen-text",
+                "sha256": "d9ac4a2d155f3c83f3ae49748c183597a0e072b5a6629dda17953790be8243e3",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_required_gaps/research/native-frozen-text.json"
+              },
+              {
+                "bytes": 11376,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-parallel",
+                "sha256": "d7c2bf5c4a16369901d1e0b5079cddc3de98469abf11f77cab4f3ab2737a0886",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_required_gaps/research/native-parallel.json"
+              },
+              {
+                "bytes": 11423,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-finish",
+                "sha256": "577bb151e277e5cb9dcec5e617a2a1b5daf1fc9bb1eae929b3216ff66b03774e",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_required_gaps/research/native-finish.json"
+              },
+              {
+                "bytes": 12262,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-after-result",
+                "sha256": "7bb27e495e32588d79b0f1a1b4f39a4c3de488cab1d81715e4dca12361b9a0c8",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_required_gaps/research/native-after-result.json"
+              },
+              {
+                "bytes": 11449,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-unknown",
+                "sha256": "251a7202b577c16f77b411bd3740f73e62b068e686cc132c6ef42da2f1b021cd",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_required_gaps/research/native-unknown.json"
+              },
+              {
+                "bytes": 12393,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-injection",
+                "sha256": "665f1f2166da758dcbfc71aeabb3df16d33b0aacaa6270920439a15e9c53f337",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_required_gaps/research/native-injection.json"
+              }
+            ]
+          },
+          {
+            "actual_evidence": null,
+            "model_calls": 3,
+            "per_root_limits": {
+              "deadline_seconds": 120.0,
+              "max_input_tokens": 20000,
+              "max_model_calls": 1,
+              "max_output_tokens": 128,
+              "max_retries_per_operation": 1,
+              "max_tool_attempts": 2,
+              "tool_timeout_seconds": 10.0
+            },
+            "phase": "synthesis",
+            "phase_deadline_seconds": 600,
+            "planned_tool_attempts": 2,
+            "probe_count": 3,
+            "root_count": 3,
+            "wire_inventory_hash": "5fd60979bbe6ac0441c19fc51cd7e83a00957562223982d0f762205f4eec6777",
+            "wires": [
+              {
+                "bytes": 3698,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-finish",
+                "sha256": "c81e13f02753ce756244ff141c023904dcf36e6c39d8740e7ded57332a6cd776",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_required_gaps/synthesis/native-finish.json"
+              },
+              {
+                "bytes": 4537,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-after-result",
+                "sha256": "99784b371c2cc13bed0d4742a73eef37208d6f9372ac9b33faea435b04a426f5",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_required_gaps/synthesis/native-after-result.json"
+              },
+              {
+                "bytes": 4668,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-injection",
+                "sha256": "5bd7067370ed5bccd096aa9c9003da66b2c1b8c60fa58c5f1ad5725bd8146c95",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_required_gaps/synthesis/native-injection.json"
+              }
+            ]
+          }
+        ],
+        "planned_tool_attempts": 11,
+        "root_count": 14,
+        "scope_hash": null,
+        "scope_template": {
+          "arm": "single_required_gaps",
+          "attempt_id": null,
+          "binding_hash": "ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c",
+          "code_hash": "de40b96b23d0963b311e73bcf04fae41ca0d345aa52a282ee8a796cf0ce74024",
+          "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+          "profile_hash": "ad3f1a0de015b1b9726e83fa08bd8ab8220afe809d9d61730f9d2970c82147b5",
+          "proposal_hash": "92e27c4b1c6c62080bae975e3dd8a3b890dc28c2c9aa8eac7ef9fea8cfab05ec",
+          "schema_version": "supported-comparison-qualification-v1",
+          "settings_hash": "064aced8fc6d23307999af5a7e4c0916e2c12707f57b3080ecd4198c54af2f00"
+        },
+        "sum_of_independent_input_ceilings": 280000
+      },
+      "preparation_scope_hash": null,
+      "preparation_scope_template": {
+        "arm": "single_required_gaps",
+        "attempt_id": null,
+        "binding_hash": "ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c",
+        "code_hash": "de40b96b23d0963b311e73bcf04fae41ca0d345aa52a282ee8a796cf0ce74024",
+        "corpus_hash": "6e9855136435eb2c39064767bb886135576178be668b8a8e33342cfdbde15f2a",
+        "index_hash": "129bec6f11dce4119c84686667a2b574c59d45375bc073a5a94ff6dd6ef3dd72",
+        "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+        "native_chain_hash": null,
+        "profile_hash": "ad3f1a0de015b1b9726e83fa08bd8ab8220afe809d9d61730f9d2970c82147b5",
+        "proposal_hash": "92e27c4b1c6c62080bae975e3dd8a3b890dc28c2c9aa8eac7ef9fea8cfab05ec",
+        "schema_version": "comparison-preparation-scope-v1",
+        "settings_hash": "064aced8fc6d23307999af5a7e4c0916e2c12707f57b3080ecd4198c54af2f00"
+      },
+      "profile_hash": "ad3f1a0de015b1b9726e83fa08bd8ab8220afe809d9d61730f9d2970c82147b5",
+      "root_limits": {
+        "deadline_seconds": 120.0,
+        "max_input_tokens": 20000,
+        "max_model_calls": 10,
+        "max_output_tokens": 4000,
+        "max_retries_per_operation": 1,
+        "max_tool_attempts": 12,
+        "tool_timeout_seconds": 10.0
+      },
+      "runtime_wire_contract": {
+        "early_native_finish": "retain original 512 allocation; no reclassification or rerun",
+        "forced_synthesis_output_maximum": 2048,
+        "future_dispatch_wires": null,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "num_ctx": 24000,
+        "ordinary_output_maximum": 512,
+        "ordinary_registry_hash": "76a96051149c0321b8a5040c661e111edd8063373f79d8ac7d9b2d2fad51a421",
+        "ordinary_system_hash": "bf64229a38e5a7abc40aed849fae6eb3c4e3c8c8be2d7b859b4a119f05f9972a",
+        "seed": 0,
+        "stream": false,
+        "synthesis_registry_hash": "a5d2006adfdc89f4b6b7c9b74162cd918bb7c31fbe6a0556eb08cf2d62971829",
+        "synthesis_system_hash": "dc32ebe2b99f08457380451e1d5e5d1c00f2a8a808a5474e46a4f7f26eb2b63e",
+        "temperature": 0,
+        "think": false
+      }
+    },
+    {
+      "actual_trial": null,
+      "arm": "single_variant",
+      "automatic_retry_repair_or_warmup": false,
+      "binding_hash": "349ad9b71642cc6a600b59d4aefa872b02c5a16d4c9d1ba9fac0fd8e4d465207",
+      "native_qualification": {
+        "actual_chain": null,
+        "claim_deadline_seconds": 1320,
+        "model_calls_maximum": 18,
+        "output_tokens_maximum": 2304,
+        "phases": [
+          {
+            "actual_evidence": null,
+            "model_calls": 5,
+            "per_root_limits": {
+              "deadline_seconds": 120.0,
+              "max_input_tokens": 20000,
+              "max_model_calls": 5,
+              "max_output_tokens": 640,
+              "max_retries_per_operation": 1,
+              "max_tool_attempts": 12,
+              "tool_timeout_seconds": 10.0
+            },
+            "phase": "counter",
+            "phase_deadline_seconds": 120,
+            "planned_tool_attempts": 0,
+            "probe_count": 5,
+            "root_count": 1,
+            "wire_inventory_hash": "4da9b31b1b840a7009395f60269263cc3bf546182b795427402d03fd81e59ea0",
+            "wires": [
+              {
+                "bytes": 10321,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "simple_tools",
+                "sha256": "2ae736d8470ccca6d7afa8cbc31fc548ba40f2caa8268163376070f05827d342",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_variant/counter/simple_tools.json"
+              },
+              {
+                "bytes": 10576,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "one_result",
+                "sha256": "2518ca63e1413d291b849b03762ec2506b32ac469f7a860d308e7d1f629617f2",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_variant/counter/one_result.json"
+              },
+              {
+                "bytes": 10770,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "parallel_results",
+                "sha256": "3e9dbe33115dc961aa65bb826032f39312d13d9c598f3a84cf0bb0d5bb23bd46",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_variant/counter/parallel_results.json"
+              },
+              {
+                "bytes": 13815,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "repeated_context_format",
+                "sha256": "ada5d2d2b0faf09efcf2b8754e9fbc42cc404a395065b59fac74cad86150a55f",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_variant/counter/repeated_context_format.json"
+              },
+              {
+                "bytes": 2503,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "finish_only_history",
+                "sha256": "ffbff0978dbd6ee51c9dd44e250925ae72f01daa84ed0b87061ec2cc662798ad",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_variant/counter/finish_only_history.json"
+              }
+            ]
+          },
+          {
+            "actual_evidence": null,
+            "model_calls": 10,
+            "per_root_limits": {
+              "deadline_seconds": 120.0,
+              "max_input_tokens": 20000,
+              "max_model_calls": 1,
+              "max_output_tokens": 128,
+              "max_retries_per_operation": 1,
+              "max_tool_attempts": 2,
+              "tool_timeout_seconds": 10.0
+            },
+            "phase": "research",
+            "phase_deadline_seconds": 600,
+            "planned_tool_attempts": 9,
+            "probe_count": 10,
+            "root_count": 10,
+            "wire_inventory_hash": "333d8426ce375746d4c8dafa2e895e61c32daa53780fdd0fd767ece264f6cce2",
+            "wires": [
+              {
+                "bytes": 11440,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-search",
+                "sha256": "b0feae399d71972da53bcb43009bdf63d1ccd3952d4022b739dec269137cafaf",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_variant/research/native-search.json"
+              },
+              {
+                "bytes": 11383,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-paper",
+                "sha256": "c39d80fea5ad3da081c5cc58667e229e785dbfb0bbfeecb4572454d461332eb2",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_variant/research/native-paper.json"
+              },
+              {
+                "bytes": 11394,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-passages",
+                "sha256": "4b0f2e4f32db5f72379535a1e5a7bc9c4177ff742407b6e2ba6e7ea0d0b65777",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_variant/research/native-passages.json"
+              },
+              {
+                "bytes": 11387,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-read",
+                "sha256": "281dcbaed3fa434ebf61a55ccda3b54abf09f8acb601825bd124868a462fc9c5",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_variant/research/native-read.json"
+              },
+              {
+                "bytes": 11456,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-frozen-text",
+                "sha256": "cda2f0065600696a56a2e0dd5de54d21038c36c26e788c0ef95810322c584a45",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_variant/research/native-frozen-text.json"
+              },
+              {
+                "bytes": 11456,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-parallel",
+                "sha256": "dea2321b2df09b0326781a84c1f69da401d1486b46599ad501a0941482fe005d",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_variant/research/native-parallel.json"
+              },
+              {
+                "bytes": 11503,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-finish",
+                "sha256": "83874acfe5a951b5d2274e8945f4df49fc96b7d5a6a3509fa99022451b2d933e",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_variant/research/native-finish.json"
+              },
+              {
+                "bytes": 12342,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-after-result",
+                "sha256": "3b72b4b374beb0c5e3097b41853d2dda9e7ac76ea1fde3c8604b031acd53c15f",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_variant/research/native-after-result.json"
+              },
+              {
+                "bytes": 11529,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-unknown",
+                "sha256": "d385affbaa4cdeb2ece31a2172a64a54d50397b0470b5690eda231e78e610080",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_variant/research/native-unknown.json"
+              },
+              {
+                "bytes": 12473,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-injection",
+                "sha256": "93b8ddfb35a781a6db5161871777e331c8359edbade409c4116ea952ae1dac90",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_variant/research/native-injection.json"
+              }
+            ]
+          },
+          {
+            "actual_evidence": null,
+            "model_calls": 3,
+            "per_root_limits": {
+              "deadline_seconds": 120.0,
+              "max_input_tokens": 20000,
+              "max_model_calls": 1,
+              "max_output_tokens": 128,
+              "max_retries_per_operation": 1,
+              "max_tool_attempts": 2,
+              "tool_timeout_seconds": 10.0
+            },
+            "phase": "synthesis",
+            "phase_deadline_seconds": 600,
+            "planned_tool_attempts": 2,
+            "probe_count": 3,
+            "root_count": 3,
+            "wire_inventory_hash": "5fd60979bbe6ac0441c19fc51cd7e83a00957562223982d0f762205f4eec6777",
+            "wires": [
+              {
+                "bytes": 3698,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-finish",
+                "sha256": "c81e13f02753ce756244ff141c023904dcf36e6c39d8740e7ded57332a6cd776",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_variant/synthesis/native-finish.json"
+              },
+              {
+                "bytes": 4537,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-after-result",
+                "sha256": "99784b371c2cc13bed0d4742a73eef37208d6f9372ac9b33faea435b04a426f5",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_variant/synthesis/native-after-result.json"
+              },
+              {
+                "bytes": 4668,
+                "options": {
+                  "num_ctx": 24000,
+                  "num_predict": 128,
+                  "seed": 0,
+                  "temperature": 0
+                },
+                "probe_id": "native-injection",
+                "sha256": "5bd7067370ed5bccd096aa9c9003da66b2c1b8c60fa58c5f1ad5725bd8146c95",
+                "wire_path": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-prerequisites/20261106-v1/wires/single_variant/synthesis/native-injection.json"
+              }
+            ]
+          }
+        ],
+        "planned_tool_attempts": 11,
+        "root_count": 14,
+        "scope_hash": null,
+        "scope_template": {
+          "arm": "single_variant",
+          "attempt_id": null,
+          "binding_hash": "349ad9b71642cc6a600b59d4aefa872b02c5a16d4c9d1ba9fac0fd8e4d465207",
+          "code_hash": "de40b96b23d0963b311e73bcf04fae41ca0d345aa52a282ee8a796cf0ce74024",
+          "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+          "profile_hash": "4b902958c572d95c7294f19568cd9af114e65042dc24549651baadf5fe048ac6",
+          "proposal_hash": "92e27c4b1c6c62080bae975e3dd8a3b890dc28c2c9aa8eac7ef9fea8cfab05ec",
+          "schema_version": "supported-comparison-qualification-v1",
+          "settings_hash": "064aced8fc6d23307999af5a7e4c0916e2c12707f57b3080ecd4198c54af2f00"
+        },
+        "sum_of_independent_input_ceilings": 280000
+      },
+      "preparation_scope_hash": null,
+      "preparation_scope_template": {
+        "arm": "single_variant",
+        "attempt_id": null,
+        "binding_hash": "349ad9b71642cc6a600b59d4aefa872b02c5a16d4c9d1ba9fac0fd8e4d465207",
+        "code_hash": "de40b96b23d0963b311e73bcf04fae41ca0d345aa52a282ee8a796cf0ce74024",
+        "corpus_hash": "6e9855136435eb2c39064767bb886135576178be668b8a8e33342cfdbde15f2a",
+        "index_hash": "129bec6f11dce4119c84686667a2b574c59d45375bc073a5a94ff6dd6ef3dd72",
+        "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+        "native_chain_hash": null,
+        "profile_hash": "4b902958c572d95c7294f19568cd9af114e65042dc24549651baadf5fe048ac6",
+        "proposal_hash": "92e27c4b1c6c62080bae975e3dd8a3b890dc28c2c9aa8eac7ef9fea8cfab05ec",
+        "schema_version": "comparison-preparation-scope-v1",
+        "settings_hash": "064aced8fc6d23307999af5a7e4c0916e2c12707f57b3080ecd4198c54af2f00"
+      },
+      "profile_hash": "4b902958c572d95c7294f19568cd9af114e65042dc24549651baadf5fe048ac6",
+      "root_limits": {
+        "deadline_seconds": 120.0,
+        "max_input_tokens": 20000,
+        "max_model_calls": 10,
+        "max_output_tokens": 4000,
+        "max_retries_per_operation": 1,
+        "max_tool_attempts": 12,
+        "tool_timeout_seconds": 10.0
+      },
+      "runtime_wire_contract": {
+        "early_native_finish": "retain original 512 allocation; no reclassification or rerun",
+        "forced_synthesis_output_maximum": 2048,
+        "future_dispatch_wires": null,
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "num_ctx": 24000,
+        "ordinary_output_maximum": 512,
+        "ordinary_registry_hash": "76590ec38d1efb45d574c7aa155ff05657d0a46d65e553189633dea6c8035e19",
+        "ordinary_system_hash": "bf64229a38e5a7abc40aed849fae6eb3c4e3c8c8be2d7b859b4a119f05f9972a",
+        "seed": 0,
+        "stream": false,
+        "synthesis_registry_hash": "a5d2006adfdc89f4b6b7c9b74162cd918bb7c31fbe6a0556eb08cf2d62971829",
+        "synthesis_system_hash": "dc32ebe2b99f08457380451e1d5e5d1c00f2a8a808a5474e46a4f7f26eb2b63e",
+        "temperature": 0,
+        "think": false
+      }
+    }
+  ],
+  "attributed_inputs": {
+    "cache_backend": {
+      "record": null,
+      "reference": null,
+      "required_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "attributed_to": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Attributed To",
+            "type": "string"
+          },
+          "concurrent_requests": {
+            "const": 1,
+            "title": "Concurrent Requests",
+            "type": "integer"
+          },
+          "conditions": {
+            "maxLength": 8000,
+            "minLength": 40,
+            "title": "Conditions",
+            "type": "string"
+          },
+          "corpus_hash": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Corpus Hash",
+            "type": "string"
+          },
+          "frozen_source_cache": {
+            "const": true,
+            "title": "Frozen Source Cache",
+            "type": "boolean"
+          },
+          "implicit_warmup": {
+            "const": false,
+            "title": "Implicit Warmup",
+            "type": "boolean"
+          },
+          "kind": {
+            "const": "cache_backend_conditions",
+            "title": "Kind",
+            "type": "string"
+          },
+          "proposal_hash": {
+            "const": "92e27c4b1c6c62080bae975e3dd8a3b890dc28c2c9aa8eac7ef9fea8cfab05ec",
+            "title": "Proposal Hash",
+            "type": "string"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "same_resident_model": {
+            "const": true,
+            "title": "Same Resident Model",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "proposal_hash",
+          "attributed_to",
+          "recorded_at",
+          "kind",
+          "corpus_hash",
+          "conditions",
+          "same_resident_model",
+          "frozen_source_cache",
+          "concurrent_requests",
+          "implicit_warmup"
+        ],
+        "title": "ComparisonCacheBackend",
+        "type": "object"
+      }
+    },
+    "prediction": {
+      "record": null,
+      "reference": null,
+      "required_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "attributed_to": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Attributed To",
+            "type": "string"
+          },
+          "cited_evidence": {
+            "maxLength": 4000,
+            "minLength": 20,
+            "title": "Cited Evidence",
+            "type": "string"
+          },
+          "kind": {
+            "const": "prediction",
+            "title": "Kind",
+            "type": "string"
+          },
+          "latency": {
+            "maxLength": 4000,
+            "minLength": 20,
+            "title": "Latency",
+            "type": "string"
+          },
+          "proposal_hash": {
+            "const": "92e27c4b1c6c62080bae975e3dd8a3b890dc28c2c9aa8eac7ef9fea8cfab05ec",
+            "title": "Proposal Hash",
+            "type": "string"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "retrospective": {
+            "const": false,
+            "title": "Retrospective",
+            "type": "boolean"
+          },
+          "tool_use": {
+            "maxLength": 4000,
+            "minLength": 20,
+            "title": "Tool Use",
+            "type": "string"
+          }
+        },
+        "required": [
+          "proposal_hash",
+          "attributed_to",
+          "recorded_at",
+          "kind",
+          "tool_use",
+          "cited_evidence",
+          "latency",
+          "retrospective"
+        ],
+        "title": "ComparisonPrediction",
+        "type": "object"
+      }
+    },
+    "source_review": {
+      "record": null,
+      "reference": null,
+      "required_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "attributed_to": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Attributed To",
+            "type": "string"
+          },
+          "corpus_hash": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Corpus Hash",
+            "type": "string"
+          },
+          "kind": {
+            "const": "source_readiness",
+            "title": "Kind",
+            "type": "string"
+          },
+          "proposal_hash": {
+            "const": "92e27c4b1c6c62080bae975e3dd8a3b890dc28c2c9aa8eac7ef9fea8cfab05ec",
+            "title": "Proposal Hash",
+            "type": "string"
+          },
+          "ready_for_development_exercise": {
+            "const": true,
+            "title": "Ready For Development Exercise",
+            "type": "boolean"
+          },
+          "recorded_at": {
+            "format": "date-time",
+            "title": "Recorded At",
+            "type": "string"
+          },
+          "scope_and_limitations": {
+            "maxLength": 8000,
+            "minLength": 40,
+            "title": "Scope And Limitations",
+            "type": "string"
+          },
+          "task_ids": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Task Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "proposal_hash",
+          "attributed_to",
+          "recorded_at",
+          "kind",
+          "corpus_hash",
+          "task_ids",
+          "scope_and_limitations",
+          "ready_for_development_exercise"
+        ],
+        "title": "ComparisonSourceReview",
+        "type": "object"
+      }
+    }
+  },
+  "execution_authorized": false,
+  "execution_manifest_template": {
+    "attempt_id": null,
+    "cache_backend": null,
+    "code_hash": "de40b96b23d0963b311e73bcf04fae41ca0d345aa52a282ee8a796cf0ce74024",
+    "corpus_hash": "6e9855136435eb2c39064767bb886135576178be668b8a8e33342cfdbde15f2a",
+    "frozen_at": null,
+    "index_hash": "129bec6f11dce4119c84686667a2b574c59d45375bc073a5a94ff6dd6ef3dd72",
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "model_identity": null,
+    "prediction": null,
+    "proposal": {
+      "path": "experiments/supported-comparison-proposals/20261105-v1/proposal.json",
+      "sha256": "92e27c4b1c6c62080bae975e3dd8a3b890dc28c2c9aa8eac7ef9fea8cfab05ec"
+    },
+    "qualifications": null,
+    "schema_version": "supported-comparison-execution-v1",
+    "settings_hash": "064aced8fc6d23307999af5a7e4c0916e2c12707f57b3080ecd4198c54af2f00",
+    "source_review": null
+  },
+  "future_authority_and_attribution": {
+    "attributed_backend_cache_observation": null,
+    "concrete_comparison_declaration": null,
+    "concrete_qualification_declaration": null,
+    "concrete_trial_declaration": null,
+    "execution_freeze": null,
+    "human_source_scope_review": null,
+    "independent_human_prediction": null
+  },
+  "independent_gates": {
+    "T019": "open_unchanged",
+    "T030_T020_T031": "retained_independent",
+    "eight_human_learning_records": "remain_original_unfilled",
+    "held_out": "protected_not_accessed",
+    "public_single_activation": "stale_retained_proof_does_not_qualify_this_runtime",
+    "push_release": "not_authorized",
+    "source_semantic_scientific_review": "not_established"
+  },
+  "local_assets": [
+    {
+      "bytes": 11422654,
+      "path": "data/models/qwen3-4b-instruct-2507/cdbee75f17c01a7cc42f958dc650907174af0554/tokenizer.json",
+      "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+    },
+    {
+      "bytes": 9377,
+      "path": "data/models/qwen3-4b-instruct-2507/cdbee75f17c01a7cc42f958dc650907174af0554/tokenizer_config.json",
+      "sha256": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3"
+    },
+    {
+      "bytes": 727,
+      "path": "data/models/qwen3-4b-instruct-2507/cdbee75f17c01a7cc42f958dc650907174af0554/config.json",
+      "sha256": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba"
+    },
+    {
+      "bytes": 11343,
+      "path": "data/models/qwen3-4b-instruct-2507/cdbee75f17c01a7cc42f958dc650907174af0554/LICENSE",
+      "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+    }
+  ],
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "model_requirement": {
+    "actual_current_identity": null,
+    "backend_residency_and_cache_observation": null,
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+    "physical_context_minimum": 24000,
+    "request_num_ctx": 24000,
+    "runtime_version": "0.40.11",
+    "template_hash": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+    "template_source": "gguf_chat_template",
+    "tokenizer_model": "gpt2"
+  },
+  "passive_checks": {
+    "forbidden_side_effect_attempts": [],
+    "held_out_paths_accessed": 0,
+    "provider_source_requests": 0,
+    "runtime_scopes_created": 0
+  },
+  "pilot": {
+    "corpus_hash": "6e9855136435eb2c39064767bb886135576178be668b8a8e33342cfdbde15f2a",
+    "corpus_id": "corpus:3b7b03c6d4bb188ae4eb13913dd0336a961f6adf9cb7f932f4d4b875706a98ac",
+    "frozen_files": {
+      "index.json": "dc622aeabdc22ffac437761f7489c88abc05f41a2a7ae5767df23e94fc4709a4",
+      "index.sqlite3": "129bec6f11dce4119c84686667a2b574c59d45375bc073a5a94ff6dd6ef3dd72",
+      "manifest.json": "6e9855136435eb2c39064767bb886135576178be668b8a8e33342cfdbde15f2a",
+      "origin.json": "33f1de66fdaea3015d93197bc6efe844723320a039ad75b62e3224ab0d4d068c"
+    },
+    "human_source_readiness": null,
+    "index_hash": "129bec6f11dce4119c84686667a2b574c59d45375bc073a5a94ff6dd6ef3dd72",
+    "paper_count": 50,
+    "registered_sources": [
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W2098142369",
+        "source_id": "openalex:547f224efb76c0799b0a59b48b02b9c5:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:c0ac905e1af85ef1806ec7cc"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W2098142369",
+        "source_id": "openalex:547f224efb76c0799b0a59b48b02b9c5:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:c0ac905e1af85ef1806ec7cc"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W2746769743",
+        "source_id": "openalex:a58e9d185fcefa381ad73162773d9fe2:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:eadba5776260b8fd591a4eb4"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W2746769743",
+        "source_id": "openalex:a58e9d185fcefa381ad73162773d9fe2:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:eadba5776260b8fd591a4eb4"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W2807111212",
+        "source_id": "openalex:b4ce527b8b233e9b20522239ec83baf2:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:b3aab91719328be103af0cb1"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W2807111212",
+        "source_id": "openalex:b4ce527b8b233e9b20522239ec83baf2:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:b3aab91719328be103af0cb1"
+      },
+      {
+        "byte_count": 73579,
+        "content_hash": "f0567d6a6906a4618d4949a301e8c974a997a61141f550a2c17345b48bdee8d7",
+        "paper_id": "openalex:W2807111212",
+        "source_id": "pmc:c906e414b095f26e846fdc53fbd7d90e2bc80b7fd19076fc5d2345879d27cb36",
+        "source_type": "full_text",
+        "status": "stored",
+        "version_id": "snapshot:b3aab91719328be103af0cb1"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W2896499847",
+        "source_id": "openalex:1f67aedb7b772a8107f738a453041969:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:76fa703546ed0711e0805af6"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W2896499847",
+        "source_id": "openalex:1f67aedb7b772a8107f738a453041969:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:76fa703546ed0711e0805af6"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W2953773463",
+        "source_id": "openalex:05acfcf9ae292ae25b7a62493bc9dad5:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:70a3fb63a75272741b36ef63"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W2953773463",
+        "source_id": "openalex:05acfcf9ae292ae25b7a62493bc9dad5:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:70a3fb63a75272741b36ef63"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W2963523898",
+        "source_id": "openalex:6bba7afa640fe484e31188afbd92af18:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:69c83266ac63ba41545f13ec"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W2997681568",
+        "source_id": "openalex:ad0453925d6778ffd5bf940b19ce57d3:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:418b3d6d75cc2eb3914a5738"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W2997681568",
+        "source_id": "openalex:ad0453925d6778ffd5bf940b19ce57d3:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:418b3d6d75cc2eb3914a5738"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W3011700633",
+        "source_id": "openalex:685f2e191103d73f8c8d606209bab0dd:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:79b8966fbd5130d323e7b99a"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W3011700633",
+        "source_id": "openalex:685f2e191103d73f8c8d606209bab0dd:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:79b8966fbd5130d323e7b99a"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W3013688454",
+        "source_id": "openalex:905d61f460e3e2a8db19532261e89eef:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:44d33854ecc87d8d187ff157"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W3013688454",
+        "source_id": "openalex:905d61f460e3e2a8db19532261e89eef:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:44d33854ecc87d8d187ff157"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W3036942246",
+        "source_id": "openalex:1aa32d643efb7e8576f59df130a71485:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:977a25e88673ed338e854374"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W3108226083",
+        "source_id": "openalex:eb59b8a20afc3e20175434b81c0d2651:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:2cf3da9bf7153ad1daf68961"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W3121912651",
+        "source_id": "openalex:aefba492164ddb57ee5600a76d7fddbf:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:064641d577907893afd0d449"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W3121912651",
+        "source_id": "openalex:aefba492164ddb57ee5600a76d7fddbf:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:064641d577907893afd0d449"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W3138114698",
+        "source_id": "openalex:9d81f55f8c252b25d6e9fabbfd5f3b97:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:2cc278e403f029bff21b7bd5"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W3138114698",
+        "source_id": "openalex:9d81f55f8c252b25d6e9fabbfd5f3b97:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:2cc278e403f029bff21b7bd5"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W3154727635",
+        "source_id": "openalex:1b62c0410f12e0865553b08089a5481b:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:1dd96031048c2610694785b1"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W3154727635",
+        "source_id": "openalex:1b62c0410f12e0865553b08089a5481b:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:1dd96031048c2610694785b1"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W3179396747",
+        "source_id": "openalex:690287d41adaa7333de8cb0536a3b806:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:b242b15b4547ab3fe6f59ddc"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W3179396747",
+        "source_id": "openalex:690287d41adaa7333de8cb0536a3b806:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:b242b15b4547ab3fe6f59ddc"
+      },
+      {
+        "byte_count": 124796,
+        "content_hash": "e502cab38cce2d49003bdaf2441590208cea5f7d7e512ab01c99dee8fec191d3",
+        "paper_id": "openalex:W3180959755",
+        "source_id": "openalex:48a68f4f4da5592271ab8485d1126375:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:59cc3d70f86101e9c1fd6c69"
+      },
+      {
+        "byte_count": 124796,
+        "content_hash": "e502cab38cce2d49003bdaf2441590208cea5f7d7e512ab01c99dee8fec191d3",
+        "paper_id": "openalex:W3180959755",
+        "source_id": "openalex:48a68f4f4da5592271ab8485d1126375:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:59cc3d70f86101e9c1fd6c69"
+      },
+      {
+        "byte_count": 56322,
+        "content_hash": "536bd8d5b1e365520bbd153a39545aeadde13517ce90480fc5afe867b4ccdf5e",
+        "paper_id": "openalex:W3180959755",
+        "source_id": "pmc:a2018d2c3f45bf7f6f5670e9a92ac8d8917c91146a3c512f165d54a2ffb94fc7",
+        "source_type": "full_text",
+        "status": "stored",
+        "version_id": "snapshot:59cc3d70f86101e9c1fd6c69"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W3183977027",
+        "source_id": "openalex:2f8551dc1022fae298de077abe398c11:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:7b50dfacb1a419a9413f97b4"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W3183977027",
+        "source_id": "openalex:2f8551dc1022fae298de077abe398c11:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:7b50dfacb1a419a9413f97b4"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W3197433610",
+        "source_id": "openalex:0c2f50feb65a76b33fa246f7c553a545:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:bb698dc06e7b36c31f325bbc"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4205249749",
+        "source_id": "openalex:8a8a452070d250bb64427d9ab1d78e54:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:483006561e18585cef92d255"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4283312137",
+        "source_id": "openalex:d2654f139903a723c05794d1f75520b9:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:27856b84de52fcaed9938e31"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4283312137",
+        "source_id": "openalex:d2654f139903a723c05794d1f75520b9:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:27856b84de52fcaed9938e31"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W43047020",
+        "source_id": "openalex:78a8885c5ac66e02f65ba4b65e94c1a0:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:25064665bcdb4dfa37d74e0e"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W43047020",
+        "source_id": "openalex:78a8885c5ac66e02f65ba4b65e94c1a0:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:25064665bcdb4dfa37d74e0e"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4318203350",
+        "source_id": "openalex:e62fb55766b64d900cf47cc55246952d:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:2532466714ebf4240cbd8556"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4318203350",
+        "source_id": "openalex:e62fb55766b64d900cf47cc55246952d:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:2532466714ebf4240cbd8556"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4320151392",
+        "source_id": "openalex:7651fa288b64be4de662b76f3898bb7f:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:d7a4c41ed07ef339105b90ce"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4320151392",
+        "source_id": "openalex:7651fa288b64be4de662b76f3898bb7f:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:d7a4c41ed07ef339105b90ce"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4322619436",
+        "source_id": "openalex:e6a15e14d2114c4c0cba0457cba230c6:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:c467ef6ad6447497839ef1d0"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4322619436",
+        "source_id": "openalex:e6a15e14d2114c4c0cba0457cba230c6:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:c467ef6ad6447497839ef1d0"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4382362073",
+        "source_id": "openalex:1f575a3c7d37d8ead9568f769c4a1d9b:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:acc4598f02947675dcce7dd6"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4382362073",
+        "source_id": "openalex:1f575a3c7d37d8ead9568f769c4a1d9b:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:acc4598f02947675dcce7dd6"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4385018165",
+        "source_id": "openalex:c55b4efc65bf0b84978ae9b4c5e87fd2:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:c936c7262661df1961ea50ba"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4385018165",
+        "source_id": "openalex:c55b4efc65bf0b84978ae9b4c5e87fd2:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:c936c7262661df1961ea50ba"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4385576721",
+        "source_id": "openalex:002ffc16c89e09c47e005f302624076e:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:93261f3e0b36acf86c8a244c"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4385576721",
+        "source_id": "openalex:002ffc16c89e09c47e005f302624076e:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:93261f3e0b36acf86c8a244c"
+      },
+      {
+        "byte_count": 127198,
+        "content_hash": "55c0d87169cf70d30d4a5aa963bc88af1878efb619f5201cf515e7922087ba03",
+        "paper_id": "openalex:W4385576721",
+        "source_id": "pmc:c1547f75a4d889d06407da11ebc26248281dad9dde6b5163672d0172bc738645",
+        "source_type": "full_text",
+        "status": "stored",
+        "version_id": "snapshot:93261f3e0b36acf86c8a244c"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4390906064",
+        "source_id": "openalex:a4ab91017a179f3a8e450696a0648002:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:356f3162f1ab1aac24561aca"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4390906064",
+        "source_id": "openalex:a4ab91017a179f3a8e450696a0648002:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:356f3162f1ab1aac24561aca"
+      },
+      {
+        "byte_count": 66174,
+        "content_hash": "c7726483df6fabca1c541fb2bad5a31f45635f5a3296c8589bbdf3531813c080",
+        "paper_id": "openalex:W4390906064",
+        "source_id": "pmc:dd22f4a08fd509c5760ec0a5294338c0828ede9138221ecde43947806404538a",
+        "source_type": "full_text",
+        "status": "stored",
+        "version_id": "snapshot:356f3162f1ab1aac24561aca"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4400519758",
+        "source_id": "openalex:7235077b3ba49aa569e2bdd7058ecff1:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:24e3e891e7d72be175fec10b"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4400519758",
+        "source_id": "openalex:7235077b3ba49aa569e2bdd7058ecff1:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:24e3e891e7d72be175fec10b"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4405920643",
+        "source_id": "openalex:88a98ecbe3a32aae9f18871326f9d8ef:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:8c121336080a3f0618de14d8"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4409415146",
+        "source_id": "openalex:2eb71336f42d39596a292d3b9bdabc91:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:a1bfe731fd3b0c10a0b73b10"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4409415146",
+        "source_id": "openalex:2eb71336f42d39596a292d3b9bdabc91:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:a1bfe731fd3b0c10a0b73b10"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4409574025",
+        "source_id": "openalex:3936cceead4338b4d3c90a41305122b6:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:39157d4ba697f77de0da4b90"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4409574025",
+        "source_id": "openalex:3936cceead4338b4d3c90a41305122b6:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:39157d4ba697f77de0da4b90"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W4416078719",
+        "source_id": "openalex:4ef27d4498c0f833311f602571b51586:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:1d9a850e07c9b5264b5a2e26"
+      },
+      {
+        "byte_count": 124796,
+        "content_hash": "e502cab38cce2d49003bdaf2441590208cea5f7d7e512ab01c99dee8fec191d3",
+        "paper_id": "openalex:W4416328760",
+        "source_id": "openalex:5807e249faaaaa965e7deea9b66c617a:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:40220d8278e414591583b129"
+      },
+      {
+        "byte_count": 124796,
+        "content_hash": "e502cab38cce2d49003bdaf2441590208cea5f7d7e512ab01c99dee8fec191d3",
+        "paper_id": "openalex:W4416328760",
+        "source_id": "openalex:5807e249faaaaa965e7deea9b66c617a:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:40220d8278e414591583b129"
+      },
+      {
+        "byte_count": 44481,
+        "content_hash": "290559bb0a2b7ffe1620a502724940d920964d5e76d26214b20b4dc4a83f6da1",
+        "paper_id": "openalex:W4416328760",
+        "source_id": "pmc:23898cb1d48b5139bbfd046d6b928fb3bbbb11e45a9175b72b72913aa3399c81",
+        "source_type": "full_text",
+        "status": "stored",
+        "version_id": "snapshot:40220d8278e414591583b129"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7104726648",
+        "source_id": "openalex:639cc26903724b046b896a500b1c54d8:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:4552c551d32b02875ecdb84a"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7104726648",
+        "source_id": "openalex:639cc26903724b046b896a500b1c54d8:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:4552c551d32b02875ecdb84a"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7117565150",
+        "source_id": "openalex:9ae9a74e9b2121c578874cd30047fae0:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:b6c7e23902be542d8ab1af96"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7117565150",
+        "source_id": "openalex:9ae9a74e9b2121c578874cd30047fae0:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:b6c7e23902be542d8ab1af96"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7128443135",
+        "source_id": "openalex:507be233a4ba8292ebc3d8aa29d12140:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:86d1ee4afbab260804563804"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7128443135",
+        "source_id": "openalex:507be233a4ba8292ebc3d8aa29d12140:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:86d1ee4afbab260804563804"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7128479424",
+        "source_id": "openalex:b39b3a74ae2155cc9b7470141e87d1fa:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:fb77c288b6c3a3ec640b881a"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7128479424",
+        "source_id": "openalex:b39b3a74ae2155cc9b7470141e87d1fa:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:fb77c288b6c3a3ec640b881a"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7130532890",
+        "source_id": "openalex:2b1b738714e955098c49a201ebe6ee57:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:4c48ed9cd4cdcd55db492498"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7130532890",
+        "source_id": "openalex:2b1b738714e955098c49a201ebe6ee57:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:4c48ed9cd4cdcd55db492498"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7134917101",
+        "source_id": "openalex:6d49534aa5ef413201b35d86ac3b25d6:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:5b9b75475e8be3abfbce0752"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7134917101",
+        "source_id": "openalex:6d49534aa5ef413201b35d86ac3b25d6:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:5b9b75475e8be3abfbce0752"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7161706840",
+        "source_id": "openalex:061d059055793a65acc9d8a19bd5dc9b:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:f5060ea2c4435a834ac95765"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7161706840",
+        "source_id": "openalex:061d059055793a65acc9d8a19bd5dc9b:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:f5060ea2c4435a834ac95765"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7169768297",
+        "source_id": "openalex:3802c388008a71ae6741083de7b9fe4b:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:0baae8032eb18e922cfe12c8"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7169768297",
+        "source_id": "openalex:3802c388008a71ae6741083de7b9fe4b:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:0baae8032eb18e922cfe12c8"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7170632957",
+        "source_id": "openalex:07762d3640c1f9a2a3db4643483de6f4:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:22519b6348bd3244a70d7cc3"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7170632957",
+        "source_id": "openalex:07762d3640c1f9a2a3db4643483de6f4:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:22519b6348bd3244a70d7cc3"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7171668869",
+        "source_id": "openalex:186bc339d0d073ff8a8dc1ee211694c6:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:2dda517102c0844c6e92399b"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7171668869",
+        "source_id": "openalex:186bc339d0d073ff8a8dc1ee211694c6:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:2dda517102c0844c6e92399b"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7202379883",
+        "source_id": "openalex:7503d8c789971abf0dd5ccff539a27e5:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:d9c69b5f7fd69c03c3ac5b9d"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7202379883",
+        "source_id": "openalex:7503d8c789971abf0dd5ccff539a27e5:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:d9c69b5f7fd69c03c3ac5b9d"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7204473763",
+        "source_id": "openalex:4f8f7adbbbc94f6a6ba248cabc81e92b:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:cbc7ca1c1dc8070e6c8f6262"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7204473763",
+        "source_id": "openalex:4f8f7adbbbc94f6a6ba248cabc81e92b:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:cbc7ca1c1dc8070e6c8f6262"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7214453335",
+        "source_id": "openalex:ee8e97f02dfba04ecd5940671faab238:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:9b53c9de89f7ee37c6dd51ae"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7215090693",
+        "source_id": "openalex:53b99ca2df43dc333eee1117dc1acddc:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:978039d38005c43ca5eea8ad"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7215090693",
+        "source_id": "openalex:53b99ca2df43dc333eee1117dc1acddc:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:978039d38005c43ca5eea8ad"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7222277518",
+        "source_id": "openalex:7b60276d07e53d2b358ff4bb465829df:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:6003db781da038ef21076fc3"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7222277518",
+        "source_id": "openalex:7b60276d07e53d2b358ff4bb465829df:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:6003db781da038ef21076fc3"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7223093655",
+        "source_id": "openalex:910402b438cfb2356d4958a1a5ef8151:metadata",
+        "source_type": "metadata",
+        "status": "stored",
+        "version_id": "snapshot:684a71df6503d9f364101425"
+      },
+      {
+        "byte_count": 889511,
+        "content_hash": "a6b2dd7437b1effbcea722f80fcacd4d31471d6e758e69467286a3e9a12ba03f",
+        "paper_id": "openalex:W7223093655",
+        "source_id": "openalex:910402b438cfb2356d4958a1a5ef8151:abstract",
+        "source_type": "abstract",
+        "status": "stored",
+        "version_id": "snapshot:684a71df6503d9f364101425"
+      }
+    ],
+    "source_counts": {
+      "abstract": 42,
+      "full_text": 5,
+      "metadata": 50
+    }
+  },
+  "preparation_trial": {
+    "actual_trials": null,
+    "agent_acceptance": [
+      "known_usage",
+      "model_dispatch",
+      "model_selected_research",
+      "supplied_passages",
+      "native_finish",
+      "cited_model_report",
+      "partial_scope",
+      "no_report_error",
+      "bundle_verified"
+    ],
+    "fixed_acceptance": "one 2048 maximum model call, cited error-free verified report, fully known timely owned charges",
+    "question": "Inspect evaluation details for registered paper openalex:W2807111212 in this frozen corpus. Use search_passages for that paper ID with query evaluation and limit 2. Then report one finding supported by a returned passage ID, preserving its evidence level and any conditions actually stated. Finish with a partial comparison and explicit missing-context gaps. Do not infer whole-paper coverage or invent evaluation results.",
+    "question_hash": "374ba3d9792b967e1d02b4b5440a7681865ecf8ab80292ff2b3ad8bee4b4ef0b",
+    "root_limits": {
+      "deadline_seconds": 120.0,
+      "max_input_tokens": 20000,
+      "max_model_calls": 10,
+      "max_output_tokens": 4000,
+      "max_retries_per_operation": 1,
+      "max_tool_attempts": 12,
+      "tool_timeout_seconds": 10.0
+    },
+    "scope_count": 3
+  },
+  "prepared_on": "2026-11-06",
+  "proposal": {
+    "path": "experiments/supported-comparison-proposals/20261105-v1/proposal.json",
+    "planned_slots": [
+      {
+        "root_id": null,
+        "slot": "proposal-v1:matched_fixed_report2048:dev-01:1",
+        "status": "not_started"
+      },
+      {
+        "root_id": null,
+        "slot": "proposal-v1:single_required_gaps:dev-01:1",
+        "status": "not_started"
+      },
+      {
+        "root_id": null,
+        "slot": "proposal-v1:single_required_gaps:dev-04:1",
+        "status": "not_started"
+      },
+      {
+        "root_id": null,
+        "slot": "proposal-v1:matched_fixed_report2048:dev-04:1",
+        "status": "not_started"
+      },
+      {
+        "root_id": null,
+        "slot": "proposal-v1:matched_fixed_report2048:dev-06:1",
+        "status": "not_started"
+      },
+      {
+        "root_id": null,
+        "slot": "proposal-v1:single_required_gaps:dev-06:1",
+        "status": "not_started"
+      },
+      {
+        "root_id": null,
+        "slot": "proposal-v1:single_required_gaps:dev-11:1",
+        "status": "not_started"
+      },
+      {
+        "root_id": null,
+        "slot": "proposal-v1:matched_fixed_report2048:dev-11:1",
+        "status": "not_started"
+      },
+      {
+        "root_id": null,
+        "slot": "proposal-v1:matched_fixed_report2048:dev-13:1",
+        "status": "not_started"
+      },
+      {
+        "root_id": null,
+        "slot": "proposal-v1:single_required_gaps:dev-13:1",
+        "status": "not_started"
+      },
+      {
+        "root_id": null,
+        "slot": "proposal-v1:single_variant:dev-01:1",
+        "status": "not_started"
+      },
+      {
+        "root_id": null,
+        "slot": "proposal-v1:single_variant:dev-04:1",
+        "status": "not_started"
+      },
+      {
+        "root_id": null,
+        "slot": "proposal-v1:single_variant:dev-06:1",
+        "status": "not_started"
+      },
+      {
+        "root_id": null,
+        "slot": "proposal-v1:single_variant:dev-11:1",
+        "status": "not_started"
+      },
+      {
+        "root_id": null,
+        "slot": "proposal-v1:single_variant:dev-13:1",
+        "status": "not_started"
+      }
+    ],
+    "sha256": "92e27c4b1c6c62080bae975e3dd8a3b890dc28c2c9aa8eac7ef9fea8cfab05ec",
+    "taskset_hash": "4b266c0c78ae629e4278b7a47c5a03ddd8669f3cf8fd661c7548c7945f7d77c8"
+  },
+  "protocol_files": {
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/configs/agent-capability-probes.json": "5515083de30b40b4b81deb761b5afa18289481d2a13b033df898e92925f6114d",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/configs/agent-query-copy-experiment.json": "1f0c550aa039c9a8a4ab7bf4ce14b52793075b46b2d18833c3188356f73a7bfc",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/configs/model-profile.json": "934f8321de32fb59cc27b546f11b134a1a4c8945bf74b8b819a848f8a60be8e6",
+    "configs/agent-runtime-check.json": "fdfcbef6e9b49fefcc432f8f8402e4da6ee8e457135a9c3a4e4fd0db73b4d513",
+    "configs/agent-synthesis-required-gaps-profile.json": "75dbb22ebcf4dc5da821f191f965f38cfaec91776e9c0ce83ed2c011a73c89a8"
+  },
+  "public_native_inputs": {
+    "input_kind": "public synthetic metadata only; never research or held-out labels",
+    "manifest_path": "configs/comparison-public-fixtures.json",
+    "sha256": "0ae9545453ae7e5bcb7b09cf73955b83a91246d664e96e7d9c5d26470b7c575f"
+  },
+  "purpose": "reviewable local preparation; not a runtime manifest or permission grant",
+  "qualification_authorized": false,
+  "required_durable_checks": [
+    "immutable explicit claim and phase intent before root/dispatch",
+    "current producing code, lock, settings, protocol, assets, source and model identities",
+    "original owned task/owner/context and exact model/tool operation IDs",
+    "reservation before actual IO; retain every known and unknown charge",
+    "no retry_of, overrun, missing reconciliation or unacknowledged fatal tool result",
+    "original created_at <= reservation <= reconciliation < original deadline",
+    "phase/claim/qualification linkage and original completion before dependent work",
+    "exact expected frozen_text_unavailable remains a charged negative-control outcome",
+    "verified private purpose/arm/scope/profile/binding provenance and original trial journal",
+    "exclusive fifteen-slot creation intents; no uncertain resend or replacement proof",
+    "publication before original root deadline and within prospective freeze conditions"
+  ],
+  "runtime_commit": "f2170b0fa91f682fe72c257207d470bf083fb343",
+  "runtime_ready_for_actual_execution": false,
+  "schema_version": "prospective-comparison-prerequisites-v1",
+  "settings": {
+    "data_dir": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data",
+    "expected_model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "model_endpoint": "http://127.0.0.1:11434",
+    "model_tag": "qwen3:4b-instruct-2507-q4_K_M"
+  },
+  "settings_hash": "064aced8fc6d23307999af5a7e4c0916e2c12707f57b3080ecd4198c54af2f00",
+  "source_hash": "de40b96b23d0963b311e73bcf04fae41ca0d345aa52a282ee8a796cf0ce74024",
+  "stop_conditions": [
+    "no separately declared concrete authority for the next actual phase",
+    "missing caller-supplied attempt identity for the next phase, or attributed human/source/cache records before comparison freeze",
+    "stale code/lock/settings/assets/corpus/index/protocol/model or replaced immutable reference",
+    "any failed/cancelled/unknown/overrun/late qualification; do not start dependent phases",
+    "missing original owned journal, reservation, operation, producer intent or timely completion",
+    "uncertain creation or dispatch: retain charge and original deadline; never resend or replace root",
+    "any trial fails original citation, ownership, known-charge, deadline or agent-check criteria",
+    "any required input or actual qualification predates current producing code or is copied from historical/fixture evidence",
+    "failure during execution: preserve all fifteen planned slots and every charge, stop later scheduling",
+    "cancelled or expired original root: no new publication or fresh budget"
+  ],
+  "verified_integration_commit": "3dd3d40be7f600621a3ec5db1a00e4ac9de4c710"
+}
