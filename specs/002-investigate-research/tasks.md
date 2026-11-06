@@ -1263,7 +1263,7 @@ restoring the already installed service and inspecting metadata; it does not per
 acquisition, a tag/digest substitution, runtime/provider change or an automatic replacement run.
 
 - [x] T098 [US1/US2] Restore only the existing Ollama0.40.11 service on127.0.0.1:11434 under the current continuation approval, preserving existing model/key assets and disabling startup pruning/cloud access. Record ownership and original manifest fingerprints, perform metadata-only model identity checks, and retain a mismatch/unavailable result without modifying expected identity, assets, tags or old qualification. No inference, downloads, upgrade, login/startup registration or public listener. Per INV-003/005/007/011/015, INV-SC-002/004, T095 and plan phase8 (partial, HIGH; service availability; first bounded contract).
-- [ ] T099 [US1] Only if restored live model/tag/digest/runtime/template match the frozen T093 requirement, prepare/commit a separate concrete fresh native-only declaration for the current approval and execute it once through the unchanged T094 operator. Use new explicit caller identities, preserve the consumed T095 attempt, retain all original128-token wires, five/ten/three phases, per-root/phase/claim ceilings, at most36 model calls/28 roots/4,608 requested output tokens, and stop at the first unsuccessful gate. No retry/replacement after this attempt, warmup, trial/comparison, public activation, provider/model change, source acquisition or human/research acceptance. Per INV-005/007–009/011–012/015, INV-SC-002 and T093/T095 (partial, HIGH; separately fresh assessment). [depends T098 verified matching identity; no automatic execution after mismatch]
+- [x] T099 [US1] Only if restored live model/tag/digest/runtime/template match the frozen T093 requirement, prepare/commit a separate concrete fresh native-only declaration for the current approval and execute it once through the unchanged T094 operator. Use new explicit caller identities, preserve the consumed T095 attempt, retain all original128-token wires, five/ten/three phases, per-root/phase/claim ceilings, at most36 model calls/28 roots/4,608 requested output tokens, and stop at the first unsuccessful gate. No retry/replacement after this attempt, warmup, trial/comparison, public activation, provider/model change, source acquisition or human/research acceptance. Per INV-005/007–009/011–012/015, INV-SC-002 and T093/T095 (partial, HIGH; separately fresh assessment). [depends T098 verified matching identity; no automatic execution after mismatch]
 
 
 T098 checkpoint —6 November2026: existing installed Ollama0.40.11 restored on owned loopback
@@ -1275,3 +1275,20 @@ pass. [Restoration](../../docs/evidence/investigate/model-service-restoration.md
 A separate fresh T099 declaration is prepared at
 [the bounded plan](../../docs/investigate-restored-native-qualification-plan.md), to be committed
 before native-only execution. T096/T097 and all human/source/research/release gates remain open.
+
+
+T099 actual native checkpoint —6 November2026: both fresh comparison agent scopes passed all
+five counting/ten native research/three native synthesis probes on the restored pinned model.
+Total36 model calls across28 original roots;111,380 input/1,329 output tokens,22 tool attempts,
+zero unresolved usage. Two expected frozen-text negative controls remain charged fatal errors.
+Source/isolated installed audits agree on all original tasks/owners/contexts, producer intents,
+reservations and root/phase/claim/operator deadlines; all36 sanitized public observations retained.
+Completed invocation reuse is rejected without IO. All2,333 prior pins and the model manifest remain
+unchanged. T095's failed scope/deadline/zero-token attempt is not retried, refreshed or reclassified.
+[Evidence](../../docs/evidence/investigate/restored-native-qualification.md).
+This T099 current native success supplies T096's qualification precondition; the historical
+T095 outcome remains failed. T096 still needs its separately concrete guarded-trial declaration
+and authority. T097 still needs actual trials, attributed prediction/source/cache inputs and
+its own execution freeze/review. No trial/comparison/activation,hidden warmup/retry,source
+acquisition,provider switch,human/source/scientific acceptance,workflow,push or release occurred.
+Fixed remains default; public Single stays blocked. All original and protected gates remain open.
