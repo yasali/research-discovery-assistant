@@ -8,7 +8,7 @@ import time
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, cast
 
 from pydantic import AwareDatetime, Field
 
@@ -283,6 +283,7 @@ def _workflows(
 def _qualifications(prepared: Prepared) -> None:
     from research_assistant.adapters.tokenizer import QwenCounter
     from research_assistant.agent_readiness import qualification_directory
+    from research_assistant.agent_tokens import AgentCounter
     from research_assistant.evidence import CURRENT_PACKING_VERSION, SYSTEM_INSTRUCTION
     from research_assistant.execution import ResearchWorkflow
 
@@ -309,7 +310,7 @@ def _qualifications(prepared: Prepared) -> None:
             raise ComparisonError("comparison_workflow_identity")
         runner = workflow._single()
         counting = runner.qualify()  # Read-only, including immutable result/probe verification.
-        directory = qualification_directory(settings, runner.counter)
+        directory = qualification_directory(settings, cast(AgentCounter, runner.counter))
         for kind, filename in (
             ("counter", "agent-counter-active.json"),
             ("native", "agent-capability-active.json"),

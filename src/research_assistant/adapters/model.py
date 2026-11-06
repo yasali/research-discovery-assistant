@@ -142,11 +142,16 @@ class ModelError(RuntimeError):
 
 
 class ModelCounter(TokenCounter, Protocol):
-    model_tag: str
-    expected_digest: str
-    profile_hash: str
-    runtime_version: str
-    template_hash: str
+    @property
+    def model_tag(self) -> str: ...
+    @property
+    def expected_digest(self) -> str: ...
+    @property
+    def profile_hash(self) -> str: ...
+    @property
+    def runtime_version(self) -> str: ...
+    @property
+    def template_hash(self) -> str: ...
 
     def validate_assets(self) -> None: ...
 

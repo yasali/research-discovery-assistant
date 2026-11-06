@@ -7,9 +7,9 @@ from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 
 import pytest
-from test_conditional_description import agent_files as agent_files
-from test_conditional_description import counter_files as counter_files
-from test_conditional_description import counters as counters
+from contracts.test_conditional_description import agent_files as agent_files
+from contracts.test_conditional_description import counter_files as counter_files
+from contracts.test_conditional_description import counters as counters
 
 from research_assistant import comparison_qualification as q
 from research_assistant.agent_capabilities import load_capability_plan

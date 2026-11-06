@@ -1,0 +1,212 @@
+{
+  "actual_comparison_slots_executed": 0,
+  "actual_model_source_requests": 0,
+  "actual_qualification_activation_writes": 0,
+  "artifacts": {
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/admission-fourth.log": "ce3c60db93acffa65f89f0a359727eb44022f7a31b08a39a4f71c27bdf9a94d2",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/check_current.py": "72f02a64df35fc1171cb268d7f8fadedf555a5adaec97b4bf67ab02ecffd1b76",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/check_imports.py": "97017f5f2e62a38291f2cc55b85ba092b71d1f4ebf8919bf99fdb74355abf5b4",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/check_preview.py": "fdc06765272cad8213a9d8ffa759c6be811b1a2e585499bcce7c89ac8a70706b",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/collect_remaining.py": "687830642db2bc7c73a324bb83aa6c4942daa312bf1fff4dda518dc9bdd559e8",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/concurrent-repro.log": "a110855fd21857e7648ed185cebfaa55ae6847611904a4415f41d4c411e5fd16",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/current-installed-audit.json": "eae12dd07a40bfb3c0f9893c8091f9855c088798c62517487c1f6f1395dd01d3",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/current-source-audit.json": "eae12dd07a40bfb3c0f9893c8091f9855c088798c62517487c1f6f1395dd01d3",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/deadline-denial-second.log": "94b05b7da11e363bc5f2299931993fd7435d7807a38fe1e63241909d9c0ba803",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/default-suite-inventory.json": "142a2bde0bf5e8a180cad9a01ae8fb43c8cf753bbf8dcea080503b1dd887bc88",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/dispatch-binding-green.log": "9735c15dfe8e9686cd6c5033066715304bb15d79a8314520f9c6a301363a5335",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/dispatch-binding-red.log": "7307bfb9c3aeb6f469899aeb6e62631e965834ee48107ad57b98f73cd25e3174",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/full-pytest-host-clock-interrupted.log": "67c2b3ba1359f551430c1614064e65b0b274db5a5f9e0c9c00feb742fa01adc6",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/full-pytest-legacy-scope-red.log": "70845a8fa6f8c11b85802d95d0a32bf71c79339033916a1da3f7f6a633340f5e",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/full-pytest.log": "67c2b3ba1359f551430c1614064e65b0b274db5a5f9e0c9c00feb742fa01adc6",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/host-clock-interruption-files.json": "62acdf51a9da60e3e9946e6cca3971425b286d999d5abd4d4cb9b5d51dcb679e",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/imports-installed.json": "21791e1bfc86c9289cb97cb82f81c66b8a943bd579bf270b4637dda6c18fe762",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/imports-source.json": "21791e1bfc86c9289cb97cb82f81c66b8a943bd579bf270b4637dda6c18fe762",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/installed-tests.log": "8b643102e810518729e0a7e99d06a7d9dd3fb03e979676bb2ac7dde41c77808e",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/installed_tests.py": "54bd91a5a7c89a36b89ad0b245f74e91e981cf281f4363e3543c5d07f2d822fa",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/legacy-scope-regression.log": "43836fe5d2652f3bbca29f5018e579ba45c97f42e354c50f529cefb77f7e92d5",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/mypy.log": "a734d82216576d140b6330546b1d6097a6ff28ab45d0a3f71bb6f364fa137aba",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/preview-before.json": "74611aabaf6481f724c417003b344ae1140b3e9674c21da6850c756a6a3cb047",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/preview-owner.json": "076938a906004b194c6297d16f3612e5f6115bd3995dabeac45bb27e419837e0",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/preview-smoke.json": "9255c75ad06b233c82315abe3b7bea94657aea46b001c334d976d8d5c93a8a54",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/prior-pins.json": "66aae008971164a4f445724f7219e77023e3367c33e9ad9a20f94fa42acca38d",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/public-fixtures-freeze.json": "27084d1bf387709399f013b57c68834f4a37f3eabe22e47c61656aa559ad6a73",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/record_checkpoint.py": "c5d88798b3c39c0c8b9e059b2a7ba590baf7e54f814ee5477514658e76fd5096",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/remaining-collection-debug.log": "de2c016dde46f0b3c43b5b430c0c2c4dc910bae28334530be934580fff999d6e",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/remaining-collection-initial.log": "cf1b6bdc58765d51c4c51a2aa449ea6db0517b98b09af855d52eb555067e9574",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/remaining-pytest.log": "709b4f6ca360a8aa8563a0670d12c1f9bf94f8d1cb6ac837b119de5a84208482",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/remaining-suite-results.json": "5d6c0cf0a964f7c4343379f23f91f91d31fd09398e672a2a4dfdce67f68fb3e0",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/ruff-check.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/ruff-format.log": "a7d8a1c4e382ec4302012de468ffd1948da18da52d1187591afa3c9a0d454068",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/run_remaining.py": "a98a01af6b6c1bf86de187ffaac47dc6ed942626c2c481b7e6e641457166f487",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/source-freeze.json": "afeb67979b8d4c9b82434d3326605ce72c3d8b0b37e132694b331dea806de7b8",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/start_preview.py": "a7588f2a6f08db4a466d9d9903191771fe0191f6e592d84810f248460a0b6b90",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/timing-recovery.log": "0a08d989bdb1e0fdedb3bf93ae00de514db6a6e68c6a8cd1c58dde6beb35003c",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/versions.json": "fa9a341a5b3fcd2c45b30635754655f27fd5cb40e389ecb5d2cdb9e3683afe3b",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/wheel-build.log": "17f3b316d2f1b3ec161d04fbee57c1aeb3bb310beebb5d2de60b0fb5eef353cb",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/wheel-install.log": "c8535e411bcd10d47925c94fdd88a02d5e36d133e0e8ce4189c7c6d21d5a90ce",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-supported-comparison/20261105-v1/wheel.json": "35286eaaf6eed90e007bd45bdb9115c33f3a241c1e7ad34edf3cb0491ced18de"
+  },
+  "checkpoint": "T091",
+  "controlled_actual_format_fixture": "mocked provider and isolated owned journals; not an actual model qualification",
+  "default_suite_coverage": {
+    "interrupted_attempt": {
+      "deselected": 1,
+      "failed": 1,
+      "failure": "concurrent fixture expired after retained 1082.918606-second wall-clock interval against original 120-second root; no deadline was changed",
+      "passed": 1852,
+      "seconds": 2017.76
+    },
+    "passed_prefix": 1851,
+    "real_model_deselected": 1,
+    "remaining_passed": 464,
+    "remaining_seconds": 695.41,
+    "selected": 2315,
+    "unchanged_isolated_rerun": {
+      "deselected": 0,
+      "passed": 1,
+      "seconds": 125.32
+    },
+    "unique_default_nodes_passed": 2315,
+    "verification": "unchanged_frozen_source_across_verified_prefix_and_remainder"
+  },
+  "dependency_changes": 0,
+  "evidence_kind": "agent_run_fixture_software_checks_no_actual_qualification",
+  "github_workflows_created": 0,
+  "human_claim_reviews": 0,
+  "human_semantic_source_learning_acceptance": "not_established",
+  "installed_pytest": {
+    "deselected": 0,
+    "passed": 71,
+    "seconds": 785.49
+  },
+  "legacy_application_files_changed": 11,
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "new_actual_roots_scopes_nonces": 0,
+  "new_fixture_tests": 54,
+  "new_runtime_modules": 8,
+  "original_T019_status": "open_unchanged",
+  "original_scope_regression": {
+    "deselected": 8,
+    "passed": 18,
+    "seconds": 41.79
+  },
+  "passive_imports": {
+    "application_hash": "de40b96b23d0963b311e73bcf04fae41ca0d345aa52a282ee8a796cf0ce74024",
+    "forbidden_side_effect_attempts": [],
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "new_modules_imported": [
+      "comparison_runtime",
+      "comparison_manifest",
+      "comparison_admission",
+      "comparison_runner",
+      "comparison_sources",
+      "comparison_producer",
+      "comparison_trials",
+      "supported_comparison"
+    ]
+  },
+  "planned_comparison_slots": 15,
+  "preservation": {
+    "current_single": "blocked_stale_code_no_refresh",
+    "diagnostic_usage": {
+      "accounting": "reported_and_reserved",
+      "input_tokens": 5887,
+      "model_calls": 2,
+      "output_tokens": 343,
+      "tool_attempts": 1,
+      "unresolved": 0
+    },
+    "five_older_live_bundles_journals": "exact_except_capture_time",
+    "forbidden_side_effect_attempts": [],
+    "modes": {
+      "default": "fixed",
+      "fixed": {
+        "enabled": true
+      },
+      "single": {
+        "enabled": false,
+        "reason": "single_mode_not_ready"
+      }
+    },
+    "old_journals_timely": 15,
+    "old_proof_application_hash": "fc2a983109940977b6ddd4197a8b669ee8b95371093319e7f17522ca97ff80a1",
+    "preserved_pins": 2119,
+    "read_only_database_connections": 47,
+    "report": {
+      "citations": 2,
+      "completeness": "partial",
+      "findings": 1,
+      "gaps": 3,
+      "semantic_review": "unreviewed",
+      "status": "partial"
+    },
+    "retained_proof_hash": "8cf07ea7731fd516301cbd13832f83262ef3db03db429845069f8ee433cdf9cd"
+  },
+  "preview": {
+    "code_hash": "de40b96b23d0963b311e73bcf04fae41ca0d345aa52a282ee8a796cf0ce74024",
+    "diagnostic_public_routes": [
+      404,
+      404,
+      404
+    ],
+    "host": "127.0.0.1",
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "method": "GET only",
+    "model_source_requests": 0,
+    "modes": {
+      "default": "fixed",
+      "fixed": {
+        "enabled": true
+      },
+      "single": {
+        "enabled": false,
+        "reason": "single_mode_not_ready"
+      }
+    },
+    "owned_pid": 62853,
+    "page": 200,
+    "port": 8002,
+    "status": "passed"
+  },
+  "prior_application_resources_preserved_current_or_archived": 64,
+  "proposal_hash": "92e27c4b1c6c62080bae975e3dd8a3b890dc28c2c9aa8eac7ef9fea8cfab05ec",
+  "public_routing_changes": 0,
+  "push_release": false,
+  "remaining": [
+    "T092",
+    "T093"
+  ],
+  "source_hash": "de40b96b23d0963b311e73bcf04fae41ca0d345aa52a282ee8a796cf0ce74024",
+  "standard_checks": {
+    "format": "372 files",
+    "mypy": "69 source files",
+    "ruff": "passed"
+  },
+  "status": "software_runtime_verified",
+  "versions": {
+    "packages": {
+      "httpx": "0.28.1",
+      "jinja2": "3.1.6",
+      "langchain": "1.4.7",
+      "langchain-core": "1.7.0",
+      "langchain-ollama": "1.1.0",
+      "mypy": "2.4.0",
+      "pydantic": "2.14.1",
+      "pytest": "9.1.1",
+      "ruff": "0.17.2",
+      "tokenizers": "0.23.3"
+    },
+    "python": "3.12.14",
+    "uv": "uv 0.12.5 (Homebrew 2026-08-14 aarch64-apple-darwin)"
+  },
+  "wheel": {
+    "application_resource_files_matched": 72,
+    "dependency_changes": 0,
+    "dependency_shell_source": "/private/tmp/rda-conditional-description-wheel-check-20261105",
+    "installed_shell": "/private/tmp/rda-supported-comparison-wheel-check-20261105",
+    "new_protocol_source_config_included": true,
+    "offline": true,
+    "sha256": "9f73eca19d23b694cf6f56520042e5ca1e5a4ad7cc23e3fe26ecaed8529f9ed8",
+    "wheel": "experiments/investigate-supported-comparison/20261105-v1/dist/research_discovery_assistant-0.1.0-py3-none-any.whl"
+  }
+}

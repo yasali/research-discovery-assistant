@@ -21,6 +21,13 @@ from research_assistant.agent_evidence import (
 from research_assistant.agent_tokens import CountEstimate
 from research_assistant.agent_variants import DescriptionVariantRecord
 from research_assistant.budgets import BudgetLedger, Reservation
+from research_assistant.comparison_runtime import (
+    agent_synthesis_binding_for_calls as synthesis_binding_for_calls,
+)
+from research_assistant.comparison_runtime import (
+    agent_synthesis_call_view as synthesis_call_view,
+)
+from research_assistant.conditional_description import ConditionalDescriptionBinding
 from research_assistant.contracts import (
     Identifier,
     Record,
@@ -34,8 +41,6 @@ from research_assistant.corpus import source_reader
 from research_assistant.evidence import EvidenceError, ModelComparison
 from research_assistant.finish_policies import (
     SynthesisFinishBinding,
-    synthesis_binding_for_calls,
-    synthesis_call_view,
 )
 from research_assistant.finish_schemas import (
     FinishSchemaBinding,
@@ -75,10 +80,16 @@ class SavedCall(Record):
     description_variant: DescriptionVariantRecord | None = None
     finish_binding: FinishSchemaBinding | None = None
     synthesis_finish_binding: SynthesisFinishBinding | None = None
+    conditional_description_binding: ConditionalDescriptionBinding | None = None
 
     @model_validator(mode="after")
     def finish_identity(self) -> "SavedCall":
-        conditional = self.synthesis_finish_binding
+        conditional = self.conditional_description_binding or self.synthesis_finish_binding
+        if (
+            self.conditional_description_binding is not None
+            and self.synthesis_finish_binding is not None
+        ):
+            raise ValueError("mixed_comparison_description_bindings")
         if conditional is not None:
             if (
                 self.description_variant is not None
@@ -109,8 +120,9 @@ class SavedCall(Record):
 
     @property
     def finish_view(self) -> FinishView:
-        if self.synthesis_finish_binding is not None:
-            return self.synthesis_finish_binding.synthesis_view if self.synthesis_only else "full"
+        conditional = self.conditional_description_binding or self.synthesis_finish_binding
+        if conditional is not None:
+            return conditional.synthesis_view if self.synthesis_only else "full"
         return self.finish_binding.view if self.finish_binding is not None else "full"
 
 
@@ -282,7 +294,9 @@ class AgentState:
                     raise ValueError("description binding differs")
                 if saved.finish_binding != runner.counter.finish_binding:
                     raise ValueError("finish binding differs")
-                if saved.synthesis_finish_binding != runner.counter.synthesis_binding:
+                if (
+                    saved.conditional_description_binding or saved.synthesis_finish_binding
+                ) != runner.counter.synthesis_binding:
                     raise ValueError("synthesis binding differs")
                 if call.get("sdk_matches"):
                     reserved = next(

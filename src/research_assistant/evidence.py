@@ -71,8 +71,11 @@ class ModelComparison(Record):
 
 
 class TokenCounter(Protocol):
-    name: str
-    exact: bool
+    @property
+    def name(self) -> str: ...
+
+    @property
+    def exact(self) -> bool: ...
 
     def count(self, wire_json: str) -> int: ...
 

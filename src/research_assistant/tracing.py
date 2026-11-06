@@ -253,6 +253,9 @@ def verify_bundle(bundle: PortableRunBundle) -> ResearchReport:
             or task.execution_context.expected_model_digest != provenance.expected_model_digest
         ):
             raise ValueError()
+        from research_assistant.comparison_runtime import verify_comparison_runtime
+
+        verify_comparison_runtime(provenance.host_runtime, task, provenance.counter_profile_hash)
         if task.workflow_version in {"single-v1", "single-scoped-v1"}:
             from research_assistant.agent_evidence import verify_agent_bundle
 

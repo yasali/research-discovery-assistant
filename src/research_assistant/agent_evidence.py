@@ -9,6 +9,15 @@ from research_assistant.acquisition import _json_object, _reject_constant
 from research_assistant.adapters.model import ProviderFailure
 from research_assistant.agent_tokens import CountEstimate
 from research_assistant.budgets import BudgetUsage, Reservation
+from research_assistant.comparison_runtime import (
+    agent_synthesis_binding_for_calls as synthesis_binding_for_calls,
+)
+from research_assistant.comparison_runtime import (
+    agent_synthesis_binding_from_runtime as synthesis_binding_from_runtime,
+)
+from research_assistant.comparison_runtime import (
+    agent_synthesis_call_view as synthesis_call_view,
+)
 from research_assistant.contracts import (
     CorpusManifest,
     Identifier,
@@ -29,11 +38,6 @@ from research_assistant.evidence import (
     _gaps,
     _member,
     validate_supplied_comparison,
-)
-from research_assistant.finish_policies import (
-    synthesis_binding_for_calls,
-    synthesis_binding_from_runtime,
-    synthesis_call_view,
 )
 from research_assistant.finish_schemas import (
     binding_from_runtime,

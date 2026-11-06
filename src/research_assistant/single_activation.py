@@ -16,7 +16,7 @@ from research_assistant.agent_capabilities import (
     synthesis_phase_hash,
 )
 from research_assistant.agent_readiness import CounterQualification
-from research_assistant.agent_tokens import CountEstimate, counter_probe_wires
+from research_assistant.agent_tokens import AgentCounter, CountEstimate, counter_probe_wires
 from research_assistant.budgets import BudgetUsage
 from research_assistant.code_identity import (
     default_agent_check_plan,
@@ -545,6 +545,7 @@ def publish_single_activation(
     try:
         require_current_scope(scope, settings)
         runner = build_supported_runner(settings, scope)
+        public_counter = cast(AgentCounter, runner.counter)
         runner.qualify()
         raw_agent = read_regular(agent_result, 65536)
         if text_sha256(raw_agent.decode()) != agent_result_hash:
@@ -552,14 +553,14 @@ def publish_single_activation(
         result = _json(raw_agent)
         verify_agent_check_scope(
             settings,
-            runner.counter,
+            public_counter,
             result,
             capability_plan=default_capability_plan(),
             policy=default_agent_policy(),
         )
         from research_assistant.agent_readiness import qualification_directory
 
-        q = qualification_directory(settings, runner.counter)
+        q = qualification_directory(settings, public_counter)
         refs: list[ArtifactReference] = []
 
         def add(name: Names, path: Path, kind: Literal["data", "experiment"]) -> None:
@@ -605,7 +606,7 @@ def publish_single_activation(
             add(cast(Names, name), parent / filename, "experiment")
         from research_assistant.readiness_epochs import readiness_experiment_root
 
-        binding = runner.counter.synthesis_binding
+        binding = public_counter.synthesis_binding
         if binding is None:
             raise ValueError("activation_binding_required")
         experiment = readiness_experiment_root(binding, scope)

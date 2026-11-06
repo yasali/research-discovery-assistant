@@ -52,6 +52,20 @@ from research_assistant.agent_tokens import AgentCounter, CountEstimate
 from research_assistant.agent_variants import DescriptionVariantRecord
 from research_assistant.budgets import BudgetError, BudgetLedger, Outcome
 from research_assistant.code_identity import lock_hash, package_hash
+from research_assistant.comparison_runtime import (
+    AgentSynthesisBinding,
+    ComparisonReadiness,
+)
+from research_assistant.comparison_runtime import (
+    agent_synthesis_binding_for_calls as synthesis_binding_for_calls,
+)
+from research_assistant.comparison_runtime import (
+    agent_synthesis_runtime as synthesis_runtime,
+)
+from research_assistant.conditional_description import (
+    ConditionalDescriptionBinding,
+    ConditionalDescriptionCounter,
+)
 from research_assistant.config import Settings
 from research_assistant.contracts import (
     ResearchReport,
@@ -62,11 +76,7 @@ from research_assistant.contracts import (
     text_sha256,
 )
 from research_assistant.evidence import ModelComparison
-from research_assistant.finish_policies import (
-    SynthesisFinishBinding,
-    synthesis_binding_for_calls,
-    synthesis_runtime,
-)
+from research_assistant.finish_policies import SynthesisFinishBinding
 from research_assistant.finish_schemas import (
     FinishSchemaBinding,
     FinishView,
@@ -171,7 +181,7 @@ class _Ticket:
     decision: list[dict[str, Any]] | None = None
     description_variant: DescriptionVariantRecord | None = None
     finish_binding: FinishSchemaBinding | None = None
-    synthesis_finish_binding: SynthesisFinishBinding | None = None
+    synthesis_finish_binding: AgentSynthesisBinding | None = None
 
 
 @dataclass
@@ -430,9 +440,13 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
                     ),
                     **(
                         {
-                            "synthesis_finish_binding": ticket.synthesis_finish_binding.model_dump(
-                                mode="json"
-                            )
+                            (
+                                "conditional_description_binding"
+                                if isinstance(
+                                    ticket.synthesis_finish_binding, ConditionalDescriptionBinding
+                                )
+                                else "synthesis_finish_binding"
+                            ): ticket.synthesis_finish_binding.model_dump(mode="json")
                         }
                         if ticket.synthesis_finish_binding is not None
                         else {}
@@ -497,14 +511,14 @@ class _Session:
         self,
         runner: "InvestigationRunner",
         task: TaskRecord,
-        counting: CounterQualification,
+        counting: CounterQualification | ComparisonReadiness,
         checkpoint: InvestigationCheckpoint | None = None,
     ):
         self.runner, self.task, self.counting = runner, task, counting
         self.description_variant = copy.deepcopy(runner.counter.description_variant)
         self.finish_binding = runner.counter.finish_binding
         self.synthesis_finish_binding = runner.counter.synthesis_binding
-        self.qualification_directory = qualification_directory(runner.settings, runner.counter)
+        self.qualification_directory = runner.qualification_directory
         self.book = BudgetLedger(runner.store)
         self.context = ToolContext(
             task_id=task.task_id, owner_id=task.owner_id, corpus_id=task.request.corpus_id
@@ -528,12 +542,7 @@ class _Session:
             self.tools = list(checkpoint.result.tools)
             self.evidence_packets = list(checkpoint.result.evidence_packets)
             self.seen = {d["id"] for c in self.calls for d in c.get("decision") or ()}
-        self.adapter = ModelAdapter(
-            runner.settings,
-            counter=runner.counter,
-            transport=runner.transport,
-            qualification_mode=True,
-        )
+        self.adapter = runner.model_adapter()
 
     def observation(self) -> InvestigationResult:
         return InvestigationResult(
@@ -886,15 +895,7 @@ class _Session:
                 from types import SimpleNamespace
 
                 _, pending = history(self.observation(), self.task)
-                wrappers = {
-                    t.name: t
-                    for t in build_langchain_tools(
-                        self.service,
-                        description_variant=self.description_variant.record
-                        if self.description_variant
-                        else None,
-                    )
-                }
+                wrappers = {t.name: t for t in self.runner.langchain_tools(self.service)}
                 for call in pending:
                     self.pending[call["id"]] = _Permit(
                         call["name"], _arguments(call["name"], call["args"])
@@ -915,14 +916,7 @@ class _Session:
                 raise ModelError("agent_checkpoint_incomplete_history")
             agent = create_agent(
                 model,
-                tools=list(
-                    build_langchain_tools(
-                        self.service,
-                        description_variant=self.description_variant.record
-                        if self.description_variant
-                        else None,
-                    )
-                ),
+                tools=list(self.runner.langchain_tools(self.service)),
                 system_prompt=SYSTEM,
                 middleware=[middleware],
                 context_schema=ToolContext,
@@ -974,16 +968,17 @@ class _Session:
                     "model_usage_unavailable",
                     "usage_overrun",
                 }:
-                    if (
-                        self.description_variant is not None
-                        or self.finish_binding is not None
-                        or self.synthesis_finish_binding is not None
-                    ):
-                        _blocked_counter(
-                            self.runner.settings, self.counting, self.qualification_directory
+                    self.runner.block_counter(
+                        self.counting,
+                        self.qualification_directory
+                        if (
+                            self.description_variant is not None
+                            or self.finish_binding is not None
+                            or self.synthesis_finish_binding is not None
+                            or isinstance(self.counting, ComparisonReadiness)
                         )
-                    else:
-                        _blocked_counter(self.runner.settings, self.counting)
+                        else None,
+                    )
         self.finish = finish
         result = self.observation()
         if self.runner.store.get_task(self.task.task_id, self.task.owner_id).status in ACTIVE:
@@ -998,7 +993,7 @@ class InvestigationRunner:
         self,
         settings: Settings,
         *,
-        counter: AgentCounter,
+        counter: AgentCounter | ConditionalDescriptionCounter,
         capability_plan: Path,
         policy: Path,
         transport: httpx.AsyncBaseTransport | None = None,
@@ -1118,7 +1113,45 @@ class InvestigationRunner:
         except ValueError:
             raise StorageError("agent_readiness_scope_integrity") from None
 
-    def qualify(self) -> CounterQualification:
+    def model_adapter(self) -> ModelAdapter:
+        return ModelAdapter(
+            self.settings, counter=self.counter, transport=self.transport, qualification_mode=True
+        )
+
+    @property
+    def qualification_directory(self) -> Path:
+        if not isinstance(self.counter, AgentCounter):
+            raise ModelError("comparison_admission_required")
+        return qualification_directory(self.settings, self.counter)
+
+    def langchain_tools(self, service: ResearchTools) -> Sequence[Any]:
+        return build_langchain_tools(
+            service,
+            description_variant=self.counter.description_variant.record
+            if self.counter.description_variant
+            else None,
+        )
+
+    def block_counter(
+        self, counting: CounterQualification | ComparisonReadiness, directory: Path | None
+    ) -> None:
+        if isinstance(counting, ComparisonReadiness):
+            raise ModelError("comparison_admission_required")
+        if directory is not None:
+            _blocked_counter(self.settings, counting, directory)
+        else:
+            _blocked_counter(self.settings, counting)
+
+    def task_runtime(self, task: TaskRecord) -> dict[str, str | None]:
+        binding = self.counter.synthesis_binding
+        if binding is not None and not isinstance(binding, SynthesisFinishBinding):
+            raise ModelError("comparison_admission_required")
+        return dict(runtime_readiness(self.task_readiness(task), binding=binding))
+
+    def before_publish(self, task: TaskRecord) -> None:
+        pass
+
+    def qualify(self) -> CounterQualification | ComparisonReadiness:
         if self._admission_check is not None:
             self._admission_check()
         if package_hash() != self.code_hash or lock_hash() != self.lock_hash:
@@ -1130,6 +1163,8 @@ class InvestigationRunner:
         except ValueError:
             raise ModelError("agent_root_incompatible") from None
         self.counter.validate_assets()
+        if not isinstance(self.counter, AgentCounter):
+            raise ModelError("comparison_admission_required")
         counting = load_agent_qualification(self.settings, self.counter)
         native = load_capability_qualification(
             self.settings, self.counter, self.capability_plan, experiment=self.policy_path
@@ -1148,7 +1183,9 @@ class InvestigationRunner:
                 raise ModelError("agent_qualification_mismatch")
         return counting
 
-    def check(self, task: TaskRecord, *, starting: bool = False) -> CounterQualification:
+    def check(
+        self, task: TaskRecord, *, starting: bool = False
+    ) -> CounterQualification | ComparisonReadiness:
         counting = self.qualify()
         current = self.store.get_task(task.task_id, task.owner_id)
         if (
@@ -1392,7 +1429,7 @@ class InvestigationRunner:
             | {"agent_evidence_kind": result.evidence_kind}
             | finish_runtime(self.counter.finish_binding)
             | synthesis_runtime(self.counter.synthesis_binding)
-            | runtime_readiness(self.task_readiness(task), binding=self.counter.synthesis_binding)
+            | self.task_runtime(task)
             | (
                 {"description_variant_hash": self.counter.description_variant.identity_hash}
                 if self.counter.description_variant is not None
@@ -1416,6 +1453,7 @@ class InvestigationRunner:
         bodies[digest] = body
 
         def publish() -> None:
+            self.before_publish(task)
             if package_hash() != self.code_hash:
                 raise StorageError("code_changed_restart_required")
             for key, value in bodies.items():

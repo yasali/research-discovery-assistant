@@ -189,6 +189,12 @@ class FixedWorkflow:
     def model_output_limit(self) -> int:
         return self._comparison_output_limit if self._comparison_output_limit is not None else 4000
 
+    def task_runtime(self, task: TaskRecord) -> dict[str, str | None]:
+        return {}
+
+    def before_publish(self, task: TaskRecord) -> None:
+        pass
+
     def configuration_hash(self, limits: RootLimits) -> str:
         body = self.settings.model_dump_json() + canonical_json(limits)
         if self._comparison_output_limit is not None:
@@ -853,7 +859,7 @@ class FixedWorkflow:
             response_object_hash=response_hash,
             model_options=json.loads(packet.wire_json)["options"] if packet else None,
             published_at=datetime.now(UTC),
-            host_runtime=host_runtime(),
+            host_runtime=host_runtime() | self.task_runtime(task),
             execution_context=task.execution_context,
         )
         provenance_body = canonical_json(provenance).encode()
@@ -889,6 +895,7 @@ class FixedWorkflow:
         report_hash = hashlib.sha256(report_body).hexdigest()
 
         def publish() -> None:
+            self.before_publish(task)
             self._assert_code()
             if packet_body is not None and packet_hash is not None:
                 _write_atomic(self._object(task.task_id, packet_hash), packet_body, immutable=True)

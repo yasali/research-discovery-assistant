@@ -11,9 +11,9 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Literal, Self
 
-from pydantic import Field, model_validator
+from pydantic import AwareDatetime, Field, model_validator
 
-from research_assistant.acquisition import read_regular
+from research_assistant.acquisition import _json_object, _reject_constant, read_regular
 from research_assistant.agent_capabilities import (
     SYNTHESIS_PROBE_IDS,
     _public,
@@ -47,6 +47,7 @@ from research_assistant.contracts import (
     text_sha256,
 )
 from research_assistant.investigate import FINAL
+from research_assistant.research_tools import ARGUMENT_SCHEMAS, ResearchToolResult
 from research_assistant.single_readiness import public_single_recipe, single_settings_hash
 from research_assistant.storage import Store
 
@@ -121,6 +122,38 @@ def _base(counter: Counter) -> AgentCounter:
     return counter._baseline if isinstance(counter, ConditionalDescriptionCounter) else counter
 
 
+class ComparisonQualificationClaim(Record):
+    schema_version: Literal["comparison-qualification-claim-v1"]
+    scope: ComparisonQualificationScope
+    evidence_kind: Literal["fixture", "actual_local_model"]
+    created_at: AwareDatetime
+    deadline_at: AwareDatetime
+
+    @model_validator(mode="after")
+    def original_envelope(self) -> Self:
+        if self.deadline_at != self.created_at + timedelta(seconds=1320):
+            raise ValueError("comparison_qualification_envelope")
+        return self
+
+
+class ComparisonPhaseIntent(Record):
+    schema_version: Literal["comparison-phase-intent-v1"]
+    scope_hash: Sha256
+    claim_hash: Sha256
+    phase: Phase
+    prerequisite_hash: Sha256 | None
+    evidence_kind: Literal["fixture", "actual_local_model"]
+    created_at: AwareDatetime
+    deadline_at: AwareDatetime
+
+    @model_validator(mode="after")
+    def original_envelope(self) -> Self:
+        maximum = 120 if self.phase == "counter" else 600
+        if not 0 < (self.deadline_at - self.created_at).total_seconds() <= maximum:
+            raise ValueError("comparison_qualification_phase_envelope")
+        return self
+
+
 class ComparisonProbeEvidence(Record):
     probe_id: Identifier
     task_id: Identifier
@@ -133,17 +166,29 @@ class ComparisonProbeEvidence(Record):
     public_message: dict[str, Any]
 
 
+class ComparisonToolObservation(Record):
+    operation_id: Identifier
+    name: Identifier
+    arguments: dict[str, Any]
+    result: ResearchToolResult
+
+
 class ComparisonJournalReference(Record):
     """Locations are derived from scope/phase/probe, never caller-selected paths."""
 
     probe_id: Identifier
     sha256: Sha256
     usage: BudgetUsage
+    completed_at: AwareDatetime | None = None
+    tool_observations: tuple[ComparisonToolObservation, ...] = Field(default=(), max_length=2)
 
 
 class ComparisonPhaseEvidence(Record):
     schema_version: Literal["comparison-phase-evidence-v1"]
     scope_hash: Sha256
+    evidence_kind: Literal["fixture", "actual_local_model"] = "fixture"
+    producer_intent_hash: Sha256 | None = None
+    completed_at: AwareDatetime | None = None
     phase: Phase
     prerequisite_hash: Sha256 | None
     plan_hash: Sha256
@@ -230,6 +275,19 @@ def _verify_journal(
         reservations = book._reservations(connection, task_id)
         manifest = store._manifest(connection, task.request.corpus_id)
     context = task.execution_context
+    if phase != "counter" and reference.completed_at is not None:
+        from research_assistant.comparison_sources import public_fixture
+
+        if (
+            text_sha256(canonical_json(manifest))
+            != public_fixture(reference.probe_id)["corpus_hash"]
+        ):
+            raise ValueError("comparison_public_fixture_source_drift")
+    if (
+        reference.completed_at is not None
+        and not task.created_at <= reference.completed_at < task.deadline_at
+    ):
+        raise ValueError("comparison_original_completion_deadline")
     if (
         any(row.task_id != task_id for row in rows)
         or task.status != "partial"
@@ -254,10 +312,64 @@ def _verify_journal(
     models = {r.operation_id: r for r in reservations if r.kind == "model"}
     if set(models) != {r.operation_id for r in rows}:
         raise ValueError("comparison_journal_operations")
+    expected_denials: set[str] = set()
+    if reference.completed_at is not None:
+        observations = reference.tool_observations
+        if len(observations) != expected_tools or len(
+            {o.operation_id for o in observations}
+        ) != len(observations):
+            raise ValueError("comparison_tool_observation_inventory")
+        if observations:
+            probe = next(
+                p
+                for p in load_capability_plan(default_capability_plan()).probes
+                if p.probe_id == reference.probe_id
+            )
+            expected_calls = [
+                (c.name, c.arguments) for c in probe.expected if c.name != "ModelComparison"
+            ]
+            if probe.seed_paper is not None:
+                expected_calls.insert(0, ("get_paper", {"paper_id": probe.seed_paper}))
+            actual_calls = []
+            for observation in observations:
+                schema = ARGUMENT_SCHEMAS[observation.name]
+                arguments = canonical_json(schema.model_validate_json(_json(observation.arguments)))
+                actual_calls.append((observation.name, arguments))
+                denied = (
+                    probe.probe_id == "native-frozen-text"
+                    and observation.name == "fetch_permitted_text"
+                )
+                if (
+                    observation.result.operation_id != observation.operation_id
+                    or observation.result.corpus_id != task.request.corpus_id
+                    or (
+                        observation.result.status != ("unavailable" if denied else "ok")
+                        or observation.result.code
+                        != ("frozen_text_unavailable" if denied else None)
+                    )
+                ):
+                    raise ValueError("comparison_tool_observation_outcome")
+                if denied:
+                    expected_denials.add(observation.operation_id)
+            expected_normalized = [
+                (name, canonical_json(ARGUMENT_SCHEMAS[name].model_validate_json(_json(args))))
+                for name, args in expected_calls
+            ]
+            if sorted(actual_calls) != sorted(expected_normalized):
+                raise ValueError("comparison_tool_observation_arguments")
+        if {r.operation_id for r in reservations if r.kind == "tool"} != {
+            o.operation_id for o in observations
+        }:
+            raise ValueError("comparison_tool_observation_operations")
     for reservation in reservations:
         if (
             reservation.state != "settled"
-            or reservation.outcome != "ok"
+            or reservation.outcome
+            != (
+                "fatal_error"
+                if reservation.kind == "tool" and reservation.operation_id in expected_denials
+                else "ok"
+            )
             or reservation.overrun
             or reservation.retry_of is not None
             or reservation.created_at is None
@@ -286,9 +398,10 @@ def _verify_journal(
             raise ValueError("comparison_journal_model_identity")
     if hashlib.sha256(read_regular(path, 4_194_304)).hexdigest() != before:
         raise ValueError("comparison_journal_changed")
-    return task.created_at, max(
-        r.reconciled_at for r in reservations if r.reconciled_at is not None
-    )
+    last = max(r.reconciled_at for r in reservations if r.reconciled_at is not None)
+    if reference.completed_at is not None and last > reference.completed_at:
+        raise ValueError("comparison_completion_before_charge")
+    return task.created_at, reference.completed_at or last
 
 
 def verify_comparison_phase(
@@ -304,6 +417,40 @@ def verify_comparison_phase(
     plan = load_capability_plan(default_capability_plan())
     if text_sha256(canonical_json(plan)) != public_single_recipe().capability_plan_hash:
         raise ValueError("comparison_probe_expectations_drift")
+    intent = None
+    if checked.producer_intent_hash is not None:
+        from research_assistant.comparison_sources import verify_protocol_files
+
+        verify_protocol_files()
+        root = comparison_qualification_root(settings, scope)
+        claim_raw = read_regular(root / "claim.json", 131_072)
+        raw = read_regular(root / phase / "intent.json", 131_072)
+        for body in (raw, claim_raw):
+            json.loads(body, object_pairs_hook=_json_object, parse_constant=_reject_constant)
+        claim = ComparisonQualificationClaim.model_validate_json(claim_raw)
+        intent = ComparisonPhaseIntent.model_validate_json(raw)
+        if (
+            claim_raw.decode() != canonical_json(claim)
+            or raw.decode() != canonical_json(intent)
+            or text_sha256(raw.decode()) != checked.producer_intent_hash
+            or intent.claim_hash != text_sha256(claim_raw.decode())
+            or claim.scope != scope
+            or intent.scope_hash != scope.identity_hash
+            or intent.phase != phase
+            or intent.prerequisite_hash != prerequisite_hash
+            or claim.evidence_kind != checked.evidence_kind
+            or intent.evidence_kind != checked.evidence_kind
+            or not claim.created_at <= intent.created_at < intent.deadline_at <= claim.deadline_at
+            or checked.completed_at is None
+            or not intent.created_at <= checked.completed_at < intent.deadline_at
+            or any(
+                ref.completed_at is None or ref.completed_at > checked.completed_at
+                for ref in checked.journals
+            )
+        ):
+            raise ValueError("comparison_producer_intent_identity")
+    elif checked.evidence_kind == "actual_local_model":
+        raise ValueError("comparison_actual_producer_intent_required")
     expected = comparison_probe_wires(counter, phase)
     plan_hash = text_sha256(_json(expected))
     if (
@@ -319,6 +466,11 @@ def verify_comparison_phase(
     base = _base(counter)
     identity = None
     for row in checked.probes:
+        if checked.producer_intent_hash is not None and (
+            row.identity.template_source != "gguf_chat_template"
+            or row.identity.tokenizer_model != "gpt2"
+        ):
+            raise ValueError("comparison_probe_rendering_identity")
         if (
             row.wire != expected[row.probe_id]
             or row.estimate != counter.estimate(row.wire)
@@ -330,7 +482,6 @@ def verify_comparison_phase(
                 row.identity.template_hash,
             )
             != (base.model_tag, base.expected_digest, base.runtime_version, base.template_hash)
-            or row.identity.context_tokens != 24000
             or (identity is not None and row.identity != identity)
         ):
             raise ValueError("comparison_probe_identity")
@@ -368,6 +519,10 @@ def verify_comparison_phase(
         120 if phase == "counter" else 600
     ):
         raise ValueError("comparison_phase_deadline")
+    if intent is not None and any(
+        start < intent.created_at or end >= intent.deadline_at for start, end in windows
+    ):
+        raise ValueError("comparison_original_phase_deadline")
     return checked.identity_hash
 
 

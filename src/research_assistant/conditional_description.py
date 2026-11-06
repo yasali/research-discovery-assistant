@@ -23,8 +23,10 @@ from research_assistant.contracts import Record, Sha256, canonical_json, text_sh
 from research_assistant.finish_policies import (
     SynthesisCounterProfile,
     SynthesisFinishBinding,
+    SynthesisPolicy,
     synthesis_tool_definitions,
 )
+from research_assistant.finish_schemas import FinishView
 from research_assistant.single_readiness import public_single_recipe
 
 PROPOSAL_HASH: Final = "92e27c4b1c6c62080bae975e3dd8a3b890dc28c2c9aa8eac7ef9fea8cfab05ec"
@@ -97,6 +99,22 @@ class ConditionalDescriptionBinding(Record):
     def identity_hash(self) -> str:
         return text_sha256(canonical_json(ConditionalDescriptionBinding.model_validate(self)))
 
+    @property
+    def policy(self) -> SynthesisPolicy:
+        return self.baseline_binding.policy
+
+    @property
+    def synthesis_view(self) -> FinishView:
+        return self.baseline_binding.synthesis_view
+
+    @property
+    def framework_schema_hash(self) -> str:
+        return self.baseline_binding.framework_schema_hash
+
+    @property
+    def synthesis_registry_hash(self) -> str:
+        return self.baseline_binding.synthesis_registry_hash
+
 
 def description_binding() -> ConditionalDescriptionBinding:
     baseline = public_single_recipe().binding
@@ -160,6 +178,42 @@ class ConditionalDescriptionCounter:
     @property
     def synthesis_tools(self) -> list[dict[str, Any]]:
         return self._baseline.synthesis_tools
+
+    @property
+    def expected_digest(self) -> str:
+        return self._baseline.expected_digest
+
+    @property
+    def runtime_version(self) -> str:
+        return self._baseline.runtime_version
+
+    @property
+    def template_hash(self) -> str:
+        return self._baseline.template_hash
+
+    @property
+    def name(self) -> str:
+        return "conditional_description_actual_wire_v1:" + self.profile_hash[:16]
+
+    @property
+    def synthesis_binding(self) -> ConditionalDescriptionBinding:
+        return self.binding
+
+    @property
+    def description_variant(self) -> None:
+        return None
+
+    @property
+    def finish_binding(self) -> None:
+        return None
+
+    @property
+    def readiness_scope(self) -> None:
+        return None
+
+    @property
+    def finish_view(self) -> Literal["full"]:
+        return "full"
 
     def validate_assets(self) -> None:
         base = self._baseline
