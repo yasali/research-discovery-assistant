@@ -1,0 +1,56 @@
+{
+  "actual_model_source_requests": 0,
+  "actual_native_scope_directories_created": 0,
+  "application_source_changes": 0,
+  "application_source_hash": "de40b96b23d0963b311e73bcf04fae41ca0d345aa52a282ee8a796cf0ce74024",
+  "artifacts": {
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/configs/prospective-native-qualification-run.json": "7c6a16bcdbca1964b1025f66e640795ccbb147a98eb502fbdc0256b6ba03fdaf",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/docs/investigate-prospective-native-qualification-plan.md": "04b9999fe6ab089bbb69d958b250d0c115b5b18578d76d78c45ba560b11759d4",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-native/20261106-v1/check_operator.py": "502745d4306a641facfa43dd5149378b1db2e891d23f817611c9025063aadd3b",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-native/20261106-v1/declaration-sha256.txt": "335d290560f8e097fe28b9f620976db12f3cccd54955f3034f7f23b88588cc00",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-native/20261106-v1/format.log": "c456d0070b126fa429959e6ee7bf1fb6a61a26be2df360a592641a7e340e2808",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-native/20261106-v1/mypy.log": "a734d82216576d140b6330546b1d6097a6ff28ab45d0a3f71bb6f364fa137aba",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-native/20261106-v1/observation-red.log": "f9e61ab8426ccc02381b8fbd02bcf15ee89b5d6743aba46f94ffe2a40386042b",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-native/20261106-v1/operator-final.log": "d2b72bff1ca41d703eb1f97048be44c5a8ac066f006e039d9248f2a4e45f2cf5",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-native/20261106-v1/operator-first.log": "551f4189b48be3b562aff53e61a523ab2acf3d56483d5d0292008c1281ddb222",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-native/20261106-v1/operator-freeze.json": "ea5ca6d69b6a56c41be4b7faa615ec84954a58eb63400c0609dd9f6f6c6ca84a",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-native/20261106-v1/operator-observation-import-red.log": "e08736861b10b4bf74df66673d4e70334c5824d503aa68192bb3aea7597e1d5e",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-native/20261106-v1/operator-producer.log": "8b140df0d97ca7717635d2ecb1221be28df88cef5e9e476ca4d361b3ab7598f0",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-native/20261106-v1/preflight-installed.json": "42960d36bc145ff0080bacc1ff1d3933de0fb929579837fe6d29e391c0795bd3",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-native/20261106-v1/preflight-source.json": "42960d36bc145ff0080bacc1ff1d3933de0fb929579837fe6d29e391c0795bd3",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-native/20261106-v1/prior-pins.json": "32a5826ec2fce3e98ed3879311df7ea2944c2ba12c7e4a8b8470ddd59038e7e1",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-native/20261106-v1/record_operator.py": "84cfc8120b36ed71a538d49b1134faa350d2f27ae9ec683ebeeb035c984f43ab",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-prospective-native/20261106-v1/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/scripts/prospective_native_qualification.py": "6af5a71e2d2ed313c0a7d2398612e316b93ac60e3b46205609861b9e843d31fa",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/tests/contracts/test_prospective_native_operator.py": "596ad85b1ffe1abe10d58f475ab182de589f738ee7ede17571ee242bf876cfdc"
+  },
+  "checkpoint": "T094",
+  "declaration_sha256": "7c6a16bcdbca1964b1025f66e640795ccbb147a98eb502fbdc0256b6ba03fdaf",
+  "earlier_operator_producer_batch": {
+    "passed": 26,
+    "seconds": 125.84,
+    "unchanged_producer_cases": 10
+  },
+  "final_operator_tests": {
+    "passed": 17,
+    "seconds": 1.97
+  },
+  "github_workflows_created": 0,
+  "human_inputs_supplied_by_approval": false,
+  "invocation_id": "bf8990fa508e300ee38722d99304757f",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "model_call_maximum": 36,
+  "observation_red": "missing public decision record demonstrated before correction",
+  "operator_deadline_seconds": 2640,
+  "operator_sha256": "6af5a71e2d2ed313c0a7d2398612e316b93ac60e3b46205609861b9e843d31fa",
+  "passive_source_installed_checks_equal": true,
+  "prior_pins_preserved": 2296,
+  "push_release": false,
+  "qualification_scope_hashes": [
+    "d7691d487f2213af7271441ad7a7a4018764e066469d29e04b9e7a9db3c1864c",
+    "4087f7de6dd416d0c1cbe05b75e543b8d7cf67ccacaec170691cdcdb3c9b7f03"
+  ],
+  "requested_output_maximum": 4608,
+  "status": "frozen_operator_verified_no_actual_io",
+  "trials_comparison_activation_authorized": false
+}

@@ -1215,3 +1215,26 @@ T089–T093 offline engineering/preparation is complete. Original T019/T030/T020
 held-out work and source/semantic/scientific/human-learning/release gates remain open. Further
 actual work needs its concrete separate declaration and missing inputs; it never follows from
 preparation or blanket approval.
+
+
+## Phase 33: Convergence
+
+T093 completes offline preparation, not current native/trial/comparison evidence. The user's
+6 November 2026 approval continues the bounded T093 native-only envelope. Human prediction,
+source/scope and backend/cache inputs remain independently attributed facts, not supplied by
+that approval. No trials, comparison, public activation, source/model acquisition, provider
+switch, workflow, push or release follows from native qualification.
+
+- [x] T094 [US1/US4] Implement and fixture-verify a checkout-only prospective native-qualification operator and a concrete immutable declaration for T093's two agent arms, exact frozen source/lock/settings/assets/pilot/protocol/wires and explicit distinct caller attempt identities. Preserve the frozen application package. Bind operator/declaration/prerequisite hashes, exclusively claim one invocation before dispatch, impose no more than the two original 1,320-second claims (2,640 seconds total), recheck producing identities, and stop all dependent phases/arms on failure/cancellation/unknown/late/replaced inputs. Checking/import/help must be passive; fixture evidence cannot qualify actual work. No automatic nonce, resume, replacement, retry, repair, warmup, trial, activation or research execution. Commit the verified harness/declaration before actual IO. Per INV-005/007–009/011–012/015, INV-SC-002/004, plan phases 4/8 and T093 (missing, HIGH; F1; first bounded contract).
+- [ ] T095 [US1] Execute only the current user-approved T093 native envelope through T094's frozen concrete one-shot declaration: baseline arm then description arm, each five counting / ten native research / three native synthesis probes, original 128-token wires, original phase/root/claim deadlines, at most 36 model calls / 28 roots / 4,608 requested output tokens overall, no hidden warmup/retry. Stop at the first unsuccessful gate; retain every failure, partial, unknown charge and unstarted phase/arm. Verify original owned journals/producer intents/source/model identities and record actual protocol-only outcomes without public activation, trial/comparison generation or human/source/scientific acceptance. No automatic new declaration or replacement scope after a failure. Per INV-005/007–009/011–012/015, INV-SC-002 and T093 (missing, HIGH; F2). [depends T094; current native-only approval]
+- [ ] T096 [US2/US4] Assess the three still-missing current preparation trials using T093's exact question, arm bindings, original root limits and existing nine agent criteria. First prepare a separate concrete bounded trial declaration; actual generation requires its specific authorization and current actual native references for both agent arms. Retain original owned journals and every failure/unknown charge; Fixed permits one report call capped at 2,048, Single ordinary turns512/forced synthesis2,048 with early finish unchanged. Do not copy historical/fixture receipts, repair/retry/widen, activate public Single or infer scientific/human acceptance. Per INV-006–012/015, INV-SC-002–004, US2/AC1 and T093 (partial, HIGH; F3). [depends T095 current successful qualification; separate trial declaration/authority]
+- [ ] T097 [US4] Execute and review the distinct T088 prospective fifteen-slot protocol only after current T095/T096 evidence, actual attributed prospective prediction/source-scope/cache records and a separately declared/authorized immutable execution freeze. Preserve all planned/failed/partial/unstarted slots, original deadlines and unknown charges, independent task/claim review denominators and undefined empty-claim precision. This does not execute or rewrite original T019/T020/T031, supply the eight human learning records, open held-out/source/scientific/release gates or justify framework superiority. Per INV-013–015, INV-SC-005–006, US4/AC1–3 and T093 (partial, HIGH; F4). [depends T096 and missing external inputs; no automatic generation]
+
+
+T094 checkpoint: frozen checkout-only operator/concrete native declaration verified and ready for
+T095 only after this checkpoint commit. Final17 operator fixtures pass; ten unchanged producer
+cases passed in the preceding26-case batch. Public-observation retention RED then GREEN, passive
+source/installed preflight agreement, Ruff/format/mypy69 and2,296 preserved pins. No application
+source change, actual model/source IO, qualification scope, trial/comparison/activation, human
+input, workflow,push or release. [Declaration](../../docs/investigate-prospective-native-qualification-plan.md)
+and [evidence](../../docs/evidence/investigate/prospective-native-operator.md).
