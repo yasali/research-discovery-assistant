@@ -1,0 +1,82 @@
+{
+  "artifacts": {
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/configs/prospective-native-qualification-restored.json": "b5979f435b92b0a14ebd8f0d7be9a6d391e77039b346266ca47387da60e36bde",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/docs/investigate-restored-native-qualification-plan.md": "7e98faddaa77e80f8c4ac3c9c09129b29b9791efa2a4be5a45e6907d6f68cff9",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-model-service-restoration/20261106-v1/before.json": "1ac737431364ce2f9073ee162f89d1af88fe4e15e1d78efec7ce47c7695e8498",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-model-service-restoration/20261106-v1/check_fresh.py": "2b860684d23d96d745c3e5d57d11726a39c32508c84ec3f72836ed214d0b262e",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-model-service-restoration/20261106-v1/declaration-sha256.txt": "90c540a4a65bc90c07cec7d17819e06e84e079b8d8ee16fbb51691d27c9690b3",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-model-service-restoration/20261106-v1/format.log": "47becdc7bcfd38c7c036ee66cb757f0aa4e68da6ad6e174ff6513d36cf87332b",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-model-service-restoration/20261106-v1/fresh-freeze.json": "0207642a4a85abd1cd280af29805fc3c975f02183b23b462abf08959770e2540",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-model-service-restoration/20261106-v1/fresh-installed.json": "6ed36dba1c7bf2a0bc6504b9cef85221a4f661f2829beb8156eef35ad366df38",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-model-service-restoration/20261106-v1/fresh-source.json": "6ed36dba1c7bf2a0bc6504b9cef85221a4f661f2829beb8156eef35ad366df38",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-model-service-restoration/20261106-v1/live-metadata.json": "f939de92cb069695e2f43014cf95e2ccc81c5c95f6c21ff42d9a29e5c8171754",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-model-service-restoration/20261106-v1/mypy.log": "a734d82216576d140b6330546b1d6097a6ff28ab45d0a3f71bb6f364fa137aba",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-model-service-restoration/20261106-v1/prior-pins.json": "5cc61b836efc2139a2d9dde2c26195d67816d1d05687caf2bfaaf5f37dd53f16",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-model-service-restoration/20261106-v1/record_restoration.py": "c97f2e360d53e486a81e987ac0a4b2a9419cae3aa78c54bf2ca6f7c433186ab3",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-model-service-restoration/20261106-v1/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-model-service-restoration/20261106-v1/service-owner.json": "492ee91fd1ee83416122e1c3213b7ab763050a0c1c92d2cbc290e80d36672f6f",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-model-service-restoration/20261106-v1/service-startup-snapshot.log": "7a50f2af6b9cd16311830b6e43def2fa793cbbb2232d7e57d3637a2726a6d2ef",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-model-service-restoration/20261106-v1/start_service.py": "a71d0e2e07e973a6fcc651dad11e04e72fa00ab88cb5cc08a7764d4c353ee703"
+  },
+  "boot_registration_created": false,
+  "checkpoint": "T098",
+  "cloud_access": false,
+  "existing_binary": "/Applications/Ollama.app/Contents/Resources/ollama",
+  "existing_manifest_unchanged_sha256": "6214d088d3846e16c9fe00adcbabdbfddc61ce4a70daacc46cb2310c38603054",
+  "fresh_native_declaration_sha256": "b5979f435b92b0a14ebd8f0d7be9a6d391e77039b346266ca47387da60e36bde",
+  "fresh_native_execution": "not_run_at_checkpoint",
+  "fresh_native_invocation": "7e97ed4c49ea4d7a78c19ff32d1269ca",
+  "fresh_native_scope_hashes": [
+    "a3d36eb3f358ceca055e45dee338ac85ecdc2a92ac93e785f2e594c73de224c7",
+    "255b84941ced6403eaeff6b4a8fe0b8d7643c8f629ab52e86d4736c3784298c9"
+  ],
+  "frozen_adapter_identity": {
+    "context_tokens": 262144,
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+    "runtime_version": "0.40.11",
+    "template_hash": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+    "template_source": "gguf_chat_template",
+    "tokenizer_model": "gpt2"
+  },
+  "github_workflows_created": 0,
+  "listener_verified": "owned PID18652 TCP127.0.0.1:11434 only",
+  "metadata_generation_requests": 0,
+  "missing_human_inputs_supplied": false,
+  "model_download_upgrade_provider_change": false,
+  "model_tag_or_asset_changed": false,
+  "previous_T095_scope_refreshed_or_replayed": false,
+  "prior_pins_preserved": 2333,
+  "push_release": false,
+  "recorded_on": "2026-11-06",
+  "recorded_post_start_metadata_requests": [
+    "GET /api/version",
+    "GET /api/tags",
+    "POST /api/show (metadata only)",
+    "GET /api/version",
+    "GET /api/tags",
+    "POST /api/show (verbose=false, metadata only)"
+  ],
+  "runtime_operator_source_changes": 0,
+  "service_owner": {
+    "binary": "/Applications/Ollama.app/Contents/Resources/ollama",
+    "boot_registration_created": false,
+    "cloud_access": false,
+    "host": "127.0.0.1",
+    "identity": "existing key, unchanged",
+    "model_store": "existing default, unchanged",
+    "pid": 18652,
+    "port": 11434,
+    "startup_pruning": false,
+    "version_checked": "0.40.11"
+  },
+  "source_installed_passive_preflight_equal": true,
+  "standard_checks": {
+    "format": "381 files already formatted",
+    "mypy": "Success: no issues found in 69 source files",
+    "ruff": "passed"
+  },
+  "startup_pruning": false,
+  "status": "existing_service_restored_matching_metadata_no_generation",
+  "trials_comparison_public_activation": false
+}
