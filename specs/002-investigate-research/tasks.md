@@ -1314,3 +1314,38 @@ No replacement declaration, comparison/public activation, source/model acquisiti
 scientific acceptance, workflow,push or release. T096 remains open with no accepted current trial;
 T097 retains this gate plus independent prediction/source/cache attribution and its own freeze.
 [Actual stopped assessment](../../docs/evidence/investigate/prospective-preparation-trials.md).
+
+### T096 continuation: first bounded coverage-audit contract
+
+The user's next 7 November 2026 approval continues offline diagnosis of the stopped trial.
+Implement `scripts/inspect_preparation_coverage.py` with self-contained controlled tests and
+`docs/evidence/investigate/preparation-coverage.{md,json}`. Trace literal registered paper-ID
+mentions through the saved ranked hits, selected papers, retained/candidate passages and exact
+supplied packet. Distinguish search/selection, retrieval, packing and model-response boundaries;
+literal mentions are observations, not parsed permission or semantic user intent. Verify portable
+hash/record linkage without calling it original-source/journal authenticity or current readiness.
+Use the existing T096 original-owned-journal audit and immutable artifact hashes separately.
+
+Reads/import/help must perform no generation, source acquisition, database migration or writes.
+The explicit reader emits a bounded metadata-only result to stdout and has no execution/retry/
+repair/activation route. Test prefix collisions, absent/negated mentions, each coverage boundary,
+missing/inconsistent objects and changed/traversing/symlink references before implementation.
+Preserve application code, all T093/T096 declarations/operators, original failure/criteria,
+source/model assets, old database rows and both unstarted arms. No new model call or replacement
+scope, changed question/retrieval policy, provider switch, public activation, human/source review,
+comparison, workflow, push or release follows. This supports INV-001/010–012/015, US3/AC3,
+INV-SC-003/004 and the still-open T096; it does not complete the three preparation trials.
+
+
+T096 offline coverage checkpoint —7 November 2026: implemented the passive preparation-bundle
+reader and verified all six coverage boundaries. The named registered paper was rank ten, outside
+Fixed's selected first five; no passage from it was retained or supplied. All 16 other candidate
+passages reached the model, with zero packing omissions. This identifies a selection gap, not
+model abstention causality or semantic correctness. Source/isolated installed read guards agree;
+67 affected tests (26 new) and lint/format/mypy pass. All 2,664 prior pins and current database
+bytes are unchanged. App, frozen declarations/operators, failed citation gate and both unstarted
+arms remain intact; no generation, new scope, retry, acquisition, activation or comparison.
+[Diagnosis and next prerequisite](../../docs/evidence/investigate/preparation-coverage.md).
+Resolve the frozen paper-specific question versus Fixed top-five routing mismatch before any
+separately declared new assessment; no automatic policy change or replacement run follows.
+T096/T097 and all original independent acceptance/learning/release gates remain open.

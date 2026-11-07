@@ -1,0 +1,109 @@
+{
+  "actual_model_generation": false,
+  "application_hash": "de40b96b23d0963b311e73bcf04fae41ca0d345aa52a282ee8a796cf0ce74024",
+  "application_source_changes": false,
+  "artifacts": {
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-preparation-coverage/20261107-v1/bundle-reference.json": "71a4312c94d3d0a98d1438fbad2095dd6d361304731a5da9edd8062d6102e0ee",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-preparation-coverage/20261107-v1/check_coverage.py": "cdaa89f282ef772f943aa6e8d08db91d670105ab92ebbd6d6886a0b1355d7b7b",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-preparation-coverage/20261107-v1/coverage-installed.json": "e5c0671fe372393ce6e6355b2301255a8a5ec03deaaa5326b31208216d9f25bf",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-preparation-coverage/20261107-v1/coverage-source.json": "e5c0671fe372393ce6e6355b2301255a8a5ec03deaaa5326b31208216d9f25bf",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-preparation-coverage/20261107-v1/format.log": "004475c925f68e4cb2c3856950a5ae280a60b2142f2cdc60528c599b2c53bf63",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-preparation-coverage/20261107-v1/mypy.log": "a734d82216576d140b6330546b1d6097a6ff28ab45d0a3f71bb6f364fa137aba",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-preparation-coverage/20261107-v1/prior-pins.json": "2f54530b6aa4d46239e110e9ab8a1e6e03f842e6e71e0c93f36b4e5a2a390dd7",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-preparation-coverage/20261107-v1/pytest.log": "8afa90b59bee3c1150aa31c6e929cfb674cfcb26aeef84106d56dcc891c2fa09",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-preparation-coverage/20261107-v1/record_coverage.py": "4e79c3599f272c6b7a83200b081ec210db6f23bbd4179655276ad0be2739a0ae",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-preparation-coverage/20261107-v1/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-preparation-coverage/20261107-v1/tasks-before.md": "e0ce608bda65047d9aeb0354e75c8180cfd8cb5853d3d58ca48d6b2886112f9c",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/scripts/inspect_preparation_coverage.py": "41f80a36335e55e168822d6c03bae847c98614000b8282c25f7515e0298f14c1",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/tests/contracts/test_preparation_coverage.py": "7ba39d97bb68d839292fbd72ea5694242143be7cbb38e012fc8ffcc293b5b266",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/tests/integration/test_preparation_coverage_bundle.py": "8b0313a063e16afa9f6a0d6c342b812f7dbf4029974096377ca0e72273b1399c"
+  },
+  "central_database_bytes_unchanged": true,
+  "checkpoint": "T096-offline-coverage-diagnosis",
+  "forbidden_effects": [],
+  "frozen_assessment_commit": "af9a485",
+  "frozen_operator_or_declaration_changes": false,
+  "generation_acquisition_database_requests": 0,
+  "github_workflows_created": 0,
+  "human_prediction_source_cache_or_learning_evidence_supplied": false,
+  "inspection": {
+    "bundle_integrity_verified": true,
+    "bundle_sha256": "87e949d5e323c38f7820f05b0de2c52be67167c94fda6ab5404f5323c266f0bb",
+    "candidate_passages": 16,
+    "checkpoint_and_packet_linkage_verified": true,
+    "current_readiness_or_acceptance_granted": false,
+    "literal_mentions_are_not_semantic_intent_or_authority": true,
+    "mentioned_registered_papers": [
+      {
+        "candidate_passages": 0,
+        "coverage_stage": "outside_selected_papers",
+        "omitted_passages": 0,
+        "paper_id": "openalex:W2807111212",
+        "rank": 10,
+        "retained_passages": 0,
+        "selected": false,
+        "supplied_passages": 0
+      }
+    ],
+    "model_abstention_cause": "not_established",
+    "omitted_passages": 0,
+    "original_journal_and_raw_source_authentication": "not_performed",
+    "ranked_papers": [
+      "openalex:W3179396747",
+      "openalex:W3180959755",
+      "openalex:W4385576721",
+      "openalex:W4416328760",
+      "openalex:W4400519758",
+      "openalex:W2746769743",
+      "openalex:W3013688454",
+      "openalex:W7170632957",
+      "openalex:W43047020",
+      "openalex:W2807111212"
+    ],
+    "report": {
+      "citations": 0,
+      "completeness": "insufficient",
+      "error_code": null,
+      "findings": 0
+    },
+    "schema_version": "preparation-coverage-inspection-v1",
+    "selected_papers": [
+      "openalex:W3179396747",
+      "openalex:W3180959755",
+      "openalex:W4385576721",
+      "openalex:W4416328760",
+      "openalex:W4400519758"
+    ],
+    "semantic_source_review": "not_performed",
+    "status": "inspected",
+    "supplied_passages": 16,
+    "task_id": "task:617a7136ae706ccaa9986c6cd86f457c"
+  },
+  "inspector_sha256": "41f80a36335e55e168822d6c03bae847c98614000b8282c25f7515e0298f14c1",
+  "interpretation": {
+    "failure_locus": "paper selection precedes passage retrieval and packing; no packing omission explains this particular missing paper",
+    "model_cause": "not established; the saved trace cannot prove why the model returned gaps only or that supplying the intended paper would pass",
+    "next_prerequisite": "Resolve the paper-specific preparation question versus frozen Fixed keyword/top-five routing mismatch before proposing further generation. Any new selection/request policy must have a separate design, synthetic regressions and changed-identity qualification; do not silently change T093/T096 question, criteria, operator or consumed attempt.",
+    "observed": "The literal registered ID in the frozen preparation question is ranked tenth, outside Fixed top-five selection; none of its passages reached the model."
+  },
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "model_quality_or_semantic_acceptance": false,
+  "new_runtime_roots_or_replacement_attempts": 0,
+  "original_failed_and_unstarted_outcomes_preserved": true,
+  "prior_pins_preserved": 2664,
+  "public_activation_comparison": false,
+  "push_release": false,
+  "recorded_on": "2026-11-07",
+  "software_checks": {
+    "affected_suite": "...................................................................      [100%]\n67 passed in 11.49s",
+    "existing_affected_cases": 41,
+    "format": "391 files already formatted",
+    "mypy": "Success: no issues found in 69 source files",
+    "new_cases": 26,
+    "prior_full_suite": "2350 passed,1 actual-model case deselected at af9a485; not rerun for this checkout-only reader",
+    "ruff": "All checks passed!",
+    "source_installed_passive_results_equal": true
+  },
+  "source_acquisition": false,
+  "status": "passive_coverage_inspection_verified"
+}
