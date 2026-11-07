@@ -1302,3 +1302,15 @@ fixtures. Source/isolated installed passive preflight agree with zero forbidden 
 prior pins and a central database preimage/original-row snapshot are retained. This checkpoint
 has no trial generation or acceptance; commit before the explicit bounded assessment.
 [Trial declaration](../../docs/investigate-prospective-preparation-trials-plan.md).
+
+
+T096 actual assessment checkpoint —7 November 2026: the separately frozen/committed three-trial
+invocation stopped after Fixed returned an insufficient report with 0 findings / 0 citations.
+The original citation requirement failed; both agent arms remain unstarted. Original partial
+root/report/bundle and all seven settled reservations retained: 1 model call, 10,364 input / 103
+output tokens, 6 tools, 0 unresolved, no retry/overrun/late publication. Source/isolated installed
+audits agree; 2,606 prior pins and every old domain row remain unchanged. Consumed reuse rejected.
+No replacement declaration, comparison/public activation, source/model acquisition, human/source/
+scientific acceptance, workflow,push or release. T096 remains open with no accepted current trial;
+T097 retains this gate plus independent prediction/source/cache attribution and its own freeze.
+[Actual stopped assessment](../../docs/evidence/investigate/prospective-preparation-trials.md).

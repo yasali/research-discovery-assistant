@@ -96,11 +96,14 @@ def test_changed_producing_input_stops_before_root(
     harness = tmp_path / "operator.py"
     harness.write_bytes(b"# controlled harness\n")
     body["operator_sha256"] = m.digest(harness.read_bytes())
-    original = (
-        ROOT / "experiments/prospective-native-qualification/7e97ed4c49ea4d7a78c19ff32d1269ca"
-    )
     for trial in body["trials"][1:]:
-        raw = (original / (trial["scope"]["arm"] + "-references.json")).read_bytes()
+        scope = dict(trial["scope"])
+        for key in ("corpus_hash", "index_hash", "native_chain_hash"):
+            scope.pop(key)
+        scope["schema_version"] = "supported-comparison-qualification-v1"
+        raw = m.encoded(
+            {"scope": scope, "counter": "a" * 64, "research": "b" * 64, "synthesis": "c" * 64}
+        ).encode()
         native = m.checked_record(m.NativeQualificationReferences, raw)
         trial["scope"]["native_chain_hash"] = native.identity_hash
         trial["native"]["sha256"] = m.digest(raw)
