@@ -388,3 +388,36 @@ async def test_complete_actual_format_fixture_passes_all_independent_readers(com
             store._save_task(connection, original)
     c.admission.validate()
     assert len(c.chats) == original_calls
+
+    # The checkout trial operator applies the same original-journal/criteria rules
+    # without constructing a comparison freeze or supplying human attribution.
+    import importlib.util
+    import sys
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[2] / "scripts/prospective_preparation_trials.py"
+    spec = importlib.util.spec_from_file_location("trial_operator_integration_fixture", path)
+    operator = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = operator
+    spec.loader.exec_module(operator)
+    operator.workspace = lambda: c.admission.root
+    for qualification in c.manifest.qualifications:
+        trial = checked_record(
+            ComparisonTrialEvidence, read_bound(c.admission.root, qualification.trial)
+        )
+        authority = runner_module.ComparisonPreparationAdmission(
+            c.r.settings, trial.scope, c.manifest.model_identity, qualification.native
+        )
+        assessment = operator.verify_trial(authority, trial)
+        assert assessment["usage"]["unresolved"] == 0
+        if qualification.arm != ARMS[0]:
+            criteria = operator.agent_check_criteria
+            operator.agent_check_criteria = lambda *args, criteria=criteria: (
+                criteria(*args) | {"native_finish": False}
+            )
+            try:
+                with pytest.raises(ValueError, match="comparison_agent_trial_criteria"):
+                    operator.verify_trial(authority, trial)
+            finally:
+                operator.agent_check_criteria = criteria
+    assert len(c.chats) == original_calls

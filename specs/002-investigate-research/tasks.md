@@ -1292,3 +1292,13 @@ and authority. T097 still needs actual trials, attributed prediction/source/cach
 its own execution freeze/review. No trial/comparison/activation,hidden warmup/retry,source
 acquisition,provider switch,human/source/scientific acceptance,workflow,push or release occurred.
 Fixed remains default; public Single stays blocked. All original and protected gates remain open.
+
+
+T096 preparation checkpoint —7 November2026: a separate concrete three-trial declaration and
+checkout-only one-shot operator are prepared under the current continuation approval. Application
+package/native proofs remain unchanged. Eighteen boundary fixtures pass; the31-case preceding
+batch also verifies the synthetic original-journal/strict-criteria reader and17 native operator
+fixtures. Source/isolated installed passive preflight agree with zero forbidden effects. All2,606
+prior pins and a central database preimage/original-row snapshot are retained. This checkpoint
+has no trial generation or acceptance; commit before the explicit bounded assessment.
+[Trial declaration](../../docs/investigate-prospective-preparation-trials-plan.md).
