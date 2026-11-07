@@ -14,6 +14,7 @@ from research_assistant.contracts import (
     TaskRecord,
     canonical_json,
     text_sha256,
+    validate_research_request,
 )
 from research_assistant.public_single import (
     build_supported_runner,
@@ -121,7 +122,7 @@ class ResearchWorkflow(FixedWorkflow):
         limits: RootLimits | None = None,
         evaluation: EvaluationBinding | None = None,
     ) -> TaskRecord:
-        request = ResearchRequest.model_validate(request)
+        request = validate_research_request(request)
         if request.mode == "fixed":
             return super().create_task(request, owner_id, limits=limits, evaluation=evaluation)
         self._assert_code()

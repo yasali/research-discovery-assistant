@@ -215,6 +215,12 @@ def parser() -> argparse.ArgumentParser:
     run.add_argument("--query", required=True)
     run.add_argument("--corpus", required=True)
     run.add_argument(
+        "--paper",
+        action="append",
+        default=[],
+        help="Explicit registered paper ID (Fixed only; up to five)",
+    )
+    run.add_argument(
         "--mode",
         choices=("fixed", "single"),
         default="fixed",
@@ -624,7 +630,7 @@ def _task_command(arguments: argparse.Namespace, settings: Settings) -> int:
     from research_assistant.adapters.model import ModelError
     from research_assistant.adapters.sources import SourceError
     from research_assistant.budgets import BudgetError
-    from research_assistant.contracts import ResearchFilters, ResearchRequest
+    from research_assistant.contracts import ResearchFilters, validate_research_request
     from research_assistant.evaluation import (
         EvaluationError,
         compare_recorded,
@@ -648,15 +654,19 @@ def _task_command(arguments: argparse.Namespace, settings: Settings) -> int:
             )
             return 0
         if arguments.command == "run":
-            request = ResearchRequest(
-                question=arguments.query,
-                corpus_id=arguments.corpus,
-                mode=arguments.mode,
-                filters=ResearchFilters(
-                    year_from=arguments.year_from,
-                    year_to=arguments.year_to,
-                    full_text_only=arguments.full_text_only,
-                ),
+            selection = {"paper_ids": tuple(arguments.paper)} if arguments.paper else {}
+            request = validate_research_request(
+                {
+                    "question": arguments.query,
+                    "corpus_id": arguments.corpus,
+                    "mode": arguments.mode,
+                    **selection,
+                    "filters": ResearchFilters(
+                        year_from=arguments.year_from,
+                        year_to=arguments.year_to,
+                        full_text_only=arguments.full_text_only,
+                    ),
+                }
             )
             task = runner.create_task(request, owner)
             task_id = task.task_id

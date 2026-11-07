@@ -46,6 +46,16 @@ class PaperHit(Record):
     reason: str
 
 
+def _matches_filters(paper: PaperRecord, filters: ResearchFilters) -> bool:
+    year = paper.publication_date.year if paper.publication_date else None
+    return (
+        (filters.year_from is None or year is not None and year >= filters.year_from)
+        and (filters.year_to is None or year is not None and year <= filters.year_to)
+        and (not filters.article_types or paper.article_type in filters.article_types)
+        and (not filters.full_text_only or paper.full_text_status == "stored")
+    )
+
+
 def literal_query(question: str) -> str:
     if not isinstance(question, str) or len(question) > 2000:
         raise SourceError("invalid_query")
@@ -188,14 +198,7 @@ class Retriever:
             paper = papers.get(str(identifier))
             if paper is None:
                 raise SourceError("index_integrity")
-            year = paper.publication_date.year if paper.publication_date else None
-            if filters.year_from is not None and (year is None or year < filters.year_from):
-                continue
-            if filters.year_to is not None and (year is None or year > filters.year_to):
-                continue
-            if filters.article_types and paper.article_type not in filters.article_types:
-                continue
-            if filters.full_text_only and paper.full_text_status != "stored":
+            if not _matches_filters(paper, filters):
                 continue
             if isinstance(score, bool) or not isinstance(score, (int, float)):
                 raise SourceError("index_integrity")
@@ -213,6 +216,34 @@ class Retriever:
             if len(hits) == limit:
                 break
         return tuple(hits)
+
+    def select_papers(
+        self,
+        corpus_id: str,
+        paper_ids: tuple[str, ...],
+        *,
+        filters: ResearchFilters | None = None,
+    ) -> tuple[PaperHit, ...]:
+        """Resolve explicit registered IDs; never replace missing or excluded papers."""
+        if not 1 <= len(paper_ids) <= 5 or len(set(paper_ids)) != len(paper_ids):
+            raise SourceError("invalid_paper_selection")
+        manifest = self.store.get_manifest(corpus_id)
+        papers = {paper.paper_id: paper for paper in manifest.papers}
+        if not set(paper_ids) <= papers.keys():
+            raise SourceError("unregistered_paper")
+        selected = tuple(papers[key] for key in paper_ids)
+        if any(not _matches_filters(paper, filters or ResearchFilters()) for paper in selected):
+            raise SourceError("selection_filter_conflict")
+        sources = {source.source_id: source for source in manifest.sources}
+        reader = self._reader(manifest)
+        for paper in selected:
+            for key in paper.source_ids:
+                if sources[key].status == "stored":
+                    reader(sources[key])
+        return tuple(
+            PaperHit(paper=paper, score=0.0, reason="Explicitly selected registered paper")
+            for paper in selected
+        )
 
     def search_passages(
         self, corpus_id: str, paper_ids: tuple[str, ...], question: str, *, limit: int = 10

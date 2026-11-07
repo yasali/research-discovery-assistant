@@ -17,10 +17,13 @@ from research_assistant.contracts import (
     ParagraphLocator,
     Passage,
     Record,
+    ResearchInput,
     ResearchRequest,
     Sha256,
     canonical_json,
+    selected_paper_ids,
     text_sha256,
+    validate_research_request,
 )
 
 PackingVersion = Literal["evidence-v2", "evidence-v3"]
@@ -167,7 +170,7 @@ def _wire(
 
 class PackedEvidence(Record):
     packing_version: PackingVersion = CURRENT_PACKING_VERSION
-    request: ResearchRequest
+    request: ResearchInput
     corpus_hash: Sha256
     producer_id: Identifier
     model_tag: NonBlank
@@ -194,6 +197,10 @@ class PackedEvidence(Record):
             or set(kept) & set(self.omitted_ids)
             or set(kept) | set(self.omitted_ids) != set(self.candidate_ids)
             or self.input_tokens > self.input_limit
+            or (
+                selected_paper_ids(self.request)
+                and selected_paper_ids(self.request) != tuple(p.paper_id for p in self.papers)
+            )
             or self.gaps != _gaps(self.papers, self.passages, packing_version=self.packing_version)
         ):
             raise ValueError("incoherent packed evidence")
@@ -259,10 +266,11 @@ def pack_evidence(
     counter: TokenCounter | None = None,
 ) -> PackedEvidence:
     """The host supplies a corpus-scoped verified Store reader, never model-selected text/URLs."""
-    request = ResearchRequest.model_validate(request)
+    request = validate_research_request(request)
     manifest = CorpusManifest.model_validate(manifest)
     if (
         request.corpus_id != manifest.corpus_id
+        or (selected_paper_ids(request) and selected_paper_ids(request) != paper_ids)
         or not 1 <= len(paper_ids) <= 5
         or len(set(paper_ids)) != len(paper_ids)
         or len(candidate_ids) > 100

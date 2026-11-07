@@ -470,6 +470,8 @@ def build_comparison_runner(
 ) -> ComparisonFixedRunner | ComparisonAgentRunner:
     if type(authority) not in (ComparisonAdmission, ComparisonPreparationAdmission):
         raise ComparisonAdmissionError("comparison_trusted_authority_required")
+    if getattr(request, "paper_ids", ()):
+        raise ComparisonAdmissionError("comparison_paper_selection_not_declared")
     authority.validate()
     preparation = isinstance(authority, ComparisonPreparationAdmission)
     if isinstance(authority, ComparisonPreparationAdmission):

@@ -203,7 +203,9 @@ def create_app(
     @application.post("/api/tasks", status_code=202)
     async def start_task(request: Request) -> JSONResponse:
         try:
-            query = ResearchRequest.model_validate_json(await request.body())
+            from research_assistant.contracts import read_research_request
+
+            query = read_research_request(await request.body())
         except ValidationError:
             return JSONResponse({"error": "invalid_request"}, status_code=422)
         if jobs:

@@ -15,6 +15,25 @@ let runGeneration = 0;
 let runBusy = false;
 let pollTimer;
 let singleEnabled = false;
+const selectedPaperIds = new Set();
+const paperSelectionControls = new Map();
+function updatePaperSelection() {
+  const fixed = byId("mode").value !== "single";
+  for (const [id, checkbox] of paperSelectionControls) {
+    checkbox.checked = selectedPaperIds.has(id);
+    checkbox.disabled = runBusy || !fixed || (!checkbox.checked && selectedPaperIds.size >= 5);
+  }
+  byId("selection-info").textContent = selectedPaperIds.size
+    ? `${selectedPaperIds.size} of 5 papers selected for Fixed comparison.`
+    : fixed ? "Select up to five search results, or compare the top keyword matches."
+      : "Single agent chooses its own approved searches and reads.";
+  byId("clear-selection").disabled = runBusy || selectedPaperIds.size === 0;
+}
+function clearPaperSelection(dropControls = false) {
+  selectedPaperIds.clear();
+  if (dropControls) paperSelectionControls.clear();
+  updatePaperSelection();
+}
 const modeName = (mode) => mode === "single" ? "Single agent" : "Fixed comparison";
 async function loadModes() {
   try {
@@ -39,6 +58,7 @@ async function jsonRequest(url, options) {
   return data;
 }
 function describeCollection() {
+  updatePaperSelection();
   const selected = collections.find((item) => item.corpus_id === byId("corpus").value);
   byId("collection-info").textContent = selected
     ? `${selected.papers} papers · ${selected.abstracts} abstracts · ${fullTextCount(selected.full_texts)} · ${selected.date}. Unreviewed development snapshot.`
@@ -69,7 +89,7 @@ async function loadCollections() {
     byId("compare-button").disabled = true;
   }
 }
-function showPaper(hit, corpusId = byId("corpus").value) {
+function showPaper(hit, corpusId = byId("corpus").value, selectable = false) {
   const paper = hit.paper;
   const card = element("article", undefined, "card");
   card.append(element("div", `${paper.publication_date || "Date unknown"} · ${paper.article_type || "Type unknown"}`, "meta"));
@@ -85,6 +105,22 @@ function showPaper(hit, corpusId = byId("corpus").value) {
   button.type = "button";
   button.addEventListener("click", () => showEvidence(paper, corpusId));
   card.append(button);
+  if (selectable) {
+    const label = element("label", undefined, "check");
+    const checkbox = element("input"); checkbox.type = "checkbox";
+    label.append(checkbox, element("span", `Select ${paper.title} for comparison`));
+    paperSelectionControls.set(paper.paper_id, checkbox);
+    checkbox.addEventListener("change", () => {
+      if (!runBusy && byId("mode").value !== "single" && corpusId === byId("corpus").value
+        && paperSelectionControls.get(paper.paper_id) === checkbox) {
+        if (checkbox.checked && selectedPaperIds.size < 5) selectedPaperIds.add(paper.paper_id);
+        else selectedPaperIds.delete(paper.paper_id);
+      }
+      updatePaperSelection();
+    });
+    card.append(label);
+    updatePaperSelection();
+  }
   return card;
 }
 byId("search-form").addEventListener("submit", async (event) => {
@@ -96,6 +132,7 @@ byId("search-form").addEventListener("submit", async (event) => {
     return;
   }
   const generation = ++viewGeneration;
+  clearPaperSelection(true);
   ++evidenceGeneration;
   byId("evidence").hidden = true;
   byId("papers").replaceChildren();
@@ -111,7 +148,7 @@ byId("search-form").addEventListener("submit", async (event) => {
       body: JSON.stringify({ question, corpus_id, filters })
     });
     if (generation !== viewGeneration) return;
-    byId("papers").replaceChildren(...data.papers.map((hit) => showPaper(hit, corpus_id)));
+    byId("papers").replaceChildren(...data.papers.map((hit) => showPaper(hit, corpus_id, true)));
     byId("result-count").textContent = `${data.papers.length} ${data.papers.length === 1 ? "result" : "results"}`;
     byId("status").textContent = data.papers.length
       ? "Ranked by keyword relevance. Inspect the available evidence before drawing conclusions."
@@ -171,6 +208,7 @@ async function showEvidence(paper, corpusId = byId("corpus").value) {
   if (generation === evidenceGeneration) byId("evidence").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 byId("corpus").addEventListener("change", () => {
+  clearPaperSelection(true);
   ++viewGeneration;
   ++evidenceGeneration;
   byId("papers").replaceChildren();
@@ -187,14 +225,20 @@ byId("search-button").disabled = true;
 byId("compare-button").disabled = true;
 loadCollections();
 loadModes();
-byId("mode").addEventListener("change", describeCollection);
+byId("mode").addEventListener("change", () => {
+  if (byId("mode").value === "single") clearPaperSelection();
+  describeCollection();
+});
+byId("clear-selection").addEventListener("click", () => clearPaperSelection());
 
 function currentRequest() {
   if (!byId("search-form").reportValidity()) return null;
   const filters = { full_text_only: byId("full-text").checked };
   if (byId("year-from").value) filters.year_from = Number(byId("year-from").value);
   if (byId("year-to").value) filters.year_to = Number(byId("year-to").value);
-  return { question: byId("question").value.trim(), corpus_id: byId("corpus").value, filters, mode: byId("mode").value || "fixed" };
+  const request = { question: byId("question").value.trim(), corpus_id: byId("corpus").value, filters, mode: byId("mode").value || "fixed" };
+  if (request.mode === "fixed" && selectedPaperIds.size) request.paper_ids = [...selectedPaperIds];
+  return request;
 }
 function locationText(locator) {
   if (locator.kind === "paragraph") return `${locator.section} · paragraph ${locator.paragraph_id}`;

@@ -52,7 +52,9 @@ from research_assistant.contracts import (
     SourceSnapshot,
     TaskRecord,
     canonical_json,
+    selected_paper_ids,
     text_sha256,
+    validate_research_request,
 )
 from research_assistant.corpus import source_reader
 from research_assistant.evidence import (
@@ -214,7 +216,7 @@ class FixedWorkflow:
         evaluation: EvaluationBinding | None = None,
     ) -> TaskRecord:
         self._assert_code()
-        request = ResearchRequest.model_validate(request)
+        request = validate_research_request(request)
         if request.mode != "fixed":
             raise StorageError("mode_not_available")
         now = datetime.now(UTC)
@@ -526,12 +528,21 @@ class FixedWorkflow:
                 ):
                     raise StorageError("checkpoint_integrity")
             if stage == "search":
-                no_repeat(f"{task_id}:paper-search")
+                paper_ids = selected_paper_ids(task.request)
+                selection = bool(paper_ids)
+                operation = "paper-selection" if selection else "paper-search"
+                no_repeat(f"{task_id}:{operation}")
                 hits = await self._tool(
                     task,
-                    "paper-search",
-                    lambda: self.retriever.search_papers(
-                        manifest.corpus_id, task.request.question, filters=task.request.filters
+                    operation,
+                    lambda: (
+                        self.retriever.select_papers(
+                            manifest.corpus_id, paper_ids, filters=task.request.filters
+                        )
+                        if selection
+                        else self.retriever.search_papers(
+                            manifest.corpus_id, task.request.question, filters=task.request.filters
+                        )
                     ),
                     events,
                 )

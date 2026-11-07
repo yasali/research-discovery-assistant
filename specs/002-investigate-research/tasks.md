@@ -1349,3 +1349,30 @@ arms remain intact; no generation, new scope, retry, acquisition, activation or 
 Resolve the frozen paper-specific question versus Fixed top-five routing mismatch before any
 separately declared new assessment; no automatic policy change or replacement run follows.
 T096/T097 and all original independent acceptance/learning/release gates remain open.
+
+## Phase 35: Explicit Fixed paper selection
+
+The user's next approval continues correction of the diagnosed selection gap. The inherited
+Discover US2 selected-paper contract is incomplete in `ResearchRequest` and the fixed executor;
+this is general explicit selection, not a special case for the failed trial's paper.
+
+- [x] T100 [US2] Implement the bounded [explicit-selection design](../../docs/fixed-paper-selection-design.md): optional ordered one-to-five registered `paper_ids` in Fixed requests, strict validation and reserved source-verified selection with existing filters; preserve default canonical request/wire bytes and keyword routing. Carry selection through CLI/API and accessible search-result controls; reject it for Single and frozen comparison/preparation builders. Verify scope, invalid IDs/filter conflicts, no substitution, source integrity, original ledger/deadline/recovery, historical bundle reads and changed-source qualification rejection with synthetic inputs before any actual generation. Preserve old application preimages, all original journals/source/model assets/declarations/operators/failed and unstarted outcomes; no migration, dependency change, actual model/live-source IO, automatic refresh/retry, public activation, comparison, workflow, push or release. Per INV-001/007–012/015, inherited Discover US2/DSC-006/011, Constitution I–V (partial, HIGH; first bounded correction contract).
+
+
+T100 checkpoint —7 November 2026: explicit Fixed paper selection is implemented through an
+opt-in strict request subtype, reserved corpus/filter/source-verified selection, CLI/API and
+accessible search-result controls. Default request/schema/wire and original Single checkpoint
+schema remain unchanged; frozen comparison builders deny the new input. Selected scope binds
+packing, original ledger/deadline and recovery without repeat/substitution. All2,403 default cases
+pass in three disjoint manifest-verified partitions;10 UI cases, Ruff/format/mypy and passive
+source/installed compatibility checks pass. The initial Single schema regression was corrected
+without changing its expectation; failed/selector logs retained. Wheel72 resources/14 shared inputs
+match; existing locked dependencies reused read-only after offline cache resolution was unavailable.
+All2,680 prior pins preserved, including ten active source replacements archived in72 original
+resource preimages. Original database/journals/assets/declarations/operators and failed/unstarted
+trial outcomes are unchanged. No actual-model/live-source request, qualification refresh, activation,
+comparison, human/source/scientific acceptance, workflow,push or release.
+[Evidence](../../docs/evidence/investigate/fixed-paper-selection.md).
+Current source differs from T099/T096; their original native results are historical and cannot
+qualify the new source. T096/T097 remain open. A separate selection-aware preparation protocol and
+matching qualification are prerequisites before new actual work; no automatic replacement follows.

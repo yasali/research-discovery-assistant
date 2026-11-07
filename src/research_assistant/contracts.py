@@ -13,6 +13,7 @@ from pydantic import (
     ConfigDict,
     Field,
     StringConstraints,
+    TypeAdapter,
     field_validator,
     model_validator,
 )
@@ -313,6 +314,35 @@ class ResearchRequest(Record):
     filters: ResearchFilters = Field(default_factory=ResearchFilters)
 
 
+class FixedPaperRequest(ResearchRequest):
+    """Opt-in Fixed selection; the original request/Single schema stays unchanged."""
+
+    paper_ids: tuple[Identifier, ...] = Field(min_length=1, max_length=5)
+
+    @model_validator(mode="after")
+    def explicit_selection(self) -> Self:
+        _unique(self.paper_ids)
+        if self.paper_ids and self.mode != "fixed":
+            raise ValueError("paper_selection_fixed_only")
+        return self
+
+
+ResearchInput = ResearchRequest | FixedPaperRequest
+_REQUEST_INPUT = TypeAdapter(ResearchInput)
+
+
+def validate_research_request(value: object) -> ResearchInput:
+    return _REQUEST_INPUT.validate_python(value)
+
+
+def read_research_request(value: bytes | str) -> ResearchInput:
+    return _REQUEST_INPUT.validate_json(value)
+
+
+def selected_paper_ids(request: ResearchRequest) -> tuple[str, ...]:
+    return request.paper_ids if isinstance(request, FixedPaperRequest) else ()
+
+
 class RootLimits(Record):
     max_tool_attempts: int = Field(default=12, ge=0, le=1000)
     max_model_calls: int = Field(default=10, ge=0, le=1000)
@@ -365,7 +395,7 @@ class ExecutionContext(Record):
 class TaskRecord(Record):
     task_id: Identifier
     owner_id: Identifier
-    request: ResearchRequest
+    request: ResearchInput
     limits: RootLimits = Field(default_factory=RootLimits)
     created_at: datetime
     deadline_at: datetime
