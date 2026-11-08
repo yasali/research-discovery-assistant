@@ -1532,3 +1532,21 @@ change. All 3,321 prior pins and app/lock/central database unchanged. Actual qua
 failed, with no protocol proof or research/source/human/scientific/learning acceptance. Candidate
 policy performance was not measured. Further engineering must preserve this consumed attempt.
 [Evidence](../../docs/evidence/investigate/fixed-policy-qualification-actual.md).
+
+## Phase 42: Candidate-specific public qualification
+
+The user's “finish it” instruction authorizes continued implementation. Follow the
+[candidate design](../../docs/fixed-policy-candidate-design.md), preserving the stopped T109
+paired experiment and its original criteria. No failed control is reclassified.
+
+- [x] T110 [US1/US2] Implement and fixture-verify a strict candidate-only public protocol producer/declaration and independent query-only verifier, reusing T107 packets and unchanged T108 public positive/empty criteria. Bind current code chain/app/lock/settings/model/profile, parent failed evidence, exact policy/fixtures, fresh caller invocation and original owned roots. At most two one-chat roots/2048 output each; preserve charges, safe outputs, original clocks and failures; stop subsequent roots on any failure. Deny fixture/legacy grants, replay/resume/retry, drift and research/public activation. Verify passive source/installed parity and old pins, local checks and commit the concrete declaration before actual IO. Per INV-001/007–015 and Constitution I–V (first bounded contract).
+- [ ] T111 [US1/US2] Execute the separately committed candidate-only public declaration once after matching existing local metadata. Retain first-failure stop, original accounting and unstarted cases; independently audit source/installed journals and issue actual protocol evidence only on both unchanged criteria passing. Preserve T109 and all past outcomes; no automatic research/default/public activation. [depends T110]
+
+T110 checkpoint —8 November 2026: separate candidate-only public qualification producer and
+query-only verifier implemented; 18 new cases and Ruff/format/mypy pass. Source/installed
+passive outputs agree with zero forbidden effects and 3,340 old pins unchanged. Exact positive/
+empty criteria and T109 failure preserved; app/lock/defaults/central DB unchanged. Concrete two-
+root/two-call declaration prepared but unconsumed. User's “you decide” paragraph delegation is
+recorded as agent-supported judgement, without human/scientific/learning acceptance. Commit the
+software/declaration before actual public candidate qualification.
+[Evidence](../../docs/evidence/investigate/candidate-policy-software.md).

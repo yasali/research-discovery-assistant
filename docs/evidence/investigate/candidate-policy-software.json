@@ -1,0 +1,56 @@
+{
+  "actual_model_calls": 0,
+  "actual_roots": 0,
+  "artifacts": {
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/configs/fixed-policy-candidate-run.json": "5860371b66e8f52c3d0770bc9f9ea4f74d1e40a7cdb7a49393519eb411fc9689",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/docs/evidence/investigate/selected-methods-delegated-review.json": "0c60a086aad4ecc00f483fc2d53f299076ff7ca92605d7a06429d43912ffd29d",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/docs/fixed-policy-candidate-design.md": "8107a9e1a8f188838459dceac4078de837a8d79b7ee7d6e63ddb7ba9bfb5f3a8",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy/20261108-v1/before-code.log": "ad54093bc1aadc8956074419e7b583903d4679195d8ab09f773d03d18717c156",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy/20261108-v1/development-lint.log": "84defd801a2694da988d566852550fb44be916796600d2146cb81ceb29e62e44",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy/20261108-v1/final-lint-preformat.log": "839dcfef72976d461c8dc1fd453b6807d2cc95bea0b53fcdc17d73cb75f75f1e",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy/20261108-v1/first-code.log": "1dcd4794b4eac95ece7a5dc48c64a4db3fe52c401b399d7f82429291b94e6f58",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy/20261108-v1/format.log": "84fd6d2a26bb00bb2194744cb140ad386ca2e05559f0c807b467a980e047d167",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy/20261108-v1/mypy.log": "a734d82216576d140b6330546b1d6097a6ff28ab45d0a3f71bb6f364fa137aba",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy/20261108-v1/passive-installed.json": "9d7115c42d64f31a81dc8b7dcab4b728e74f2b7bd60c10b1f4d48369ea9c5226",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy/20261108-v1/passive-installed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy/20261108-v1/passive-source.json": "9d7115c42d64f31a81dc8b7dcab4b728e74f2b7bd60c10b1f4d48369ea9c5226",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy/20261108-v1/passive-source.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy/20261108-v1/passive.py": "2fe901287cf829de7a921135abcff5ebe1b0629568f7dd3d5dffc225d88f18b4",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy/20261108-v1/preparation.json": "8d7549c8485127e3f2903f763d67af930f9e397ad47b2f3e8bbebd55a3f41de7",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy/20261108-v1/preparation.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy/20261108-v1/prepare.py": "16805aa7797b2cf7da646ad44fb810cd6d224263b7b8f5cef0a3f5bd2b995295",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy/20261108-v1/prior-pins.json": "dad65dac3f71cdb9d88481e2a4cc92aac69233620fbcd510f648fce5951b9504",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy/20261108-v1/record_software.py": "9b7c5df2a2bd5a13ae0d5a76a979c7d88db9a5398ca830c00d0b1564bc0fb8bb",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy/20261108-v1/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy/20261108-v1/second-code.log": "33b6b191ea18403d0f1d06b28d09975ed5f5ca8564e0c93292cc0efa8c4cf527",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy/20261108-v1/tests-final.log": "b7c6f9e0cd9e4542d871adf9663fc4e3ed9c09004d802890c782347c02e93012",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/scripts/fixed_policy_candidate.py": "e09f96e90c884ffd076a780fc59c8e151c93b73cbf468f491538c57991084d42",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/tests/integration/test_fixed_policy_candidate.py": "eb3c33e793888e879408367e7e3425579b657731e3c9b722d3f284b40c600c88"
+  },
+  "checkpoint": "T110",
+  "code_hash": "7005901c5fa92eb840683c1ecb4e1cb77e8fcada0950ddbee28add04608d23a4",
+  "consistency_review": "Separate candidate-only qualification reuses original exact positive/empty criteria and T107 packet validation. It measures the untested candidate, preserves T109 failure, does not change source/model/defaults and cannot enable research or public mode.",
+  "development_failures": [
+    "Before-code module missing.",
+    "Initial test setup fixture alias removed by lint autofix; restored explicit fixture re-export.",
+    "Formatting/lint corrected before final checks."
+  ],
+  "forbidden_effects": [],
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "parent_failed_experiment_or_criteria_changed": false,
+  "prior_pins_preserved": 3340,
+  "research_execution_authorized": false,
+  "review_basis": "User replied you decide; paragraph assessment recorded as delegated agent review, never human review.",
+  "scope": "864e453591251fc30fca9c3dc3636c68bd4b278bcb09014e926038f492d84e71",
+  "source_installed_passive_equal": true,
+  "standard_checks": {
+    "format": "434 files already formatted",
+    "mypy": "Success: no issues found in 69 source files",
+    "ruff": "All checks passed!"
+  },
+  "status": "candidate_only_public_producer_verified_not_executed",
+  "tests": {
+    "passed": 18,
+    "seconds": 31.74
+  }
+}

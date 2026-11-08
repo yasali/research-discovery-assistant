@@ -1,0 +1,26 @@
+{
+  "draft_sha256": "c0dc1c593d8f4ba7aac9bc0bc11f6184267a6d97ac4524537cab71523aa16664",
+  "finding": {
+    "claim": "Models fitted on training data predict case-control status on testing data using a 0.5 cutoff; the listed testing metrics are sensitivity, specificity, positive predictive value and negative predictive value.",
+    "evidence_ids": [
+      "passage:12148d8b61a6594b6597cd6d42bd757418ce64dc435310558ec4e4ff56132c4e"
+    ],
+    "level": "full_text",
+    "qualifiers": [
+      "Limited to this supplied METHODS paragraph; no numeric performance or whole-paper coverage is claimed."
+    ],
+    "uncertainty": "Population size, achieved metric values and uncertainty are not established by this paragraph."
+  },
+  "human_review_performed": false,
+  "quote_hashes": [
+    "905ccf4e7a044de70736a06f17638970a679dae5c503f1ab7fc00ffb20003f82"
+  ],
+  "reason": "The paragraph explicitly states training-fitted models predict held-out testing case-control status at cutoff 0.5 and lists sensitivity, specificity, positive predictive value and negative predictive value for testing. The draft restates these points without performance values, population claims, uncertainty or whole-paper coverage.",
+  "review_basis": "agent_review_under_explicit_user_delegation",
+  "reviewer": "Codex coding agent",
+  "schema_version": "delegated-paragraph-source-review-v1",
+  "scientific_or_learning_acceptance": false,
+  "scope": "The exact supplied METHODS paragraph only; no independent human audit or scientific acceptance.",
+  "user_reply": "you decide",
+  "verdict": "supported_as_written"
+}
