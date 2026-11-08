@@ -1279,7 +1279,7 @@ before native-only execution. T096/T097 and all human/source/research/release ga
 
 T099 actual native checkpoint —6 November2026: both fresh comparison agent scopes passed all
 five counting/ten native research/three native synthesis probes on the restored pinned model.
-Total36 model calls across28 original roots;111,380 input/1,329 output tokens,22 tool attempts,
+Total36 model calls across28 original roots;111,380 input/1,329 output tokens, 22 tool attempts,
 zero unresolved usage. Two expected frozen-text negative controls remain charged fatal errors.
 Source/isolated installed audits agree on all original tasks/owners/contexts, producer intents,
 reservations and root/phase/claim/operator deadlines; all36 sanitized public observations retained.
@@ -1384,7 +1384,7 @@ The user approved continuation on 8 November 2026 after T100. Follow the separat
 and actual/human/source/release gates retain their original meaning.
 
 - [x] T101 [US1/US2] Prepare and fixture-verify a strict selection-aware checkout protocol and new current-source native-only operator/declaration. Bind current code/lock/settings, explicit Fixed selection and original Single question/corpus, unchanged arm/profile/binding identities, T093's immutable native-wire/assets/pilot reference and all 36 freshly reconstructed native wire hashes. Keep old operators, snapshots, attempts and comparison admission unchanged. Passive import/help/check must have zero writes, database opens, provisioning or network/model IO. The new native action has only two caller-declared 5/10/3 chains, 128-token probes and original 36-call/28-root/4,608-output/2,640-second ceiling, exclusive one-shot claims and stop/accounting/observation retention. Commit the tested protocol/operator/concrete declaration before actual IO. No trial, activation, comparison, acquisition, provider switch or human/scientific acceptance. Per INV-001/005/007–012/015, plan phases4/8 and T096/T100 (partial, HIGH; first bounded contract).
-- [ ] T102 [US1] Execute the approved current-source native-only declaration once after T101 verification/commit and matching existing-service metadata. Preserve original root/phase/claim/operator deadlines, intents, owners, wire allocations, reported/unknown charges, safe observations and all unstarted phases. Stop at the first unsuccessful gate; no retry/replacement/repair/warmup or changed expectation. Verify actual original journals and source/installed passive readers before recording protocol-only outcomes. Do not execute selection-aware trials, activate Single or compare research systems from this qualification. Per INV-005/007–009/011–012/015, INV-SC-002 and the current approval (partial, HIGH). [depends T101; native-only scope]
+- [x] T102 [US1] Execute the approved current-source native-only declaration once after T101 verification/commit and matching existing-service metadata. Preserve original root/phase/claim/operator deadlines, intents, owners, wire allocations, reported/unknown charges, safe observations and all unstarted phases. Stop at the first unsuccessful gate; no retry/replacement/repair/warmup or changed expectation. Verify actual original journals and source/installed passive readers before recording protocol-only outcomes. Do not execute selection-aware trials, activate Single or compare research systems from this qualification. Per INV-005/007–009/011–012/015, INV-SC-002 and the current approval (partial, HIGH). [depends T101; native-only scope]
 
 T101 checkpoint —8 November 2026: strict selection-aware protocol and separate current-source
 native-only operator/declaration are fixture-verified. All131 affected cases and31 new operator
@@ -1396,3 +1396,15 @@ lock, old operators/attempts/failures and comparison admission are unchanged. Co
 is frozen for commit before IO. No native/trial/comparison/activation or human/source/scientific
 acceptance at this software checkpoint.
 [Evidence](../../docs/evidence/investigate/selected-preparation-protocol.md).
+
+T102 checkpoint —8 November 2026: the declaration committed in 8859c17 ran once against the
+matching existing pinned service. Both current-source native chains passed 5/10/3. Original 28
+owned roots and 36 calls account for 111380 input/1329 output
+tokens, 22 tool attempts and 0 unresolved charges. Both expected unavailable
+frozen-text controls remain charged; 36 safe observations match phase evidence. Independent
+source/installed passive audits agree on original ownership, reservations, operation IDs,
+root/phase/claim/operator deadlines and 2,806 prior pins; consumed declaration is rejected without
+effects. Old declarations/results/failures and unstarted T096 agents are unchanged. No research
+trial, comparison, public activation, human/source/scientific acceptance, acquisition, workflow,
+push or release. Selected preparation trials need their own typed executor/concrete declaration;
+T096/T097 remain open. [Evidence](../../docs/evidence/investigate/selected-preparation-native.md).
