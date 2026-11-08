@@ -1,0 +1,412 @@
+{
+  "active_database_appended_trial_roots": true,
+  "actual": {
+    "database_active_sha256": "8de302364b05ee203a6aa3bd7e1bd7f72a561f5d3be53a13728b227bd428a616",
+    "database_before_sha256": "352a89d53c86340cbcc264d2ba129e2bb3fd9e3d129315d0a7d0fb5894976c66",
+    "files": {
+      "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/qualifications/selected-preparation-trials/64bd73b54bf2aff27c04fb0de220af61e71e1d059e0095c3f77dff9e826f2d2a/bundle.json": "385ca8ce654438794d026484bab3c3813d97dc219b51ecea593395ce39ed910f",
+      "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/qualifications/selected-preparation-trials/64bd73b54bf2aff27c04fb0de220af61e71e1d059e0095c3f77dff9e826f2d2a/intent.json": "055b1c08e54d5424ee94e876e2b484889c6b94cea3a3bf7357922107acb80e6e",
+      "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/qualifications/selected-preparation-trials/64bd73b54bf2aff27c04fb0de220af61e71e1d059e0095c3f77dff9e826f2d2a/model-observations/01-0b2dffa751d19ddcc732dd8ed4202c8baf806e87b742b61a3263209037946aab.json": "0779dd84c56dbef7c4720798800a2dd1825b6368ed919ba6481b0ad9e291213f",
+      "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/qualifications/selected-preparation-trials/64bd73b54bf2aff27c04fb0de220af61e71e1d059e0095c3f77dff9e826f2d2a/observations/c62a65651cbd635d49d53ec950d5a8240d10234f912074034bd7dce65f1dd45b.json": "c62a65651cbd635d49d53ec950d5a8240d10234f912074034bd7dce65f1dd45b",
+      "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/qualifications/selected-preparation-trials/64bd73b54bf2aff27c04fb0de220af61e71e1d059e0095c3f77dff9e826f2d2a/root.json": "d34830eb5ea886c312a08797012bf0f0907db33d3787a256dc6a45a0f7e097f6",
+      "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/qualifications/selected-preparation-trials/64bd73b54bf2aff27c04fb0de220af61e71e1d059e0095c3f77dff9e826f2d2a/trial.json": "92caa921dd4378937310e6fdd597d1c7673f16e0a705a43b8ec4dea6908eadd8",
+      "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/runs/331551b44ffcbdf9ebbd5a70c05f48e924ee01c388b20c8c933ff8ec52b63207/execution.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/runs/331551b44ffcbdf9ebbd5a70c05f48e924ee01c388b20c8c933ff8ec52b63207/objects/18df0362f29d9159c8d37afc514783ab9f524d40c1d8d1fec6811a69140d21a1.json": "18df0362f29d9159c8d37afc514783ab9f524d40c1d8d1fec6811a69140d21a1",
+      "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/runs/331551b44ffcbdf9ebbd5a70c05f48e924ee01c388b20c8c933ff8ec52b63207/objects/2cc743fc6f9f3b226c67cc6dfcad80685aba619d4c9d405f5090db255194c108.json": "2cc743fc6f9f3b226c67cc6dfcad80685aba619d4c9d405f5090db255194c108",
+      "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/runs/331551b44ffcbdf9ebbd5a70c05f48e924ee01c388b20c8c933ff8ec52b63207/objects/440ac18de67c2cdccc7fd78f7df7fb285f2f6dce3f4867c3abb933562f36441e.json": "440ac18de67c2cdccc7fd78f7df7fb285f2f6dce3f4867c3abb933562f36441e",
+      "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/runs/331551b44ffcbdf9ebbd5a70c05f48e924ee01c388b20c8c933ff8ec52b63207/objects/4eb8aa784a36e9ad2787c9008a3af389e9332cdb8462984dc49627e330b771f7.json": "4eb8aa784a36e9ad2787c9008a3af389e9332cdb8462984dc49627e330b771f7",
+      "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/runs/331551b44ffcbdf9ebbd5a70c05f48e924ee01c388b20c8c933ff8ec52b63207/objects/7717ce3fce4d4aa6384a53465693a3e426688e5c24a4d2d000a347256cdaa507.json": "7717ce3fce4d4aa6384a53465693a3e426688e5c24a4d2d000a347256cdaa507",
+      "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/runs/331551b44ffcbdf9ebbd5a70c05f48e924ee01c388b20c8c933ff8ec52b63207/objects/882114bdc52612ac2e0a5f067cadfb9a3e4332976d936797d2bf957f2a50b4a0.json": "882114bdc52612ac2e0a5f067cadfb9a3e4332976d936797d2bf957f2a50b4a0",
+      "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/runs/331551b44ffcbdf9ebbd5a70c05f48e924ee01c388b20c8c933ff8ec52b63207/objects/8e6ed174ce1394fe7af1e3e09bb5d04a959be24efceaa59045d80ee844e07dbf.json": "8e6ed174ce1394fe7af1e3e09bb5d04a959be24efceaa59045d80ee844e07dbf",
+      "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/runs/331551b44ffcbdf9ebbd5a70c05f48e924ee01c388b20c8c933ff8ec52b63207/objects/95b4a2fccfe298ead6dc60c5829a04d529f741bb492bbfd03cbdb905f870af30.json": "95b4a2fccfe298ead6dc60c5829a04d529f741bb492bbfd03cbdb905f870af30",
+      "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/runs/331551b44ffcbdf9ebbd5a70c05f48e924ee01c388b20c8c933ff8ec52b63207/objects/b0557da4ce4718b9bc7727838b7e582b6c681831cbc0d81a3ae249818ff24d0f.json": "b0557da4ce4718b9bc7727838b7e582b6c681831cbc0d81a3ae249818ff24d0f",
+      "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/runs/331551b44ffcbdf9ebbd5a70c05f48e924ee01c388b20c8c933ff8ec52b63207/objects/c18cda9b7fd9329f350be08ba11ab4a401541b47e4b5d6cdbae50757f36a20f9.json": "c18cda9b7fd9329f350be08ba11ab4a401541b47e4b5d6cdbae50757f36a20f9",
+      "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/runs/331551b44ffcbdf9ebbd5a70c05f48e924ee01c388b20c8c933ff8ec52b63207/objects/db4e191f20c2df9cd5e84b1b80f4c006a6f6055b97b6a5762f1d129b207a123c.json": "db4e191f20c2df9cd5e84b1b80f4c006a6f6055b97b6a5762f1d129b207a123c",
+      "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/selected-preparation-trials/d904477933fbe64241703241b91174ac/claim.json": "2ef0d4d8df056411b15ae22b62b02b0d587b8cbe377632e5580b86c374ebdc39",
+      "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/selected-preparation-trials/d904477933fbe64241703241b91174ac/result.json": "ff11012a3435ec6d6bb063bf89a81b06fba03b8c1f125647b5bc261948472bb4"
+    },
+    "forbidden_effects": [],
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "modes": {
+      "default": "fixed",
+      "fixed": {
+        "enabled": true
+      },
+      "single": {
+        "enabled": false,
+        "reason": "single_mode_not_ready"
+      }
+    },
+    "old_T096_task_reservations_zero_citations_and_unstarted_agents_preserved": true,
+    "operator_claim": {
+      "comparison_public_activation_authorized": false,
+      "declaration": {
+        "agents": [
+          {
+            "native": {
+              "path": "experiments/selected-preparation-native/2e335752e95a83e508ec6a9d2c6d8061/single_required_gaps-references.json",
+              "sha256": "506cc5f7594bc354ed7bcd428ca7cd8a56a6b15dd2e27f20f04723822e7dbd6f"
+            },
+            "scope": {
+              "arm": "single_required_gaps",
+              "attempt_id": "4e3317718151e6a1f87c81845db2dd97",
+              "binding_hash": "ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c",
+              "code_hash": "7005901c5fa92eb840683c1ecb4e1cb77e8fcada0950ddbee28add04608d23a4",
+              "corpus_hash": "6e9855136435eb2c39064767bb886135576178be668b8a8e33342cfdbde15f2a",
+              "index_hash": "129bec6f11dce4119c84686667a2b574c59d45375bc073a5a94ff6dd6ef3dd72",
+              "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+              "native_chain_hash": "506cc5f7594bc354ed7bcd428ca7cd8a56a6b15dd2e27f20f04723822e7dbd6f",
+              "profile_hash": "ad3f1a0de015b1b9726e83fa08bd8ab8220afe809d9d61730f9d2970c82147b5",
+              "proposal_hash": "92e27c4b1c6c62080bae975e3dd8a3b890dc28c2c9aa8eac7ef9fea8cfab05ec",
+              "schema_version": "comparison-preparation-scope-v1",
+              "settings_hash": "064aced8fc6d23307999af5a7e4c0916e2c12707f57b3080ecd4198c54af2f00"
+            }
+          },
+          {
+            "native": {
+              "path": "experiments/selected-preparation-native/2e335752e95a83e508ec6a9d2c6d8061/single_variant-references.json",
+              "sha256": "9e103762dc7dafdff663bac4b189acff697d9ccd130fc0bdfba078a18e96e876"
+            },
+            "scope": {
+              "arm": "single_variant",
+              "attempt_id": "614c79b87e6793514e848af8d905862f",
+              "binding_hash": "349ad9b71642cc6a600b59d4aefa872b02c5a16d4c9d1ba9fac0fd8e4d465207",
+              "code_hash": "7005901c5fa92eb840683c1ecb4e1cb77e8fcada0950ddbee28add04608d23a4",
+              "corpus_hash": "6e9855136435eb2c39064767bb886135576178be668b8a8e33342cfdbde15f2a",
+              "index_hash": "129bec6f11dce4119c84686667a2b574c59d45375bc073a5a94ff6dd6ef3dd72",
+              "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+              "native_chain_hash": "9e103762dc7dafdff663bac4b189acff697d9ccd130fc0bdfba078a18e96e876",
+              "profile_hash": "4b902958c572d95c7294f19568cd9af114e65042dc24549651baadf5fe048ac6",
+              "proposal_hash": "92e27c4b1c6c62080bae975e3dd8a3b890dc28c2c9aa8eac7ef9fea8cfab05ec",
+              "schema_version": "comparison-preparation-scope-v1",
+              "settings_hash": "064aced8fc6d23307999af5a7e4c0916e2c12707f57b3080ecd4198c54af2f00"
+            }
+          }
+        ],
+        "database_preimage": {
+          "path": "experiments/investigate-selected-trials/20261108-v1/central-before.sqlite3",
+          "sha256": "352a89d53c86340cbcc264d2ba129e2bb3fd9e3d129315d0a7d0fb5894976c66"
+        },
+        "envelope": "selected-fixed-two-agents-original-ceilings-v1",
+        "fixed_scope": {
+          "arm": "selected_fixed_report2048",
+          "attempt_id": "4f6ba733656422e2404b21c4f821acc8",
+          "binding_hash": "2eb4acec25de403c760154303fdc5d6b8b18947958e861f5ef61e0be6447d310",
+          "code_hash": "7005901c5fa92eb840683c1ecb4e1cb77e8fcada0950ddbee28add04608d23a4",
+          "corpus_hash": "6e9855136435eb2c39064767bb886135576178be668b8a8e33342cfdbde15f2a",
+          "index_hash": "129bec6f11dce4119c84686667a2b574c59d45375bc073a5a94ff6dd6ef3dd72",
+          "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+          "profile_hash": "d0797739b5802e1a0573a25e1741a2d5c29915f25e30ef7968a8a0ee2394d984",
+          "protocol_sha256": "2ef61fbe930dbba4241a7e0ed594ed3eea40a536683a8cde587ff8ff2280d53c",
+          "request_hash": "df78b8c1bab921172286c7abe15caa0fde692576a43d5dcf93d8e7d7e87d0cf2",
+          "schema_version": "selected-fixed-trial-scope-v1",
+          "settings_hash": "064aced8fc6d23307999af5a7e4c0916e2c12707f57b3080ecd4198c54af2f00"
+        },
+        "invocation_id": "d904477933fbe64241703241b91174ac",
+        "model_identity": {
+          "context_tokens": 262144,
+          "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+          "runtime_version": "0.40.11",
+          "template_hash": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+          "template_source": "gguf_chat_template",
+          "tokenizer_model": "gpt2"
+        },
+        "native_run": {
+          "path": "configs/selected-preparation-native-run.json",
+          "sha256": "66043185d48da51da765bb1d9d5503169bbacc9830950ec5da4cbba0aaa1906e"
+        },
+        "operator_sha256": "eda7e96a80993be7d8528c41bc5c45af88c9e7bd3b571bfd0c515c84b546cead",
+        "protocol": {
+          "path": "configs/selected-preparation-protocol.json",
+          "sha256": "2ef61fbe930dbba4241a7e0ed594ed3eea40a536683a8cde587ff8ff2280d53c"
+        },
+        "requested_by": "User: appprove n continue after T102 on 8 November 2026. Codex: separately declared selected-Fixed and two unchanged agent preparation trials, one three-root batch under original ceilings. No comparison, activation or human/source/scientific attribution.",
+        "schema_version": "selected-preparation-trials-run-v1",
+        "settings": {
+          "data_dir": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data",
+          "expected_model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+          "model_endpoint": "http://127.0.0.1:11434",
+          "model_tag": "qwen3:4b-instruct-2507-q4_K_M"
+        }
+      },
+      "declaration_sha256": "9728a50152300acc1fe59a46ae46b9a8be5cdfacc49bc23ad87b55e60166ac95",
+      "maximum_model_calls": 21,
+      "maximum_roots": 3,
+      "root_limits": {
+        "deadline_seconds": 120.0,
+        "max_input_tokens": 20000,
+        "max_model_calls": 10,
+        "max_output_tokens": 4000,
+        "max_retries_per_operation": 1,
+        "max_tool_attempts": 12,
+        "tool_timeout_seconds": 10.0
+      },
+      "started_at": "2026-11-08T14:36:48.767278+00:00",
+      "sum_of_effective_output_ceilings": 10048,
+      "sum_of_independent_input_ceilings": 60000
+    },
+    "prior_pins_preserved_with_bound_database_preimage": 3145,
+    "public_observations": 1,
+    "result": {
+      "comparison_public_activation_executed": false,
+      "completed_at": "2026-11-08T14:37:12.834275+00:00",
+      "declaration_sha256": "9728a50152300acc1fe59a46ae46b9a8be5cdfacc49bc23ad87b55e60166ac95",
+      "error": "selected_actual_trial_required",
+      "invocation_id": "d904477933fbe64241703241b91174ac",
+      "schema_version": "selected-preparation-trials-result-v1",
+      "status": "stopped",
+      "trials": [
+        {
+          "arm": "selected_fixed_report2048",
+          "error": "selected_actual_trial_required",
+          "scope_hash": "64bd73b54bf2aff27c04fb0de220af61e71e1d059e0095c3f77dff9e826f2d2a",
+          "status": "failed"
+        },
+        {
+          "arm": "single_required_gaps",
+          "scope_hash": "e36f5c21b50ef318991845d8993ca34cd4739037b843940ddb8c334604d8788f",
+          "status": "unstarted"
+        },
+        {
+          "arm": "single_variant",
+          "scope_hash": "9cbc288fbdcc265183eee1fae79d0f76ad56758e5a50426834ffde7229d14fee",
+          "status": "unstarted"
+        }
+      ]
+    },
+    "roots": [
+      {
+        "arm": "selected_fixed_report2048",
+        "assessment_status": "failed",
+        "late_reconciliations": 0,
+        "original_created_at": "2026-11-08T14:36:48.959298+00:00",
+        "original_deadline_at": "2026-11-08T14:38:48.959298+00:00",
+        "owner": "local-selected-preparation",
+        "passed_assessment": null,
+        "public_observations": 1,
+        "report": {
+          "citations": 0,
+          "error_code": null,
+          "findings": 0,
+          "gaps": [
+            "Missing context regarding the specific experimental scenarios in which sensitivity and positive predictive value consistencies were evaluated.",
+            "No information on the sample size, population characteristics, or data sources used in the study.",
+            "No details on the statistical tests or confidence intervals used to assess significance of improvements in specificity and negative predictive value.",
+            "No mention of the performance metrics (e.g., AUC, F1 score) or baseline models compared to PICV.",
+            "No information on how the interaction analysis was conducted or the number of SNPs or genotypes involved in the analysis.",
+            "No details on the software or implementation of the PICV method, including code or algorithmic steps.",
+            "No information on whether the results were validated across multiple datasets or populations.",
+            "No description of the environmental or phenotypic covariates considered in the analysis beyond myopia and glaucoma."
+          ],
+          "published_at": "2026-11-08T14:37:12.074429+00:00",
+          "status": "partial"
+        },
+        "reproduced_assessment_error": "selected_actual_trial_required",
+        "reservations": [
+          {
+            "actual_input": 0,
+            "actual_output": 0,
+            "attempt": 0,
+            "created_at": "2026-11-08T14:36:50.016852Z",
+            "input_reserved": 0,
+            "kind": "tool",
+            "model_identity": null,
+            "model_observed_at": null,
+            "operation_id": "task:6a962f0b297f0f0ba8c8c8466396d423:paper-selection",
+            "outcome": "ok",
+            "output_reserved": 0,
+            "reconciled_at": "2026-11-08T14:36:50.032184Z",
+            "retry_of": null,
+            "state": "settled",
+            "task_id": "task:6a962f0b297f0f0ba8c8c8466396d423"
+          },
+          {
+            "actual_input": 0,
+            "actual_output": 0,
+            "attempt": 0,
+            "created_at": "2026-11-08T14:36:50.330173Z",
+            "input_reserved": 0,
+            "kind": "tool",
+            "model_identity": null,
+            "model_observed_at": null,
+            "operation_id": "task:6a962f0b297f0f0ba8c8c8466396d423:passage-search-0",
+            "outcome": "ok",
+            "output_reserved": 0,
+            "reconciled_at": "2026-11-08T14:36:50.354063Z",
+            "retry_of": null,
+            "state": "settled",
+            "task_id": "task:6a962f0b297f0f0ba8c8c8466396d423"
+          },
+          {
+            "actual_input": 3072,
+            "actual_output": 210,
+            "attempt": 0,
+            "created_at": "2026-11-08T14:36:50.839385Z",
+            "input_reserved": 4138,
+            "kind": "model",
+            "model_identity": {
+              "context_tokens": 262144,
+              "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+              "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+              "runtime_version": "0.40.11",
+              "template_hash": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+              "template_source": "gguf_chat_template",
+              "tokenizer_model": "gpt2"
+            },
+            "model_observed_at": "2026-11-08T14:36:51.350663Z",
+            "operation_id": "task:6a962f0b297f0f0ba8c8c8466396d423:synthesis",
+            "outcome": "ok",
+            "output_reserved": 2048,
+            "reconciled_at": "2026-11-08T14:37:11.541877Z",
+            "retry_of": null,
+            "state": "settled",
+            "task_id": "task:6a962f0b297f0f0ba8c8c8466396d423"
+          }
+        ],
+        "root_id": "task:6a962f0b297f0f0ba8c8c8466396d423",
+        "scope_hash": "64bd73b54bf2aff27c04fb0de220af61e71e1d059e0095c3f77dff9e826f2d2a",
+        "selection_coverage": {
+          "candidate_passages": 4,
+          "declared_paper_ids": [
+            "openalex:W2807111212"
+          ],
+          "no_causal_or_semantic_claim": true,
+          "omitted_passages": 0,
+          "packed_paper_ids": [
+            "openalex:W2807111212"
+          ],
+          "source_types": {
+            "full_text": 4
+          },
+          "supplied_passages": 4
+        },
+        "status": "partial",
+        "usage": {
+          "accounting": "reported_and_reserved",
+          "input_tokens": 3072,
+          "model_calls": 1,
+          "output_tokens": 210,
+          "tool_attempts": 2,
+          "unresolved": 0
+        }
+      }
+    ],
+    "source_hash": "7005901c5fa92eb840683c1ecb4e1cb77e8fcada0950ddbee28add04608d23a4",
+    "status": "actual_selected_preparation_audited_not_scientific_acceptance",
+    "usage": {
+      "input_tokens": 3072,
+      "model_calls": 1,
+      "output_tokens": 210,
+      "tool_attempts": 2,
+      "unresolved": 0
+    }
+  },
+  "artifacts": {
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/actual-format.log": "2300a74afde39ac11751ce790dff5ee945d706b6d30ef12551fcc44f3b6615cc",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/actual-mypy.log": "a734d82216576d140b6330546b1d6097a6ff28ab45d0a3f71bb6f364fa137aba",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/actual-preserved-pins.json": "29c854ca17d8c93ff9036d64bc1e2477fde17c848c04f54bc600b4bb6b42c0d1",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/actual-ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/affected-tests.log": "31fe974deff3fc654661d6ed2e1790b67084518fe052a9175bd97238863e755a",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/audit-before-absence-query-fix.py": "9e28ba739f5ae84e346a97d8825d910c6c8947fad3b89de66de2c2f2f25ccceb",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/audit-before-failure-reproduction.py": "709eeeea7a34925c9ef0c4ced44f5d9b32fb53e849db94fe1cf6e378d209e2d8",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/audit_trials.py": "d02c770ca7dc5457d7986ed2704bcba9df06862b5666f646873190c8b039b493",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/central-before.sqlite3": "352a89d53c86340cbcc264d2ba129e2bb3fd9e3d129315d0a7d0fb5894976c66",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/check_consumed.py": "7a58e7a8bc7d76497efcd39496046a2096c3b95758fa0e778610ab3111b8ed14",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/check_passive.py": "06eb3812142e7cc4670085a1b3575f95a048772842d93ba6ca380abda84a2ac3",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/consumed-installed.json": "306164ac71c88afd39c42dca86078cdae378d5db35a565f0fdb1634d87d98129",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/consumed-source.json": "306164ac71c88afd39c42dca86078cdae378d5db35a565f0fdb1634d87d98129",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/database-preimage.json": "298912b0966e33e615425b29813651a94373cab91aaea3d3c40820d8340a5d86",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/declaration.json": "0aeee66741fa97a3f25dc81168391415a22acb1751fbdc27c916b711dff68575",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/execution-context.json": "19c557688990a4ce8b3c5f8c940927319eb33bc55171a1204df4c3bc38b971da",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/execution-trials.log": "b8193aea48b2ad888c7b98819ed0f0d99aeec61f8e562ed892337d69b483d8f6",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/fifth-ruff.log": "9c56311569b6e36549167759c07db86df9538ed32624e791fffba3d91d4d64c1",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/fifth-tests.log": "afe56691f141079d7138f2c3f5069ed1f025a4ffb5ec90c652ce5945dbeb92a2",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/final-affected-tests.log": "979298eb4a0f055b96facec1149acc530fad721f8ed65b7ae1e06b93f744f124",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/final-new-tests-2.log": "77140868fa8f223747db43e437c4a90b4c0cbc679ac87b3407c3f0af217fe748",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/final-new-tests-3.log": "efe9980f8a70a3e4c7d1fa9e04513f25603e21f2e357cd035d9d5187a2791b7c",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/final-new-tests-4.log": "c803f4c828078d628ac9744ec9c1f7020c7d244f07d39c004253d098be292756",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/final-new-tests-5.log": "3f28c8c8531132bfcb79fdbe6d43d485aef66f9a3f43521494b4b519dae2c504",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/final-new-tests.log": "2c6440f4f99715bb008dddcef9aa62e0ea2247d44cc22111da8b58e7dcf38aa8",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/first-ruff.log": "45b829f560a20fb854264e8bc2b0efb26ded0c1020417affc02e7d005e07d23a",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/first-tests.log": "eb9df3efddf3ed1fd7c4511ba99bc3c1cd5af88e5ab518f147d214f4a9c1d00e",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/format.log": "735929362642b6312b8ddb65c579008042277ab6d9273fbcfb817f02890125b7",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/fourth-ruff.log": "656ad1586c1f4e062b8433c42af0a136dc3b2ed38c60c880241d022916f687af",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/fourth-tests.log": "738e79671b31ed7dac8cee00b5b9ae3f5b5241a8f0b5d472f65f680a4856b5bd",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/historical-preimages.json": "5e503468b8fc1948c73c1f762b011ca8222be5fdba5533b3b60e3b6d79204949",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/inspect_service.py": "dc5cd8d2a60c2f2f66a92ab6c3ca0d77182f257a6227a59b37508bda73260693",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/live-metadata.json": "5ce2e6d419bde08a52dae7f74deb09cf06ccd6e01e29c5a762e2eea7349ae593",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/live-metadata.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/mypy.log": "a734d82216576d140b6330546b1d6097a6ff28ab45d0a3f71bb6f364fa137aba",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/passive-before-database-binding-installed.json": "df903bb30ba8102ce5657ae51fe54b9895a7bd5bcb6893ff036d34d04b9be6be",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/passive-before-database-binding-source.json": "df903bb30ba8102ce5657ae51fe54b9895a7bd5bcb6893ff036d34d04b9be6be",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/passive-before-tool-intent-guard-installed.json": "09f9e03b1ade1cdfb1ab62f2ed7f5ba3ffb77aea3e8a2fe12b2d778cf7b082ac",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/passive-before-tool-intent-guard-source.json": "09f9e03b1ade1cdfb1ab62f2ed7f5ba3ffb77aea3e8a2fe12b2d778cf7b082ac",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/passive-installed.json": "49aa736bbc611787e071837b812a7e2becf5a9439515d9db088342b8ce54fa4e",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/passive-installed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/passive-source.json": "49aa736bbc611787e071837b812a7e2becf5a9439515d9db088342b8ce54fa4e",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/passive-source.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/pre-execution-freeze.json": "9cb2418080eb7f0421c77d2605534898d6ec0857129e132435c61b0dbc4a20b6",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/prepare.py": "19c90e81e9099960f30af0c99373bd926ab8aae0ede46ac1c689921be5d2dd64",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/preserve.py": "f5c330ee663683b18c21125467494043b61baeab42909fb8f22e0eef1281b3ab",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/prior-pins.json": "414a4db7ffee6648c3b40db03ab117504f18fb9b4358572959cba9d3187c689e",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/record_actual.py": "532af41aac405b1d7b5e712b8b0f771b8d7d419a99e45eff9e3b7f39bda86633",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/record_software.py": "00e4dcba7520d699b633178463d9743b019c6a169181ac5f5cdb7c565718f7e4",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/second-ruff.log": "577fa567954f8e85f09bcf5c0d5ff3af006f5c9a6af8b9025abb8556aee1bee8",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/second-tests.log": "a8bb00ad41b282c390ce4694730fb797404073da0db4d6a497f06f112a594e1b",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/tasks-before-trial.md": "32710fb9edcd8b9e4b944e0ef6d4d2ef4b0d8d6de15cec30ac90ba4db409c2fa",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/tasks-before.md": "dbff4f256c6b4cd3bc4963b44e6a823d067fa9a078e697dce8e68e1e03d5c836",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/tests-before.log": "6c0168a4022a4e5fa1d4f47420d6a2558aa4399797c128d0f6a00b87ac015984",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/third-ruff.log": "5a01008833b9e91c3e7dd72bf179cd2aa5263976ec79020748a60444dc1d5eee",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/third-tests.log": "b435f945366b4edf270ade0fcff3244312a37ed7826f067af449c1c6c1b11fea",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/trial-audit-before-failure-reproduction-installed.json": "7335eacb732a941feb7cec0a70c78f71c9af3746ec14f2929e2b1fe6ed1be800",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/trial-audit-before-failure-reproduction-source.json": "7335eacb732a941feb7cec0a70c78f71c9af3746ec14f2929e2b1fe6ed1be800",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/trial-audit-first-installed.stderr": "75e9a549926b14d7441d74e62d03957ad4bf0523fe30abbff6abba6cd505674c",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/trial-audit-first-source.stderr": "1d890316535f3e47f9da7760bbc49732b6e4e64d0b242ac6f17f378e7349f138",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/trial-audit-installed.json": "357e75011498ffa72a79fa66e72fb1482f74ae13fcec078bc825d839a529e07c",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/trial-audit-installed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/trial-audit-source.json": "357e75011498ffa72a79fa66e72fb1482f74ae13fcec078bc825d839a529e07c",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/trial-audit-source.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/unused-declaration-before-database-binding.json": "c156846660f652a1ec35b8454e59681fe21a676da5187c61424f0dac42caf669",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-trials/20261108-v1/unused-operator-before-database-binding.py": "b412bf0de633bd1f3a6c4b2d2fff5dfdb0357947f91f446744df2cacfba88975"
+  },
+  "audit_reader_first_failure_retained": "Expected an incorrect not-found error name; replaced with direct zero-row queries across all owners. Original audit script/stderr retained; runtime and acceptance criteria unchanged.",
+  "checkpoint": "T104",
+  "comparison_public_activation_download_provider_switch_workflow_push_release": false,
+  "consumed_guard": {
+    "error": "selected_consumed_no_resume",
+    "forbidden_effects": [],
+    "status": "consumed_selected_declaration_denied_passively"
+  },
+  "consumed_readers_equal": true,
+  "database_original_bytes_bound_in_preimage": true,
+  "human_source_scientific_acceptance": false,
+  "new_scope_retry_repair_replacement_or_warmup": false,
+  "old_operators_declarations_native_proofs_and_other_pins_preserved": true,
+  "original_T096_unchanged": true,
+  "post_evidence_software_checks": {
+    "format": "410 files already formatted",
+    "mypy": "Success: no issues found in 69 source files",
+    "ruff": "All checks passed!"
+  },
+  "recorded_on": "2026-11-08",
+  "selection_coverage": {
+    "candidate_passages": 4,
+    "declared_paper_ids": [
+      "openalex:W2807111212"
+    ],
+    "no_causal_or_semantic_claim": true,
+    "omitted_passages": 0,
+    "packed_paper_ids": [
+      "openalex:W2807111212"
+    ],
+    "source_types": {
+      "full_text": 4
+    },
+    "supplied_passages": 4
+  },
+  "software_checkpoint_commit": "5aa7ba4ab0f79b945be701a07e928ea072dcc644",
+  "source_installed_audits_equal": true,
+  "status": "selected_preparation_stopped_first_unsuccessful_gate"
+}
