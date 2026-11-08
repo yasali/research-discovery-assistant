@@ -1510,7 +1510,7 @@ qualified execution bridge remains separate work.
 Follow the [bounded qualification design](../../docs/fixed-policy-qualification-design.md).
 
 - [x] T108 [US1/US2] Implement and fixture-verify an executable checkout-only private policy protocol producer and independent query-only verifier, with strict concrete declaration, public positive/empty-passage cases, original owned ledger/clocks, sequential control/candidate reservations, pinned transport/identity, safe public observations and preserved known/unknown usage on every failure. Deny replay/resume/retry, changed inputs, fixture-to-actual impersonation and any research execution grant from this protocol. Import/help/check stay passive; preserve all old pins, app/lock/central database and failed/unstarted outcomes. Verify local standard checks and source/installed parity, record actual evidence and commit the software/declaration before actual model IO. Per INV-001/007–015, Constitution I–V and T107 (partial, HIGH; first bounded contract).
-- [ ] T109 [US1/US2] After T108 verification/commit and matching existing local-service metadata, execute its separately declared public synthetic protocol qualification once, at most two roots/four model calls, stopping first unsuccessful gate. Independently audit original ledgers, clocks, safe outputs, charges and unstarted stages; preserve failures without criterion changes, retry or replacement. Record actual protocol evidence separately from research quality and human/source/scientific/learning acceptance. No research calibration or public activation. [depends T108]
+- [x] T109 [US1/US2] After T108 verification/commit and matching existing local-service metadata, execute its separately declared public synthetic protocol qualification once, at most two roots/four model calls, stopping first unsuccessful gate. Independently audit original ledgers, clocks, safe outputs, charges and unstarted stages; preserve failures without criterion changes, retry or replacement. Record actual protocol evidence separately from research quality and human/source/scientific/learning acceptance. No research calibration or public activation. [depends T108]
 
 T108 checkpoint —8 November 2026: executable private public-protocol producer and independent
 query-only verifier implemented. All 86 affected checks (30 new) and Ruff/format/mypy pass.
@@ -1521,3 +1521,14 @@ verified under failure, cancellation and tampering. No fixture/legacy/research g
 lock change, actual model IO or research/human/source/scientific acceptance. Commit this software
 and declaration before the separately recorded actual protocol run.
 [Evidence](../../docs/evidence/investigate/fixed-policy-qualification-software.md).
+
+T109 checkpoint —8 November 2026: one declared actual public protocol invocation executed from
+1f1fa5e, stopping on the first control positive-criterion failure. Original control returned
+schema-valid insufficient, zero findings/citations and one gap despite one supplied synthetic
+metadata passage and zero omissions. One model/zero tools, 661 input/48 output, zero unresolved;
+original owned ledger/clock/identity and safe output independently agree in query-only source/
+installed audits. Candidate and empty case remain unstarted; no retry/replacement or expectation
+change. All 3,321 prior pins and app/lock/central database unchanged. Actual qualification remains
+failed, with no protocol proof or research/source/human/scientific/learning acceptance. Candidate
+policy performance was not measured. Further engineering must preserve this consumed attempt.
+[Evidence](../../docs/evidence/investigate/fixed-policy-qualification-actual.md).

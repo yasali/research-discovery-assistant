@@ -1,0 +1,158 @@
+{
+  "actual_protocol_qualified": false,
+  "actual_result": {
+    "cases": [
+      {
+        "case": "positive",
+        "error_code": "policy_protocol_stopped",
+        "observation_hashes": [
+          "ba4c76b5a8b50f6a80a39854ff78e655c8309afab30d31a86dbcaa3ed0ba5a61"
+        ],
+        "pair_hash": "fd5fb402e9721424678b8eab14651b140ff617118a7ed03f819a75315b023d81",
+        "root_id": "task:ee3ff5021b2d55b9fbd5520415334096",
+        "status": "failed",
+        "usage": {
+          "accounting": "reported_and_reserved",
+          "input_tokens": 661,
+          "model_calls": 1,
+          "output_tokens": 48,
+          "tool_attempts": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "case": "empty",
+        "error_code": null,
+        "observation_hashes": [],
+        "pair_hash": null,
+        "root_id": "task:ae7c1e28f62851bf81b5b47e72e27550",
+        "status": "unstarted",
+        "usage": {
+          "accounting": "reported_and_reserved",
+          "input_tokens": 0,
+          "model_calls": 0,
+          "output_tokens": 0,
+          "tool_attempts": 0,
+          "unresolved": 0
+        }
+      }
+    ],
+    "declaration_hash": "540ec1ef4c89b1fa12acf2ed3f814f921d50043b803f5f8f3683f9f4a940ed2c",
+    "evidence_kind": "actual",
+    "journal_hash": "8b61e62eafedefdb21de65a55333eac0b6506acf442bc393d8a3457e03e758d5",
+    "research_execution_authorized": false,
+    "schema_version": "private-policy-protocol-result-v1",
+    "status": "failed"
+  },
+  "application_lock_default_or_expectation_changes": 0,
+  "artifacts": {
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/qualifications/fixed-policy-protocol/540ec1ef4c89b1fa12acf2ed3f814f921d50043b803f5f8f3683f9f4a940ed2c/declaration.json": "540ec1ef4c89b1fa12acf2ed3f814f921d50043b803f5f8f3683f9f4a940ed2c",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/qualifications/fixed-policy-protocol/540ec1ef4c89b1fa12acf2ed3f814f921d50043b803f5f8f3683f9f4a940ed2c/positive-control.json": "ba4c76b5a8b50f6a80a39854ff78e655c8309afab30d31a86dbcaa3ed0ba5a61",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/qualifications/fixed-policy-protocol/540ec1ef4c89b1fa12acf2ed3f814f921d50043b803f5f8f3683f9f4a940ed2c/positive-pair.json": "fd5fb402e9721424678b8eab14651b140ff617118a7ed03f819a75315b023d81",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/qualifications/fixed-policy-protocol/540ec1ef4c89b1fa12acf2ed3f814f921d50043b803f5f8f3683f9f4a940ed2c/result.json": "aeac1b899681af5fb7ea54437d8c130e2d1056da39ac9cec5b34faa44b76149b",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/qualifications/fixed-policy-protocol/540ec1ef4c89b1fa12acf2ed3f814f921d50043b803f5f8f3683f9f4a940ed2c/state.sqlite3": "8b61e62eafedefdb21de65a55333eac0b6506acf442bc393d8a3457e03e758d5",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification-actual/20261108-v1/audit-installed.json": "34e7c48ea678923909be66a8a0c1908c07be46864f451b36c44fc782114b6f4c",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification-actual/20261108-v1/audit-installed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification-actual/20261108-v1/audit-source.json": "34e7c48ea678923909be66a8a0c1908c07be46864f451b36c44fc782114b6f4c",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification-actual/20261108-v1/audit-source.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification-actual/20261108-v1/audit_attempt.py": "1f74382f3f18b1483ef9985c8d378d523d4dc80cab73479fd8d62f98375cc179",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification-actual/20261108-v1/execute.json": "b69f5c1886232878f77525756d6a504a7aaff5ab1aae1fc825c3345658dedee9",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification-actual/20261108-v1/execute.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification-actual/20261108-v1/inspect_service.py": "b18c2dbdb81e8730aa4d90cb2b61f352525a86566991cf40b04cc53ae51c82ed",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification-actual/20261108-v1/live-metadata.json": "81643d8294dc05a646f5c97fd2ec7e9c5321a9aceaa45453fb16749e17b9cf20",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification-actual/20261108-v1/live-metadata.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification-actual/20261108-v1/prior-pins.json": "503bc2ec076f074864115b562690657bba424ba03965356c692f5c32dc3c809a",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification-actual/20261108-v1/record_actual.py": "57a140297d75b22a04f2e3dee98a28f54ef7cc8716a083a48b4e091b08b3c1ce"
+  },
+  "candidate_executed": false,
+  "checkpoint": "T109",
+  "declaration_scope": "540ec1ef4c89b1fa12acf2ed3f814f921d50043b803f5f8f3683f9f4a940ed2c",
+  "declaration_sha256": "acfafe2cb95aa31ed4636eb16caccfe6f687e18375bdbb091bb235c837ca5266",
+  "empty_case_started": false,
+  "existing_service_metadata": {
+    "declaration_scope": "540ec1ef4c89b1fa12acf2ed3f814f921d50043b803f5f8f3683f9f4a940ed2c",
+    "generation_requests": 0,
+    "identity": {
+      "context_tokens": 262144,
+      "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+      "runtime_version": "0.40.11",
+      "template_hash": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+      "template_source": "gguf_chat_template",
+      "tokenizer_model": "gpt2"
+    },
+    "manifest_sha256": "6214d088d3846e16c9fe00adcbabdbfddc61ce4a70daacc46cb2310c38603054",
+    "requests": [
+      {
+        "method": "GET",
+        "path": "/api/version"
+      },
+      {
+        "method": "GET",
+        "path": "/api/tags"
+      },
+      {
+        "method": "POST",
+        "path": "/api/show"
+      }
+    ],
+    "status": "existing_pinned_service_identity_verified"
+  },
+  "independent_audit": {
+    "actual_protocol_proof_issued": false,
+    "cases": [
+      {
+        "case": "positive",
+        "observations": [
+          {
+            "candidate_scheduled": false,
+            "citations": 0,
+            "completeness": "insufficient",
+            "criterion": "policy_protocol_positive_criterion",
+            "findings": 0,
+            "gaps": 1,
+            "identity_verified": true,
+            "omitted_passages": 0,
+            "public_response_hash": "cbec5901dfcbdddbcc01760630a48071fb55423c676acc5f5bc804c1ecf1a9e2",
+            "reported_input": 661,
+            "reported_output": 48,
+            "stage": "control",
+            "supplied_passages": 1,
+            "transport_outcome": "ok"
+          }
+        ],
+        "original_clock_and_ledger_verified": true,
+        "root_id": "task:ee3ff5021b2d55b9fbd5520415334096",
+        "status": "failed",
+        "usage": {
+          "accounting": "reported_and_reserved",
+          "input_tokens": 661,
+          "model_calls": 1,
+          "output_tokens": 48,
+          "tool_attempts": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "case": "empty",
+        "original_root_absent_all_owners": true,
+        "status": "unstarted"
+      }
+    ],
+    "forbidden_effects": [],
+    "journal_hash": "8b61e62eafedefdb21de65a55333eac0b6506acf442bc393d8a3457e03e758d5",
+    "prior_pins_preserved": 3321,
+    "research_execution_authorized": false,
+    "scope": "540ec1ef4c89b1fa12acf2ed3f814f921d50043b803f5f8f3683f9f4a940ed2c",
+    "status": "stopped_actual_protocol_attempt_independently_audited"
+  },
+  "independent_source_installed_equal": true,
+  "outcome_interpretation": "The supplied positive public metadata passage was retained with zero omissions. The original control returned insufficient and a missing-full-text gap, with zero findings/citations. This fails the prospectively fixed positive criterion. No candidate was run, so this is not a measurement or rejection of the candidate policy. It does not establish the cause of abstention.",
+  "recorded_on": "2026-11-08",
+  "research_execution_authorized": false,
+  "retry_repair_replacement_warmup": false,
+  "software_checkpoint": "1f1fa5e6a1d9a4408bd71a9752042f51929819ce",
+  "software_validation_reference": "docs/evidence/investigate/fixed-policy-qualification-software.json",
+  "source_human_scientific_learning_acceptance": false,
+  "status": "stopped_first_control_positive_criterion_unsuccessful"
+}
