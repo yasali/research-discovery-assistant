@@ -1408,3 +1408,23 @@ effects. Old declarations/results/failures and unstarted T096 agents are unchang
 trial, comparison, public activation, human/source/scientific acceptance, acquisition, workflow,
 push or release. Selected preparation trials need their own typed executor/concrete declaration;
 T096/T097 remain open. [Evidence](../../docs/evidence/investigate/selected-preparation-native.md).
+
+## Phase 37: Selected-paper preparation trial executor
+
+The user approved continuation after T102 on 8 November 2026. Follow the separate
+[trial design](../../docs/selected-preparation-trials-design.md); native qualification remains
+protocol evidence and does not accept research or refresh the old T096 declaration.
+
+- [x] T103 [US1/US2] Implement and fixture-verify a checkout-only selected preparation trial operator and strict concrete three-root declaration. Bind T101 protocol/T102 actual native references and unchanged current source/lock/settings/model. Give selected Fixed its own typed scope/root/intent/owner and explicit request, report-2048 allocation and ordinary reserved pipeline; deny old comparison impersonation. Reuse sealed agent admission/original inputs, bindings, allocation/early finish and all nine criteria. Check frozen inputs at root/tool/publication/model-RPC gates. Preserve original per-root budgets/deadlines, failed reports, usage and safe artifacts; stop subsequent arms on first failure/unknown/cancel/late/changed input; no nonce generation, resume, retry, repair, replacement or warmup. Verify strict records/paths, fixture rejection, unchanged authority, source/installed passive readers and local standard checks. Commit the tested operator/declaration before actual IO. Per INV-001/007–012/015, Constitution I–V and T101/T102 (partial, HIGH; first bounded contract).
+- [ ] T104 [US1/US2] Run the separately declared selected preparation batch once after T103 verification/commit and matching existing-service metadata, under this approval and unchanged three-root/21-call/60,000-input/10,048-effective-output envelope. Archive central database preimage before appending roots; preserve historical T096 original records/reservations and all other assets/journals/pins. Audit actual original owned ledgers/deadlines, safe artifacts, reported/unknown charges and every failed/unstarted outcome with matching passive source/installed readers. Stop first unsuccessful gate with no automatic retry/replacement. Record protocol outcomes separately from quality/human/source/scientific acceptance; no public activation, comparison, acquisition, workflow, push or release. [depends T103]
+
+T103 checkpoint —8 November 2026: selected preparation executor and concrete three-root
+declaration are verified with 112 affected cases plus Ruff/format/mypy. Source/installed
+passive readers agree on current actual native proofs and 3,097 prior pins with no forbidden
+effects; existing journals are query-only. Selected Fixed has a separate typed scope/root/intent/
+owner, original reserved pipeline and one 2048 report; agents keep sealed admission and all nine
+criteria. Frozen checks guard source-tool reservation, model RPC and publication. Central database
+preimage is hash-bound before IO; no trial ran. Historical helper preimage and all development
+failures retained. Application/lock, old declarations/expectations/T096 outcomes unchanged. Commit
+tested inputs before the declared assessment. No activation/comparison or human/source/scientific
+acceptance. [Evidence](../../docs/evidence/investigate/selected-preparation-executor.md).
