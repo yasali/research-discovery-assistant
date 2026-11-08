@@ -1568,7 +1568,7 @@ refresh of T085/T086's unchanged recipe is independent of failed Fixed/candidate
 does not adopt their policy or alter their criteria. User instructed “finish it”.
 
 - [x] T112 [US1/US2/US3] Implement/verify a strict current supported-recipe scope/declaration and checkout operator, reusing original core phases and frozen original-wall/journal/wire verifiers. Bind operator/helper/config/model/source/code/lock/settings, caller scope and central database preimage. Enforce exclusive serial phases, per-RPC frozen/owned-root checks, original limits, first-failure stop and independent producing proofs. Test drift/order/replay/deadline boundaries; verify source/installed passivity, prior pins and local checks. Commit concrete software/declaration before actual IO. No new policy or public activation. [first bounded contract]
-- [ ] T113 [US2/US3] Execute T112's committed current scope once after matching existing service metadata, at most 28 model calls across original 15 roots and four phases. Preserve all charges/failures/unstarted stages and central DB preimage; audit original journals/deadlines/receipt/result/live cited bundle and original nine criteria with independent source/installed readers. Stop first unsuccessful gate; no automatic retry/replacement/public-owner smoke or activation. [depends T112]
+- [x] T113 [US2/US3] Execute T112's committed current scope once after matching existing service metadata, at most 28 model calls across original 15 roots and four phases. Preserve all charges/failures/unstarted stages and central DB preimage; audit original journals/deadlines/receipt/result/live cited bundle and original nine criteria with independent source/installed readers. Stop first unsuccessful gate; no automatic retry/replacement/public-owner smoke or activation. [depends T112]
 - [ ] T114 [US2/US3] Only on genuine successful T113 proofs, complete the separate explicit data-only activation with the existing publisher and exact 22-reference proof. Preserve old active pointer bytes in a bound preimage, revalidate every input/journal and return/passive availability/owner isolation before recording completion. Keep Fixed default and scientific/human/learning/comparison gates separate. No generation, workflows, push or release. [depends T113]
 
 T112 checkpoint —8 November 2026: current unchanged supported-Single scope/operator and concrete
@@ -1580,3 +1580,13 @@ Fixed candidate adoption or gate relaxation. Real passive preparation path error
 IO, retaining logs. Commit this scope before once-only T113; no actual roots/model requests,
 activation/comparison or human/source/scientific/learning acceptance.
 [Evidence](../../docs/evidence/investigate/current-single-software.md).
+
+T113 checkpoint —8 November 2026: current unchanged supported recipe passed once from eaddff0:
+counter5/5, research10/10, synthesis3/3 and all nine actual-agent criteria. 20 models/12 tools,
+61458 input/998 output, zero unresolved; 100 guarded HTTP requests/15 original timely roots.
+Source/installed query-only audits independently agree on original journals, scoped producing
+proofs and live cited partial bundle. One diagnostic task appended; all 40 old central tasks/rows
+match the exact preimage and all 3,417 prior pins are preserved with explicit database alias.
+No retry, new Fixed policy, public-owner smoke, activation/comparison or human/scientific/learning
+acceptance. T114 data-only publisher remains separate.
+[Evidence](../../docs/evidence/investigate/current-single-actual.md).
