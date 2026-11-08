@@ -1,0 +1,108 @@
+{
+  "activation_comparison_acquisition_workflow_push_release": false,
+  "actual_model_claim_precision": "undefined_zero_claims",
+  "actual_model_or_source_requests": 0,
+  "application_or_lock_changes": 0,
+  "artifacts": {
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/docs/selected-report-review-design.md": "47997bec7b05f2ad9cdab71da2eb3d15e732f4c65f3e9bffd54da9f49ba717a9",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/docs/selected-report-source-review.md": "e7433ef5df76260cc18f8ee8bffbd6fca5333529bd8081d76370cf6cf28747e2",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/affected-tests.log": "f008c702233d817821282940f2c6d4f306b7e3de7d5b1e50707ea2c85d99263c",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/bundle-reference.json": "241d444d0b3959995524e5ad0a08c95c2c7178b615d2043de1b8b944fbf930f9",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/check_passive.py": "8b3283ae81e4f5f26fccedf0e9a6d758d084b70f64eefe2d5b6bd970e997c844",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/draft-reference-before-relative-fix.json": "53d12e76c06c930f37cc65a56a88f663e14c78101dfc6596380195760a6b2375",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/draft-reference.json": "91c046a981330fc1901bf6f8a946b695b0fab4bdb39019f6a22179cfe5570e2a",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/draft.json": "c0dc1c593d8f4ba7aac9bc0bc11f6184267a6d97ac4524537cab71523aa16664",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/final-affected-tests.log": "e41621f0434c1617d44df48f1a57bf84151c03a50b8a0a599c074177523f6830",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/final-ruff-fix.log": "acff394781b7bed3b5bef3f61e9cbaa209bec6c152a5b1513aaaaea427942c35",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/first-ruff.log": "4b4bdcb92fb1b727374029df288d57cf68fe84dac44ab3f5ebfcd7ad6fe0836f",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/first-tests.log": "f1e0bf2d6f07868607b2b1d2d3f43382f43b17b5c4b9a33555dc166ef12f6b22",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/format.log": "274182bccde4cd0320a821b8b9ccf9dccb33765dc79fd8c97face1a4c46df5a6",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/human-review-status.json": "96f627f76fb7a71a9733429cf4f183608b3a3bfabdd68ecdd3c88f002231b1ab",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/mypy.log": "a734d82216576d140b6330546b1d6097a6ff28ab45d0a3f71bb6f364fa137aba",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/passive-installed.json": "b23b6987c68632c2eec9600ee2e83e69c030da1821d87ecc5ef0bd19389aee7e",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/passive-installed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/passive-source.json": "b23b6987c68632c2eec9600ee2e83e69c030da1821d87ecc5ef0bd19389aee7e",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/passive-source.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/preparation-before-relative-fix.json": "2318aa541d6e47443212e4084f1f646d63b55e13a26fa5317b789db5b75ea0ae",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/preparation.json": "7fedaa9e3e347aec270aebeddf369c4f73941bf907b347e71bee56403beebd05",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/prepare_review.py": "39576d23b47e60402830bc74c1767a3d3d88ef1204ab6433889c78d4850a54ce",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/prior-pins.json": "4b39dfdb2d3e771147ba4249bf7bb25ebe42a1d3aac77a07e97a4eb6afcacb53",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/reader-before-public-json-fix.py": "1da02b128552f5b618768366f9fb7d5645f0861aa2e35663460cda3e21cf3ca9",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/record_review.py": "3f64d72a554f87c3658b8f85f33de1465998b34c0303b81eb54d9b68290e9880",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/second-ruff.log": "bcd2560457edc142e9dad20b2392756b9d38a578ca771426d8c7a4864aba54c3",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/second-tests.log": "2147836b9c4c21da7e84931dcbc9ecff0b52e27ba68b9086df4bae90aa8eedcf",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/tasks-before.md": "1ceac2b3393bca75cd6ca4dff83e7518a13755aa2ceb14944618f0105ae27058",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/tests-before.log": "2466b33dd6a371772e10397d7e070ba7d79c0b2f53ed1113b324f82e0e31384f",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-review/20261108-v1/write_worksheet.py": "d801a81ff5abce29b50f72ac9393ddb83c673167f85188a56bd9f4c5e451bd70",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/scripts/inspect_selected_report.py": "d6142e023bd8b33483592867e830ba10baf88fd807ae5163ad1644eec9cce29c",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/tests/integration/test_selected_report_review.py": "885b0b1fd46a3b8ff1ac8d477666cf44b75e1b4df6d6670fe9dacd1219b9ba2e"
+  },
+  "checkpoint": "T105",
+  "development_failures_retained": [
+    "Before-code import/help tests: operator absent",
+    "First reader rejected legitimate optional-field omissions in original model JSON; use original schema validation and strict duplicate decoding while retaining exact raw public JSON. No runtime or draft strictness was changed.",
+    "Initial caller draft reference was absolute; replaced with a workspace-relative reference before final checks, retaining its preimage. Draft contents/source quote unchanged."
+  ],
+  "draft_state": "agent_draft_unreviewed",
+  "human_semantic_review": {
+    "candidate_finding": "Models fitted on training data predict case-control status on testing data using a 0.5 cutoff; the listed testing metrics are sensitivity, specificity, positive predictive value and negative predictive value.",
+    "document_approval_is_not_a_semantic_verdict": true,
+    "individual_verdict_received": false,
+    "readiness_or_acceptance_granted": false,
+    "request_channel": "Codex asynchronous source-judgement question",
+    "requested_on": "2026-11-08",
+    "source_passage_id": "passage:12148d8b61a6594b6597cd6d42bd757418ce64dc435310558ec4e4ff56132c4e",
+    "source_quote_sha256": "905ccf4e7a044de70736a06f17638970a679dae5c503f1ab7fc00ffb20003f82",
+    "state": "pending_specific_reply"
+  },
+  "human_source_scientific_learning_acceptance": false,
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "model_abstention_cause": "not_established",
+  "new_attempt_ids_or_roots": 0,
+  "original_journal_and_raw_source_authentication_by_inspector": "not_performed",
+  "original_model_report": {
+    "citations": 0,
+    "error_code": null,
+    "findings": 0,
+    "gaps": [
+      "Missing context regarding the specific experimental scenarios in which sensitivity and positive predictive value consistencies were evaluated.",
+      "No information on the sample size, population characteristics, or data sources used in the study.",
+      "No details on the statistical tests or confidence intervals used to assess significance of improvements in specificity and negative predictive value.",
+      "No mention of the performance metrics (e.g., AUC, F1 score) or baseline models compared to PICV.",
+      "No information on how the interaction analysis was conducted or the number of SNPs or genotypes involved in the analysis.",
+      "No details on the software or implementation of the PICV method, including code or algorithmic steps.",
+      "No information on whether the results were validated across multiple datasets or populations.",
+      "No description of the environmental or phenotypic covariates considered in the analysis beyond myopia and glaucoma."
+    ],
+    "status": "partial"
+  },
+  "packing_omissions": 0,
+  "prior_pins_preserved": 3194,
+  "proposal_structural_and_exact_quote_checks": "passed",
+  "recorded_on": "2026-11-08",
+  "review_author": "Codex coding agent; not a human reviewer",
+  "review_bundle": {
+    "path": "data/qualifications/selected-preparation-trials/64bd73b54bf2aff27c04fb0de220af61e71e1d059e0095c3f77dff9e826f2d2a/bundle.json",
+    "sha256": "385ca8ce654438794d026484bab3c3813d97dc219b51ecea593395ce39ed910f"
+  },
+  "review_draft": {
+    "path": "experiments/investigate-selected-review/20261108-v1/draft.json",
+    "sha256": "c0dc1c593d8f4ba7aac9bc0bc11f6184267a6d97ac4524537cab71523aa16664"
+  },
+  "runtime_citation_gate_or_model_schema_changed": false,
+  "software_checks": {
+    "affected_tests": {
+      "passed": 63,
+      "seconds": 74.81
+    },
+    "format": "413 files already formatted",
+    "mypy": "Success: no issues found in 69 source files",
+    "ruff": "All checks passed!"
+  },
+  "source_hash": "7005901c5fa92eb840683c1ecb4e1cb77e8fcada0950ddbee28add04608d23a4",
+  "source_installed_inspection_equal": true,
+  "status": "passive_selected_report_review_prepared_specific_judgement_pending",
+  "supplied_passage_count": 4,
+  "zero_database_network_process_write_guard": []
+}

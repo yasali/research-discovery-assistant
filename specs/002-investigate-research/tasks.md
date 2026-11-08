@@ -1441,3 +1441,24 @@ in the declaration-bound preimage and all other historical pins stay intact. No 
 replacement/warmup, changed expectation, comparison, public activation or human/source/scientific
 acceptance. T096/T097 and independent gates remain open.
 [Evidence](../../docs/evidence/investigate/selected-preparation-trials.md).
+
+## Phase 38: Source-linked review of the stopped selected report
+
+The user approved continuation after T104. Follow the
+[bounded review design](../../docs/selected-report-review-design.md). Correct selection/packing and
+settled usage do not supply the missing cited finding or semantic/source acceptance.
+
+- [x] T105 [US1/US2] Implement and fixture-verify a passive checkout selected-report inspector with strict hash-bound bundle/draft references, complete checkpoint/packet/public-response linkage, supplied passage text/levels/locators and exact-quote draft validation using existing structural rules. Drafts must remain explicitly agent-authored/unreviewed and cannot impersonate actual model reports, human review, readiness or qualification. Reject malformed/coerced/extra authority fields, changed hashes, unsupported IDs/levels, quote tampering and unsafe paths; import/help/inspect have zero writes, DB opens, networking, provisioning or model IO. Build a concrete source-linked candidate from T104's already supplied METHODS paragraph, request a specific semantic judgement and record only a reply actually supplied. Preserve all prior pins/preimages, current database bytes, app/lock, operators/declarations, failed/unstarted outcomes and citation gate. Verify source/installed passive output, local checks and a bounded consistency review, then commit. No generation, retry/replacement, prompt/schema/source tuning, activation, comparison or human/scientific/learning acceptance from fixtures or generic approval. Per INV-001/010–015, Constitution I–V and plan phases7/8 (partial, HIGH; first bounded contract).
+
+T105 checkpoint —8 November 2026: passive selected-report inspector, strict quote-anchored
+agent draft and concrete source-review worksheet implemented. All 63 affected cases,
+including 17 new review cases, plus Ruff/format/mypy pass. Guarded source/installed inspection
+agrees on original context/public JSON and draft, with zero writes/DB/network/process/model IO
+and 3,194 prior pins unchanged. Provider optional-field handling and caller reference-path mistakes
+were corrected before final checks, retaining original logs/preimages and draft contents.
+A specific source-judgement question was sent; no verdict is recorded without an actual reply.
+Candidate remains agent-authored/unreviewed; actual model zero findings/citations and all original
+failed/unstarted outcomes remain unchanged. No application/lock/schema/gate change, generation,
+tuning, new attempt, activation/comparison or human/source/scientific/learning acceptance.
+[Worksheet](../../docs/selected-report-source-review.md);
+[evidence](../../docs/evidence/investigate/selected-report-review.md).
