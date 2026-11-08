@@ -1,0 +1,127 @@
+{
+  "actual_candidate_protocol_qualified": false,
+  "actual_result": {
+    "cases": [
+      {
+        "case": "positive",
+        "error_code": "candidate_first_unsuccessful_gate",
+        "observation_hashes": [
+          "0a4a34996b080ad0ce0fd8d195eaa228ad18513ad5ed82f16059b377a7f7772d"
+        ],
+        "pair_hash": "42ebb28c7852d84a5c42f2f106486e208dd70489c0e94c23816575cae2f31c75",
+        "root_id": "task:bcba060d647b655b956d025dced7d871",
+        "status": "failed",
+        "usage": {
+          "accounting": "reported_and_reserved",
+          "input_tokens": 716,
+          "model_calls": 1,
+          "output_tokens": 133,
+          "tool_attempts": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "case": "empty",
+        "error_code": null,
+        "observation_hashes": [],
+        "pair_hash": null,
+        "root_id": "task:388c1e4d949e32b441132477e80752ce",
+        "status": "unstarted",
+        "usage": {
+          "accounting": "reported_and_reserved",
+          "input_tokens": 0,
+          "model_calls": 0,
+          "output_tokens": 0,
+          "tool_attempts": 0,
+          "unresolved": 0
+        }
+      }
+    ],
+    "evidence_kind": "actual",
+    "journal_hash": "1ef1f9f0aac3410f659f4e6b858729748a82ffc5fbe7c8a8d7e988bc7c5128e0",
+    "plan_hash": "864e453591251fc30fca9c3dc3636c68bd4b278bcb09014e926038f492d84e71",
+    "research_execution_authorized": false,
+    "schema_version": "private-candidate-policy-result-v1",
+    "status": "failed"
+  },
+  "artifacts": {
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/qualifications/fixed-policy-candidate/864e453591251fc30fca9c3dc3636c68bd4b278bcb09014e926038f492d84e71/plan.json": "864e453591251fc30fca9c3dc3636c68bd4b278bcb09014e926038f492d84e71",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/qualifications/fixed-policy-candidate/864e453591251fc30fca9c3dc3636c68bd4b278bcb09014e926038f492d84e71/positive-candidate.json": "0a4a34996b080ad0ce0fd8d195eaa228ad18513ad5ed82f16059b377a7f7772d",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/qualifications/fixed-policy-candidate/864e453591251fc30fca9c3dc3636c68bd4b278bcb09014e926038f492d84e71/positive-pair.json": "42ebb28c7852d84a5c42f2f106486e208dd70489c0e94c23816575cae2f31c75",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/qualifications/fixed-policy-candidate/864e453591251fc30fca9c3dc3636c68bd4b278bcb09014e926038f492d84e71/result.json": "f07a11aeb898af7251f711ba7ffe6926cdba50be755fab438aed4e745189351a",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/qualifications/fixed-policy-candidate/864e453591251fc30fca9c3dc3636c68bd4b278bcb09014e926038f492d84e71/state.sqlite3": "1ef1f9f0aac3410f659f4e6b858729748a82ffc5fbe7c8a8d7e988bc7c5128e0",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy-actual/20261108-v1/audit-before-stage-flag-fix.py": "617e127e13a78e28490860d2f330b1b52fede355e1df7560b10577b9f881a610",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy-actual/20261108-v1/audit-installed-before-stage-flag-fix.json": "7b0e7ccef74c822b5ae6f47d0825585cfb345f8712f36710f14d1c5734d465fd",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy-actual/20261108-v1/audit-installed.json": "8147e965bdb21282687f4e3a1f80c72a7aee108ef413b2d4a12efbc36c962f50",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy-actual/20261108-v1/audit-installed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy-actual/20261108-v1/audit-source-before-stage-flag-fix.json": "7b0e7ccef74c822b5ae6f47d0825585cfb345f8712f36710f14d1c5734d465fd",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy-actual/20261108-v1/audit-source.json": "8147e965bdb21282687f4e3a1f80c72a7aee108ef413b2d4a12efbc36c962f50",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy-actual/20261108-v1/audit-source.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy-actual/20261108-v1/audit_attempt.py": "7e42b2cfe893324a47336d80f71ec1d463646a45a4cb2614a7b48bf50e7bbed7",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy-actual/20261108-v1/execute.json": "4f34ae45aaaa7c87db3fff6f6972f22ef331e9ce376714ce30e4f239270d0585",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy-actual/20261108-v1/execute.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy-actual/20261108-v1/inspect_service.py": "3b3ce53c81648028c42dccfbba61a861f5a6358916b2b93a5fc5ac82f35cf404",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy-actual/20261108-v1/live-metadata.json": "f5ce91da3d88aa2fa8d15415240674e9975eb64f78d8318535fecf3b9146a78d",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy-actual/20261108-v1/live-metadata.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy-actual/20261108-v1/prior-pins.json": "766c4ce1f698bf15fd917ca3e4a3f71d3ba184a1d0cdeb1f4247d79f53f54e34",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-candidate-policy-actual/20261108-v1/record_actual.py": "b8a5687d32ba2f7aa14c6901cc7ad3afcc4442bf9e7f23094f28bb360ad12b82"
+  },
+  "audit_reader_correction": "First reader inherited a control/candidate index flag from the paired audit; fixed to use actual stage. Initial helper/output preserved. Original stage, journal, wire, usage, criterion and actual outcome unchanged.",
+  "checkpoint": "T111",
+  "independent_audit": {
+    "actual_protocol_proof_issued": false,
+    "cases": [
+      {
+        "case": "positive",
+        "observations": [
+          {
+            "candidate_scheduled": true,
+            "citations": 0,
+            "completeness": "insufficient",
+            "criterion": "policy_protocol_positive_criterion",
+            "findings": 0,
+            "gaps": 5,
+            "identity_verified": true,
+            "omitted_passages": 0,
+            "public_response_hash": "cdeb1e4cf5444136c359d2c8bfdd41d70e827d5c2f0b8491306ec8cb64f945a9",
+            "reported_input": 716,
+            "reported_output": 133,
+            "stage": "candidate",
+            "supplied_passages": 1,
+            "transport_outcome": "ok"
+          }
+        ],
+        "original_clock_and_ledger_verified": true,
+        "root_id": "task:bcba060d647b655b956d025dced7d871",
+        "status": "failed",
+        "usage": {
+          "accounting": "reported_and_reserved",
+          "input_tokens": 716,
+          "model_calls": 1,
+          "output_tokens": 133,
+          "tool_attempts": 0,
+          "unresolved": 0
+        }
+      },
+      {
+        "case": "empty",
+        "original_root_absent_all_owners": true,
+        "status": "unstarted"
+      }
+    ],
+    "forbidden_effects": [],
+    "journal_hash": "1ef1f9f0aac3410f659f4e6b858729748a82ffc5fbe7c8a8d7e988bc7c5128e0",
+    "prior_pins_preserved": 3366,
+    "research_execution_authorized": false,
+    "scope": "864e453591251fc30fca9c3dc3636c68bd4b278bcb09014e926038f492d84e71",
+    "status": "stopped_candidate_protocol_attempt_independently_audited"
+  },
+  "interpretation": "Candidate itself returned insufficient, no findings or citations, and five gaps. It mentioned missing uncertainty but rejected the title-like metadata observation. The fixed positive criterion failed. The empty case was not run. No candidate policy is promoted and no causal explanation is established.",
+  "plan_sha256": "5860371b66e8f52c3d0770bc9f9ea4f74d1e40a7cdb7a49393519eb411fc9689",
+  "research_execution_authorized": false,
+  "retry_repair_replacement": false,
+  "software_checkpoint": "2182cde",
+  "source_human_scientific_learning_acceptance": false,
+  "source_installed_equal": true,
+  "status": "actual_candidate_positive_criterion_failed_empty_unstarted"
+}

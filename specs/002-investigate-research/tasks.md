@@ -1540,7 +1540,7 @@ The user's “finish it” instruction authorizes continued implementation. Foll
 paired experiment and its original criteria. No failed control is reclassified.
 
 - [x] T110 [US1/US2] Implement and fixture-verify a strict candidate-only public protocol producer/declaration and independent query-only verifier, reusing T107 packets and unchanged T108 public positive/empty criteria. Bind current code chain/app/lock/settings/model/profile, parent failed evidence, exact policy/fixtures, fresh caller invocation and original owned roots. At most two one-chat roots/2048 output each; preserve charges, safe outputs, original clocks and failures; stop subsequent roots on any failure. Deny fixture/legacy grants, replay/resume/retry, drift and research/public activation. Verify passive source/installed parity and old pins, local checks and commit the concrete declaration before actual IO. Per INV-001/007–015 and Constitution I–V (first bounded contract).
-- [ ] T111 [US1/US2] Execute the separately committed candidate-only public declaration once after matching existing local metadata. Retain first-failure stop, original accounting and unstarted cases; independently audit source/installed journals and issue actual protocol evidence only on both unchanged criteria passing. Preserve T109 and all past outcomes; no automatic research/default/public activation. [depends T110]
+- [x] T111 [US1/US2] Execute the separately committed candidate-only public declaration once after matching existing local metadata. Retain first-failure stop, original accounting and unstarted cases; independently audit source/installed journals and issue actual protocol evidence only on both unchanged criteria passing. Preserve T109 and all past outcomes; no automatic research/default/public activation. [depends T110]
 
 T110 checkpoint —8 November 2026: separate candidate-only public qualification producer and
 query-only verifier implemented; 18 new cases and Ruff/format/mypy pass. Source/installed
@@ -1550,3 +1550,13 @@ root/two-call declaration prepared but unconsumed. User's “you decide” parag
 recorded as agent-supported judgement, without human/scientific/learning acceptance. Commit the
 software/declaration before actual public candidate qualification.
 [Evidence](../../docs/evidence/investigate/candidate-policy-software.md).
+
+T111 checkpoint —8 November 2026: committed candidate-only declaration executed once. Positive
+candidate returned schema-valid insufficient with zero findings/citations and five gaps; unchanged
+criterion failed and empty case stayed unstarted. One model/zero tools, 716 input/133 output,
+zero unresolved. Source/installed query-only audits agree on original owned clocks/reservation/
+identity and wire/response. All 3,366 pins/central database/app/lock/defaults unchanged. Reader-only
+stage metadata corrected with preimages preserved. No retry, candidate promotion, qualification,
+research/public activation or human/scientific/learning acceptance. Continue independent existing
+Single readiness engineering; preserve this consumed failed candidate experiment.
+[Evidence](../../docs/evidence/investigate/candidate-policy-actual.md).
