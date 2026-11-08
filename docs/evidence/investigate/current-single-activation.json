@@ -1,0 +1,101 @@
+{
+  "artifacts": {
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/qualifications/public-single-active.json": "554781457ac1286606a2fa6b8130bea500d9da67cd203c155fba7e87852752d8",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/qualifications/public-single/554781457ac1286606a2fa6b8130bea500d9da67cd203c155fba7e87852752d8.json": "554781457ac1286606a2fa6b8130bea500d9da67cd203c155fba7e87852752d8",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/activation-declaration-before-output-path-fix.json": "f5642f8f2b6f2896432310c7aa7946f37b6c77b68eefa4c5be5babfd38cd9209",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/activation-declaration.json": "0e32b74c32dc3dc935bfc112505bb3f9d6eacb09386e50d1671c13a47f7ffd4b",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/active-before.json": "8cf07ea7731fd516301cbd13832f83262ef3db03db429845069f8ee433cdf9cd",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/api-modes.json": "0c48d065c0f3c4e982925c9d9bd1356bb0e429a1264ec2d8dea94d47bc299442",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/audit-installed.json": "6d8fa740a9b965e3386d5853de7e42df51d77fcf546058c4680ccf3db996e8f1",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/audit-installed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/audit-source.json": "6d8fa740a9b965e3386d5853de7e42df51d77fcf546058c4680ccf3db996e8f1",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/audit-source.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/audit.py": "208b5ebd4e52a1d536bd79be78c0a83846a11bc917a309e667c0072e5ffbb185",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/browser-verification.json": "3236256d824fef1b5f307b9e33e3233fbfd42171e7686bf4f6c5432a25234793",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/candidate.json": "554781457ac1286606a2fa6b8130bea500d9da67cd203c155fba7e87852752d8",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/cli-modes-installed.json": "16bffc3c85c2da1dabc5ebb494d1b27d47bc1440144fa7fdc1221d547c272793",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/cli-modes-installed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/cli-modes.json": "16bffc3c85c2da1dabc5ebb494d1b27d47bc1440144fa7fdc1221d547c272793",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/cli-modes.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/preparation.json": "fb97cac10ecaf5e6854e08c6803f0a14b9f229b0d76fca97baa2a35c30964c1a",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/preparation.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/prepare.py": "ceee696b607d297320074ffe2883f97b4dd499f1a6b59dfb3233cfe10394cda0",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/preserved-pins.json": "83ab93859275ddc8a2e96e1e4f1411ee064b5a67805c3a50ca61cdfe9b63da48",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/prior-pins.json": "f7bee7f282ea45e17ffe335819777c34fef33bd43dac6caf0ca3afc36e25cab9",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/publish-before-output-path-fix.py": "0a7524d69ae50e05f57153b3d8b8a51ef0b99e2ddfe34809f11c1d0c17d882f7",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/publish.py": "ea94635363b0c36a322c6a75e584ae5bf21ff2b9b9cc736e2743a84a4c9b4868",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/published-before-output-path-fix.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/published-before-output-path-fix.stderr": "bc62ac8c72cc36c4ce7a9c31d5698479dca6c91bd7f61fcc855ad6a82496523f",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/published.json": "82d3a4d7f1f434e2f2b309a7547a73271d4b138516f9f1878ac81609c810edc5",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/published.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/record.py": "40c7736a09317d1748e25c9daea1a740946b4df9df3a8ab34a8c10051d41f65d"
+  },
+  "audit": {
+    "forbidden_effects": [],
+    "preimage_aliases": [
+      {
+        "original": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data/qualifications/public-single-active.json",
+        "preserved_at": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-current-single-activation/20261108-v1/active-before.json",
+        "sha256": "8cf07ea7731fd516301cbd13832f83262ef3db03db429845069f8ee433cdf9cd"
+      }
+    ],
+    "prior_pins_preserved": 3571,
+    "proof_hash": "554781457ac1286606a2fa6b8130bea500d9da67cd203c155fba7e87852752d8",
+    "public_modes": {
+      "default": "fixed",
+      "fixed": {
+        "enabled": true
+      },
+      "single": {
+        "enabled": true
+      }
+    },
+    "references": 22,
+    "scope_hash": "307e4a4d1a241abf70735ea0f76c82e5b0547f9a637583279a05108b8a8d10dc"
+  },
+  "browser": {
+    "comparison_or_search_submitted": false,
+    "default_mode": "Fixed comparison",
+    "mode_message": "Choose a fixed comparison or let a single agent choose approved searches and reads.",
+    "model_requests": 0,
+    "question_empty": true,
+    "single_disabled": false,
+    "single_option": "Single agent",
+    "surface": "iab",
+    "tab_id": "5",
+    "url": "http://127.0.0.1:8002/"
+  },
+  "checkpoint": "T114",
+  "cli_api_browser_availability_verified": true,
+  "development_bookkeeping_fix": "First invocation stopped before any proof write because stdout redirection pre-created the archival output and the helper treated it as a completion marker. Removed that incorrect check, retaining old helper/declaration/stderr. The bound old active-pointer hash still prevents replay; candidate and all proofs unchanged.",
+  "diagnostic_owner_isolated": true,
+  "fixed_default": true,
+  "human_scientific_learning_acceptance": false,
+  "model_requests": 0,
+  "proof_hash": "554781457ac1286606a2fa6b8130bea500d9da67cd203c155fba7e87852752d8",
+  "publication": {
+    "diagnostic_owner_isolated": true,
+    "forbidden_effects": [],
+    "generation_requests": 0,
+    "old_active_hash": "8cf07ea7731fd516301cbd13832f83262ef3db03db429845069f8ee433cdf9cd",
+    "old_active_preimage": "experiments/investigate-current-single-activation/20261108-v1/active-before.json",
+    "proof_hash": "554781457ac1286606a2fa6b8130bea500d9da67cd203c155fba7e87852752d8",
+    "public_modes": {
+      "default": "fixed",
+      "fixed": {
+        "enabled": true
+      },
+      "single": {
+        "enabled": true
+      }
+    },
+    "references": 22,
+    "scope_hash": "307e4a4d1a241abf70735ea0f76c82e5b0547f9a637583279a05108b8a8d10dc",
+    "status": "current_supported_single_activated"
+  },
+  "qualification_checkpoint": "ef40e18",
+  "references": 22,
+  "scope_hash": "307e4a4d1a241abf70735ea0f76c82e5b0547f9a637583279a05108b8a8d10dc",
+  "source_installed_equal": true,
+  "status": "current_supported_single_activated_and_verified"
+}

@@ -1,0 +1,15 @@
+# Current implementation status
+
+This is a living engineering status, separate from frozen experiment and acceptance records.
+
+- Discover: implemented and supported as the default fixed mode; scientific/source review remains open.
+- Investigate: LangChain integration, tools/MCP, bounded runtime, recovery and local controls implemented.
+  The current supported recipe passed a real 5/10/3/nine-criteria qualification on 8 November 2026.
+  Single is enabled in the local CLI/API/UI; Fixed stays default. [Evidence](evidence/investigate/current-single-activation.md).
+- Coordinate: later guide milestone; custom LangGraph coordinator/worker graph remains to implement.
+- Remember and Improve: later guide milestone; explicit preferences and reviewed feedback stores remain to implement.
+
+The metadata report-policy candidate failed its public positive criterion and was not adopted.
+Original failed/unknown runs and unstarted comparisons remain recorded. Controlled comparisons,
+source/scientific acceptance, human learning exercises, held-out evaluation and release are distinct
+from software implementation. No generated answer substitutes for the user's learning evidence.
