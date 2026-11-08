@@ -1376,3 +1376,23 @@ comparison, human/source/scientific acceptance, workflow,push or release.
 Current source differs from T099/T096; their original native results are historical and cannot
 qualify the new source. T096/T097 remain open. A separate selection-aware preparation protocol and
 matching qualification are prerequisites before new actual work; no automatic replacement follows.
+
+## Phase 36: Selection-aware preparation prerequisites
+
+The user approved continuation on 8 November 2026 after T100. Follow the separate
+[bounded protocol design](../../docs/selected-preparation-protocol-design.md); old trial/proposal
+and actual/human/source/release gates retain their original meaning.
+
+- [x] T101 [US1/US2] Prepare and fixture-verify a strict selection-aware checkout protocol and new current-source native-only operator/declaration. Bind current code/lock/settings, explicit Fixed selection and original Single question/corpus, unchanged arm/profile/binding identities, T093's immutable native-wire/assets/pilot reference and all 36 freshly reconstructed native wire hashes. Keep old operators, snapshots, attempts and comparison admission unchanged. Passive import/help/check must have zero writes, database opens, provisioning or network/model IO. The new native action has only two caller-declared 5/10/3 chains, 128-token probes and original 36-call/28-root/4,608-output/2,640-second ceiling, exclusive one-shot claims and stop/accounting/observation retention. Commit the tested protocol/operator/concrete declaration before actual IO. No trial, activation, comparison, acquisition, provider switch or human/scientific acceptance. Per INV-001/005/007–012/015, plan phases4/8 and T096/T100 (partial, HIGH; first bounded contract).
+- [ ] T102 [US1] Execute the approved current-source native-only declaration once after T101 verification/commit and matching existing-service metadata. Preserve original root/phase/claim/operator deadlines, intents, owners, wire allocations, reported/unknown charges, safe observations and all unstarted phases. Stop at the first unsuccessful gate; no retry/replacement/repair/warmup or changed expectation. Verify actual original journals and source/installed passive readers before recording protocol-only outcomes. Do not execute selection-aware trials, activate Single or compare research systems from this qualification. Per INV-005/007–009/011–012/015, INV-SC-002 and the current approval (partial, HIGH). [depends T101; native-only scope]
+
+T101 checkpoint —8 November 2026: strict selection-aware protocol and separate current-source
+native-only operator/declaration are fixture-verified. All131 affected cases and31 new operator
+cases after the passive fix pass; Ruff/format/mypy pass. Source/installed passive readers agree on
+36 reconstructed native wires, registered selection, settings/assets/source/index and2,806 prior
+pins with zero forbidden effects. The guard caught a database-opening index helper before any
+connection; corrected with file-only checks, retaining the unused draft and failure. Application/
+lock, old operators/attempts/failures and comparison admission are unchanged. Concrete declaration
+is frozen for commit before IO. No native/trial/comparison/activation or human/source/scientific
+acceptance at this software checkpoint.
+[Evidence](../../docs/evidence/investigate/selected-preparation-protocol.md).

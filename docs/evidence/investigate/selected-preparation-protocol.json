@@ -1,0 +1,128 @@
+{
+  "application_changes": 0,
+  "artifacts": {
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/configs/selected-preparation-native-run.json": "66043185d48da51da765bb1d9d5503169bbacc9830950ec5da4cbba0aaa1906e",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/configs/selected-preparation-protocol.json": "2ef61fbe930dbba4241a7e0ed594ed3eea40a536683a8cde587ff8ff2280d53c",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/docs/selected-preparation-protocol-design.md": "5b6dc7adc91f616ad16778d87b189968a4d22e84e6d544a03c454f9d42637757",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/affected-tests.log": "ef3840d0f6294ae9bb33bf3f4b10db4b0d4706862693f0808f488c588fb12566",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/audit_native.py": "370d9876ec3096b9e59ed4c8bba5fea6fa62dc47022fcdb3a02cf68d5b534af4",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/check_passive.py": "e5cfd3c557badbdf9c0957475f6c8ef0b1d0758eaf2b4a4f417c41e0516711ee",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/declaration-before-passive-fix.json": "8ac09be477911891911ef37eea14654d782659e7a9e7dde0c43f024b12be6f52",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/declaration.json": "f6bab6d12ac21d42b05c9866f5369f112a23500941d951d920226f77d9110c0e",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/final-operator-tests.log": "fd3166dbdd8a69c2ff14b3b6b84b5d24c07470f51382f6db25e1ff1c79e718cc",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/format.log": "7966d30dd95d797c9ece2ae4dcd619ed65511ce830c712b80240bb60c5702285",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/inspect_service.py": "b79824a123784930fed690e610d2ee6b43d70a34276aec3dd706aa3ac1cbada9",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/mypy.log": "a734d82216576d140b6330546b1d6097a6ff28ab45d0a3f71bb6f364fa137aba",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/operator-before-passive-fix.py": "36cd81be743ebaf1a7ca9e9f67c118040e6d73d4f8a45feac05cb3b16f5d59b2",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/operator-tests.log": "71ed6fcae21318e9ce36503caa024a431121a4e2fc13acb4883769b9a1d5254b",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/passive-first-failure.json": "8838ff66a060afa9b84d552c69d08c537372ea6b8a639dd0c688c2e7f7c9d4b3",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/passive-installed.json": "0c32f52a5bf898511cf026e1ca2926ef916ba4c9d7922886940fd35c14195858",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/passive-installed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/passive-source.json": "0c32f52a5bf898511cf026e1ca2926ef916ba4c9d7922886940fd35c14195858",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/passive-source.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/prepare.py": "05979e5d07610d78c1f702a1d2867a6ebef26867499d5f2cca73073996334b91",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/prior-pins.json": "c8b33bf15cd4c17b158b9c4cf57bce9add575bcbf86a259703ab8c6971d27e83",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/record_preflight.py": "9f83c6cd3df6e039f8bc2c17c93061a39f4162c0d354ed5fce9be327591c942b",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/tasks-before.md": "89e92d0eceaaf935b622e77865d5439d2d864ff86c07594ebb8492752552f32f",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/tests-before.log": "dba22f6123f3dfd96c4d3b895a18ea8dd7ed10d7027df4d85150332ede1ebf1b",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-selected-preparation/20261108-v1/tests-first.log": "c34be8a3e9ae4f0d435c8e2e8293f226ebd3bd70a844951d066ce1c565cce401",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/scripts/selected_preparation_native.py": "376214aba14c913614a9c9c5cfe9a1bf760d1be564f782b6e086deb1ed5c866e",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/tests/contracts/test_selected_preparation_native.py": "7b79e6f40d93ca35b1f57863617cdb9bb12755d7211d0b79297ebce9e1ec60e9"
+  },
+  "before_implementation_tests": "1 failed,26 errors: operator file absent",
+  "checkpoint": "T101",
+  "checks": {
+    "affected_tests": {
+      "passed": 131,
+      "seconds": 315.99
+    },
+    "final_operator_tests": {
+      "passed": 31,
+      "seconds": 8.07
+    }
+  },
+  "declaration": {
+    "envelope": "T093-two-native-chains-5-10-3-128-v1",
+    "invocation_id": "2e335752e95a83e508ec6a9d2c6d8061",
+    "operator_sha256": "376214aba14c913614a9c9c5cfe9a1bf760d1be564f782b6e086deb1ed5c866e",
+    "protocol": {
+      "path": "configs/selected-preparation-protocol.json",
+      "sha256": "2ef61fbe930dbba4241a7e0ed594ed3eea40a536683a8cde587ff8ff2280d53c"
+    },
+    "requested_by": "User: appprove n continue after T100 on 8 November 2026. Codex: one current-source native-only assessment under unchanged T093 ceilings; no trial, comparison, activation or human/source/scientific attribution.",
+    "schema_version": "selected-preparation-native-run-v1",
+    "scopes": [
+      {
+        "arm": "single_required_gaps",
+        "attempt_id": "73fc9ac4ae61ec0b1431309c3ad28c42",
+        "binding_hash": "ccc35ac82922ba57723c278eecb0f85da62a3aab2c773cfcefc5635f3217666c",
+        "code_hash": "7005901c5fa92eb840683c1ecb4e1cb77e8fcada0950ddbee28add04608d23a4",
+        "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+        "profile_hash": "ad3f1a0de015b1b9726e83fa08bd8ab8220afe809d9d61730f9d2970c82147b5",
+        "proposal_hash": "92e27c4b1c6c62080bae975e3dd8a3b890dc28c2c9aa8eac7ef9fea8cfab05ec",
+        "schema_version": "supported-comparison-qualification-v1",
+        "settings_hash": "064aced8fc6d23307999af5a7e4c0916e2c12707f57b3080ecd4198c54af2f00"
+      },
+      {
+        "arm": "single_variant",
+        "attempt_id": "3dd9654b48c98953b13769eaae5ed144",
+        "binding_hash": "349ad9b71642cc6a600b59d4aefa872b02c5a16d4c9d1ba9fac0fd8e4d465207",
+        "code_hash": "7005901c5fa92eb840683c1ecb4e1cb77e8fcada0950ddbee28add04608d23a4",
+        "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+        "profile_hash": "4b902958c572d95c7294f19568cd9af114e65042dc24549651baadf5fe048ac6",
+        "proposal_hash": "92e27c4b1c6c62080bae975e3dd8a3b890dc28c2c9aa8eac7ef9fea8cfab05ec",
+        "schema_version": "supported-comparison-qualification-v1",
+        "settings_hash": "064aced8fc6d23307999af5a7e4c0916e2c12707f57b3080ecd4198c54af2f00"
+      }
+    ],
+    "settings": {
+      "data_dir": "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/data",
+      "expected_model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "model_endpoint": "http://127.0.0.1:11434",
+      "model_tag": "qwen3:4b-instruct-2507-q4_K_M"
+    }
+  },
+  "declaration_sha256": "66043185d48da51da765bb1d9d5503169bbacc9830950ec5da4cbba0aaa1906e",
+  "first_fixture_failure": "7 failed,20 passed: protocol defaults incomplete and expected error name too narrow; corrected fixture records/assertion, not native criteria",
+  "first_passive_failure_retained": {
+    "blocked_effect": "sqlite3.connect",
+    "cause": "_checked_index uses Store.get_manifest; audit hook raised before connection",
+    "consumed_attempts": 0,
+    "database_opened": false,
+    "model_requests": 0,
+    "source_and_installed": "failed"
+  },
+  "human_source_scientific_acceptance": false,
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "native_model_requests": 0,
+  "parent_application_verification": "T100: 2403 default cases in three disjoint partitions and 10 UI cases; not rerun for checkout-only operator",
+  "passive": {
+    "current_bindings_profiles_assets_source_index_verified": true,
+    "database_network_model_requests": 0,
+    "declaration_sha256": "66043185d48da51da765bb1d9d5503169bbacc9830950ec5da4cbba0aaa1906e",
+    "fixed_default_single_blocked": true,
+    "forbidden_effects": [],
+    "fresh_native_wires_verified": 36,
+    "historical_operators_reject_changed_source": true,
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "operator_sha256": "376214aba14c913614a9c9c5cfe9a1bf760d1be564f782b6e086deb1ed5c866e",
+    "prior_pins_preserved": 2806,
+    "protocol_sha256": "2ef61fbe930dbba4241a7e0ed594ed3eea40a536683a8cde587ff8ff2280d53c",
+    "registered_selection_verified": true,
+    "source_hash": "7005901c5fa92eb840683c1ecb4e1cb77e8fcada0950ddbee28add04608d23a4",
+    "status": "native_declaration_valid_not_executed"
+  },
+  "passive_source_installed_equal": true,
+  "prior_pins_preserved": 2806,
+  "recorded_on": "2026-11-08",
+  "source_hash": "7005901c5fa92eb840683c1ecb4e1cb77e8fcada0950ddbee28add04608d23a4",
+  "standard_checks": {
+    "format": "401 files already formatted",
+    "mypy": "Success: no issues found in 69 source files",
+    "ruff": "All checks passed!"
+  },
+  "status": "selection_aware_protocol_and_native_operator_verified_not_executed",
+  "trials_comparison_public_activation": false,
+  "workflows_push_release": false
+}
