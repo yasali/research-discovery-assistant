@@ -1,0 +1,101 @@
+{
+  "activation_comparison_acquisition_provider_switch_workflow_push_release": false,
+  "actual_model_source_metadata_requests": 0,
+  "application_or_default_prompt_changes": 0,
+  "artifacts": {
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/docs/fixed-policy-proposal-design.md": "a9a7ef39b2e5c0654e0c931fc29c9e0737892623f48d9c6e5d857e19ec5f48a7",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/docs/fixed-policy-proposal.md": "d573688eee49fbee51bdcc6bcdd7ded6caf5ec8f46e70ca1480cbabc9e27230e",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/affected-tests.log": "3c2634b09db985b636314f54868e8988dcdc7134f81393dff3c2891f2bf24620",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/basis-reference.json": "d1555d36fb6dc97805d87367c052e11d80cca4946d7603f1ce7a68549f88d238",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/basis.json": "b2f720ab423a5096700621418ec70bf7509216da228db1add93e27481b4b9091",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/candidate-wire.json": "a2098a30e33b8c294c4e5d333c2baa752035f5f0d7d6a1858508cbcaa59295fc",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/check_passive.py": "65a60e69e40ba09ef6f603145328db8e1da5efaf974cc39390cb3872907f9066",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/continuation.json": "6b70a13d3d29c9af29b773e6affd51e876a04787192c7708f4e111f02754d2a9",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/control-wire.json": "0b2dffa751d19ddcc732dd8ed4202c8baf806e87b742b61a3263209037946aab",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/final-ruff-fix.log": "4217991c79b2a381e6d809b8b6bc2438596ea85f6667e292db5416b4eb7d3f6d",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/first-ruff.log": "c439d447b478f933d16cc1771e5abd999dd84d14b8761afea27385d23a77cda3",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/first-tests.log": "4a20024b93d860497d960a40146c9f6c038960d28bbf94143965bd1a11297efa",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/format.log": "20a82fd730dc990355ad53096b7819b571a393eb1524bddb3f70bb7332464c77",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/mypy.log": "a734d82216576d140b6330546b1d6097a6ff28ab45d0a3f71bb6f364fa137aba",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/passive-installed.json": "7e473f8dd63e959c934fb7eed139362e12a3ee388978c398bbac97479c942db6",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/passive-installed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/passive-source.json": "7e473f8dd63e959c934fb7eed139362e12a3ee388978c398bbac97479c942db6",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/passive-source.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/prepare_basis.py": "be4bf7cb83219d271bc8601329a0cd80968bf19c6aad11c3690afa9f4f8fdf8c",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/prior-pins.json": "ea4af3562b8e13d0b78220cea2da72621c1899d0256d3b56d10b8cb3b8c1d9da",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/proposal.json": "f23bd2b8177c2c7b83154564ae9cb5cf96073f56399261e7d34b1bdd3c7fbe43",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/record_proposal.py": "8679de12e96bd70022ed483abc6d57c171f0e619125e7646e4ba02817b677863",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/tasks-before.md": "5760eb9a77056fd3dfd9e6ee83c4b87a27a00448b8a61e4e28163ef4ce5b026a",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/tests-before.log": "9d274019ff213b6ed828a9a4f54de48b43791448ff08fed393a1789aa1ed3532",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-proposal/20261108-v1/write_proposal_note.py": "e54ebd78daf32c57b2edb439fe8a0784d4192521266ef1fd99f147f860d40761",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/scripts/prepare_fixed_policy_proposal.py": "1b13bf95eb1454521755f81e2f332924029b9ec7483b10140130ea3fc95e6829",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/tests/integration/test_fixed_policy_proposal.py": "52151592e68ab0046ee56f7f7e3d248e9390e884ae49414aac6401e510829d94"
+  },
+  "before_code_failure": "One import/help failure and fixture import errors because preparer did not yet exist; retained in tests-before.log",
+  "candidate_input_estimate": 4194,
+  "candidate_qualified_or_generation_authorized": false,
+  "candidate_sha256": "a2098a30e33b8c294c4e5d333c2baa752035f5f0d7d6a1858508cbcaa59295fc",
+  "changed_paths": [
+    "messages.0.content"
+  ],
+  "checkpoint": "T106",
+  "continuation": {
+    "context": {
+      "path": "docs/selected-report-source-review.md",
+      "sha256": "e7433ef5df76260cc18f8ee8bffbd6fca5333529bd8081d76370cf6cf28747e2"
+    },
+    "draft": {
+      "path": "experiments/investigate-selected-review/20261108-v1/draft.json",
+      "sha256": "c0dc1c593d8f4ba7aac9bc0bc11f6184267a6d97ac4524537cab71523aa16664"
+    },
+    "generation_authorized": false,
+    "schema_version": "fixed-policy-continuation-v1",
+    "scope": "offline_proposal_preparation",
+    "semantic_verdict": "not_explicitly_stated",
+    "source_quote_hashes": [
+      "905ccf4e7a044de70736a06f17638970a679dae5c503f1ab7fc00ffb20003f82"
+    ],
+    "user_message": "appprove n continue"
+  },
+  "control_input_estimate": 4138,
+  "control_sha256": "0b2dffa751d19ddcc732dd8ed4202c8baf806e87b742b61a3263209037946aab",
+  "count_label": "local_schema_guard_estimate_not_provider_usage_or_candidate_qualification",
+  "counting_exact": false,
+  "current_packet_contract_rejects_candidate": true,
+  "forbidden_effects": [],
+  "human_source_scientific_learning_acceptance": false,
+  "input_estimate_delta": 56,
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "new_roots_or_attempt_ids": 0,
+  "original_model_or_trial_outcomes_changed": false,
+  "original_unreviewed_draft_and_pending_record_preserved": true,
+  "policy_addition": " When supplied passages support a limited finding, include that finding with its supplied passage IDs before listing missing context. Missing dimensions do not preclude a narrower supported finding. If no supported finding is possible, return insufficient with explicit gaps. Never invent claims or values merely to satisfy this instruction.",
+  "prior_pins_preserved": 3229,
+  "proposal_sha256": "f23bd2b8177c2c7b83154564ae9cb5cf96073f56399261e7d34b1bdd3c7fbe43",
+  "recorded_on": "2026-11-08",
+  "requested_output_tokens": 2048,
+  "root_limits": {
+    "deadline_seconds": 120.0,
+    "max_input_tokens": 20000,
+    "max_model_calls": 10,
+    "max_output_tokens": 4000,
+    "max_retries_per_operation": 1,
+    "max_tool_attempts": 12,
+    "tool_timeout_seconds": 10.0
+  },
+  "software_checks": {
+    "affected_tests": {
+      "passed": 43,
+      "seconds": 142.31
+    },
+    "format": "418 files already formatted",
+    "mypy": "Success: no issues found in 69 source files",
+    "ruff": "All checks passed!"
+  },
+  "source_hash": "7005901c5fa92eb840683c1ecb4e1cb77e8fcada0950ddbee28add04608d23a4",
+  "source_installed_equal": true,
+  "specific_semantic_verdict": "not_explicitly_stated",
+  "status": "offline_one_variable_policy_proposal_verified_not_executable",
+  "wire_context_tokens": 24000
+}

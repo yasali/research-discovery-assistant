@@ -1462,3 +1462,24 @@ failed/unstarted outcomes remain unchanged. No application/lock/schema/gate chan
 tuning, new attempt, activation/comparison or human/source/scientific/learning acceptance.
 [Worksheet](../../docs/selected-report-source-review.md);
 [evidence](../../docs/evidence/investigate/selected-report-review.md).
+
+## Phase 39: Offline one-variable Fixed policy proposal
+
+The user approved continuation after the concrete T105 worksheet. Record the precise instruction
+against that context without inventing personal audit, scientific/learning acceptance or an
+unstated semantic verdict. Follow the [bounded proposal design](../../docs/fixed-policy-proposal-design.md).
+
+- [x] T106 [US1/US2] Implement and fixture-verify a passive checkout-only Fixed report-policy proposal preparer. Bind the original selected bundle/draft/worksheet, a narrowly scoped exact-wording continuation receipt and current app/lock/settings/counter profile. Preserve original wire bytes as control; derive a generic candidate with only the system-message addition, with no answer/quote/source-specific cue and no changed schema/request/evidence/options/ceilings. Verify conservative local counts/control identity and original context/input/output limits, then demonstrate current PackedEvidence rejects the candidate. Reject malformed/coerced/extra authority fields, unsafe or changed refs, quote/context linkage errors and scope inflation. Import/help/prepare must have zero writes/DB/network/provisioning/model IO. Preserve all original assets/pins/database bytes, failures/unstarted outcomes and app/lock/native/operator/declaration bytes. Produce guarded source/installed-equal artifacts and a concrete non-execution proposal; run meaningful local checks and commit. No attempt ID, execute/retry/repair/replacement, actual prompt tuning, model-quality/human/scientific acceptance, activation/comparison/acquisition/workflow/push/release. Per INV-001/010–015, Constitution I–V, T104/T105 and plan phases7/8 (partial, HIGH; first bounded contract).
+
+T106 checkpoint —8 November 2026: strict offline Fixed policy preparer and concrete paired
+wire proposal implemented. All 43 affected cases, including 20 new cases, plus Ruff/format/mypy
+pass. Source/installed guarded outputs agree on one system-content delta and conservative
+4138/4194 estimates (+56); original output/context/root limits fit.
+Current packet validation rejects the candidate. User's exact continuation wording is recorded
+for offline preparation without claiming a personal audit or unstated semantic verdict. All 3,229
+prior pins/current database bytes, unreviewed draft/pending record and failed/unstarted outcomes
+remain unchanged. No app/lock/default prompt/schema/gate change, new attempt, model/source IO,
+execution, tuning, qualification, activation/comparison or scientific/learning acceptance.
+Future actual action needs versioned private packet/runtime/qualification, source-review basis
+and a separate bounded declaration. [Proposal](../../docs/fixed-policy-proposal.md);
+[evidence](../../docs/evidence/investigate/fixed-policy-proposal.md).
