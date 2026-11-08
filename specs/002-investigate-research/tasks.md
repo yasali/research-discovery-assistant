@@ -1504,3 +1504,20 @@ dispatch and perform no reservation. No app/lock/default/agent/native/gate chang
 model/source IO, qualification, tuning or semantic/scientific/learning acceptance. A dedicated
 qualified execution bridge remains separate work.
 [Evidence](../../docs/evidence/investigate/fixed-policy-runtime-contract.md).
+
+## Phase 41: Private policy protocol producer
+
+Follow the [bounded qualification design](../../docs/fixed-policy-qualification-design.md).
+
+- [x] T108 [US1/US2] Implement and fixture-verify an executable checkout-only private policy protocol producer and independent query-only verifier, with strict concrete declaration, public positive/empty-passage cases, original owned ledger/clocks, sequential control/candidate reservations, pinned transport/identity, safe public observations and preserved known/unknown usage on every failure. Deny replay/resume/retry, changed inputs, fixture-to-actual impersonation and any research execution grant from this protocol. Import/help/check stay passive; preserve all old pins, app/lock/central database and failed/unstarted outcomes. Verify local standard checks and source/installed parity, record actual evidence and commit the software/declaration before actual model IO. Per INV-001/007–015, Constitution I–V and T107 (partial, HIGH; first bounded contract).
+- [ ] T109 [US1/US2] After T108 verification/commit and matching existing local-service metadata, execute its separately declared public synthetic protocol qualification once, at most two roots/four model calls, stopping first unsuccessful gate. Independently audit original ledgers, clocks, safe outputs, charges and unstarted stages; preserve failures without criterion changes, retry or replacement. Record actual protocol evidence separately from research quality and human/source/scientific/learning acceptance. No research calibration or public activation. [depends T108]
+
+T108 checkpoint —8 November 2026: executable private public-protocol producer and independent
+query-only verifier implemented. All 86 affected checks (30 new) and Ruff/format/mypy pass.
+Source/isolated-installed passive outputs agree with zero forbidden effects and 3,285 prior
+pins/central database unchanged. Concrete two-root/four-call declaration prepared but unconsumed;
+sequential original reservations, strict clocks/ownership/identity and known/unknown charges are
+verified under failure, cancellation and tampering. No fixture/legacy/research grant, app/default/
+lock change, actual model IO or research/human/source/scientific acceptance. Commit this software
+and declaration before the separately recorded actual protocol run.
+[Evidence](../../docs/evidence/investigate/fixed-policy-qualification-software.md).

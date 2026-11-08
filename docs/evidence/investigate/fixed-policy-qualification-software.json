@@ -1,0 +1,81 @@
+{
+  "actual_model_requests": 0,
+  "actual_roots_created": 0,
+  "application_or_default_changes": 0,
+  "artifacts": {
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/configs/fixed-policy-protocol-run.json": "acfafe2cb95aa31ed4636eb16caccfe6f687e18375bdbb091bb235c837ca5266",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/docs/fixed-policy-qualification-design.md": "0c96fa6a5f40a2b25c91bfba0944f14e96a70aa5dbff2dca4f2a70bb4f13aa5e",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/docs/fixed-policy-qualification.md": "dd66c73dd466c771537f97b064bcd48ebe9592d343f7396186050a85cb3db876",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/affected-tests.log": "3b31e912a38eb3a0bd0ec4f68bb57d5eaf9434bd9ba4b25959993438f4c5ba73",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/before-code.log": "32c85bdb967e8a638819b147c7ba19ceeceac507b2cd4e08dd9a927e00349697",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/cli-check.json": "d79d6e388e8abcfec6b9f42cee1a725a66142b4568f3f26c85aee75bf21e0ac1",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/cli-check.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/development-lint.log": "f49e445d366d21042c39770fc37c5856510514a2a4d24000712bafe0397c68b2",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/development-lint2.log": "66e4fa79f16baded899fe79cdefdc43ea80ee2a00d97281961ba6df85d0489a6",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/development-lint3.log": "db3966a9e3ebcdcec3898d4881905be7334607a35f5751a5629e9749d3fd799b",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/expanded-tests.log": "95a90e6ff1ed16842a9dafac437b6a7d0ed0c90c681716d9d0b0bd901a8b2439",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/first-code.log": "27659ee9be1b2e0ea3d2819ac97836316d544f4dee044a5bc5923d27e65c1b3e",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/format-final.log": "b6b75aae2c03f7934053a4332e6ce62338e83fa997752b3f79909910db9b9202",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/format.log": "b6b75aae2c03f7934053a4332e6ce62338e83fa997752b3f79909910db9b9202",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/independent-audit-development.log": "4684bf6f50744d9189c0b08752d05f58b98f33a070a71e4880bbe9279511b460",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/mypy-final.log": "a734d82216576d140b6330546b1d6097a6ff28ab45d0a3f71bb6f364fa137aba",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/mypy.log": "a734d82216576d140b6330546b1d6097a6ff28ab45d0a3f71bb6f364fa137aba",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/new-tests-final.log": "34509de89f5dba4a26c6ee1d5d4c9d27b9ae00a9f3699956f6bfcef39a4b0e9d",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/passive-installed.json": "1ae04bcff90f7e4d77a1b1c5548b805e8d2ee253047b4702b970f31bf18790e4",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/passive-installed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/passive-source.json": "1ae04bcff90f7e4d77a1b1c5548b805e8d2ee253047b4702b970f31bf18790e4",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/passive-source.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/passive.py": "710ac6a4d83b5b6bdfc94f22e8e3b514ccbd19b4c9da130244cac6b47fbc7f97",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/preparation.json": "bdefacb95433e181d9a329308b6e6f3d9ae7dda1fa8b259bc33b3070c2f19c9c",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/preparation.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/prepare_declaration.py": "e3141ac12c7f5db670069f6ade4b76aa8bd2dc29431f0b9461aedadb1fdfeb1f",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/prior-pins.json": "ea1cb41322567b4294e319c54451e7f9df0402927a161b1208ed64bb06eefad2",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/record_software.py": "028044e15841483e31bfa74417c0ab1d6166c5d8057fede274944c87eb52459b",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/related-tests-final.log": "f7b47a5b7ef2473ac636c840199562d244130462e2133d28cb5bd9c691a27f81",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/ruff-final.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/ruff.log": "24fae669b9054a29d7e4a0bd2702a4d843b0b5a607fc9b820b88f006aa0d4a0c",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/investigate-fixed-policy-qualification/20261108-v1/second-code.log": "41b95ce5ed024643a8f4f376d4ac98be37fe78024a741b72af052ee965e0ef89",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/scripts/fixed_policy_qualification.py": "31b4a799ce88400f50310dc94ae520f00e4b669b2ba92786bf36941deb3928e4",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/tests/integration/test_fixed_policy_qualification.py": "05d1224261d1a0739ca591258fb992af60a8ca8aec401c444dfbc0732b901b6d"
+  },
+  "checkpoint": "T108",
+  "checks": {
+    "format-final": "428 files already formatted",
+    "mypy-final": "Success: no issues found in 69 source files",
+    "new-tests-final": {
+      "passed": 30,
+      "seconds": 40.1
+    },
+    "related-tests-final": {
+      "passed": 56,
+      "seconds": 197.68
+    },
+    "ruff-final": "All checks passed!"
+  },
+  "code_hash": "7005901c5fa92eb840683c1ecb4e1cb77e8fcada0950ddbee28add04608d23a4",
+  "consistency_review": {
+    "active_feature": "002-investigate-research",
+    "budgets": "Same original per-root limits; two calls sequentially settled, no retry or widened allocation.",
+    "contracts": "T107 packet boundary unchanged; T108 admits only host-authored public protocol, not captured research bundles.",
+    "evidence": "30 new producer/audit cases; existing packet/proposal regressions and local static checks. Fixture results do not supply an actual proof.",
+    "scope": "No public/default/provider/source/release transition; T104/T096 failed outcomes and unstarted agents unchanged."
+  },
+  "development_failures_retained": [
+    "Before-code absent-module failure.",
+    "First producer used model-only canonical_json on dictionaries; replaced with strict JSON encoding.",
+    "Independent audit initially expected only task transitions; corrected to require the existing original reserve/identity/reconciliation events too.",
+    "Interrupted combined run retained; final new and related partitions completed separately.",
+    "Development lint errors corrected before final checks."
+  ],
+  "fixture_to_actual_grant": false,
+  "forbidden_passive_effects": [],
+  "human_source_scientific_learning_acceptance": false,
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "prior_pins_preserved": 3285,
+  "recorded_on": "2026-11-08",
+  "research_execution_authorized": false,
+  "scope": "540ec1ef4c89b1fa12acf2ed3f814f921d50043b803f5f8f3683f9f4a940ed2c",
+  "source_installed_passive_equal": true,
+  "status": "executable_public_synthetic_policy_protocol_producer_fixture_verified",
+  "total_affected_checks": 86
+}
