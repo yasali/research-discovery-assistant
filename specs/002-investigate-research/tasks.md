@@ -1483,3 +1483,24 @@ execution, tuning, qualification, activation/comparison or scientific/learning a
 Future actual action needs versioned private packet/runtime/qualification, source-review basis
 and a separate bounded declaration. [Proposal](../../docs/fixed-policy-proposal.md);
 [evidence](../../docs/evidence/investigate/fixed-policy-proposal.md).
+
+## Phase 40: Versioned private Fixed policy contract
+
+The user approved the next private runtime step after T106. Follow the
+[contract design](../../docs/fixed-policy-runtime-design.md). This foundation supplies no model
+execution bridge or qualification and does not reinterpret old failed/unstarted outcomes.
+
+- [x] T107 [US1/US2] Implement and fixture-verify separate strict private policy binding/runtime identity/packet/pair records and pure sequential root-budget admission. Rebuild source-equivalent control/candidate packets with an explicit fresh producer, exact generic policy, one system-content delta, current conservative counts and original ceilings. Preserve default PackedEvidence validation, app/lock, agent/native/default wires and original receipts; reject all private/candidate records at the old packet boundary. Deny changed binding/root/request/context/profile/wire, captured-producer replay, duplicate/out-of-order stage, unknown/unsettled usage, cancellation/expired or changed original deadline and insufficient cumulative input/output/context. Output admission forecasts with dispatch=false; legacy/fixture/dictionary passed markers cannot open a model bridge. Verify deterministic source/installed-equal zero-effect previews with explicit non-executing preview identities/relative clock, all prior pins/database unchanged, local checks and a bounded consistency review; commit actual evidence. No actual root/attempt/model IO, new qualification, retry/repair/replacement, default/schema/gate change, semantic/source/scientific/learning acceptance, public activation/comparison/acquisition/workflow/push/release. Per INV-001/007–015, Constitution I–V and T106 (partial, HIGH; first bounded contract).
+
+T107 checkpoint —8 November 2026: separate versioned private packets/identity and pure
+sequential root-budget contract implemented. All 79 affected cases, including 36 new cases,
+plus Ruff/format/mypy pass. Source/installed zero-effect previews agree with explicit fresh
+producer/relative example clock, conservative 4113/4169 counts and 3,259 prior
+pins/database bytes unchanged. Captured root not replayed; default validator rejects both new
+envelopes and unwrapped candidate. Original deadline/ownership/context, 20k input/4k output/120s
+and strict sequential settlement/capacity checks retain original limits without 4096 up-front
+output or retry/widening. Legacy/passed markers cannot grant execution; all forecasts deny
+dispatch and perform no reservation. No app/lock/default/agent/native/gate change, actual root,
+model/source IO, qualification, tuning or semantic/scientific/learning acceptance. A dedicated
+qualified execution bridge remains separate work.
+[Evidence](../../docs/evidence/investigate/fixed-policy-runtime-contract.md).
