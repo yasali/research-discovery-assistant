@@ -1,0 +1,22 @@
+{
+  "checkpoint": "MEM-T004",
+  "date": "2026-11-09",
+  "tests_passed": 8,
+  "application_code_change": false,
+  "coverage": [
+    "admission wins before edit/delete/purge across spawned processes",
+    "edit/delete/purge wins before admission",
+    "unchanged original task/request/ceilings/history after later mutation",
+    "no stale task or root artifact",
+    "same deleted literal remains valid as explicit input without any inherited origins",
+    "DB inode survives all races"
+  ],
+  "actual_model_source_io": 0,
+  "human_acceptance": false,
+  "artifacts": {
+    "tests/recovery/test_preference_admission_races.py": "d36af276f0d9310b88876bc5c01cec676a58bf1a2c73f0ef07ad780b9531f130",
+    "experiments/personal-races/20261109-v1/tests.log": "c2e0f698d56a6e0fb0ae4214c7d8c07a235ef04a925011ff69d19f6066542bc7",
+    "experiments/personal-races/20261109-v1/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "experiments/personal-races/20261109-v1/format.log": "34911eb3ae9aca5070a60e0a8f800f2a3c1ffb6f112ff3d5bafbbeafab830253"
+  }
+}
