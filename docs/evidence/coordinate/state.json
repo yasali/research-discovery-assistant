@@ -1,0 +1,48 @@
+{
+  "actual_model_source_IO": 0,
+  "actual_qualification": false,
+  "affected_tests": 77,
+  "artifacts": {
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-state/20261109-v1/affected-tests.log": "2d096280ab89cb647f1e5392716a4edf6a0a97ad0d58830d5350b5055e5cefda",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-state/20261109-v1/before-code.log": "335aeed3dbf631b5c800a301f34c7ae16e24fffe4fba7f4c8ececddb671c9507",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-state/20261109-v1/development-lint.log": "08302d2cf868417ffaaa065b2b3a640381925164c60491f97478cfeb0414ae43",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-state/20261109-v1/development-lint2.log": "3590c1221f200e1fd05558b9105883b64d5808d3f704421771cd8cc2b02b129d",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-state/20261109-v1/development-lint3.log": "8f57f9a63c854ad9f20fa4c6dd95a9f6242737687ae95063216ac110f9ab829b",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-state/20261109-v1/first-code.log": "27ef588bb959c7439197e5d6ea705e0d702a3299339f1be3e1002f99e16b07d0",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-state/20261109-v1/format.log": "457cf6815538c245b9087970795ced56c93f293296ac4e019fb63affb6a0a538",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-state/20261109-v1/mypy.log": "34c29026a4985e207be3fa0ca6bcbdd59f07078ca6ce6db8c3b8438bf135169c",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-state/20261109-v1/record.py": "6e38476733a9af0189785d3bd26b161bdfdc2c972b39b426e654e45bcc00f248",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-state/20261109-v1/ruff-final.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-state/20261109-v1/ruff.log": "e2ccd1209a0343842725b6f27d948500375ffa8e8cd09183721c854021a86b72",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-state/20261109-v1/tests-final.log": "a1503459f98363bf43ef1c2f236a1886263a23945dea56ec273344db8cce6a39",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/src/research_assistant/contracts.py": "aa7b6c61243b4a43398510a1890bbf4cdf494740785b651d93eaf58b8a4eb00d",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/src/research_assistant/coordinate_state.py": "dff69e16ff8ee408170c2c219691d6509e7f91a4829d1d9701dd441ae746bb8d",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/tests/recovery/test_coordinate_state.py": "5c6e2a8e51ebd29474aaa7b464663af12354769a20e306057a7e10cbc2906ef7"
+  },
+  "checkpoint": "COO-T002",
+  "coverage": [
+    "constructor passivity",
+    "original root/deadline/code/owner",
+    "private slot isolation",
+    "serialized expected-pointer CAS",
+    "threaded sibling updates",
+    "completed reuse",
+    "orphan refusal",
+    "reserved/uncertain/unmatched refusal",
+    "rehashed cross-worker slot swap",
+    "post-write deadline rollback",
+    "terminal phase ordering"
+  ],
+  "legacy_schema_fingerprints_unchanged": 8,
+  "main_app_or_proof_changed": false,
+  "new_legacy_fields_or_migration": false,
+  "new_state_cases": 17,
+  "recorded_on": "2026-11-09",
+  "root_support_change": "Only added the single/coordinate-v1 property pair; unchanged TaskRecord fields/schema.",
+  "standard_checks": {
+    "format": "456 files already formatted",
+    "mypy": "Success: no issues found in 71 source files",
+    "ruff-final": "All checks passed!"
+  },
+  "status": "host_worker_state_and_parent_CAS_verified"
+}

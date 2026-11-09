@@ -416,6 +416,7 @@ class TaskRecord(Record):
             ("fixed", "fixed-v1"),
             ("single", "single-v1"),
             ("single", "single-scoped-v1"),
+            ("single", "coordinate-v1"),
         }
 
     @field_validator("created_at", "deadline_at")
