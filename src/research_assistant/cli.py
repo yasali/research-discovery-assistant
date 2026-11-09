@@ -154,6 +154,11 @@ def parser() -> argparse.ArgumentParser:
         if name == "export":
             command.add_argument("--format", choices=("markdown", "bundle"), default="markdown")
             command.add_argument("--output", type=Path)
+    mcp_command = commands.add_parser(
+        "mcp", help="Host-bound read-only frozen stdio protocol session"
+    )
+    mcp_command.add_argument("--corpus", required=True)
+    mcp_command.add_argument("--settings", type=Path)
     serve = commands.add_parser("serve", help="Serve the local search and evidence interface")
     serve.add_argument("--port", type=int, default=8002)
     text_import = commands.add_parser("import-text", help="Import explicitly permitted BioC text")
@@ -232,8 +237,11 @@ def parser() -> argparse.ArgumentParser:
     agent_smoke.add_argument("--capability-plan", type=Path, default=default_capability_plan())
     agent_smoke.add_argument("--policy", type=Path, default=default_agent_policy())
     run = commands.add_parser("run", help="Run one recorded comparison in an available mode")
-    run.add_argument("--query", required=True)
-    run.add_argument("--corpus", required=True)
+    request_source = run.add_mutually_exclusive_group(required=True)
+    request_source.add_argument("--query", help="New exact research question")
+    request_source.add_argument("--task", help="Execute an existing owned queued original root")
+    run.add_argument("--corpus")
+    run.add_argument("--workers", type=int, choices=(1, 2, 3), help="New Coordinate request only")
     run.add_argument(
         "--paper",
         action="append",
@@ -242,9 +250,9 @@ def parser() -> argparse.ArgumentParser:
     )
     run.add_argument(
         "--mode",
-        choices=("fixed", "single"),
+        choices=("fixed", "single", "coordinate", "coordinated"),
         default="fixed",
-        help="Single execution remains blocked pending actual-agent acceptance",
+        help="Agent modes require their current readiness proofs; coordinated is a CLI alias",
     )
     run.add_argument("--full-text-only", action="store_true")
     run.add_argument("--year-from", type=int)
@@ -314,7 +322,30 @@ def parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    arguments = parser().parse_args(argv)
+    command_parser = parser()
+    arguments = command_parser.parse_args(argv)
+    if arguments.command == "run":
+        if arguments.task and (
+            arguments.corpus is not None
+            or arguments.paper
+            or arguments.year_from is not None
+            or arguments.year_to is not None
+            or arguments.full_text_only
+            or arguments.workers is not None
+        ):
+            command_parser.error(
+                "--task preserves its original request; no new request fields are allowed"
+            )
+        if arguments.query is not None and arguments.corpus is None:
+            command_parser.error("--query requires --corpus")
+        if arguments.workers is not None and arguments.mode not in {"coordinate", "coordinated"}:
+            command_parser.error("--workers requires Coordinate mode")
+        if arguments.paper and arguments.mode in {"coordinate", "coordinated"}:
+            command_parser.error("Explicit papers require Fixed mode")
+    if arguments.command == "mcp":
+        from research_assistant.mcp_cli import execute
+
+        return execute(arguments)
     if arguments.command == "personal":
         from research_assistant.personal_cli import execute
 
@@ -680,29 +711,74 @@ def _task_command(arguments: argparse.Namespace, settings: Settings) -> int:
             )
             return 0
         if arguments.command == "run":
-            selection = {"paper_ids": tuple(arguments.paper)} if arguments.paper else {}
-            request = validate_research_request(
-                {
-                    "question": arguments.query,
-                    "corpus_id": arguments.corpus,
-                    "mode": arguments.mode,
-                    **selection,
-                    "filters": ResearchFilters(
-                        year_from=arguments.year_from,
-                        year_to=arguments.year_to,
-                        full_text_only=arguments.full_text_only,
-                    ),
-                }
-            )
+            from research_assistant.coordinate_api import CoordinateService
+            from research_assistant.coordinate_contracts import CoordinateSubmission
             from research_assistant.retention import ReportRetentionService
 
-            task = runner.create_task(
-                request,
-                owner,
-                on_admit=ReportRetentionService(settings.data_dir, runner.store).public_admission,
-            )
+            mode = "coordinate" if arguments.mode == "coordinated" else arguments.mode
+            coordinated = CoordinateService(settings)
+            if arguments.task is not None:
+                task = runner.store.get_task(arguments.task, owner)
+                original_mode = (
+                    "coordinate" if task.workflow_version == "coordinate-v1" else task.request.mode
+                )
+                if mode != original_mode:
+                    raise StorageError("task_mode_mismatch")
+                if task.status != "queued":
+                    raise StorageError("task_inactive")
+                context = task.execution_context
+                if context is None or (context.code_hash, context.lock_hash) != (
+                    runner.code_hash,
+                    runner.lock_hash,
+                ):
+                    raise StorageError("checkpoint_incompatible")
+                if context.evaluation is not None:
+                    raise StorageError("evaluation_task_requires_evaluator")
+            elif mode == "coordinate":
+                task = coordinated.create(
+                    CoordinateSubmission(
+                        question=arguments.query,
+                        corpus_id=arguments.corpus,
+                        worker_count=arguments.workers or 2,
+                        filters=ResearchFilters(
+                            year_from=arguments.year_from,
+                            year_to=arguments.year_to,
+                            full_text_only=arguments.full_text_only,
+                        ),
+                    ),
+                    owner,
+                    on_admit=ReportRetentionService(
+                        settings.data_dir, runner.store
+                    ).public_admission,
+                )
+            else:
+                selection = {"paper_ids": tuple(arguments.paper)} if arguments.paper else {}
+                request = validate_research_request(
+                    {
+                        "question": arguments.query,
+                        "corpus_id": arguments.corpus,
+                        "mode": mode,
+                        **selection,
+                        "filters": ResearchFilters(
+                            year_from=arguments.year_from,
+                            year_to=arguments.year_to,
+                            full_text_only=arguments.full_text_only,
+                        ),
+                    }
+                )
+                task = runner.create_task(
+                    request,
+                    owner,
+                    on_admit=ReportRetentionService(
+                        settings.data_dir, runner.store
+                    ).public_admission,
+                )
             task_id = task.task_id
-            report = asyncio.run(runner.execute(task_id, owner))
+            report = (
+                asyncio.run(coordinated.execute(task_id, owner)).report
+                if mode == "coordinate"
+                else (asyncio.run(runner.execute(task_id, owner)))
+            )
             print(report.model_dump_json())
             return 1 if report.status == "failed" else 0
         task_id = arguments.run

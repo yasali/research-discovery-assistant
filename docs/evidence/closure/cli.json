@@ -1,0 +1,28 @@
+{
+  "checkpoint": "INV-T115",
+  "date": "2026-11-09",
+  "evidence_kind": "agent_run_software",
+  "code_hash": "40c2880f59e9d8c4b68317052f6dbffc15389785d5157b318668b74e61fb72f6",
+  "lock_hash": "5000f58dbf2bff2ebdbc81256d2b112e522dc51b6915d03972ad60e27dfe388d",
+  "python_checks": {
+    "passed": 99,
+    "seconds": 31.29
+  },
+  "ruff": "passed",
+  "format": "511 files already formatted",
+  "mypy": "84 source files passed",
+  "logs": {
+    "format.log": "295d3c321e8910e248840498db4b2990f6993aeed430f930aa13837d2585c3c0",
+    "corrected-code.log": "442f29c357902833f50690ce34289643dac8f715f52f5558c9d91dfc094cc6cc",
+    "development-ruff.log": "a3b0051beb256f61bab1cc84ecc5c42b45f87603c655f4db5733627dd37099e3",
+    "first-code.log": "4e917a0e78b139b4c1edfdf71d88aebe308c54b6e0e0e5baf61d2769069421d3",
+    "ruff-development.log": "03ce747f1fdcb6c99cc455ff9248d18c6c9f80dec6de106db0cf0aabe536bb37",
+    "verified.log": "d441ac85569a89f57ef934a11d71ed511936b78916619d5e6255a8e5fcb8a1f3",
+    "mypy.log": "58041ca0a5f16e793351345586a35e4159cdce61347fdae24588b96f9800b296",
+    "ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "affected.log": "9e73e065ce26637c5817aa38c2da5f4842e5b8f02352ac361f43fbb687f0728f",
+    "before-code.log": "4780fd4a7d4e5f991109ecc143558a9a09eacefa9e0732e1b2a9fbedbaab0328"
+  },
+  "actual_model_run": false,
+  "human_or_scientific_acceptance": false
+}
