@@ -1,0 +1,98 @@
+{
+  "scope_hash": "f27f9edc180da0de899ac9712b9f9eae986e543c95eff66b09a79465a04f30e9",
+  "code_hash": "fb68cd22fe4985a047952baf705fa176d9f37ab256ef212992915c53b8639709",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "declaration_commit": "1729c08",
+  "status": "passed",
+  "started_at": null,
+  "finished_at": "2026-11-09T20:42:21.846687+00:00",
+  "phases": [
+    {
+      "name": "counter",
+      "status": "passed",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 14849,
+        "model_calls": 5,
+        "output_tokens": 70,
+        "tool_attempts": 0,
+        "unresolved": 0
+      },
+      "journal_roots": 1,
+      "criteria": null
+    },
+    {
+      "name": "native_research",
+      "status": "passed",
+      "usage": {
+        "input_tokens": 37492,
+        "model_calls": 10,
+        "output_tokens": 393,
+        "tool_attempts": 9,
+        "unresolved": 0
+      },
+      "journal_roots": 10,
+      "criteria": null
+    },
+    {
+      "name": "native_synthesis",
+      "status": "passed",
+      "usage": {
+        "input_tokens": 3230,
+        "model_calls": 3,
+        "output_tokens": 192,
+        "tool_attempts": 2,
+        "unresolved": 0
+      },
+      "journal_roots": 3,
+      "criteria": null
+    },
+    {
+      "name": "agent",
+      "status": "passed",
+      "usage": {
+        "accounting": "reported_and_reserved",
+        "input_tokens": 5887,
+        "model_calls": 2,
+        "output_tokens": 343,
+        "tool_attempts": 1,
+        "unresolved": 0
+      },
+      "journal_roots": 1,
+      "criteria": {
+        "bundle_verified": true,
+        "cited_model_report": true,
+        "known_usage": true,
+        "model_dispatch": true,
+        "model_selected_research": true,
+        "native_finish": true,
+        "no_report_error": true,
+        "partial_scope": true,
+        "supplied_passages": true
+      }
+    }
+  ],
+  "chat_attempts": 20,
+  "http_attempts": 100,
+  "http_200": 100,
+  "denials": [],
+  "single_publication": {
+    "proof_hash": "01b52e69a0f347e6f541aac23498f11c1f84d8aafa315a94a6536cd3d6a2549f",
+    "scope_hash": "f27f9edc180da0de899ac9712b9f9eae986e543c95eff66b09a79465a04f30e9",
+    "inference_calls": 0,
+    "query_only_journals": true,
+    "denied_events": [],
+    "code_hash": "fb68cd22fe4985a047952baf705fa176d9f37ab256ef212992915c53b8639709",
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7"
+  },
+  "previous_failed_scopes_preserved": true,
+  "human_or_scientific_acceptance": false,
+  "coordinate_unstarted": true,
+  "logs": {
+    "experiments/service-start-qualification/20261109-v1/execute.log": "ae5b8be9a6f9bdaa9abaa5771df27e95363d5681f508a4ee55fde23421a8b56d",
+    "experiments/service-start-qualification/20261109-v1/audit.log": "283362dfff333130702b5c5f079c0c96380f818c69e4662470288d9428db4c6a",
+    "experiments/service-start-qualification/20261109-v1/audit.json": "283362dfff333130702b5c5f079c0c96380f818c69e4662470288d9428db4c6a",
+    "experiments/service-start-qualification/20261109-v1/single-publication.log": "d9d15cf94f8fd177840ecf1c31551028a4e9bec3f272cd28b58ed1da4ebd6c39",
+    "experiments/service-start-qualification/20261109-v1/single-publication.json": "d9d15cf94f8fd177840ecf1c31551028a4e9bec3f272cd28b58ed1da4ebd6c39"
+  }
+}
