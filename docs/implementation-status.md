@@ -6,7 +6,11 @@ This is a living engineering status, separate from frozen experiment and accepta
 - Investigate: LangChain integration, tools/MCP, bounded runtime, recovery and local controls implemented.
   The current supported recipe passed a real 5/10/3/nine-criteria qualification on 8 November 2026.
   Single is enabled in the local CLI/API/UI; Fixed stays default. [Evidence](evidence/investigate/current-single-activation.md).
-- Coordinate: later guide milestone; custom LangGraph coordinator/worker graph remains to implement.
+- Coordinate: actual LangGraph parent and actual LangChain workers, private durable state and
+  source-validated deterministic aggregation are implemented in the isolated completion checkout.
+  Local CLI/API/UI controls, installed-package verification and current actual qualification remain.
+  The separate main preview keeps its T114 Single activation; this changed package/lock requires
+  fresh evidence before any new public activation. [Software checkpoints](evidence/coordinate/graph.md).
 - Remember and Improve: later guide milestone; explicit preferences and reviewed feedback stores remain to implement.
 
 The metadata report-policy candidate failed its public positive criterion and was not adopted.

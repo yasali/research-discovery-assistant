@@ -2,8 +2,8 @@
 
 import asyncio
 import threading
-from collections.abc import AsyncIterator
-from contextlib import asynccontextmanager
+from collections.abc import AsyncIterator, Iterator
+from contextlib import asynccontextmanager, contextmanager
 from dataclasses import dataclass, field
 from typing import Any
 from uuid import uuid4
@@ -25,7 +25,9 @@ from research_assistant.budgets import (
 )
 from research_assistant.comparison_runtime import ComparisonReadiness
 from research_assistant.contracts import (
+    CorpusManifest,
     ModelIdentity,
+    Record,
     ResearchRequest,
     TaskRecord,
     text_sha256,
@@ -38,7 +40,7 @@ from research_assistant.coordinate_contracts import (
 )
 from research_assistant.coordinate_state import CoordinateState
 from research_assistant.investigate import InvestigationRunner, PlanningCapacity, _Session, _Tools
-from research_assistant.research_tools import ResearchToolResult
+from research_assistant.research_tools import ResearchToolResult, ToolPayload
 from research_assistant.single_activation import SingleActivationProof, require_same_activation
 from research_assistant.storage import StorageError
 
@@ -50,6 +52,7 @@ class WorkerLedger(BudgetLedger):
         super().__init__(root.store, clock=root.clock, monotonic=root.monotonic)
         self.root, self.assignment = root, assignment
         self.local_lock = threading.RLock()
+        self.source_window = threading.local()
 
     def records(self, task_id: str, owner_id: str) -> tuple[Reservation, ...]:
         if task_id != self.assignment.root_id:
@@ -102,7 +105,30 @@ class WorkerLedger(BudgetLedger):
             )
 
     def remaining_seconds(self, task_id: str, owner_id: str) -> float:
+        identity = getattr(self.source_window, "identity", None)
+        if identity is not None:
+            if identity != (task_id, owner_id):
+                raise BudgetError("coordinate_wrong_root")
+            # A source reader may already hold a SQLite read transaction. Opening another
+            # connection here can deadlock a sibling writer waiting to commit that reader.
+            # Admission and post-tool root checks remain outside this bounded read window.
+            remaining = (self.assignment.deadline_at - self.root._now()).total_seconds()
+            if remaining <= 0:
+                raise BudgetError("deadline_exhausted")
+            return remaining
         return self.root.remaining_seconds(task_id, owner_id)
+
+    @contextmanager
+    def source_reads(self, task_id: str, owner_id: str) -> Iterator[None]:
+        if task_id != self.assignment.root_id:
+            raise BudgetError("coordinate_wrong_root")
+        self.root.remaining_seconds(task_id, owner_id)
+        previous = getattr(self.source_window, "identity", None)
+        self.source_window.identity = (task_id, owner_id)
+        try:
+            yield
+        finally:
+            self.source_window.identity = previous
 
     def reconcile(
         self,
@@ -199,6 +225,16 @@ class _WorkerTools(_Tools):
     def __init__(self, host: WorkerHost, assignment: WorkerAssignment, **kwargs: Any):
         super().__init__(host.runner.settings.data_dir, **kwargs)
         self.host, self.assignment = host, assignment
+
+    def _run(
+        self, name: str, args: Record, manifest: CorpusManifest, stopped: threading.Event
+    ) -> tuple[ToolPayload | None, tuple[str, ...]]:
+        # The inherited service checks original root authority before reservation and after
+        # this thread returns; in-flight source reads poll the same deadline and stop event.
+        if not isinstance(self.ledger, WorkerLedger):
+            raise BudgetError("coordinate_worker_ledger_required")
+        with self.ledger.source_reads(self.context.task_id, self.context.owner_id):
+            return super()._run(name, args, manifest, stopped)
 
     async def execute(
         self, name: str, arguments: object, *, operation_id: str, retry_of: str | None = None

@@ -26,7 +26,7 @@ from research_assistant.single_readiness import single_settings_hash
 
 
 @pytest.fixture
-def workers(setup):
+def workers(setup, request):
     runner, service, replies, captured, _, mutate, blocked = setup
     runner._synthesis_style = "synthesis-2048-v1"
     root = service.store.get_task("task:tools", "owner:tools")
@@ -35,7 +35,9 @@ def workers(setup):
         task_id=root.task_id,
         owner_id=root.owner_id,
         submission=CoordinateSubmission(
-            question=root.request.question, corpus_id=root.request.corpus_id, worker_count=2
+            question=root.request.question,
+            corpus_id=root.request.corpus_id,
+            worker_count=getattr(request, "param", 2),
         ),
         created_at=root.created_at,
         deadline_at=root.deadline_at,

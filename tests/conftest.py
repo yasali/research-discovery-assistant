@@ -90,7 +90,7 @@ def sample_task() -> TaskRecord:
 
 
 @pytest_asyncio.fixture
-async def tool_service(tmp_path, monkeypatch):
+async def tool_service(tmp_path, monkeypatch, request):
     async def resolver(host):
         return ("93.184.216.34",)
 
@@ -126,11 +126,14 @@ async def tool_service(tmp_path, monkeypatch):
         permission_evidence="Synthetic fixture licence only",
         expected_doi=state.records[0].paper.doi,
     )
+    from xml.sax.saxutils import escape
+
+    text = escape(getattr(request, "param", "Synthetic evaluation uses three folds."))
     raw = (
         b"<collection><document><id>123</id>"
         b'<infon key="article-id_doi">10.1234/fixture1</infon><passage>'
         b'<infon key="section_type">METHODS</infon><offset>0</offset>'
-        b"<text>Synthetic evaluation uses three folds.</text>"
+        b"<text>" + text.encode() + b"</text>"
         b"</passage></document></collection>"
     )
     receipt = await import_texts(

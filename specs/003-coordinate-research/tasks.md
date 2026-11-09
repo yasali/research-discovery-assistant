@@ -25,7 +25,7 @@ First bounded checkpoint: independent records plus legacy-schema compatibility, 
 
 ## Phase 5: Actual parent graph and recovery
 
-- [ ] T005 [US1/US3] Implement the actual StateGraph/Send parent in `src/research_assistant/coordinate.py` with tests in `tests/integration/test_coordinate_graph.py`. Use runtime host context and immutable reducer, one root lease, retry max_attempts1, no framework cache/store/checkpointer, 1–3 distinct assignments and deterministic final validation/publication. Cover all seven guide drills, local failure versus parent CancelledError/NodeCancelledError, last-unit races, original budgets, crash after committed workers and zero completed-worker replay. [COO-003–011]
+- [x] T005 [US1/US3] Implement the actual StateGraph/Send parent in `src/research_assistant/coordinate.py` with tests in `tests/integration/test_coordinate_graph.py`. Use runtime host context and immutable reducer, one root lease, retry max_attempts1, no framework cache/store/checkpointer, 1–3 distinct assignments and deterministic final validation/publication. Cover all seven guide drills, local failure versus parent CancelledError/NodeCancelledError, last-unit races, original budgets, crash after committed workers and zero completed-worker replay. [COO-003–011]
 
 ## Phase 6: Local product controls
 
