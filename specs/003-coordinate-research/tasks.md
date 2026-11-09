@@ -83,3 +83,5 @@ generation; counter failed1/unstarted4, downstream phases and Coordinate unstart
 charged attempt and full-auditor refusal are preserved; independent query-only stopped audit
 passed. No activation, service startup or retry. T008/T009 remain open.
 [Actual stopped outcome](../../docs/evidence/closure/lock-restored-actual.md).
+
+- [ ] T014 Under the user's explicit "sure" authorization to service startup and continued qualification, start the installed local Ollama service, verify the original runtime/model inventory without generation, and commit a fresh exact unchanged-recipe/current-source Single declaration with original bounds. Execute once and audit original owned journals/wires/deadlines, preserving both consumed failures. Only genuine success permits data-only Single activation and T008; first failure stops dependents with no automatic retry, repair, replacement, download or provider change. [COO-013/014; depends T012/T013; design: explicit service-start authorization]
