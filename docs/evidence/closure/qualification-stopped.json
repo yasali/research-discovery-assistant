@@ -1,0 +1,106 @@
+{
+  "code_hash": "fb68cd22fe4985a047952baf705fa176d9f37ab256ef212992915c53b8639709",
+  "lock_hash": "5000f58dbf2bff2ebdbc81256d2b112e522dc51b6915d03972ad60e27dfe388d",
+  "actual_outcome": {
+    "scope_hash": "817e731a5103e44bfdaf66b437abfb7ca2b1336f08e8a47aa36a19fb7fe84ee2",
+    "sequence_status": "failed",
+    "counter_passed": true,
+    "counter_probes_passed": 5,
+    "counter_usage": {
+      "accounting": "reported_and_reserved",
+      "input_tokens": 14849,
+      "model_calls": 5,
+      "output_tokens": 70,
+      "tool_attempts": 0,
+      "unresolved": 0
+    },
+    "counter_journals": [
+      {
+        "task_id": "counter-task:773f3030a8ea48168acf0db19260d667",
+        "owner_id": "local-agent-counter",
+        "created_at": "2026-11-09T19:48:24.277260+00:00",
+        "deadline_at": "2026-11-09T19:50:24.277260+00:00",
+        "status": "partial",
+        "usage": {
+          "tool_attempts": 0,
+          "model_calls": 5,
+          "input_tokens": 14849,
+          "output_tokens": 70,
+          "unresolved": 0,
+          "accounting": "reported_and_reserved"
+        },
+        "original_deadline_met": true,
+        "task_hash": "8769c8dbaef78e0bb74376662982562ee7645355e335e236e940b8b2fe8908d3",
+        "reservations_hash": "01023bd279f1d9214a48c3d5f352097d6669cc9fb0f112096f11796b57e50e4e",
+        "latest_reconciliation": "2026-11-09T19:48:48.277070+00:00"
+      }
+    ],
+    "http_attempts": 25,
+    "chat_attempts": 5,
+    "http_200": 25,
+    "denials": [],
+    "no_original_native_or_agent_producers": {
+      "native_research": true,
+      "native_synthesis": true,
+      "agent": true
+    },
+    "central_database_unchanged": true,
+    "single_activation_created": false,
+    "coordinate_activation_created": false,
+    "counter_original_journals_and_deadline_verified": true,
+    "complete_sequence_qualification": false,
+    "semantic_review_performed": false,
+    "audit_network_or_inference_calls": 0,
+    "audit_blocked_events": []
+  },
+  "offline_diagnosis": {
+    "scope_hash": "817e731a5103e44bfdaf66b437abfb7ca2b1336f08e8a47aa36a19fb7fe84ee2",
+    "baseline_lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "current_lock_hash": "5000f58dbf2bff2ebdbc81256d2b112e522dc51b6915d03972ad60e27dfe388d",
+    "baseline_lock_matches": false,
+    "baseline_profile_matches": true,
+    "baseline_tool_registry_matches": true,
+    "all_model_identities_match": true,
+    "counter_passed": true,
+    "blocked_events": [],
+    "inference_calls": 0
+  },
+  "public_modes": {
+    "default": "fixed",
+    "fixed": {
+      "enabled": true
+    },
+    "single": {
+      "enabled": false,
+      "reason": "single_mode_not_ready"
+    }
+  },
+  "coordinate_availability": {
+    "schema_version": "coordinate-availability-v1",
+    "enabled": false,
+    "reason": "coordinate_mode_not_ready",
+    "worker_counts": [],
+    "implemented_worker_counts": [
+      1,
+      2,
+      3
+    ]
+  },
+  "declaration_sha256": "e6c15a6f2c813580ea01b0c51b507be1800ec48208321c0547489ed597fb47e9",
+  "preserved_files": {
+    "experiments/guide-current-single/20261109-v2/prospective-check.json": "d57dcc3d91b72c0d411a343691f8766057d1a189c0ff736c2c3af513063fee31",
+    "experiments/guide-current-single/20261109-v2/execute.log": "04decdd0aab8a636baafc681bbed9e97eacfc3600ed519434599c3f853db88f2",
+    "experiments/guide-current-single/20261109-v2/audit.log": "dca235e21b355cba573aa1903e3f26e6536862aaec213f0821b989e9e02f77cd",
+    "experiments/guide-current-single/20261109-v2/audit_stopped.py": "ddf6ba2dba855389b16ac51f9d4a439e1d24faf47cdb4fcda00a5963987d519e",
+    "experiments/guide-current-single/20261109-v2/offline-preflight-diagnosis.json": "a72ccc1950c1f5aee337291b9e7cbc1b94ca01950460cdfb236bf774fe4b3ae8",
+    "experiments/guide-current-single/20261109-v2/stopped-audit.log": "963957248278a01ee7a6e54b2781df1c4e79972db75a94ddf6157e06f1db75b4",
+    "experiments/guide-current-single/20261109-v2/central-before.sqlite3": "47e2640f695d177f4223fcd03c1b58dd207bd13ea53faa892de7f4eeea43e610",
+    "experiments/guide-current-single/20261109-v2/stopped-audit.json": "963957248278a01ee7a6e54b2781df1c4e79972db75a94ddf6157e06f1db75b4"
+  },
+  "coordinate_cases": {
+    "one_worker": "unstarted",
+    "two_workers": "unstarted"
+  },
+  "automatic_retry_or_replacement": false,
+  "human_or_scientific_acceptance": false
+}

@@ -55,3 +55,14 @@ T009 remains the genuine-evidence-only data publication checkpoint. This correct
 ordering, not criteria, permissions or an unsuccessful actual outcome.
 
 - [x] T011 Prepare/test the strict prospective Coordinate declaration/proof/verifier and closed-by-default runtime integration in `coordinate_readiness.py` before final package freeze, per `docs/guide-closure-design.md`. Reuse current native Single activation, original one-/two-worker roots, exact source/model/settings/code/lock/wire/operator/journal bindings and typed actual evidence. Reject fixtures/reshaped passed flags, wrong owners/roots, stale/current-source drift and unknown/late/orphan outcomes. Implement data-only publication conditionally; no proof, model call or activation during this preparation. Freeze this source before T008; T009 performs publication only after genuine T008 success. Test source/installed/passive behavior and record the prospective contract before inference. [COO-012–014; plan: readiness module; Constitution III/V; depends T007 and guide CLI closure]
+
+## Current-source actual prerequisite outcome — 9 November 2026
+
+The committed current Single sequence at scope817e731a5103e44bfdaf66b437abfb7ca2b1336f08e8a47aa36a19fb7fe84ee2
+stopped after its counter passed5/5. Native research preflight refused the frozen baseline's older
+lock9a3b277… against current5000f58…, before any native-research dispatch or producer. Synthesis,
+agent and both Coordinate cases remain unstarted. T008/T009 stay unchecked; no public proof is
+published and no failed/unstarted case is promoted. All88 package versions/sources, profile/tool
+identities and model identities match, but the existing exact-lock gate remains unchanged.
+[Stopped sequence and independent audit](../../docs/evidence/closure/qualification-stopped.md).
+The original declaration is consumed; no automatic retry, baseline rewrite, repair or replacement.

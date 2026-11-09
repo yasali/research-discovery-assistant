@@ -136,7 +136,10 @@ failed outcomes and unknown charges remain preserved. No old candidate is promot
 [Feature register](docs/feature-register.md), [roadmap](docs/implementation-roadmap.md),
 [architecture](docs/architecture.md), [personal learning](docs/learning/personal.md) and
 [Coordinate learning](docs/learning/coordinate.md) distinguish engineering from human learning and
-scientific acceptance. The active local Spec Kit selector is independent of branch naming. Documents
+scientific acceptance. The current-source [qualification attempt](docs/evidence/closure/qualification-stopped.md)
+passed its counter5/5 but stopped at an exact-lock baseline mismatch before native research.
+Synthesis, agent and Coordinate probes remain unstarted; no new agent activation is claimed.
+The active local Spec Kit selector is independent of branch naming. Documents
 were approved by the user; that approval does not imply source audits, learner mastery or research
 acceptance. Held-out tasks/labels, fair comparison, release and pushing remain separate gates.
 
