@@ -1,0 +1,49 @@
+{
+  "actual_model_source_io": 0,
+  "artifacts": {
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-foundation/20261109-v1/before-code.log": "5b2096d5d971214df8c4c89fcc73ce2c8a9910fa74bc3212bfd337fcb3d23a35",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-foundation/20261109-v1/dependencies-before.json": "0e09cd44486583dd603c2505b35f66e2d8b28f4dcb95265bff5b9da509a22a22",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-foundation/20261109-v1/development-lint.log": "c1faf523be4426552aec20cb6d1dd7996dbe6bfcb14a1222c5824342aab85a5a",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-foundation/20261109-v1/development-lint2.log": "68431fe9c94e2b6fd0fe0d2d1d6e3cb218e887278421528b61420213aaabebcf",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-foundation/20261109-v1/first-code.log": "1ff397652ae6ff0d1f12de08e00e10edcf9547f09628b694b6ccf6deaf8fce23",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-foundation/20261109-v1/format.log": "b1b962f4743fc9be05665ad5efff989e051837dfb2206046e1f74c3999b0ba43",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-foundation/20261109-v1/legacy-source.json": "15bcffa8af8e03399824e41e8e93e8be8ec0ddaa02d1da5c9ede707c876d4642",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-foundation/20261109-v1/mypy.log": "678fe31f7c301580d40b75d6f71bcd76bd575618a9bdc72484a136988d5fd034",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-foundation/20261109-v1/passive.json": "39d51593245fd787e7b6297c0362ea72b89d0d53701698eb69a556910e841d0e",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-foundation/20261109-v1/passive.py": "2c314e4a98a0b5f25f8f4ad67b638f16db64f173b57ae9f049d0ea2240e9dfb1",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-foundation/20261109-v1/passive.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-foundation/20261109-v1/record.py": "9b5eb6af2e5a94668e302255e7ea49979cdc46aff8a882ad9b6b01f7dacb7f59",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-foundation/20261109-v1/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-foundation/20261109-v1/task-template.json": "75f44ffda6aecc4cdb415d9923edfcc1e2809cbf6f49f994af97050751708d7c",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-foundation/20261109-v1/tests-final.log": "f45d543b12d2c6cff965f73c61374f00ccd4d88266b4483358289f228f6eebcc",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/pyproject.toml": "2a2cb0c908dfd0cfd652543200964a5e2f4fec51095d7e47d8a5d236e80f2191",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/src/research_assistant/coordinate_contracts.py": "1ebf7ad4212ad356b4ddfcef7dce629e442ba9ed41b2d3911f62deb22abf4079",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/tests/contracts/test_coordinate_contracts.py": "0f15fd4547624248b8956f49b99345fa0a3656b39a94987f4cd900f79598a09a",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/tests/fixtures/coordinate_legacy_schemas.json": "33256db90fdb0dd62016da4861ef9665a089ce5ef0e82b7295de934479dd53f8",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/uv.lock": "5000f58dbf2bff2ebdbc81256d2b112e522dc51b6915d03972ad60e27dfe388d"
+  },
+  "checkpoint": "COO-T001",
+  "fixture_or_import_qualification_granted": false,
+  "langgraph": "1.2.18",
+  "langgraph_checkpoint": "4.3.1",
+  "legacy_schema_hashes_unchanged": 8,
+  "legacy_source_files_unchanged": 72,
+  "lock_change": "Promoted already locked LangGraph to direct project dependency; offline resolution initially lacked registry cache. Added only the existing direct dependency edge/metadata, then uv lock --offline --check passed. All 88 name/version/source triples unchanged.",
+  "locked_package_inventory_unchanged": 88,
+  "main_preview_changed": false,
+  "new_package_versions": 0,
+  "recorded_on": "2026-11-09",
+  "spec_analysis": {
+    "constitutional_exceptions": 0,
+    "critical_findings": 0,
+    "requirements_covered": 14,
+    "tasks": 10
+  },
+  "standard_checks": {
+    "format": "453 files already formatted",
+    "mypy": "Success: no issues found in 70 source files",
+    "ruff": "All checks passed!"
+  },
+  "status": "independent_contracts_and_legacy_schema_boundary_verified",
+  "tests_passed": 23
+}

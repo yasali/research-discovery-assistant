@@ -1,7 +1,12 @@
 # Research Discovery Assistant
 
 Use the project guide, `.specify/memory/constitution.md` and active feature
-`specs/002-investigate-research/`. Explicit user instructions take precedence.
+`specs/003-coordinate-research/`. Explicit user instructions take precedence.
+
+- The user instructed completion of the whole guide on 8 November 2026 and continued on
+  9 November. Investigate has genuine current qualification/activation (T113/T114). Proceed
+  with Coordinate engineering in this isolated checkout; preserve the working main preview.
+  Scientific/source/learning, held-out and release acceptance remain separate.
 
 - The user explicitly approved moving engineering to Investigate on 27 October 2026.
   Keep Discover supported as the default fixed mode, with its scientific/source/learning gates

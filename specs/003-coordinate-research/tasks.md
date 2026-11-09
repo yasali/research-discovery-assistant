@@ -1,0 +1,48 @@
+# Tasks: Coordinate bounded evidence workers
+
+Active completion instruction; actual current Single acceptance T113/T114 precedes this feature.
+Work in codex/finish-guide isolated checkout. Preserve the working main app and all prior evidence.
+Test contracts before implementation; record completion only with actual evidence. No framework
+upgrade, protected evaluation inspection, source/model acquisition, workflow, push or release.
+
+## Phase 1: Contract and dependency foundation
+
+First bounded checkpoint: independent records plus legacy-schema compatibility, before runtime.
+
+- [x] T001 Implement strict independent submission/assignment/plan/snapshot/worker-evidence/checkpoint/provenance/bundle records in `src/research_assistant/coordinate_contracts.py`; write and observe failing tests in `tests/contracts/test_coordinate_contracts.py` first. Freeze existing schema hashes in `tests/fixtures/coordinate_legacy_schemas.json`; preserve legacy ResearchRequest/ResearchInput/TaskRecord/trace schemas. Enforce worker count1–3, distinct roles/IDs, parent/delegation/source bindings and action caps under original limits. Record installed locked LangGraph1.2.18 and promote it explicitly without version changes in `pyproject.toml`/`uv.lock` if local resolution permits. Preserve old bytes and verify compatibility/version inventory. [COO-001/002/006/013/014]
+
+## Phase 2: Durable private state and root authority
+
+- [ ] T002 [US3] Test and implement `src/research_assistant/coordinate_state.py` plus `tests/recovery/test_coordinate_state.py`: immutable worker snapshots/packets and one serialized expected-pointer CAS parent checkpoint over existing Store transactions. Preserve original owner/root/config/source/code/lock/deadline, global reservation inventory and private worker operation inventories; completed slots commit before reuse, orphan/conflicting/uncertain/unmatched outputs deny replay, and recovery bypasses completed IO. No old table/schema migration or shared AgentState pointer. [COO-004/006/010/011]
+
+## Phase 3: Actual delegated worker execution
+
+- [ ] T003 [US1] Write admission/isolation/loop/cancel tests in `tests/integration/test_coordinate_worker.py`, then add narrow default-preserving Session/history seams in `src/research_assistant/investigate.py` and `src/research_assistant/agent_state.py`; implement the actual create_agent worker adapter in `src/research_assistant/coordinate_worker.py`. Keep the original real root, unchanged512/forced2048 wires, root-global planning and atomic reserves, worker-local usage/snapshots/cancel, unique operation prefixes, local action caps and shared model-turn lock through reconciliation. Add only the supported (single,coordinate-v1) workflow pair in `contracts.py`. Reject true unknown/late/cancelled/root-drift work; no fake child TaskRecord/budget, hidden retry or cross-worker history. Existing Single tests must remain unchanged. [COO-002–006/011]
+
+## Phase 4: Source validation and deterministic synthesis
+
+- [ ] T004 [US2] Add a separate delegated verifier seam in `src/research_assistant/agent_evidence.py` and implement source-safe validation/join in `src/research_assistant/coordinate_evidence.py`, with tests in `tests/contracts/test_coordinate_evidence.py`. Verify registered assignment→derived request→wire→namespaced original reservations; preserve existing default verifier. Keep validated model objects/qualifiers verbatim, dedup exact source identities, reject fabricated/swapped/conflicting support, record all producing origins and repeated actions, cap by whole claims with explicit omissions and missing-role gaps. Add no parent model call or scientific synthesis. [COO-006–009]
+
+## Phase 5: Actual parent graph and recovery
+
+- [ ] T005 [US1/US3] Implement the actual StateGraph/Send parent in `src/research_assistant/coordinate.py` with tests in `tests/integration/test_coordinate_graph.py`. Use runtime host context and immutable reducer, one root lease, retry max_attempts1, no framework cache/store/checkpointer, 1–3 distinct assignments and deterministic final validation/publication. Cover all seven guide drills, local failure versus parent CancelledError/NodeCancelledError, last-unit races, original budgets, crash after committed workers and zero completed-worker replay. [COO-003–011]
+
+## Phase 6: Local product controls
+
+- [ ] T006 [US4] Add dedicated owner-checked Coordinate API/CLI routes and passive availability in `src/research_assistant/coordinate_api.py`, `src/research_assistant/cli.py` and `src/research_assistant/api.py`; integrate mode/worker-count/status/trace/export controls in `templates/index.html` and `static/app.js`. Add `tests/integration/test_coordinate_api.py` and focused UI checks. Preserve legacy modes/request/readers and Fixed default; independent versioned Coordinate artifacts use explicit schema dispatch. Actual public creation stays closed until current proof. [COO-001/012–014]
+
+## Phase 7: Verification and actual evidence
+
+- [ ] T007 Verify all relevant and full local checks, actual installed-wheel identity/passivity and dependency inventory; document current architecture/graph in `docs/coordinate.md` and software evidence in `docs/evidence/coordinate/software.md`. Preserve all prior source/lock/assets/proofs/failed outcomes and archived main readiness. Record software independently of model quality/human learning. [COO-001–014/COO-SC-001–004]
+- [ ] T008 After completed package freeze and current Single qualification, prepare/test/commit a separate exact current one-/two-worker actual declaration/operator before inference. Execute at most those original-root probes once, stop first unsuccessful gate and independently verify original owned journals/deadlines/cited packets, charges and unstarted cases in `docs/evidence/coordinate/actual.md`. No automatic replacement, repair, comparison or public-owner smoke. [COO-013/014/COO-SC-005; depends T007]
+- [ ] T009 Only on genuine current T008 evidence, implement/verify separate data-only Coordinate proof publication in `src/research_assistant/coordinate_readiness.py`; verify CLI/API/UI availability, owner isolation and old/new proof bytes. Fixtures/dictionaries/imports cannot grant actual mode. Keep Fixed default and independent research/human/release gates open. [COO-012–014; depends T008]
+- [ ] T010 Record guide graph/ownership/last-unit/recovery learning exercises and fair-comparison handoff in `docs/learning/coordinate.md` and `docs/coordinate-comparison.md`, leaving actual human prediction/execution/explanation/semantic fields pending unless supplied. Do not treat worker duplication as independent support or claim superiority from software checks. [COO-008/014/COO-SC-005]
+
+## Dependencies and implementation strategy
+
+T001→T002→T003→T004→T005→T006→T007→T008→T009. T010 records actual progress throughout,
+without fabricating learning. Minimal independent increment: T001 records/compatibility, then one
+worker through parent before two/three. Scope source/config/history edits sequentially; independent
+research/contract reads can run in parallel. Spec Kit planning research delegation has completed;
+no production implementation delegation is inferred. Final package/lock changes require fresh
+actual qualification before publication. No ordinary coding access to held-out evaluation data.
