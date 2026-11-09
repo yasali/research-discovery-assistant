@@ -66,3 +66,12 @@ published and no failed/unstarted case is promoted. All88 package versions/sourc
 identities and model identities match, but the existing exact-lock gate remains unchanged.
 [Stopped sequence and independent audit](../../docs/evidence/closure/qualification-stopped.md).
 The original declaration is consumed; no automatic retry, baseline rewrite, repair or replacement.
+
+## Lock-restoration checkpoint — 9 November 2026
+
+The user requested finishing backend work before UI changes. The reviewed design is
+[lock-restoration-design.md](../../docs/lock-restoration-design.md); it supersedes only T001's
+optional direct dependency promotion and preserves the original exact-lock check and criteria.
+
+- [x] T012 Restore only pyproject.toml/uv.lock to a9fb493 after verifying the delta is exclusively the redundant root LangGraph edge. Verify offline locked consistency, all resolved package records/artifacts/dependencies, installed versions, unchanged package source hash, focused capability/readiness/Coordinate operator checks and rebuilt installed-wheel origin/passivity. Keep the previous2917-case evidence under its original lock. Preserve main/assets and all historical/consumed outcomes; record actual verification before a checkpoint commit. No model call in this task. [COO-002/013/014; Constitution V]
+- [ ] T013 After T012, commit a fresh exact current Single declaration using the unchanged operator and original recipe. Execute that separately designed lock-restoration sequence once, stop first unsuccessful gate, audit original receipts/wires/owned journals/deadlines and record unstarted dependents. Only genuine current success permits data-only Single activation and proceeding to T008/T009. No automatic retry/replacement, changed expectations, baseline rewrite or stale-proof reuse. [COO-013/014; depends T012]

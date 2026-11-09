@@ -1,0 +1,94 @@
+{
+  "code_hash": "fb68cd22fe4985a047952baf705fa176d9f37ab256ef212992915c53b8639709",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "resolved_nonroot_records": 87,
+  "all_resolved_records_exactly_equal": true,
+  "only_removed_metadata": "root direct langgraph edge",
+  "restored_from": "a9fb493",
+  "pyproject_sha256": "7ffd586b1a79281bd0f436f80f95df523572c49e338f58419497227f9ca87984",
+  "focused_passed": 236,
+  "focused_seconds": 355.83,
+  "installed_passed": 170,
+  "installed_seconds": 18.76,
+  "installed": {
+    "installed_origin": "/private/tmp/rda-lock-restored-installed-20261109-v1/lib/python3.12/site-packages/research_assistant/__init__.py",
+    "code_hash": "fb68cd22fe4985a047952baf705fa176d9f37ab256ef212992915c53b8639709",
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "wheel_sha256": "06416721f043b2b51f3485ad1838d500f3c0e69a8364322776d8e67f30315cd0",
+    "source_identity_match": true,
+    "blocked_events": [],
+    "data_directory_created": false,
+    "commands": [
+      [
+        "doctor",
+        "--config"
+      ],
+      [
+        "coordinate",
+        "availability"
+      ],
+      [
+        "personal",
+        "preferences"
+      ],
+      [
+        "personal",
+        "feedback"
+      ]
+    ],
+    "python": "3.12.14 (main, Aug 14 2026, 15:24:41) [Clang 22.1.3 ]",
+    "versions": {
+      "langchain": "1.4.7",
+      "langgraph": "1.2.18",
+      "mcp": "2.3.0",
+      "pydantic": "2.14.1",
+      "fastapi": "0.162.0",
+      "tokenizers": "0.23.3"
+    },
+    "actual_model_run": false,
+    "human_or_scientific_acceptance": false
+  },
+  "preflight": {
+    "scope_hash": "018bcab7f23016a63ae532da29ff5b85d284bccc6b85a815cde115095d69cd6e",
+    "operator_hash": "20fd2949b6c9bb4040874f91722b66dd1fcfefa52f131256f65747d1dfdec28f",
+    "baseline_exact_lock_match": true,
+    "baseline_profile_match": true,
+    "baseline_tool_schema_match": true,
+    "unchanged_recipe": true,
+    "code_hash": "fb68cd22fe4985a047952baf705fa176d9f37ab256ef212992915c53b8639709",
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "prior_consumed_attempt_preserved": true,
+    "current_attempt_unstarted": true,
+    "inference_calls": 0
+  },
+  "versions": {
+    "langchain": "1.4.7",
+    "langchain-core": "1.7.0",
+    "langgraph": "1.2.18",
+    "langgraph-checkpoint": "4.3.1",
+    "langchain-ollama": "1.1.0",
+    "pydantic": "2.14.1",
+    "mcp": "2.3.0",
+    "tokenizers": "0.23.3"
+  },
+  "prior_full_suite": {
+    "passed": 2917,
+    "lock_hash": "5000f58dbf2bff2ebdbc81256d2b112e522dc51b6915d03972ad60e27dfe388d",
+    "relabeled": false
+  },
+  "checks": {
+    "ruff": "passed",
+    "format": "531 files unchanged",
+    "mypy": "85 source files passed",
+    "uv_lock_check_offline": "88 packages resolved"
+  },
+  "actual_model_run": false,
+  "logs": {
+    "experiments/lock-restoration/20261109-v1/collection.log": "b32d50f66bf8d41d4b12eb4a5397e7fbfd1622637ab5fee55c6c412a42a8934c",
+    "experiments/lock-restoration/20261109-v1/focused-verified.log": "225bade441dc843faca541a094acd471cf44e2afa9c70e591338f6e42166f1c5",
+    "experiments/lock-restoration/20261109-v1/installed-tests.log": "81b5e2360b196782cee1063674130efd77e18dc237defef6991207f945409dc0",
+    "experiments/lock-restoration/20261109-v1/focused.log": "1b9296af1da1b48fbddd45a1fd9d19ceefc79369163fc9334401249a6ecc813f",
+    "experiments/lock-restoration/20261109-v1/installed-tests-verified.log": "105e25135de2088309562e3ecd2706fcbbad86f325e00c04d6b201be677ea41c",
+    "experiments/lock-restoration/20261109-v1/build.log": "c76200fedb3bd63de0f29e12a0ae360818a04d83cde550b19bd687354c54c138"
+  }
+}

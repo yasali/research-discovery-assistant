@@ -7,8 +7,10 @@ work. Research/learning/release gates remain separate.
 ## Technical Context
 
 Python3.12.14/uv0.12.5; existing pinned FastAPI/Pydantic/SQLite/HTTPX, LangChain1.4.7/core1.7.0,
-LangGraph1.2.18/checkpoint4.3.1. Promote the already locked LangGraph package to an explicit project
-dependency without upgrading anything. Same local model/assets/pilot, no source acquisition.
+LangGraph1.2.18/checkpoint4.3.1. T001 initially promoted LangGraph to a direct dependency.
+The later [lock-restoration decision](../../docs/lock-restoration-design.md) supersedes that
+metadata choice: retain the original exact lock and LangChain's transitive LangGraph dependency,
+with all resolved versions/sources unchanged. Same local model/assets/pilot, no source acquisition.
 
 ## Constitution Check
 
