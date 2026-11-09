@@ -438,6 +438,17 @@ def verify_trace(
     manifest: CorpusManifest,
     reservations: tuple[Reservation, ...],
 ) -> None:
+    _verify_trace_for_request(result, task, manifest, reservations, task.request)
+
+
+def _verify_trace_for_request(
+    result: InvestigationResult,
+    task: TaskRecord,
+    manifest: CorpusManifest,
+    reservations: tuple[Reservation, ...],
+    request: ResearchRequest,
+) -> None:
+    """Internal trace mechanics; delegated callers must first authenticate the assignment."""
     if result.task_id != task.task_id:
         raise EvidenceError("agent_trace_integrity")
     from research_assistant.agent_tokens import agent_tool_definitions
@@ -558,7 +569,7 @@ def verify_trace(
                 or reserved.kind != "model"
                 or packet is None
                 or packet.task_id != task.task_id
-                or packet.request != task.request
+                or packet.request != request
                 or packet.wire_json != call["wire_json"]
                 or packet.prompt_hash != call["estimate"]["request_hash"]
             ):
@@ -589,7 +600,7 @@ def verify_trace(
     ) != len(tool_records):
         raise EvidenceError("agent_trace_integrity")
     for tool in tool_records:
-        if tool.result.corpus_id != task.request.corpus_id:
+        if tool.result.corpus_id != request.corpus_id:
             raise EvidenceError("agent_trace_integrity")
         reserved = by_id.get(tool.result.operation_id)
         if tool.result.payload is not None and (

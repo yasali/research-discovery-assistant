@@ -31,6 +31,7 @@ from research_assistant.conditional_description import ConditionalDescriptionBin
 from research_assistant.contracts import (
     Identifier,
     Record,
+    ResearchRequest,
     Sha256,
     SourceSnapshot,
     TaskRecord,
@@ -175,8 +176,14 @@ def reservation_hash(records: tuple[Reservation, ...]) -> str:
 def history(
     result: InvestigationResult, task: TaskRecord
 ) -> tuple[list[AnyMessage], list[dict[str, Any]]]:
+    return history_for_request(result, task.request)
+
+
+def history_for_request(
+    result: InvestigationResult, request: ResearchRequest
+) -> tuple[list[AnyMessage], list[dict[str, Any]]]:
     """Rebuild only validated public messages; missing tools must form the last group's suffix."""
-    messages: list[AnyMessage] = [HumanMessage(content=user_content(task.request))]
+    messages: list[AnyMessage] = [HumanMessage(content=user_content(request))]
     finish_binding_for_calls(result.calls)
     synthesis_binding_for_calls(result.calls)
     tools = [SuppliedTool.model_validate_json(json.dumps(t)) for t in result.tools]

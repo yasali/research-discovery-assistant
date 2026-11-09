@@ -1,0 +1,43 @@
+{
+  "actual_model_qualification": false,
+  "affected_tests": 148,
+  "artifacts": {
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-worker/20261109-v1/affected-tests.log": "6c5474cc31476ce38fa8efce5643833410900f7228dc02d84746473eb8398196",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-worker/20261109-v1/before-code.log": "0620f9b1cbc49ad66686630a8a713406c3e6fe12bc01fafdbb4ef9506d463cf3",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-worker/20261109-v1/development-lint2.log": "d6d313c42e0fe4ab5ac757afa973f8fc242b0d1610a3ce2f9fa3cb9af5c46906",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-worker/20261109-v1/final-affected-tests.log": "76e236bfa6e37a080576085e55803adf145ec83c78793fdd111f8fb8d13a505d",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-worker/20261109-v1/final-worker-tests.log": "6f1dcbf597bd0e6c1fbd5ccc69f6c56b6b9c18bced5a0f480c601740ecc73dfa",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-worker/20261109-v1/first-code.log": "955d5660069c0145f9dbe782d37126768397cdfeaa108cacb7973fe617b6576c",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-worker/20261109-v1/format-final.log": "2d4608a231186daa2eb629185dd66aec415c61a477e1342f9051d9df8ef4dc78",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-worker/20261109-v1/format.log": "2d4608a231186daa2eb629185dd66aec415c61a477e1342f9051d9df8ef4dc78",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-worker/20261109-v1/legacy-seams-final.log": "a440baed6645729b9fb3ac46768688878b48d6555de71dd03cc7a4de1d4c04a2",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-worker/20261109-v1/legacy-seams.log": "0ad402cd2ec94ca8e120de6b548946a40aed8c7d8724843336fb4dc78ee0b0d3",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-worker/20261109-v1/mypy-final.log": "047be720f71ff6f55001ba8201472e4dca22eaa7f8ee244cbd28450c7224622f",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-worker/20261109-v1/mypy.log": "047be720f71ff6f55001ba8201472e4dca22eaa7f8ee244cbd28450c7224622f",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-worker/20261109-v1/restore-tests.log": "08a6da0e084d806ab32e0ee54f1a756f31474806e0ba71ab129590748ca23d74",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-worker/20261109-v1/ruff-final.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-worker/20261109-v1/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-worker/20261109-v1/seam-lint-final.log": "aac3a0503d8b95052cc85fb9f1717dc82b74aa55853a5aa9749b41e30275d472",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-worker/20261109-v1/seam-lint.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-worker/20261109-v1/second-code.log": "1f53c76cfa34b66b530b6f43d27c7051b2eb4b2fb24fcbc28de2b21de5a71565",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-worker/20261109-v1/verified-affected-tests.log": "f938a51c64c64a8ef95b466f514d4bd2831a7bc3d4d6363b527641e1ebc0816d",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-worker/20261109-v1/worker-final.log": "530b2a652e79f21617ff0792f9e394d2ab863e13c6c0ea067132c9ae84a82e5b",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-worker/20261109-v1/worker-lint.log": "f97066e703a7e9c08e6b1276f4c744d632abaa1ffa624ee9c0fd7ecc865b5987",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/src/research_assistant/agent_evidence.py": "8e2586c4948a3212a564fa58e78148e7cdd2772461851a1a341a597fae6679e5",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/src/research_assistant/agent_state.py": "5599af9730b69e1edbb38bd22130b10e27e4df1ee489ef160e2f5807efca4218",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/src/research_assistant/coordinate_worker.py": "f0a261be331a1685fc08c5b8bf66c823a28d2c97ce2221d68a8c44c7f8ff2b38",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/src/research_assistant/investigate.py": "ee339cbf95cb390a91185b514fa398aa85cfb65ebd347d22986b4f2cc373ef61",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/tests/integration/test_coordinate_worker.py": "a101b3399e9403876160558f0ba4f1faaaabbb170838d615ff7940ff0a5ab60e"
+  },
+  "checkpoint": "COO-T003",
+  "controlled_http_only": true,
+  "legacy_schema_fingerprints_unchanged": 8,
+  "main_app_or_proof_changed": false,
+  "recorded_on": "2026-11-09",
+  "standard_checks": {
+    "format": "459 files already formatted",
+    "mypy": "Success: no issues found in 72 source files",
+    "ruff": "All checks passed!"
+  },
+  "worker_cases": 11
+}

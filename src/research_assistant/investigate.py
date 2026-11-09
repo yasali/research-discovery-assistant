@@ -5,16 +5,24 @@ import contextvars
 import copy
 import json
 import math
-from collections.abc import Awaitable, Callable, Sequence
+from collections.abc import AsyncIterator, Awaitable, Callable, Sequence
+from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, Literal
+from typing import TYPE_CHECKING, Any, Literal, Protocol
 from uuid import uuid4
 
 import httpx
 from langchain.agents.middleware import AgentMiddleware, ModelRequest, ModelResponse
 from langchain.agents.middleware.types import InputAgentState
-from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage, ToolMessage
+from langchain_core.messages import (
+    AIMessage,
+    AnyMessage,
+    BaseMessage,
+    HumanMessage,
+    SystemMessage,
+    ToolMessage,
+)
 
 from research_assistant.adapters.langchain_model import _canonical, _decode, _DenySync
 from research_assistant.adapters.model import (
@@ -69,6 +77,7 @@ from research_assistant.conditional_description import (
 from research_assistant.config import Settings
 from research_assistant.contracts import (
     ResearchReport,
+    ResearchRequest,
     RootLimits,
     SourceSnapshot,
     TaskRecord,
@@ -262,6 +271,14 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
         request: ModelRequest[ToolContext],
         handler: Callable[[ModelRequest[ToolContext]], Awaitable[ModelResponse[Any]]],
     ) -> ModelResponse[Any]:
+        async with self.session.model_turn():
+            return await self._admitted_model_call(request, handler)
+
+    async def _admitted_model_call(
+        self,
+        request: ModelRequest[ToolContext],
+        handler: Callable[[ModelRequest[ToolContext]], Awaitable[ModelResponse[Any]]],
+    ) -> ModelResponse[Any]:
         session = self.session
         session.check()
         if request.runtime.context != session.context or session.pending:
@@ -274,15 +291,13 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
             raise ModelError("agent_request_changed")
         wire = session.wire(request.messages, SYSTEM)
         estimate = session.runner.counter.estimate(wire)
-        usage = session.book.usage(session.task.task_id, session.task.owner_id)
-        limits = session.task.limits
-        if limits.max_model_calls - usage.model_calls < 1:
+        capacity = session.capacity()
+        if capacity.models < 1:
             raise ModelError("agent_synthesis_exhausted")
-        remaining_output = limits.max_output_tokens - usage.output_tokens
+        remaining_output = capacity.output_tokens
         synthesis = (
-            limits.max_model_calls - usage.model_calls < 2
-            or limits.max_input_tokens - usage.input_tokens
-            < estimate.estimated_input + SYNTHESIS_INPUT
+            capacity.models < 2
+            or capacity.input_tokens < estimate.estimated_input + SYNTHESIS_INPUT
             or remaining_output < OUTPUT + session.runner.synthesis_output_limit
         )
         output_limit = session.runner.synthesis_output_limit if synthesis else OUTPUT
@@ -296,14 +311,14 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
                 if output_limit == OUTPUT
                 else session.runner.counter.estimate(wire, output_ceiling=output_limit)
             )
-        if estimate.estimated_input > limits.max_input_tokens - usage.input_tokens:
+        if estimate.estimated_input > capacity.input_tokens:
             raise ModelError("agent_synthesis_exhausted")
-        operation = "agent:model:" + uuid4().hex
+        operation = session.model_operation_id()
         try:
             packet = bind_agent_evidence(
                 session.task.task_id,
                 operation,
-                session.task.request,
+                session.model_request,
                 session.runner.store.get_manifest(session.task.request.corpus_id),
                 wire,
                 session.tools,
@@ -506,6 +521,19 @@ class _Middleware(AgentMiddleware[Any, ToolContext, Any]):
                 session.service.permit = None
 
 
+@dataclass(frozen=True)
+class PlanningCapacity:
+    models: int
+    input_tokens: int
+    output_tokens: int
+
+
+class SessionStateSink(Protocol):
+    def save(
+        self, task: TaskRecord, result: InvestigationResult, *, terminal: bool = False
+    ) -> None: ...
+
+
 class _Session:
     def __init__(
         self,
@@ -513,6 +541,8 @@ class _Session:
         task: TaskRecord,
         counting: CounterQualification | ComparisonReadiness,
         checkpoint: InvestigationCheckpoint | None = None,
+        *,
+        restored_result: InvestigationResult | None = None,
     ):
         self.runner, self.task, self.counting = runner, task, counting
         self.description_variant = copy.deepcopy(runner.counter.description_variant)
@@ -535,14 +565,39 @@ class _Session:
         self.closed = False
         self.cancelled = False
         self.finish: ModelComparison | None = None
-        self.state = AgentState(runner)
+        self.state: SessionStateSink = AgentState(runner)
         self.checkpoint = checkpoint
-        if checkpoint is not None:
-            self.calls = list(checkpoint.result.calls)
-            self.tools = list(checkpoint.result.tools)
-            self.evidence_packets = list(checkpoint.result.evidence_packets)
+        self.restoring = checkpoint is not None or restored_result is not None
+        previous = checkpoint.result if checkpoint is not None else restored_result
+        if previous is not None:
+            self.calls = list(previous.calls)
+            self.tools = list(previous.tools)
+            self.evidence_packets = list(previous.evidence_packets)
             self.seen = {d["id"] for c in self.calls for d in c.get("decision") or ()}
         self.adapter = runner.model_adapter()
+
+    @property
+    def model_request(self) -> ResearchRequest:
+        return self.task.request
+
+    def model_operation_id(self) -> str:
+        return "agent:model:" + uuid4().hex
+
+    @asynccontextmanager
+    async def model_turn(self) -> AsyncIterator[None]:
+        yield
+
+    def capacity(self) -> PlanningCapacity:
+        usage = self.book.usage(self.task.task_id, self.task.owner_id)
+        limits = self.task.limits
+        return PlanningCapacity(
+            models=limits.max_model_calls - usage.model_calls,
+            input_tokens=limits.max_input_tokens - usage.input_tokens,
+            output_tokens=limits.max_output_tokens - usage.output_tokens,
+        )
+
+    def history_messages(self) -> tuple[list[AnyMessage], list[dict[str, Any]]]:
+        return history(self.observation(), self.task)
 
     def observation(self) -> InvestigationResult:
         return InvestigationResult(
@@ -590,7 +645,7 @@ class _Session:
             if not isinstance(message.content, str) or message.additional_kwargs:
                 raise ModelError("agent_history_rejected")
             if isinstance(message, HumanMessage):
-                if len(history) != 1 or message.content != user_content(self.task.request):
+                if len(history) != 1 or message.content != user_content(self.model_request):
                     raise ModelError("agent_history_rejected")
                 history.append({"role": "user", "content": message.content})
             elif isinstance(message, AIMessage):
@@ -889,12 +944,12 @@ class _Session:
         finish = None
         try:
             middleware = _Middleware(self)
-            if self.checkpoint is None:
+            if not self.restoring:
                 self.persist()
             else:
                 from types import SimpleNamespace
 
-                _, pending = history(self.observation(), self.task)
+                _, pending = self.history_messages()
                 wrappers = {t.name: t for t in self.runner.langchain_tools(self.service)}
                 for call in pending:
                     self.pending[call["id"]] = _Permit(
@@ -911,7 +966,7 @@ class _Session:
                         ),
                         invoke_tool,
                     )
-            messages, pending = history(self.observation(), self.task)
+            messages, pending = self.history_messages()
             if pending:
                 raise ModelError("agent_checkpoint_incomplete_history")
             agent = create_agent(
