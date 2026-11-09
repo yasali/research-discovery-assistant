@@ -28,3 +28,10 @@ server output path. Foreign IDs are indistinguishable from unavailable IDs.
 - UI displays exact values before save/apply, tracks inherited versus explicit edits/clears, exposes
   edit/delete/purge and historical retention, and shows feedback unreviewed/reviewed development
   statuses. No action pretends to authenticate expertise or record human learning automatically.
+
+Review basis is restricted to the immutable submission's bound source references. Development
+exports embed the exact submission, review and draft records. Creating a new export requires the
+latest review to be the draft's accepted-for-development review; a later rejection or request for
+more evidence blocks new exports. Existing exports remain inspectable historical unapproved
+artifacts. No such record is scientific acceptance. Feedback uses a bounded ten-second wait for
+its run-operation lock; deletion and artifact snapshots keep their nonblocking behavior.

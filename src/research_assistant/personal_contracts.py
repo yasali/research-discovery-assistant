@@ -373,12 +373,26 @@ class RegressionExport(PersonalRecord):
     owner_id: Identifier
     created_at: AwareDatetime
     draft: RegressionDraft
+    feedback: FeedbackSubmission
+    review: FeedbackReview
     content_hash: Sha256
     purpose: Literal["development_only"] = "development_only"
 
     @model_validator(mode="after")
     def original(self) -> Self:
-        if self.owner_id != self.draft.owner_id or self.content_hash != self.draft.identity_hash:
+        if (
+            self.owner_id != self.draft.owner_id
+            or self.owner_id != self.feedback.owner_id
+            or self.owner_id != self.review.owner_id
+            or self.content_hash != self.draft.identity_hash
+            or (self.draft.feedback_id, self.draft.feedback_hash)
+            != (self.feedback.feedback_id, self.feedback.identity_hash)
+            or (self.draft.review_id, self.draft.review_hash, self.draft.review_version)
+            != (self.review.review_id, self.review.identity_hash, self.review.version)
+            or (self.review.feedback_id, self.review.feedback_hash)
+            != (self.feedback.feedback_id, self.feedback.identity_hash)
+            or self.review.request.outcome != "accepted_for_development"
+        ):
             raise ValueError("personal_export_identity")
         return self
 

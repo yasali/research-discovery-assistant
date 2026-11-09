@@ -526,3 +526,14 @@ assert attempts == []
     )
     assert result.returncode == 0, result.stderr
     assert list(tmp_path.iterdir()) == []
+
+
+@pytest.mark.asyncio
+async def test_operation_lease_preserves_caller_validation_error_and_releases_lock(terminal):
+    from research_assistant.personal_storage import PersonalError
+
+    workflow, retention, task, _ = terminal
+    with pytest.raises(PersonalError, match="personal_stale"):
+        with retention.operation(task.task_id, task.owner_id):
+            raise PersonalError("personal_stale")
+    assert retention.delete(task.task_id, task.owner_id, request(task)).status == "deleted"

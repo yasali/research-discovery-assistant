@@ -1,0 +1,44 @@
+{
+  "checkpoint": "MEM-T006",
+  "date": "2026-11-09",
+  "source_hash": "379388b1fcc11ba353453d8c05bcd314666b5bf790c4272a6ca9c70414168790",
+  "lock_hash": "5000f58dbf2bff2ebdbc81256d2b112e522dc51b6915d03972ad60e27dfe388d",
+  "tests_passed": 106,
+  "feedback_cases": 27,
+  "retention_cases": 33,
+  "legacy_native_schemas_unchanged": 13,
+  "standard_checks": {
+    "ruff": "All checks passed!",
+    "format": "501 files already formatted",
+    "mypy": "Success: no issues found in 81 source files"
+  },
+  "actual_model_source_io": 0,
+  "genuine_qualification_granted": false,
+  "human_review_or_mastery": false,
+  "main_preview_changed": false,
+  "public_controls": "T007 remains open",
+  "lifecycle": "separate explicit-write-only feedback DB; immutable canonical owned submission keys; separate explicit review/draft/export version histories; source binding from saved original reports only",
+  "ordering": "owned original -> bounded-wait EX run lock -> native journal write transaction -> feedback write transaction; pin before feedback/draft commit; conservative orphan pins retained on failure",
+  "export_policy": "latest review must match accepted draft review for new export; exact prior exports are historical development-only draft-unapproved records",
+  "corrections": [
+    "lease exception handler now scopes acquisition errors and preserves caller PersonalError",
+    "unpublished personal export envelope embeds original feedback and review for inspectable lineage",
+    "fixture dependency imports fixed; no production expectation relaxed"
+  ],
+  "artifacts": {
+    "src/research_assistant/feedback.py": "c50652c1672ea8f0dacccec6964729471a61148b1c96fcd44fd0049b273e9adc",
+    "src/research_assistant/personal_contracts.py": "f844a861c7a929d4d723acc4d44cdb764add6202acd13b6f6af7e285d2c74021",
+    "src/research_assistant/retention.py": "5907d851c56b78a712f67c28cc93e25f1fa1d26e1e82424ea6fbc54c7a3f2dfd",
+    "tests/contracts/test_personal_feedback.py": "9d4ab4c1b084d3f53484629e08d8d129aaa5fc27b1a163e43a5f76a6a7408aa4",
+    "tests/recovery/test_feedback_idempotency.py": "9b471d0aa1be198c5d4650e531b31cc26ce528ac46f9b82205c2e96b0a625546",
+    "tests/recovery/test_personal_retention.py": "719454d1616747ca37d24d00d318c35ae5ff9858378409e980912a7dace6b616",
+    "specs/004-remember-improve/contracts/interfaces.md": "852134c3c0d758ab41051aab1562398cc18042b92500f5df2d9f8da2579f7840",
+    "experiments/personal-feedback/20261109-v1/before-code.log": "abfcebce9a908c56b528181a71704b540ebab89005bab7db72cade59c8db1652",
+    "experiments/personal-feedback/20261109-v1/first-code.log": "1a30ad671ef65303fe047b8317b1b0f93af2daaea931bf875c3f7f7dffba25a5",
+    "experiments/personal-feedback/20261109-v1/second-code.log": "02f753890a9b5468a85a9ca7ae9d8de2a01f79602345b550f00c7c8a2a71a2f7",
+    "experiments/personal-feedback/20261109-v1/final-tests.log": "7cd408318e88f41e611e5d092fcdc96d9fee88676c2ea447c600cb039e7a469f",
+    "experiments/personal-feedback/20261109-v1/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "experiments/personal-feedback/20261109-v1/format.log": "e78b236fa3cab6f7380fe219e08e13eb0da5d0c0ad8058f7cc7a1f2146eeb955",
+    "experiments/personal-feedback/20261109-v1/mypy.log": "3bce484934e38822ff7a68a9eb1d47d2dd53c92386f38d0dd24152acfb6fab7c"
+  }
+}

@@ -5,6 +5,7 @@ import os
 import re
 import stat
 import threading
+import time
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager, nullcontext
 from datetime import UTC, datetime
@@ -65,7 +66,9 @@ def assert_artifacts_available(data_dir: Path, task: TaskRecord) -> None:
 
 
 @contextmanager
-def _lease(data_dir: Path, task: TaskRecord, *, exclusive: bool) -> Iterator[None]:
+def _lease(
+    data_dir: Path, task: TaskRecord, *, exclusive: bool, wait_seconds: float = 0
+) -> Iterator[None]:
     path = _directory(data_dir, task) / "execution.lock"
     key = str(path)
     held: dict[str, tuple[bool, int, int]] = getattr(_HELD, "leases", {})
@@ -76,22 +79,31 @@ def _lease(data_dir: Path, task: TaskRecord, *, exclusive: bool) -> Iterator[Non
         return
     descriptor = None
     try:
-        safe_path(path)
-        descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
-        info = os.fstat(descriptor)
-        _regular(info)
         try:
-            fcntl.flock(descriptor, (fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH) | fcntl.LOCK_NB)
-        except BlockingIOError:
-            raise StorageError("task_busy") from None
+            safe_path(path)
+            descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+            info = os.fstat(descriptor)
+            _regular(info)
+            deadline = time.monotonic() + wait_seconds
+            while True:
+                try:
+                    fcntl.flock(
+                        descriptor, (fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH) | fcntl.LOCK_NB
+                    )
+                    break
+                except BlockingIOError:
+                    remaining = deadline - time.monotonic()
+                    if remaining <= 0:
+                        raise StorageError("task_busy") from None
+                    time.sleep(min(0.02, remaining))
+        except (OSError, PersonalError):
+            raise StorageError("task_lock_unavailable") from None
         held[key] = (exclusive, info.st_dev, info.st_ino)
         _HELD.leases = held
         try:
             yield
         finally:
             del held[key]
-    except (OSError, PersonalError):
-        raise StorageError("task_lock_unavailable") from None
     finally:
         if descriptor is not None:
             os.close(descriptor)
@@ -365,10 +377,12 @@ class ReportRetentionService:
             raise StorageError("report_retention_integrity") from None
 
     @contextmanager
-    def operation(self, task_id: str, owner_id: str) -> Iterator[TaskRecord]:
+    def operation(
+        self, task_id: str, owner_id: str, *, wait_seconds: float = 0
+    ) -> Iterator[TaskRecord]:
         """Feedback/deletion lock order: owned root -> run lock -> journal -> personal DB."""
         task = self.store.get_task(task_id, owner_id)
-        with _lease(self.data_dir, task, exclusive=True):
+        with _lease(self.data_dir, task, exclusive=True, wait_seconds=wait_seconds):
             task = self.store.get_task(task_id, owner_id)
             assert_artifacts_available(self.data_dir, task)
             yield task
@@ -378,22 +392,31 @@ class ReportRetentionService:
         with self.operation(task_id, owner_id) as task:
             with self.store.transaction(write=True) as connection:
                 task = self.store._task(connection, task_id, owner_id)
-                old = retention_record(self.data_dir, task)
-                if old is None:
-                    return None  # Legacy/internal original is already permanently protected.
-                for previous in old.protections:
-                    if (previous.kind, previous.record_id) == (pin.kind, pin.record_id):
-                        if previous != pin:
-                            raise StorageError("report_retention_pin_conflict")
-                        return old
-                try:
-                    changed = ReportRetention.model_validate(
-                        old.model_dump() | {"protections": (*old.protections, pin)}
-                    )
-                    _save_notice(self.data_dir, task, changed)
-                    return changed
-                except (OSError, PersonalError, ValueError):
-                    raise StorageError("report_retention_integrity") from None
+                return self._pin_under_journal(task, pin)
+
+    def _pin_under_journal(self, task: TaskRecord, pin: RetentionPin) -> ReportRetention | None:
+        """Host seam for feedback holding this run's EX lease and the original journal write txn."""
+        lease = getattr(_HELD, "leases", {}).get(
+            str(_directory(self.data_dir, task) / "execution.lock")
+        )
+        if lease is None or not lease[0]:
+            raise StorageError("task_lock_unavailable")
+        old = retention_record(self.data_dir, task)
+        if old is None:
+            return None  # Legacy/internal original is already permanently protected.
+        for previous in old.protections:
+            if (previous.kind, previous.record_id) == (pin.kind, pin.record_id):
+                if previous != pin:
+                    raise StorageError("report_retention_pin_conflict")
+                return old
+        try:
+            changed = ReportRetention.model_validate(
+                old.model_dump() | {"protections": (*old.protections, pin)}
+            )
+            _save_notice(self.data_dir, task, changed)
+            return changed
+        except (OSError, PersonalError, ValueError):
+            raise StorageError("report_retention_integrity") from None
 
     def delete(self, task_id: str, owner_id: str, request: ReportDeletionInput) -> ReportRetention:
         request = ReportDeletionInput.model_validate_json(canonical_json(request))
