@@ -22,6 +22,7 @@ from research_assistant.public_single import (
     require_public_single_acceptance,
     validate_public_single,
 )
+from research_assistant.retention import retained_read
 from research_assistant.runtime_readiness import (
     SCOPED_WORKFLOW,
     load_task_readiness,
@@ -236,16 +237,19 @@ class ResearchWorkflow(FixedWorkflow):
         require_single_acceptance()
         return await self._single().resume(task_id, owner_id)
 
+    @retained_read
     def export_bundle(self, task_id: str, owner_id: str) -> PortableRunBundle:
         if self._is_single(task_id, owner_id):
             return export_bundle(self.settings.data_dir, task_id, owner_id)
         return super().export_bundle(task_id, owner_id)
 
+    @retained_read
     def read_report(self, task_id: str, owner_id: str) -> ResearchReport:
         if self._is_single(task_id, owner_id):
             return verify_bundle(self.export_bundle(task_id, owner_id))
         return super().read_report(task_id, owner_id)
 
+    @retained_read
     def read_provenance(self, task_id: str, owner_id: str) -> RunProvenance:
         if not self._is_single(task_id, owner_id):
             return super().read_provenance(task_id, owner_id)
@@ -253,6 +257,7 @@ class ResearchWorkflow(FixedWorkflow):
         body = next(o.text for o in bundle.objects if o.digest == bundle.task.manifest_hash)
         return RunProvenance.model_validate_json(body)
 
+    @retained_read
     def read_trace_document(self, task_id: str, owner_id: str) -> tuple[str, bytes]:
         if not self._is_single(task_id, owner_id):
             return super().read_trace_document(task_id, owner_id)

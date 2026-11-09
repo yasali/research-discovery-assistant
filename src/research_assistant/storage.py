@@ -386,6 +386,9 @@ class Store:
     ) -> TaskRecord:
         with self.transaction(write=True) as connection:
             task = self._task(connection, task_id, owner_id)
+            from research_assistant.retention import assert_artifacts_available
+
+            assert_artifacts_available(self.path.parent, task)
             if task.status not in ACTIVE:
                 raise StorageError("task_inactive")
             changed = TaskRecord.model_validate(
@@ -429,6 +432,9 @@ class Store:
         """Serialize publication with cancellation; unreferenced CAS objects are never reports."""
         with self.transaction(write=True) as connection:
             task = self._task(connection, task_id, owner_id)
+            from research_assistant.retention import assert_artifacts_available
+
+            assert_artifacts_available(self.path.parent, task)
             diagnostic = task.status == "failed" and status == "failed" and task.report_hash is None
             if status not in {"completed", "partial", "failed"} or (
                 status not in TRANSITIONS.get(task.status, set()) and not diagnostic

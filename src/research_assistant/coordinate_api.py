@@ -44,6 +44,7 @@ from research_assistant.coordinate_state import CoordinateState
 from research_assistant.coordinate_worker import WorkerHost
 from research_assistant.export import _text, markdown_report
 from research_assistant.investigate import InvestigationRunner
+from research_assistant.retention import retained_read, retained_status, retention_record
 from research_assistant.single_activation import SingleActivationProof
 from research_assistant.single_readiness import single_settings_hash
 from research_assistant.storage import ACTIVE, StorageError, Store
@@ -78,6 +79,7 @@ class CoordinateService:
             raise StorageError("coordinate_task_unavailable")
         return task
 
+    @retained_read
     def plan(self, task_id: str, owner_id: str) -> CoordinatePlan:
         self.task(task_id, owner_id)
         path = self.directory(task_id) / "plan.json"
@@ -218,6 +220,7 @@ class CoordinateService:
             if descriptor is not None:
                 os.close(descriptor)
 
+    @retained_read
     def export_bundle(self, task_id: str, owner_id: str) -> CoordinateBundle:
         task = self.task(task_id, owner_id)
         if task.report_hash is None or task.manifest_hash is None or task.checkpoint_hash is None:
@@ -250,9 +253,11 @@ class CoordinateService:
         verify_coordinate_bundle(bundle)
         return bundle
 
+    @retained_read
     def read(self, task_id: str, owner_id: str) -> CoordinateJoin:
         return verify_coordinate_bundle(self.export_bundle(task_id, owner_id))
 
+    @retained_read
     def trace(self, task_id: str, owner_id: str) -> dict[str, object]:
         task, plan = self.task(task_id, owner_id), self.plan(task_id, owner_id)
         state = self.state(task_id, owner_id)
@@ -280,8 +285,31 @@ class CoordinateService:
             else None,
         }
 
+    @retained_status
     def inspect(self, task_id: str, owner_id: str) -> dict[str, object]:
-        task, plan = self.task(task_id, owner_id), self.plan(task_id, owner_id)
+        task = self.task(task_id, owner_id)
+        retention = retention_record(self.settings.data_dir, task)
+        if retention is not None and retention.status != "retained":
+            return {
+                "task_id": task_id,
+                "status": task.status,
+                "request": task.request.model_dump(mode="json"),
+                "created_at": task.created_at.isoformat(),
+                "deadline_at": task.deadline_at.isoformat(),
+                "usage": self.ledger.usage(task_id, owner_id).model_dump(mode="json"),
+                "limits": task.limits.model_dump(mode="json"),
+                "error": task.last_error_code,
+                "execution_active": self.execution_active(task_id, owner_id),
+                "checkpoint_available": False,
+                "worker_count": None,
+                "workers": [],
+                "report": None,
+                "provenance": None,
+                "claim_workers": [],
+                "trace_id": task.execution_context.trace_id if task.execution_context else None,
+                "retention": retention.model_dump(mode="json"),
+            }
+        plan = self.plan(task_id, owner_id)
         checkpoint = None
         error = None
         try:

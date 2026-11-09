@@ -536,9 +536,14 @@ async def test_public_restart_uses_original_ledger_and_history_survives_revocati
 
     a = activated
     workflow = ResearchWorkflow(a.c.settings)
+    from research_assistant.personal_contracts import ReportDeletionInput
+    from research_assistant.retention import ReportRetentionService, root_hash
+
+    retention = ReportRetentionService(a.c.settings.data_dir, workflow.store)
     task = workflow.create_task(
         ResearchRequest(question="Fixture restart", corpus_id=a.manifest.corpus_id, mode="single"),
         "local-user",
+        on_admit=retention.issue,
     )
     original_factory = workflow._single
     requests = []
@@ -598,3 +603,21 @@ async def test_public_restart_uses_original_ledger_and_history_survives_revocati
     assert workflow.read_report(task.task_id, task.owner_id) == report
     with pytest.raises(StorageError):
         workflow.read_report(task.task_id, "local-agent-check")
+
+    original = workflow.store.get_task(task.task_id, task.owner_id)
+    retention.delete(
+        task.task_id, task.owner_id, ReportDeletionInput(expected_root_hash=root_hash(original))
+    )
+    status = workflow.inspect(task.task_id, task.owner_id)
+    assert status["report"] is None and not status["checkpoint_available"]
+    for read in (
+        workflow.read_report,
+        workflow.read_provenance,
+        workflow.read_trace_document,
+        workflow.export_bundle,
+    ):
+        with pytest.raises(StorageError, match="report_artifacts_deleted"):
+            read(task.task_id, task.owner_id)
+    assert workflow.store.get_task(task.task_id, task.owner_id) == original
+    assert workflow.ledger.usage(task.task_id, task.owner_id) == after
+    assert len(requests) == 2

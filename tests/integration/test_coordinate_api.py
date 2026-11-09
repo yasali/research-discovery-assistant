@@ -292,3 +292,62 @@ def test_coordinate_host_callback_runs_after_plan_before_root_commit(workers, mo
     assert seen == [task.task_id]
     assert service.task(task.task_id, task.owner_id) == task
     assert not s.captured  # No research generation by admission.
+
+
+@pytest.mark.asyncio
+async def test_public_eligible_coordinate_delete_guards_status_artifacts_and_stale_state(
+    workers, monkeypatch
+):
+    from research_assistant.personal_contracts import ReportDeletionInput
+    from research_assistant.retention import ReportRetentionService, root_hash
+
+    s = workers
+    service = controls(s.runner.settings)
+    monkeypatch.setattr(service, "_execution", lambda: (s.runner, None))
+    retention = ReportRetentionService(s.runner.settings.data_dir, service.store)
+    task = service.create(s.plan.submission, s.plan.owner_id, on_admit=retention.issue)
+    stale_state = service.state(task.task_id, task.owner_id)
+    from test_agent_readiness import response_for
+
+    captured = []
+
+    def serve(request):
+        # This test admits a NEW original root; the shared setup transport asserts task:tools.
+        assert service.ledger.usage(task.task_id, task.owner_id).model_calls >= 1
+        assert service.ledger.usage(s.plan.task_id, s.plan.owner_id).model_calls == 0
+        body = response_for(request.url.path)
+        if request.url.path == "/api/chat":
+            captured.append(json.loads(request.content))
+            body.update(prompt_eval_count=100, eval_count=20)
+            body["message"] = {"role": "assistant", "content": "", "tool_calls": [finish()]}
+        return httpx.Response(200, json=body)
+
+    s.runner.transport = httpx.MockTransport(serve)
+    joined = await service.execute(task.task_id, task.owner_id)
+    assert len(captured) == 2, [
+        (w["slot"]["status"], w["result"]["stop_code"])
+        for w in service.trace(task.task_id, task.owner_id)["workers"]
+    ]
+    assert service.read(task.task_id, task.owner_id) == joined
+    before = service.store.get_task(task.task_id, task.owner_id)
+    usage = service.ledger.usage(task.task_id, task.owner_id)
+    retention.delete(
+        task.task_id, task.owner_id, ReportDeletionInput(expected_root_hash=root_hash(before))
+    )
+    view = service.inspect(task.task_id, task.owner_id)
+    assert view["report"] is None and not view["checkpoint_available"]
+    assert view["retention"]["status"] == "deleted" and view["workers"] == []
+    for read in (
+        service.plan,
+        service.read,
+        service.export_bundle,
+        service.trace,
+        service.markdown,
+    ):
+        with pytest.raises(StorageError, match="report_artifacts_deleted"):
+            read(task.task_id, task.owner_id)
+    with pytest.raises(StorageError, match="report_artifacts_deleted"):
+        stale_state.put(s.plan.submission)
+    assert service.store.get_task(task.task_id, task.owner_id) == before
+    assert service.ledger.usage(task.task_id, task.owner_id) == usage
+    assert len(captured) == 2 and not s.captured

@@ -7,6 +7,7 @@ from research_assistant.adapters.sources import SourceError
 from research_assistant.budgets import BudgetLedger, _usage
 from research_assistant.contracts import ResearchReport, text_sha256
 from research_assistant.corpus import source_reader
+from research_assistant.retention import artifact_snapshot
 from research_assistant.storage import ACTIVE, StorageError, Store
 from research_assistant.tracing import (
     PortableObject,
@@ -30,6 +31,12 @@ def read_object(data_dir: Path, task_id: str, digest: str) -> str:
 
 
 def export_bundle(data_dir: Path, task_id: str, owner_id: str) -> PortableRunBundle:
+    task = Store(data_dir / "state.sqlite3").get_task(task_id, owner_id)
+    with artifact_snapshot(data_dir, task):
+        return _export_bundle(data_dir, task_id, owner_id)
+
+
+def _export_bundle(data_dir: Path, task_id: str, owner_id: str) -> PortableRunBundle:
     store = Store(data_dir / "state.sqlite3")
     task = store.get_task(task_id, owner_id)
     if (

@@ -66,6 +66,12 @@ from research_assistant.evidence import (
     pack_evidence,
     validate_comparison,
 )
+from research_assistant.retention import (
+    assert_artifacts_available,
+    retained_read,
+    retained_status,
+    retention_record,
+)
 from research_assistant.retrieval import PaperHit, Retriever, _checked_index
 from research_assistant.storage import ACTIVE, StorageError, Store
 from research_assistant.tracing import (
@@ -277,6 +283,7 @@ class FixedWorkflow:
         )
 
     def _load_checkpoint(self, task: TaskRecord) -> RunCheckpoint:
+        assert_artifacts_available(self.settings.data_dir, task)
         if task.checkpoint_hash is None:
             raise StorageError("checkpoint_unavailable")
         body = self._read_object(task.task_id, task.checkpoint_hash, 8 * 1024 * 1024)
@@ -342,10 +349,13 @@ class FixedWorkflow:
             if descriptor is not None:
                 os.close(descriptor)
 
+    @retained_status
     def inspect(self, task_id: str, owner_id: str) -> dict[str, object]:
         task = self.store.get_task(task_id, owner_id)
-        report = self.read_report(task_id, owner_id) if task.report_hash else None
-        return {
+        retention = retention_record(self.settings.data_dir, task)
+        deleted = retention is not None and retention.status != "retained"
+        report = self.read_report(task_id, owner_id) if task.report_hash and not deleted else None
+        result: dict[str, object] = {
             "task_id": task.task_id,
             "status": task.status,
             "request": task.request.model_dump(mode="json"),
@@ -355,10 +365,13 @@ class FixedWorkflow:
             "limits": task.limits.model_dump(mode="json"),
             "error": task.last_error_code,
             "execution_active": self.execution_active(task_id, owner_id),
-            "checkpoint_available": task.checkpoint_hash is not None,
+            "checkpoint_available": task.checkpoint_hash is not None and not deleted,
             "trace_id": task.execution_context.trace_id if task.execution_context else None,
             "report": report.model_dump(mode="json") if report else None,
         }
+        if retention is not None:
+            result["retention"] = retention.model_dump(mode="json")
+        return result
 
     def _fail_active(self, task_id: str, owner_id: str, code: str) -> None:
         try:
@@ -935,6 +948,7 @@ class FixedWorkflow:
         )
         return report
 
+    @retained_read
     def read_report(self, task_id: str, owner_id: str) -> ResearchReport:
         task = self.store.get_task(task_id, owner_id)
         if (
@@ -1046,7 +1060,10 @@ class FixedWorkflow:
         inspection_error = None
         counter_hash = None
         events: tuple[StageEvent, ...] = ()
-        if task.checkpoint_hash is not None:
+        retention = retention_record(self.settings.data_dir, task)
+        if task.checkpoint_hash is not None and (
+            retention is None or retention.status == "retained"
+        ):
             try:
                 checkpoint = RunCheckpoint.model_validate_json(
                     self._read_object(task_id, task.checkpoint_hash, 8 * 1024 * 1024)
@@ -1080,6 +1097,7 @@ class FixedWorkflow:
             usage=_usage(reservations),
         )
 
+    @retained_read
     def export_bundle(self, task_id: str, owner_id: str) -> PortableRunBundle:
         task = self.store.get_task(task_id, owner_id)
         report = self.read_report(task_id, owner_id)
@@ -1128,12 +1146,14 @@ class FixedWorkflow:
             raise StorageError("artifact_too_large")
         return bundle
 
+    @retained_read
     def read_provenance(self, task_id: str, owner_id: str) -> RunProvenance:
         if self.store.get_task(task_id, owner_id).manifest_hash is None:
             raise StorageError("report_unavailable")
         _, body = self.read_trace_document(task_id, owner_id)
         return RunProvenance.model_validate_json(body)
 
+    @retained_read
     def read_trace_document(self, task_id: str, owner_id: str) -> tuple[str, bytes]:
         task = self.store.get_task(task_id, owner_id)
         if task.manifest_hash is None:

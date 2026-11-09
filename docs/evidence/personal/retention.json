@@ -1,0 +1,46 @@
+{
+  "checkpoint": "MEM-T005",
+  "date": "2026-11-09",
+  "source_hash": "c8b33f7944f01958f37815e8e6b402d841fbc3cce5871ba4ee99226c53539f5d",
+  "lock_hash": "5000f58dbf2bff2ebdbc81256d2b112e522dc51b6915d03972ad60e27dfe388d",
+  "unique_selected_nodes_passed": 178,
+  "coverage_evidence": "176 passed in affected run; its one new-Coordinate fixture failure corrected and passed in final-focused; final-focused also adds one new import audit (78/78 pass). Application source identical across these runs. Not one single 178-node invocation.",
+  "retention_cases": 32,
+  "native_schema_fingerprints_unchanged": 13,
+  "standard_checks": {
+    "ruff": "passed",
+    "format": "497 files formatted",
+    "mypy": "80 source files passed"
+  },
+  "actual_model_source_io": 0,
+  "genuine_qualification_granted": false,
+  "public_controls": "host seams only; CLI/API/UI wiring remains T007",
+  "main_preview_changed": false,
+  "issues_found": [
+    "initial failed-diagnostic test used invalid half-populated task hashes; fixed fixture, validator unchanged",
+    "unknown-usage test used state as outcome; corrected to fatal_error with uncertain state, ledger unchanged",
+    "new Coordinate root test inherited transport assertion for task:tools; replaced only this new test transport with reservations checked on new root, no production relaxation",
+    "status must remain inspectable while payload EX lock held; added accounting-only busy snapshot without payload reads"
+  ],
+  "artifacts": {
+    "src/research_assistant/retention.py": "f23934bd1284d347c1d51a2dd2d83a47b0514eedb21fbbe82829b03d021bc046",
+    "src/research_assistant/workflow.py": "6c99e8dd0cdd8468480593ded71e2926e012979e1ab194c8fe417da83f85294f",
+    "src/research_assistant/execution.py": "8a59f7721d84f4a7d0477c7ee28871e94a88e45464cc8fd79115d537782a6268",
+    "src/research_assistant/storage.py": "3783b5a6848eb53ac56bcb7c033a365b2f181f812ed50ebb8407a395b2d41115",
+    "src/research_assistant/single_artifacts.py": "4211bd07b2a35fdb7dcf0b1387c03ea7624f16e0e0455dde2b5a49c8187f3de0",
+    "src/research_assistant/coordinate_api.py": "4d4ceb9decf47c7cc92cbbb5446662a7aead04e81d378bca59c662a42ff03028",
+    "src/research_assistant/coordinate_state.py": "c414223a6288a7853e3174f03d3615dc1c99973ecb18af10f443e667c25f4cc4",
+    "tests/recovery/test_personal_retention.py": "8f37464db62193eedd1d69a3887925fc54a7f679bf6bc7bc885b9dff38a6cf51",
+    "tests/integration/test_coordinate_api.py": "cea5a974ff110cfd729d822aea69b290b06d8386070e1e32bc1b17736e40ccb4",
+    "tests/integration/test_public_single.py": "ab2b68073b6cf9692f5001380a5d9b38ac765939f0ab78bb7a8b0f31961f01e7",
+    "experiments/personal-retention/20261109-v1/before-code.log": "58fe0b8f5974b6827f7934172772180d340d30c3c9da17b6524a59ded6f2f2cb",
+    "experiments/personal-retention/20261109-v1/first-code.log": "3fd52ece0f096067d684db23ef15a656765bb0709c411971edd646cf520aee99",
+    "experiments/personal-retention/20261109-v1/affected-tests.log": "91efd210220880cacd1f45e3ea904c4d56116aa0eda8e62bdc7c2f92a2ec22a4",
+    "experiments/personal-retention/20261109-v1/coordinate-diagnostic2.log": "f59ebcb1dcfb4db177f6c5050d2fbb8532c9a860f1421b0bdebf21b68ff24f80",
+    "experiments/personal-retention/20261109-v1/coordinate-fixed-fixture.log": "0834f0bc535eca7971e1b72cc3aaebca5fc1b94ef5e3d37d6a2e2b367c40d94a",
+    "experiments/personal-retention/20261109-v1/final-focused.log": "87f1fcb93cc2639e2eda037de562c2e5bd0aee2dd26c1d51cc8d62e52b6c5b9a",
+    "experiments/personal-retention/20261109-v1/ruff-final.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "experiments/personal-retention/20261109-v1/format-final.log": "5fd7c0d29ae5aaf029e5c26c5bd53a41ddb34fa8d6d63d17e1a9bd858175f6d4",
+    "experiments/personal-retention/20261109-v1/mypy.log": "2ee1bfc13507fda246a3220aaeaa3f3dd56dcc26a996aa35567c2871279b5ecd"
+  }
+}

@@ -64,6 +64,9 @@ class CoordinateState:
         return path
 
     def put(self, value: Record) -> str:
+        from research_assistant.retention import assert_artifacts_available
+
+        assert_artifacts_available(self.settings.data_dir, self.task)
         body = canonical_json(value).encode()
         if len(body) > 8 * 1024 * 1024:
             raise StorageError("coordinate_object_capacity")
@@ -72,6 +75,9 @@ class CoordinateState:
         return digest
 
     def read(self, kind: type[T], digest: str) -> T:
+        from research_assistant.retention import assert_artifacts_available
+
+        assert_artifacts_available(self.settings.data_dir, self.task)
         try:
             raw = read_regular(self.object_path(digest), 8 * 1024 * 1024)
             if hashlib.sha256(raw).hexdigest() != digest:
