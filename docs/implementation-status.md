@@ -8,7 +8,8 @@ This is a living engineering status, separate from frozen experiment and accepta
   Single is enabled in the local CLI/API/UI; Fixed stays default. [Evidence](evidence/investigate/current-single-activation.md).
 - Coordinate: actual LangGraph parent and actual LangChain workers, private durable state and
   source-validated deterministic aggregation are implemented in the isolated completion checkout.
-  Local CLI/API/UI controls, installed-package verification and current actual qualification remain.
+  Owner-checked local CLI/API/UI controls and independent portable exports are implemented.
+  Installed-package/full verification and current actual qualification remain; public Coordinate stays closed.
   The separate main preview keeps its T114 Single activation; this changed package/lock requires
   fresh evidence before any new public activation. [Software checkpoints](evidence/coordinate/graph.md).
 - Remember and Improve: later guide milestone; explicit preferences and reviewed feedback stores remain to implement.

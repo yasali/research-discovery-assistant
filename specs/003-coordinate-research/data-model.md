@@ -9,7 +9,7 @@
 - WorkerSnapshot: assignment/root bindings, existing public InvestigationResult/history and exact
   namespaced operation inventory. Private to one worker, immutable CAS bytes.
 - WorkerEvidence: typed partial/completed/failed/cancelled/budget/unstarted outcome, snapshot/final
-  source refs, source-validated claims/citations/gaps and own reported/reserved usage. No passed flag
+  source refs, source-validated claims/citations/gaps, explicit host failure_code and own reported/reserved usage. No passed flag
   substitutes for independent verification.
 - CoordinateCheckpoint: original root/plan/reservation hashes, phase and ordered worker slot refs.
   One serialized writer commits expected-pointer CAS; completed means its pointer commit succeeded.

@@ -23,6 +23,9 @@ def markdown_report(
     task: TaskRecord,
     usage: BudgetUsage,
     provenance: RunProvenance | None = None,
+    *,
+    mode_label: str | None = None,
+    selection_note: str | None = None,
 ) -> str:
     if report.task_id != task.task_id or report.corpus_id != task.request.corpus_id:
         raise ValueError("report_task_mismatch")
@@ -45,7 +48,8 @@ def markdown_report(
         _text(task.request.question),
         "",
         f"Status: **{report.status}** · completeness: **{report.completeness}**",
-        f"Corpus date: {report.corpus_date.isoformat()} · mode: {task.request.mode}",
+        f"Corpus date: {report.corpus_date.isoformat()} · "
+        f"mode: {_text(mode_label or task.request.mode)}",
         "",
         "Semantic review: **unreviewed**. Citation and source integrity checks do not establish "
         "scientific support. Missing dimensions remain unknown; results are not ranked across "
@@ -53,7 +57,8 @@ def markdown_report(
         "",
         "## Retrieved papers",
         "",
-        "At most five candidates supply comparison context. Source access does not mean every "
+        selection_note
+        or "At most five candidates supply comparison context. Source access does not mean every "
         "paper or passage was supplied to the model.",
         "",
     ]

@@ -32,6 +32,7 @@ from research_assistant.contracts import (
     text_sha256,
 )
 from research_assistant.coordinate_contracts import (
+    WORKFLOW,
     ClaimOrigin,
     CoordinateCheckpoint,
     CoordinatePlan,
@@ -42,7 +43,6 @@ from research_assistant.coordinate_contracts import (
     WorkerSnapshot,
     owns_operation,
 )
-from research_assistant.coordinate_state import CoordinateState
 from research_assistant.corpus import source_reader
 from research_assistant.evidence import EvidenceError
 from research_assistant.research_tools import (
@@ -65,10 +65,8 @@ class CoordinateEvidence:
         # Passive construction, with no provisioning, inference or network access.
         self.settings, self.store, self.task, self.plan = settings, store, task, plan
 
-    def _state(self) -> CoordinateState:
-        return CoordinateState(
-            self.settings, self.store, self.task, self.plan, validate_evidence=self.validate
-        )
+    def manifest(self) -> CorpusManifest:
+        return self.store.get_manifest(self.task.request.corpus_id)
 
     def _trace(
         self,
@@ -79,11 +77,63 @@ class CoordinateEvidence:
         try:
             self.plan.require_assignment(assignment)
             snapshot = checked_record(WorkerSnapshot, canonical_json(snapshot).encode())
-            state = self._state()
-            state._require_root(self.task, active=False)
-            state._snapshot(assignment, snapshot, records)
+            plan, task = self.plan, self.task
+            context = task.execution_context
+            if (
+                task.task_id != plan.task_id
+                or task.owner_id != plan.owner_id
+                or task.workflow_version != WORKFLOW
+                or task.request != plan.root_request
+                or task.configuration_hash != plan.configuration_hash
+                or task.created_at != plan.created_at
+                or task.deadline_at != plan.deadline_at
+                or task.limits != plan.limits
+                or context is None
+                or (
+                    context.code_hash,
+                    context.lock_hash,
+                    context.corpus_hash,
+                    context.request_hash,
+                    context.configuration_hash,
+                )
+                != (
+                    plan.code_hash,
+                    plan.lock_hash,
+                    plan.corpus_hash,
+                    plan.root_request_hash,
+                    plan.configuration_hash,
+                )
+                or snapshot.task_id != task.task_id
+                or snapshot.owner_id != task.owner_id
+                or snapshot.worker_id != assignment.worker_id
+                or snapshot.assignment_hash != assignment.identity_hash
+                or snapshot.root_hash != text_sha256(_root(task))
+                or snapshot.result.evidence_kind != plan.evidence_kind
+                or set(snapshot.operation_ids) != {r.operation_id for r in records}
+                or snapshot.result.usage != _usage(records)
+            ):
+                raise ValueError("original root/snapshot binding")
             result = snapshot.result
-            manifest = self.store.get_manifest(self.task.request.corpus_id)
+            if (
+                any(
+                    p.request != assignment.request
+                    or not owns_operation(assignment, p.operation_id)
+                    for p in result.evidence_packets
+                )
+                or any(
+                    c.get("operation_id") is not None
+                    and (
+                        not isinstance(c["operation_id"], str)
+                        or not owns_operation(assignment, c["operation_id"])
+                    )
+                    for c in result.calls
+                )
+                or any(
+                    not owns_operation(assignment, t.result.operation_id) for t in all_tools(result)
+                )
+            ):
+                raise ValueError("private worker operation/history binding")
+            manifest = self.manifest()
             if text_sha256(canonical_json(manifest)) != self.plan.corpus_hash:
                 raise ValueError("source identity changed")
             if len({r.operation_id for r in records}) != len(records) or any(
@@ -137,6 +187,9 @@ class CoordinateEvidence:
         from research_assistant.investigate import FINAL, SYSTEM
 
         result = snapshot.result
+        context = self.task.execution_context
+        if context is None:
+            raise ValueError("missing execution context")
         for index, raw in enumerate(result.calls):
             prior = result.calls[:index]
             ids = {d["id"] for c in prior for d in c.get("decision") or ()}
@@ -183,7 +236,7 @@ class CoordinateEvidence:
                     {"role": "system", "content": SYSTEM + FINAL if synthesis else SYSTEM},
                     *expected,
                 ]
-                or body["model"] != self.settings.model_tag
+                or body["model"] != context.expected_model_tag
                 or body["options"]
                 != {
                     "temperature": 0,
@@ -324,6 +377,7 @@ class CoordinateEvidence:
             snapshot_hash=snapshot.identity_hash,
             status=status,
             evidence_kind=self.plan.evidence_kind,
+            failure_code=None if checked is not None else error or "finish_missing",
             comparison=checked.comparison if checked is not None else None,
             passages=tuple(p for p in passages if p.passage_id in cited),
             citations=citations,
@@ -362,7 +416,7 @@ class CoordinateEvidence:
             or len({r.operation_id for r in records}) != len(records)
         ):
             raise EvidenceError("coordinate_join_binding")
-        manifest = self.store.get_manifest(plan.submission.corpus_id)
+        manifest = self.manifest()
         claimed: set[str] = set()
         for assignment, slot, (snapshot, evidence) in zip(
             plan.assignments, checkpoint.slots, pairs, strict=True

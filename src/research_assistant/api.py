@@ -20,8 +20,10 @@ from research_assistant.adapters.sources import SourceError
 from research_assistant.budgets import BudgetError
 from research_assistant.config import Settings
 from research_assistant.contracts import ResearchRequest
+from research_assistant.coordinate_api import CoordinateService, mount_coordinate_routes
 from research_assistant.corpus import source_reader
 from research_assistant.evaluation import EvaluationError, read_recorded_reviews
+from research_assistant.evidence import EvidenceError
 from research_assistant.execution import ResearchWorkflow, public_modes
 from research_assistant.export import markdown_report
 from research_assistant.retrieval import Retriever
@@ -110,7 +112,10 @@ class BodyLimit:
 
 
 def create_app(
-    settings: Settings | None = None, *, workflow: FixedWorkflow | None = None
+    settings: Settings | None = None,
+    *,
+    workflow: FixedWorkflow | None = None,
+    coordinate: CoordinateService | None = None,
 ) -> FastAPI:
     settings = settings or Settings()
     workflow = workflow or ResearchWorkflow(settings)
@@ -137,6 +142,10 @@ def create_app(
         title="Research Discovery Assistant", docs_url=None, redoc_url=None, lifespan=lifespan
     )
     application.state.jobs = jobs
+    coordinate = coordinate or CoordinateService(settings)
+    if coordinate.settings != settings:
+        raise ValueError("coordinate_settings_mismatch")
+    mount_coordinate_routes(application, coordinate, jobs, owner=lambda: LOCAL_OWNER)
     application.add_middleware(LocalRequests)
     application.add_middleware(BodyLimit)
     templates = Environment(
@@ -194,11 +203,16 @@ def create_app(
                     "checkpoint_incompatible",
                     "deadline_exhausted",
                     "single_mode_not_ready",
+                    "coordinate_mode_not_ready",
                 }
                 else 503
             )
         )
         return JSONResponse({"error": error.code}, status_code=status)
+
+    @application.exception_handler(EvidenceError)
+    async def evidence_failure(request: Request, error: EvidenceError) -> JSONResponse:
+        return JSONResponse({"error": error.code}, status_code=503)
 
     @application.post("/api/tasks", status_code=202)
     async def start_task(request: Request) -> JSONResponse:

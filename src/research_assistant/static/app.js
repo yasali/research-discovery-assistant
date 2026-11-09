@@ -15,10 +15,14 @@ let runGeneration = 0;
 let runBusy = false;
 let pollTimer;
 let singleEnabled = false;
+let coordinateEnabled = false;
+let activeRunMode = new URL(window.location.href).searchParams.get("run_mode") === "coordinate" ? "coordinate" : "fixed";
+const taskPath = (id = activeTaskId, mode = activeRunMode) => `${mode === "coordinate" ? "/api/coordinate/tasks" : "/api/tasks"}/${encodeURIComponent(id)}`;
+const modeAvailable = (mode) => mode === "coordinate" ? coordinateEnabled : mode === "single" ? singleEnabled : true;
 const selectedPaperIds = new Set();
 const paperSelectionControls = new Map();
 function updatePaperSelection() {
-  const fixed = byId("mode").value !== "single";
+  const fixed = byId("mode").value === "fixed";
   for (const [id, checkbox] of paperSelectionControls) {
     checkbox.checked = selectedPaperIds.has(id);
     checkbox.disabled = runBusy || !fixed || (!checkbox.checked && selectedPaperIds.size >= 5);
@@ -26,7 +30,7 @@ function updatePaperSelection() {
   byId("selection-info").textContent = selectedPaperIds.size
     ? `${selectedPaperIds.size} of 5 papers selected for Fixed comparison.`
     : fixed ? "Select up to five search results, or compare the top keyword matches."
-      : "Single agent chooses its own approved searches and reads.";
+      : "Workers choose approved searches and reads within the task allowance.";
   byId("clear-selection").disabled = runBusy || selectedPaperIds.size === 0;
 }
 function clearPaperSelection(dropControls = false) {
@@ -34,7 +38,7 @@ function clearPaperSelection(dropControls = false) {
   if (dropControls) paperSelectionControls.clear();
   updatePaperSelection();
 }
-const modeName = (mode) => mode === "single" ? "Single agent" : "Fixed comparison";
+const modeName = (mode) => mode === "coordinate" ? "Coordinate" : mode === "single" ? "Single agent" : "Fixed comparison";
 async function loadModes() {
   try {
     const data = await jsonRequest("/api/modes");
@@ -49,6 +53,15 @@ async function loadModes() {
     byId("single-option").disabled = true;
     byId("mode-info").textContent = "Cannot verify single-agent availability. Fixed comparison remains available; refresh the page to retry.";
   }
+  try {
+    const data = await jsonRequest("/api/coordinate/availability");
+    coordinateEnabled = data.enabled === true;
+  } catch (error) { coordinateEnabled = false; }
+  byId("coordinate-option").disabled = !coordinateEnabled;
+  byId("coordinate-option").textContent = coordinateEnabled ? "Coordinate" : "Coordinate · unavailable";
+  byId("mode-info").textContent += coordinateEnabled
+    ? " Coordinate assigns one to three evidence workers within one task allowance."
+    : " Coordinate is unavailable until its execution checks pass. Saved runs remain inspectable.";
   describeCollection();
 }
 async function jsonRequest(url, options) {
@@ -59,12 +72,14 @@ async function jsonRequest(url, options) {
 }
 function describeCollection() {
   updatePaperSelection();
+  byId("worker-controls").hidden = byId("mode").value !== "coordinate";
+  byId("worker-count").disabled = runBusy;
   const selected = collections.find((item) => item.corpus_id === byId("corpus").value);
   byId("collection-info").textContent = selected
     ? `${selected.papers} papers · ${selected.abstracts} abstracts · ${fullTextCount(selected.full_texts)} · ${selected.date}. Unreviewed development snapshot.`
     : "No local collection is ready yet.";
   byId("search-button").disabled = !selected;
-  byId("compare-button").disabled = !selected || runBusy || (byId("mode").value === "single" && !singleEnabled);
+  byId("compare-button").disabled = !selected || runBusy || !modeAvailable(byId("mode").value);
 }
 async function loadCollections() {
   try {
@@ -111,7 +126,7 @@ function showPaper(hit, corpusId = byId("corpus").value, selectable = false) {
     label.append(checkbox, element("span", `Select ${paper.title} for comparison`));
     paperSelectionControls.set(paper.paper_id, checkbox);
     checkbox.addEventListener("change", () => {
-      if (!runBusy && byId("mode").value !== "single" && corpusId === byId("corpus").value
+      if (!runBusy && byId("mode").value === "fixed" && corpusId === byId("corpus").value
         && paperSelectionControls.get(paper.paper_id) === checkbox) {
         if (checkbox.checked && selectedPaperIds.size < 5) selectedPaperIds.add(paper.paper_id);
         else selectedPaperIds.delete(paper.paper_id);
@@ -226,7 +241,7 @@ byId("compare-button").disabled = true;
 loadCollections();
 loadModes();
 byId("mode").addEventListener("change", () => {
-  if (byId("mode").value === "single") clearPaperSelection();
+  if (byId("mode").value !== "fixed") clearPaperSelection();
   describeCollection();
 });
 byId("clear-selection").addEventListener("click", () => clearPaperSelection());
@@ -238,6 +253,7 @@ function currentRequest() {
   if (byId("year-to").value) filters.year_to = Number(byId("year-to").value);
   const request = { question: byId("question").value.trim(), corpus_id: byId("corpus").value, filters, mode: byId("mode").value || "fixed" };
   if (request.mode === "fixed" && selectedPaperIds.size) request.paper_ids = [...selectedPaperIds];
+  if (request.mode === "coordinate") request.worker_count = Number(byId("worker-count").value || "2");
   return request;
 }
 function locationText(locator) {
@@ -298,12 +314,12 @@ function savedReviews(report) {
   });
   return panel;
 }
-function renderReport(report) {
+function renderReport(report, mode = activeRunMode, originMap = new Map()) {
   const container = byId("run-report");
   container.replaceChildren();
   const verification = report.citations.length ? "Cited passage and source integrity checked." : "No cited claims were produced.";
-  container.append(element("p", `${verification} The original report records scientific support as unreviewed; inspect saved reviews separately below. Different populations, splits, metrics and denominators may make results incomparable.`, "review-note"));
-  container.append(savedReviews(report));
+  container.append(element("p", `${verification} The original report records scientific support as unreviewed; inspect its claims and sources. Different populations, splits, metrics and denominators may make results incomparable.`, "review-note"));
+  if (mode !== "coordinate") container.append(savedReviews(report));
   const labels = new Map(report.citations.map((item, index) => [item.passage_id, index + 1]));
   function claim(item) {
     const block = element("div", undefined, "claim");
@@ -325,6 +341,8 @@ function renderReport(report) {
     }
     for (const text of item.qualifiers) block.append(element("p", text, "qualifier"));
     if (item.uncertainty) block.append(element("p", `Uncertainty: ${item.uncertainty}`, "qualifier"));
+    const workers = originMap.get(JSON.stringify(item));
+    if (workers?.length) block.append(element("p", `Workers: ${workers.join(", ")}`, "hint"));
     return block;
   }
   if (report.comparison_rows.length) {
@@ -398,7 +416,7 @@ function renderReport(report) {
   inspect.addEventListener("click", async () => {
     inspect.disabled = true;
     try {
-      details.textContent = JSON.stringify(await jsonRequest(`/api/tasks/${encodeURIComponent(report.task_id)}/trace`), null, 2);
+      details.textContent = JSON.stringify(await jsonRequest(`${taskPath(report.task_id, mode)}/trace`), null, 2);
     } catch (error) { details.textContent = `Cannot verify manifest: ${error.message}`; }
     finally { inspect.disabled = false; }
   });
@@ -409,8 +427,9 @@ async function refreshRun(taskId = activeTaskId, generation = runGeneration) {
   if (!taskId) return;
   clearTimeout(pollTimer);
   try {
-    const data = await jsonRequest(`/api/tasks/${encodeURIComponent(taskId)}`);
+    const data = await jsonRequest(taskPath(taskId));
     if (generation !== runGeneration) return;
+    activeRunMode = data.request.mode;
     byId("comparison").hidden = false;
     byId("inspect-trace").hidden = false;
     byId("run-question").textContent = data.request.question;
@@ -420,8 +439,8 @@ async function refreshRun(taskId = activeTaskId, generation = runGeneration) {
     runBusy = data.execution_active;
     byId("cancel-run").hidden = terminal;
     byId("resume-run").hidden = terminal || data.execution_active || !data.checkpoint_available;
-    byId("resume-run").disabled = data.request.mode === "single" && !singleEnabled;
-    byId("resume-run").title = data.request.mode === "single" && !singleEnabled ? "Single-agent execution is currently unavailable." : "";
+    byId("resume-run").disabled = !modeAvailable(data.request.mode);
+    byId("resume-run").title = !modeAvailable(data.request.mode) ? "This execution mode is currently unavailable." : "";
     byId("cancel-run").disabled = false;
     byId("run-usage").textContent = `${data.usage.tool_attempts}/${data.limits.max_tool_attempts} tool attempts · ${data.usage.model_calls}/${data.limits.max_model_calls} model calls · ${data.usage.input_tokens}/${data.limits.max_input_tokens} input tokens · ${data.usage.output_tokens}/${data.limits.max_output_tokens} output tokens · ${data.usage.unresolved} unresolved reservations`;
     const statusMessages = { queued: "Waiting to start…", running: "Retrieving evidence from the frozen collection…", waiting_for_tool: "Searching archived papers and passages…", synthesizing: "Your local model is comparing the supplied evidence…", completed: "Comparison ready. Inspect the evidence before drawing conclusions.", partial: "Partial result: the available evidence or capacity did not support a complete comparison.", failed: "This run failed. Verified diagnostics are shown when available.", cancelled: "Cancelled. Late model findings will not be published. Usage remains recorded." };
@@ -432,9 +451,17 @@ async function refreshRun(taskId = activeTaskId, generation = runGeneration) {
     byId("export-run").hidden = !data.report;
     byId("export-bundle").hidden = !data.report;
     if (data.report) {
-      byId("export-run").href = `/api/tasks/${encodeURIComponent(taskId)}/export`;
-      byId("export-bundle").href = `/api/tasks/${encodeURIComponent(taskId)}/export?format=bundle`;
-      renderReport(data.report);
+      byId("export-run").href = `${taskPath(taskId)}/export`;
+      byId("export-bundle").href = `${taskPath(taskId)}/export?format=bundle`;
+      const origins = new Map((data.claim_workers || []).map(item => [JSON.stringify(item.claim), item.workers]));
+      renderReport(data.report, data.request.mode, origins);
+    }
+    const coverage = byId("run-workers");
+    coverage.replaceChildren(); coverage.hidden = data.request.mode !== "coordinate";
+    if (data.request.mode === "coordinate") {
+      coverage.append(element("h3", `Worker coverage · ${data.worker_count}`));
+      for (const worker of data.workers || []) coverage.append(element("p", `${worker.worker_id}: ${worker.status === "completed" ? "finished" : worker.status.replaceAll("_", " ")}`, "hint"));
+      if (data.provenance) coverage.append(element("p", `${data.provenance.overlapping_passages} overlapping passage uses · ${data.provenance.overlapping_paper_versions} overlapping paper versions · ${data.provenance.repeated_tool_actions} repeated tool actions. Shared sources are not independent confirmation.`, "hint"));
     }
     describeCollection();
     if (data.execution_active) pollTimer = setTimeout(() => refreshRun(taskId, generation), 1000);
@@ -450,20 +477,20 @@ async function refreshRun(taskId = activeTaskId, generation = runGeneration) {
 byId("compare-button").addEventListener("click", async () => {
   const request = currentRequest();
   if (!request) return;
-  if (request.mode === "single" && !singleEnabled) {
+  if (!modeAvailable(request.mode)) {
     byId("comparison").hidden = false;
-    byId("run-status").textContent = "Single agent is currently unavailable. Choose Fixed comparison to start a new run.";
+    byId("run-status").textContent = `${modeName(request.mode)} is currently unavailable. Choose Fixed comparison to start a new run.`;
     return;
   }
   clearTimeout(pollTimer);
   const generation = ++runGeneration;
-  activeTaskId = null;
+  activeTaskId = null; activeRunMode = request.mode;
   runBusy = true; describeCollection();
   byId("comparison").hidden = false;
   byId("run-question").textContent = request.question;
   byId("run-badge").textContent = "starting";
   byId("run-mode").textContent = modeName(request.mode);
-  byId("run-status").textContent = `Creating a recorded ${request.mode === "single" ? "single-agent investigation" : "fixed comparison"}…`;
+  byId("run-status").textContent = `Creating a recorded ${modeName(request.mode).toLowerCase()}…`;
   byId("run-report").replaceChildren(); byId("run-usage").textContent = "";
   byId("run-trace").hidden = true; byId("run-trace").textContent = "";
   byId("inspect-trace").hidden = true;
@@ -471,10 +498,11 @@ byId("compare-button").addEventListener("click", async () => {
   byId("export-bundle").hidden = true;
   byId("resume-run").hidden = true;
   try {
-    const data = await jsonRequest("/api/tasks", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(request) });
+    const data = await jsonRequest(request.mode === "coordinate" ? "/api/coordinate/tasks" : "/api/tasks", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(request) });
     if (generation !== runGeneration) return;
     activeTaskId = data.task_id;
     const url = new URL(window.location.href); url.searchParams.set("run", activeTaskId);
+    if (request.mode === "coordinate") url.searchParams.set("run_mode", "coordinate"); else url.searchParams.delete("run_mode");
     history.replaceState(null, "", url);
     await refreshRun(activeTaskId, generation);
   } catch (error) {
@@ -487,7 +515,7 @@ byId("cancel-run").addEventListener("click", async () => {
   if (!activeTaskId) return;
   byId("cancel-run").disabled = true;
   try {
-    await jsonRequest(`/api/tasks/${encodeURIComponent(activeTaskId)}/cancel`, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+    await jsonRequest(`${taskPath()}/cancel`, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
     await refreshRun();
   } catch (error) { byId("run-status").textContent = `Cancellation could not complete: ${error.message}`; byId("cancel-run").disabled = false; }
 });
@@ -497,7 +525,7 @@ byId("inspect-trace").addEventListener("click", async () => {
   const key = activeTaskId;
   byId("inspect-trace").disabled = true;
   try {
-    const trace = await jsonRequest(`/api/tasks/${encodeURIComponent(key)}/trace`);
+    const trace = await jsonRequest(`${taskPath(key)}/trace`);
     if (key !== activeTaskId) return;
     byId("run-trace").textContent = JSON.stringify(trace, null, 2);
     byId("run-trace").hidden = false;
@@ -512,7 +540,7 @@ byId("resume-run").addEventListener("click", async () => {
   if (!activeTaskId) return;
   byId("resume-run").disabled = true;
   try {
-    await jsonRequest(`/api/tasks/${encodeURIComponent(activeTaskId)}/resume`, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+    await jsonRequest(`${taskPath()}/resume`, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
     await refreshRun();
   } catch (error) {
     byId("run-status").textContent = `Recovery could not start: ${error.message}. The original usage and deadline are retained.`;

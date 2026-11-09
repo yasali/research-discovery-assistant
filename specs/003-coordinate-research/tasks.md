@@ -29,7 +29,7 @@ First bounded checkpoint: independent records plus legacy-schema compatibility, 
 
 ## Phase 6: Local product controls
 
-- [ ] T006 [US4] Add dedicated owner-checked Coordinate API/CLI routes and passive availability in `src/research_assistant/coordinate_api.py`, `src/research_assistant/cli.py` and `src/research_assistant/api.py`; integrate mode/worker-count/status/trace/export controls in `templates/index.html` and `static/app.js`. Add `tests/integration/test_coordinate_api.py` and focused UI checks. Preserve legacy modes/request/readers and Fixed default; independent versioned Coordinate artifacts use explicit schema dispatch. Actual public creation stays closed until current proof. [COO-001/012–014]
+- [x] T006 [US4] Add dedicated owner-checked Coordinate API/CLI routes and passive availability in `src/research_assistant/coordinate_api.py`, `src/research_assistant/cli.py` and `src/research_assistant/api.py`; integrate mode/worker-count/status/trace/export controls in `templates/index.html` and `static/app.js`. Add `tests/integration/test_coordinate_api.py` and focused UI checks. Preserve legacy modes/request/readers and Fixed default; independent versioned Coordinate artifacts use explicit schema dispatch through `coordinate_artifacts.py`; preserve host source rejections explicitly in the unpublished Coordinate companion, without changing legacy schemas. Actual public creation stays closed until current proof. [COO-001/012–014]
 
 ## Phase 7: Verification and actual evidence
 

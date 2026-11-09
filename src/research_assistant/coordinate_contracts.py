@@ -235,6 +235,7 @@ class WorkerEvidence(CoordinateRecord):
     snapshot_hash: Sha256
     status: Literal["completed", "partial", "failed", "cancelled", "budget_exhausted"]
     evidence_kind: Literal["fixture", "actual_local_model"]
+    failure_code: Identifier | None = None
     comparison: ModelComparison | None
     passages: tuple[Passage, ...] = Field(max_length=100)
     citations: tuple[Citation, ...] = Field(max_length=100)

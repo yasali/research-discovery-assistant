@@ -30,6 +30,7 @@ DEPENDENCIES = (
     "langchain",
     "langchain-core",
     "langchain-ollama",
+    "langgraph",
     "ollama",
     "pydantic",
     "tokenizers",
@@ -91,7 +92,7 @@ def doctor(settings: Settings) -> dict[str, Any]:
             "fixed_comparison": "implemented",
             "langchain_integration": "bounded_agent_implemented",
             "single_agent": "implemented_public_execution_blocked",
-            "coordinated": "not_implemented",
+            "coordinated": "langgraph_parent_implemented_public_execution_blocked",
             "preferences": "not_implemented",
         },
     }
@@ -134,6 +135,20 @@ def parser() -> argparse.ArgumentParser:
         "modes", help="Read configured fixed/single mode availability without model work"
     )
     modes.add_argument("--json", action="store_true", help="Print JSON availability")
+    coordinate = commands.add_parser("coordinate", help="Coordinate controls and saved artifacts")
+    coordinated = coordinate.add_subparsers(dest="coordinate_action", required=True)
+    for name in ("availability", "create", "status", "trace", "cancel", "resume", "export"):
+        command = coordinated.add_parser(name)
+        command.add_argument("--settings", type=Path, help="Optional application TOML settings")
+        if name == "create":
+            command.add_argument("--question", required=True)
+            command.add_argument("--corpus", required=True)
+            command.add_argument("--workers", type=int, choices=(1, 2, 3), default=2)
+        elif name != "availability":
+            command.add_argument("--task", required=True)
+        if name == "export":
+            command.add_argument("--format", choices=("markdown", "bundle"), default="markdown")
+            command.add_argument("--output", type=Path)
     serve = commands.add_parser("serve", help="Serve the local search and evidence interface")
     serve.add_argument("--port", type=int, default=8002)
     text_import = commands.add_parser("import-text", help="Import explicitly permitted BioC text")
@@ -299,6 +314,8 @@ def main(argv: list[str] | None = None) -> int:
         return _collect_command(arguments)
     if arguments.command == "inspect-bundle":
         return _inspect_bundle(arguments.path)
+    if arguments.command == "coordinate":
+        return _coordinate_command(arguments)
     if arguments.command in {
         "freeze",
         "build-index",
@@ -754,11 +771,39 @@ def _task_command(arguments: argparse.Namespace, settings: Settings) -> int:
 def _inspect_bundle(path: Path) -> int:
     from research_assistant.acquisition import read_regular
     from research_assistant.adapters.sources import SourceError
+    from research_assistant.evidence import EvidenceError
     from research_assistant.storage import StorageError
     from research_assistant.tracing import PortableRunBundle, verify_bundle
 
     try:
-        bundle = PortableRunBundle.model_validate_json(read_regular(path, 16 * 1024 * 1024))
+        raw = read_regular(path, 32 * 1024 * 1024)
+        from research_assistant.acquisition import _json_object, _reject_constant
+
+        envelope = json.loads(raw, object_pairs_hook=_json_object, parse_constant=_reject_constant)
+        if (
+            isinstance(envelope, dict)
+            and envelope.get("schema_version") == "coordinate-portable-bundle-v1"
+        ):
+            from research_assistant.coordinate_artifacts import verify_coordinate_bundle
+            from research_assistant.coordinate_contracts import CoordinateBundle
+
+            joined = verify_coordinate_bundle(CoordinateBundle.model_validate_json(raw))
+            print(
+                json.dumps(
+                    {
+                        "status": "verified_artifact_consistency",
+                        "task_id": joined.report.task_id,
+                        "report_status": joined.report.status,
+                        "semantic_review": "unreviewed",
+                        "source_verification": "embedded_supplied_bytes_and_source_identities_only",
+                    },
+                    sort_keys=True,
+                )
+            )
+            return 0
+        if len(raw) > 16 * 1024 * 1024:
+            raise ValueError("legacy_bundle_capacity")
+        bundle = PortableRunBundle.model_validate_json(raw)
         report = verify_bundle(bundle)
         print(
             json.dumps(
@@ -773,6 +818,68 @@ def _inspect_bundle(path: Path) -> int:
             )
         )
         return 0
-    except (SourceError, StorageError, ValueError):
+    except (SourceError, StorageError, ValueError, EvidenceError):
         print(json.dumps({"error": "invalid_bundle"}), file=sys.stderr)
+        return 1
+
+
+def _coordinate_command(arguments: argparse.Namespace) -> int:
+    from research_assistant.adapters.model import ModelError
+    from research_assistant.budgets import BudgetError
+    from research_assistant.coordinate_api import CoordinateService
+    from research_assistant.coordinate_contracts import CoordinateSubmission
+    from research_assistant.evidence import EvidenceError
+    from research_assistant.storage import StorageError
+
+    try:
+        service = CoordinateService(load_settings(arguments.settings))
+        action = arguments.coordinate_action
+        owner = "local-user"
+        if action == "availability":
+            result = service.availability()
+        elif action == "create":
+            task = service.create(
+                CoordinateSubmission(
+                    question=arguments.question,
+                    corpus_id=arguments.corpus,
+                    worker_count=arguments.workers,
+                ),
+                owner,
+            )
+            joined = asyncio.run(service.execute(task.task_id, owner))
+            result = joined.model_dump(mode="json")
+        elif action == "status":
+            result = service.inspect(arguments.task, owner)
+        elif action == "trace":
+            result = service.trace(arguments.task, owner)
+        elif action == "cancel":
+            result = service.cancel(arguments.task, owner).model_dump(mode="json")
+        elif action == "resume":
+            result = asyncio.run(service.execute(arguments.task, owner, resume=True)).model_dump(
+                mode="json"
+            )
+        elif action == "export":
+            body = (
+                service.export_bundle(arguments.task, owner).model_dump_json()
+                if arguments.format == "bundle"
+                else service.markdown(arguments.task, owner)
+            )
+            if arguments.output is not None:
+                arguments.output.write_text(body, encoding="utf-8")
+            else:
+                print(body)
+            return 0
+        else:
+            raise ValueError("unknown_coordinate_command")
+        print(json.dumps(result, sort_keys=True))
+        return 0
+    except (
+        StorageError,
+        ModelError,
+        BudgetError,
+        EvidenceError,
+        ConfigurationError,
+        ValueError,
+    ) as error:
+        print(json.dumps({"error": getattr(error, "code", "invalid_request")}), file=sys.stderr)
         return 1

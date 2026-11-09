@@ -184,6 +184,17 @@ class CoordinateEngine:
                 )
                 snapshot = self.host.state.save_snapshot(assignment, result, terminal=True)
         evidence = self.evidence.build(assignment, snapshot, self.records(assignment))
+        if evidence.failure_code is not None and snapshot.result.stop_code is None:
+            # Persist host rejection separately from the raw native response. Offline readers
+            # can reproduce omitted conclusions without pretending to have original raw files.
+            rejected = snapshot.result.model_copy(
+                update={
+                    "finish": None,
+                    "stop_code": evidence.failure_code,
+                }
+            )
+            snapshot = self.host.state.save_snapshot(assignment, rejected, terminal=True)
+            evidence = self.evidence.build(assignment, snapshot, self.records(assignment))
         self.host.state.complete(assignment, evidence)
         return {"packets": {assignment.worker_id: evidence.identity_hash}}
 
