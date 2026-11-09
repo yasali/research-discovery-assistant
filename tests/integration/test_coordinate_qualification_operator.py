@@ -152,6 +152,8 @@ def test_guard_refuses_unknown_network_authority_or_model_request(
 
 def test_audit_journals_enforce_query_only(operator, tmp_path):
     from sqlalchemy import text
+    from sqlalchemy.exc import OperationalError
+
     from research_assistant.storage import Store, migrate
 
     path = tmp_path / "state.sqlite3"
@@ -160,6 +162,6 @@ def test_audit_journals_enforce_query_only(operator, tmp_path):
     with operator.read_only_journals():
         with Store(path).transaction() as db:
             assert db.execute(text("PRAGMA query_only")).scalar_one() == 1
-            with pytest.raises(Exception):
+            with pytest.raises(OperationalError):
                 db.execute(text("CREATE TABLE forbidden (id INTEGER)"))
     assert path.read_bytes() == before

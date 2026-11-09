@@ -264,8 +264,10 @@ async def test_task_api_creates_once_and_reads_saved_export(prepared):
     # Host limits deliberately remove inference; the request cannot change them.
     original_create = service.create_task
 
-    def create(request, owner_id):
-        return original_create(request, owner_id, limits=RootLimits(max_model_calls=0))
+    def create(request, owner_id, *, on_admit=None):
+        return original_create(
+            request, owner_id, limits=RootLimits(max_model_calls=0), on_admit=on_admit
+        )
 
     service.create_task = create
     app = create_app(settings, workflow=service)
@@ -289,6 +291,11 @@ async def test_task_api_creates_once_and_reads_saved_export(prepared):
         response = await client.post("/api/tasks", json=payload)
         assert response.status_code == 202
         task_id = response.json()["task_id"]
+        from research_assistant.retention import ReportRetentionService
+
+        notice = ReportRetentionService(data, service.store).get(task_id, "local-user")
+        assert notice is not None and notice.purpose == "public_user_report"
+        assert service.store.get_task(task_id, "local-user").limits.max_model_calls == 0
         await app.state.jobs[task_id]
         for _ in range(2):
             status = (await client.get(f"/api/tasks/{task_id}")).json()

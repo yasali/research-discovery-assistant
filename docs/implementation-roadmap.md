@@ -1,21 +1,34 @@
-# Implementation roadmap
+# Whole-guide completion roadmap
 
-The user assigned the whole project on 26 October 2026. Implementation follows guide Section 7,
-with feature-specific requirements and tasks. This is a delivery roadmap, not completed work.
+The user assigned implementation and checkpoint commits, approved engineering transition to
+Investigate and then requested whole-guide completion. Work continues in codex/finish-guide;
+the main working preview remains preserved. This file reports engineering progress rather than
+implying human/scientific/held-out or release acceptance.
 
-| Feature | Spec / requirement prefix | Delivery and entry gate |
+| Guide milestone | Implemented | Remaining bounded checkpoint |
 | --- | --- | --- |
-| Discover | `001-discover-research` / DSC | Active: frozen corpus, search, fixed cited comparison, local UI, durable limits and evaluation records. Review the specification/design and first task before code. |
-| Investigate | Inactive draft `002-investigate-research` / INV | Preserve the interrupted design; Discover remains active. Future work: real LangChain model integration, typed tools, `create_agent`, structured report, middleware accounting, direct/MCP parity and the controlled development experiment. |
-| Coordinate | Future feature / COO | After the bounded single-agent gate: explicit LangGraph parent/worker state, one to three tested LangChain workers, validated evidence packets, root reservations, partial failure and recovery drills. |
-| Remember and Improve | Future feature / MEM | Separate task/preferences/feedback stores, explicit save/edit/delete and isolation, reviewed feedback-to-regression trail, frozen comparison, architecture decision and reproducible release. |
+| Discover / DSC | Frozen licensed pilot, lexical search, fixed cited comparison, durable root ledger, source verification and local controls | Existing source/semantic/learning acceptance remains open |
+| Investigate / INV | Real LangChain adapters/create_agent, native tools, real MCP stdio, scoped readiness, recovery, evidence and controls; public guide CLI parity | Refresh current Single qualification after final source freeze in the isolated checkout; preserve main proof/history |
+| Coordinate / COO | Real StateGraph/Send parent,1–3 bounded workers, private state, shared counters, source-safe deterministic join, failure/cancel/recovery drills, CLI/API/UI | Prospective verifier before freeze, then exact once-only1-/2-worker actual sequence and conditional data-only publication |
+| Remember/Improve / MEM | Separate exact preferences and feedback stores, explicit preview/apply/edit/delete/purge, source-bound feedback/review/development exports, guarded retention, CLI/API/UI | Final affected/full checks, installed-wheel identity/passivity, current docs and source/assets/main preservation |
+| Final guide handoff | Learning records and fair-comparison handoff distinguish software evidence from human answers | Converge against specifications/guide; record any actual unsuccessful/unstarted cases without retry or fabricated completion |
 
-Final evaluation requires reviewed task labels and manual claim audits. Coding, dependency imports
-and passing controlled fixtures alone cannot complete those gates. Keep the fixed mode supported
-even if later agent modes are implemented. No default-mode performance claim is made in advance.
+Implementation order is dependency-bound: close guide interfaces → prepare all proof/runtime source
+→ freeze package/lock → full local and installed verification → current Single actual qualification
+→ declared Coordinate actual cases → genuine conditional data publication → final convergence.
+Declarations/operators are tested and committed before inference. A first unsuccessful dependent
+actual gate stops later cases, which remain explicitly unstarted; no replacement root, automatic
+repair, model/provider switch or larger allocation follows.
 
-The [sequencing status](engineering-sequencing.md) preserves the interrupted proposal and records
-the latest instruction to keep Discover active. Human scientific and learning evidence remains open.
+Fixed stays supported/default. Every worker shares the same original 12 tools/10 models / 20k input/
+4k output/120-second root. No imports/help/doctor/status start inference or acquisition. The locked
+Python 3.12 environment is retained, and verification is local without GitHub Actions workflows.
 
-See [handover](handover.md), [active spec](../specs/001-discover-research/spec.md) and
-[task list](../specs/001-discover-research/tasks.md).
+A fair multi-mode quality experiment requires its exact frozen inputs and review basis. Human
+source judgements, learning exercises and held-out labels cannot be manufactured by implementation.
+There is no three-mode superiority claim, corpus expansion, model download, paid service, push or
+release implied by this roadmap.
+
+See [feature register](feature-register.md), [Coordinate tasks](../specs/003-coordinate-research/tasks.md),
+[Remember/Improve tasks](../specs/004-remember-improve/tasks.md) and
+[architecture](architecture.md).

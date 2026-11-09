@@ -43,7 +43,7 @@ explicit review/versioned development draft/export, with immutable originals and
 
 ## Phase 7: Verification and final qualification handoff
 
-- [ ] T008 Verify meaningful affected/full checks, all old/native schema fingerprints, source/main/assets preservation, installed-wheel origin/passivity and unchanged dependency inventory. Record `docs/personal.md`, `docs/evidence/personal/software.md` and truthful `docs/learning/personal.md`; human/scientific/actual-mode gates remain separate. Revisit pending feature003 T008/T009 only after final package/lock freeze and separately tested/committed current Single/Coordinate declarations, preserving original bounds and first unsuccessful/unstarted outcomes. No automatic retries, download, benchmark inspection, provider switch, workflow or release. [MEM-001–014/MEM-SC-001–006]
+- [x] T008 Verify meaningful affected/full checks, all old/native schema fingerprints, source/main/assets preservation, installed-wheel origin/passivity and unchanged dependency inventory. Record `docs/personal.md`, `docs/evidence/personal/software.md` and truthful `docs/learning/personal.md`; human/scientific/actual-mode gates remain separate. Revisit pending feature003 T008/T009 only after final package/lock freeze and separately tested/committed current Single/Coordinate declarations, preserving original bounds and first unsuccessful/unstarted outcomes. No automatic retries, download, benchmark inspection, provider switch, workflow or release. [MEM-001–014/MEM-SC-001–006]
 
 ## Dependencies and implementation strategy
 
@@ -53,3 +53,7 @@ and immutable feedback tests may run in parallel once their shared contracts are
 scheduling opportunity, not delegated coding authorization. Plan research delegation is complete.
 The MVP is exact save/apply/delete with owner/version/clear precedence and no stale admission.
 Only mark tasks complete with actual recorded checks; no generated record impersonates human review.
+
+## Phase 8: Convergence
+
+- [x] T009 Reproduce and correct intermittent concurrent first-save publication/lifecycle failures in `personal_storage.py` per MEM-002/MEM-008/MEM-SC-003/005 and plan: atomic explicit-write-only personal storage (partial, HIGH). Observe deterministic thread/process tests before the fix, including publication visibility and disappearing rollback-journal windows; serialize only explicit provisioning where needed and preserve strict symlink/hardlink/schema/inode checks, private permissions, passive missing/existing reads and owner isolation. Verify preference and feedback first-write/idempotency races, all affected personal/native controls, installed identity/passivity and updated current-source standard checks. Preserve the initial broad-suite failure and prior candidate/declaration as historical unstarted evidence; freeze a new exact source/qualification declaration only after the correction is verified. No inference, migration repair, source/model acquisition or weakened guard is implied.

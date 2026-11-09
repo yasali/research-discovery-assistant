@@ -1,8 +1,10 @@
 """Small independent personal databases: passive reads and explicit atomic provisioning."""
 
+import fcntl
 import os
 import sqlite3
 import stat
+import time
 from collections.abc import Iterator
 from contextlib import closing, contextmanager
 from pathlib import Path
@@ -58,14 +60,17 @@ def safe_path(path: Path, *, file: bool = True) -> bool:
     if file:
         for suffix in ("-journal", "-wal", "-shm"):
             companion = Path(str(path) + suffix)
-            if companion.is_symlink():
-                raise PersonalError("personal_unsafe_path")
-            if companion.exists():
+            try:
                 info = companion.lstat()
-                if suffix in {"-wal", "-shm"}:
-                    raise PersonalError("personal_schema_incompatible")
-                if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
-                    raise PersonalError("personal_unsafe_path")
+            except FileNotFoundError:
+                # A valid concurrent writer may already have removed its rollback journal.
+                continue
+            if stat.S_ISLNK(info.st_mode):
+                raise PersonalError("personal_unsafe_path")
+            if suffix in {"-wal", "-shm"}:
+                raise PersonalError("personal_schema_incompatible")
+            if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+                raise PersonalError("personal_unsafe_path")
     return path.exists()
 
 
@@ -75,94 +80,136 @@ class PersonalDatabase:
         self.application_id = application_id
         self.schema = schema
 
+    @contextmanager
+    def _parent_lease(self, *, exclusive: bool = False) -> Iterator[bool]:
+        """Lease the existing directory inode; reads neither create a file nor repair storage."""
+        parent = self.path.parent
+        if not safe_path(parent, file=False):
+            yield False
+            return
+        descriptor = os.open(parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            opened, current = os.fstat(descriptor), parent.stat()
+            if not stat.S_ISDIR(opened.st_mode) or (opened.st_dev, opened.st_ino) != (
+                current.st_dev,
+                current.st_ino,
+            ):
+                raise PersonalError("personal_unsafe_path")
+            deadline = time.monotonic() + 10
+            while True:
+                try:
+                    fcntl.flock(
+                        descriptor, (fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH) | fcntl.LOCK_NB
+                    )
+                    break
+                except BlockingIOError:
+                    if time.monotonic() >= deadline:
+                        raise PersonalError("personal_storage_failed") from None
+                    time.sleep(0.005)
+            safe_path(parent, file=False)
+            yield True
+        finally:
+            os.close(descriptor)
+
     @property
     def storage_present(self) -> bool:
         try:
-            return safe_path(self.path)
+            with self._parent_lease() as present:
+                return present and safe_path(self.path)
         except OSError:
             raise PersonalError("personal_storage_failed") from None
 
     def _provision(self) -> None:
-        if safe_path(self.path):
-            return
+        with self._parent_lease() as present:
+            if present and safe_path(self.path):
+                return
         safe_path(self.path.parent, file=False)
         self.path.parent.mkdir(parents=True, mode=0o700, exist_ok=True)
-        safe_path(self.path.parent, file=False)
-        temporary = self.path.parent / (".personal-" + uuid4().hex + ".sqlite3")
-        fd = os.open(temporary, os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
-        os.close(fd)
-        try:
-            with closing(sqlite3.connect(temporary, isolation_level=None)) as connection:
-                connection.execute("PRAGMA synchronous=FULL")
-                connection.execute("BEGIN IMMEDIATE")
-                for statement in self.schema:
-                    connection.execute(statement)
-                connection.execute(f"PRAGMA application_id={self.application_id}")
-                connection.execute("PRAGMA user_version=1")
-                connection.commit()
+        with self._parent_lease(exclusive=True) as present:
+            if not present:
+                raise PersonalError("personal_storage_failed")
+            if safe_path(self.path):
+                return
+            temporary = self.path.parent / (".personal-" + uuid4().hex + ".sqlite3")
+            fd = os.open(temporary, os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
+            os.close(fd)
             try:
-                os.link(temporary, self.path, follow_symlinks=False)
-            except FileExistsError:
-                pass  # Another explicit writer published a complete schema first.
-        finally:
-            temporary.unlink()
-        directory = os.open(self.path.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
-        try:
-            os.fsync(directory)
-        finally:
-            os.close(directory)
+                with closing(sqlite3.connect(temporary, isolation_level=None)) as connection:
+                    connection.execute("PRAGMA synchronous=FULL")
+                    connection.execute("BEGIN IMMEDIATE")
+                    for statement in self.schema:
+                        connection.execute(statement)
+                    connection.execute(f"PRAGMA application_id={self.application_id}")
+                    connection.execute("PRAGMA user_version=1")
+                    connection.commit()
+                try:
+                    os.link(temporary, self.path, follow_symlinks=False)
+                except FileExistsError:
+                    pass  # Another explicit writer published a complete schema first.
+            finally:
+                temporary.unlink()
+            directory = os.open(self.path.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+            try:
+                os.fsync(directory)
+            finally:
+                os.close(directory)
 
     @contextmanager
     def transaction(
         self, *, write: bool = False, provision: bool = False
     ) -> Iterator[sqlite3.Connection | None]:
-        connection = None
         try:
             if provision:
                 if not write:
                     raise PersonalError("personal_explicit_write_required")
                 self._provision()
-            if not safe_path(self.path):
-                yield None
-                return
-            before = self.path.stat()
-            if before.st_size == 0 or before.st_size > 32 * 1024 * 1024:
-                raise PersonalError("personal_integrity")
-            connection = sqlite3.connect(
-                self.path.as_uri() + ("?mode=rw" if write else "?mode=ro"),
-                uri=True,
-                timeout=10,
-                isolation_level=None,
-            )
-            after = self.path.stat()
-            if (before.st_dev, before.st_ino) != (after.st_dev, after.st_ino):
-                raise PersonalError("personal_unsafe_path")
-            safe_path(self.path)
-            connection.row_factory = sqlite3.Row
-            connection.execute("PRAGMA trusted_schema=OFF")
-            connection.execute("PRAGMA foreign_keys=ON")
-            connection.execute("PRAGMA synchronous=FULL" if write else "PRAGMA query_only=ON")
-            if write:
-                connection.execute("PRAGMA secure_delete=ON")
-            connection.execute("BEGIN IMMEDIATE" if write else "BEGIN")
-            if (
-                connection.execute("PRAGMA application_id").fetchone()[0] != self.application_id
-                or connection.execute("PRAGMA user_version").fetchone()[0] != 1
-                or connection.execute("PRAGMA journal_mode").fetchone()[0] != "delete"
-            ):
-                raise PersonalError("personal_schema_incompatible")
-            tables = tuple(
-                row[0]
-                for row in connection.execute(
-                    "SELECT sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY name"
-                )
-            )
-            if sorted(tables) != sorted(self.schema):
-                raise PersonalError("personal_schema_incompatible")
-            yield connection
-            connection.commit()
+            with self._parent_lease() as present:
+                if not present or not safe_path(self.path):
+                    yield None
+                    return
+                connection = None
+                try:
+                    before = self.path.stat()
+                    if before.st_size == 0 or before.st_size > 32 * 1024 * 1024:
+                        raise PersonalError("personal_integrity")
+                    connection = sqlite3.connect(
+                        self.path.as_uri() + ("?mode=rw" if write else "?mode=ro"),
+                        uri=True,
+                        timeout=10,
+                        isolation_level=None,
+                    )
+                    after = self.path.stat()
+                    if (before.st_dev, before.st_ino) != (after.st_dev, after.st_ino):
+                        raise PersonalError("personal_unsafe_path")
+                    safe_path(self.path)
+                    connection.row_factory = sqlite3.Row
+                    connection.execute("PRAGMA trusted_schema=OFF")
+                    connection.execute("PRAGMA foreign_keys=ON")
+                    connection.execute(
+                        "PRAGMA synchronous=FULL" if write else "PRAGMA query_only=ON"
+                    )
+                    if write:
+                        connection.execute("PRAGMA secure_delete=ON")
+                    connection.execute("BEGIN IMMEDIATE" if write else "BEGIN")
+                    if (
+                        connection.execute("PRAGMA application_id").fetchone()[0]
+                        != self.application_id
+                        or connection.execute("PRAGMA user_version").fetchone()[0] != 1
+                        or connection.execute("PRAGMA journal_mode").fetchone()[0] != "delete"
+                    ):
+                        raise PersonalError("personal_schema_incompatible")
+                    tables = tuple(
+                        row[0]
+                        for row in connection.execute(
+                            "SELECT sql FROM sqlite_master WHERE sql IS NOT NULL ORDER BY name"
+                        )
+                    )
+                    if sorted(tables) != sorted(self.schema):
+                        raise PersonalError("personal_schema_incompatible")
+                    yield connection
+                    connection.commit()
+                finally:
+                    if connection is not None:
+                        connection.close()
         except (OSError, sqlite3.Error):
             raise PersonalError("personal_storage_failed") from None
-        finally:
-            if connection is not None:
-                connection.close()  # Rolls back every failed mutation, including caller exceptions.
