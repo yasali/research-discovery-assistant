@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1290" viewBox="0 0 1400 1290" role="img" aria-labelledby="title desc">
+<title id="title">Coordinate: one root and private bounded workers</title>
+<desc id="desc">Public execution is currently closed. After qualification, a LangGraph plan fans out to LangChain workers or reuses verified committed packets. The original SQLite budget is authoritative. Source validation precedes deterministic aggregation and deadline-checked publication. No parent model synthesis occurs.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#245c53"/></marker></defs>
+<rect width="1400" height="1290" fill="#fbfcfa"/>
+<g transform="translate(140 0)" font-family="Arial,sans-serif" fill="#183d37">
+<text x="560" y="35" text-anchor="middle" font-size="23" font-weight="700">Coordinate: one root, private workers</text>
+<text x="560" y="60" text-anchor="middle" font-size="14">Implemented engine; public qualification and activation remain pending.</text>
+<rect x="350" y="85" width="420" height="80" rx="9" fill="white" stroke="#aac6bf" stroke-width="1.5"/>
+<text x="560" y="114" text-anchor="middle" font-size="16" font-weight="700">CLI / browser · FastAPI</text>
+<text x="560" y="136" text-anchor="middle" font-size="14">Question, frozen corpus, worker count 1–3</text>
+<polygon points="560,175 715,235 560,295 405,235" fill="#eaf3ee" stroke="#aac6bf" stroke-width="1.5"/>
+<text x="560" y="231" text-anchor="middle" font-size="14" font-weight="700">Public Coordinate available?</text>
+<text x="560" y="252" text-anchor="middle" font-size="13">Current answer: NO</text>
+<rect x="865" y="185" width="230" height="100" rx="9" fill="white" stroke="#aac6bf" stroke-width="1.5"/>
+<text x="980" y="214" text-anchor="middle" font-size="16" font-weight="700">Unavailable / saved reads</text>
+<text x="980" y="236" text-anchor="middle" font-size="14">No public model execution</text>
+<text x="980" y="258" text-anchor="middle" font-size="14">Owned artifacts stay readable</text>
+<rect x="350" y="335" width="420" height="95" rx="9" fill="white" stroke="#aac6bf" stroke-width="1.5"/>
+<text x="560" y="364" text-anchor="middle" font-size="16" font-weight="700">LangGraph · plan + Send</text>
+<text x="560" y="386" text-anchor="middle" font-size="14">Distinct roles, subquestions and exclusions</text>
+<text x="560" y="408" text-anchor="middle" font-size="14">Host authority stays in runtime context</text>
+<polygon points="560,460 715,520 560,580 405,520" fill="#eaf3ee" stroke="#aac6bf" stroke-width="1.5"/>
+<text x="560" y="516" text-anchor="middle" font-size="14" font-weight="700">Committed worker packet?</text>
+<text x="560" y="537" text-anchor="middle" font-size="13">Verified slot, per worker</text>
+<rect x="350" y="640" width="420" height="105" rx="9" fill="white" stroke="#aac6bf" stroke-width="1.5"/>
+<text x="560" y="669" text-anchor="middle" font-size="16" font-weight="700">LangChain · create_agent</text>
+<text x="560" y="691" text-anchor="middle" font-size="14">Private history + typed frozen tools</text>
+<text x="560" y="713" text-anchor="middle" font-size="14">Unchanged 512 / forced 2048 output</text>
+<rect x="35" y="628" width="235" height="128" rx="9" fill="white" stroke="#aac6bf" stroke-width="1.5"/>
+<text x="152" y="657" text-anchor="middle" font-size="16" font-weight="700">SQLite · original root</text>
+<text x="152" y="679" text-anchor="middle" font-size="14">12 tools · 10 models</text>
+<text x="152" y="701" text-anchor="middle" font-size="14">20k input · 4k output</text>
+<text x="152" y="723" text-anchor="middle" font-size="14">Original 120s deadline</text>
+<rect x="35" y="825" width="235" height="100" rx="9" fill="white" stroke="#aac6bf" stroke-width="1.5"/>
+<text x="152" y="854" text-anchor="middle" font-size="16" font-weight="700">Frozen corpus</text>
+<text x="152" y="876" text-anchor="middle" font-size="14">Registered source IDs</text>
+<text x="152" y="898" text-anchor="middle" font-size="14">Exact stored passages</text>
+<rect x="350" y="825" width="420" height="105" rx="9" fill="white" stroke="#aac6bf" stroke-width="1.5"/>
+<text x="560" y="854" text-anchor="middle" font-size="16" font-weight="700">Python / Pydantic · validate evidence</text>
+<text x="560" y="876" text-anchor="middle" font-size="14">Assignment → wire → reservation → source</text>
+<text x="560" y="898" text-anchor="middle" font-size="14">Tampering and unsafe reuse fail closed</text>
+<rect x="350" y="995" width="420" height="105" rx="9" fill="white" stroke="#aac6bf" stroke-width="1.5"/>
+<text x="560" y="1024" text-anchor="middle" font-size="16" font-weight="700">Python · deterministic join</text>
+<text x="560" y="1046" text-anchor="middle" font-size="14">Whole validated claims and citations</text>
+<text x="560" y="1068" text-anchor="middle" font-size="14">All origins, overlap and missing-role gaps</text>
+<rect x="350" y="1160" width="420" height="105" rx="9" fill="white" stroke="#aac6bf" stroke-width="1.5"/>
+<text x="560" y="1189" text-anchor="middle" font-size="16" font-weight="700">SQLite CAS · publish partial report</text>
+<text x="560" y="1211" text-anchor="middle" font-size="14">Recheck owner, cancellation and deadline</text>
+<text x="560" y="1233" text-anchor="middle" font-size="14">Independent Coordinate JSON / Markdown</text>
+<polyline points="560,165 560,175" fill="none" stroke="#245c53" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="715,235 865,235" fill="none" stroke="#245c53" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="770" y="220" font-size="12" fill="#42665e">NO</text>
+<polyline points="560,295 560,335" fill="none" stroke="#245c53" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="5 5"/>
+<text x="575" y="321" font-size="12" fill="#42665e">YES · after qualification</text>
+<polyline points="560,430 560,460" fill="none" stroke="#245c53" stroke-width="1.8" marker-end="url(#arrow)"/>
+<polyline points="560,580 560,640" fill="none" stroke="#245c53" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="575" y="613" font-size="12" fill="#42665e">NO · bounded worker turn</text>
+<polyline points="715,520 815,520 815,875 770,875" fill="none" stroke="#245c53" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="832" y="575" font-size="12" fill="#42665e">YES</text>
+<text x="832" y="596" font-size="12" fill="#42665e">Reuse verified packet</text>
+<text x="832" y="617" font-size="12" fill="#42665e">Zero repeated worker IO</text>
+<polyline points="270,692 350,692" fill="none" stroke="#245c53" stroke-width="1.8" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<text x="277" y="675" font-size="12" fill="#42665e">Reserve /</text>
+<text x="277" y="716" font-size="12" fill="#42665e">reconcile</text>
+<polyline points="560,745 560,825" fill="none" stroke="#245c53" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="575" y="788" font-size="12" fill="#42665e">Public trace + source-bound result</text>
+<polyline points="270,875 350,875" fill="none" stroke="#245c53" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="285" y="859" font-size="12" fill="#42665e">Bytes</text>
+<polyline points="560,930 560,995" fill="none" stroke="#245c53" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="575" y="970" font-size="12" fill="#42665e">Validated worker evidence only</text>
+<polyline points="560,1100 560,1160" fill="none" stroke="#245c53" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="575" y="1138" font-size="12" fill="#42665e">No parent model call / new scientific claim</text>
+</g></svg>

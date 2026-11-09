@@ -167,6 +167,12 @@ def manifest_inputs(tmp_path, monkeypatch):
     plan.parent.mkdir()
     plan.write_bytes(PLAN.read_bytes())
     definition = m._parent(plan)
+    # This fixture exercises gates after execution identity under the historical epoch.
+    # The explicit LangGraph dependency changes today's lock hash without changing that
+    # immutable comparison plan. Simulate its original installed lock only in this fixture;
+    # production still rejects the real current/historical mismatch (tested below).
+    historical_lock = definition.body["frozen_context"]["lock_hash"]
+    monkeypatch.setattr(m, "lock_hash", lambda: historical_lock)
     inputs = tmp_path / m.INPUTS
     inputs.mkdir(parents=True)
     settings = Settings(data_dir=tmp_path / "absent")
@@ -236,6 +242,19 @@ def test_complete_fixture_records_cannot_bypass_actual_agent_gate(manifest_input
     monkeypatch.setattr(m, "_workflows", lambda *a: pytest.fail("constructed runtime"))
     monkeypatch.setattr(Path, "mkdir", lambda *a, **k: pytest.fail("mkdir"))
     assert m.check_comparison(settings, plan, manifest)["reason"] == "single_mode_not_ready"
+    assert not settings.data_dir.exists()
+
+
+def test_current_lock_cannot_reuse_frozen_historical_comparison(manifest_inputs, monkeypatch):
+    from research_assistant.code_identity import lock_hash
+
+    m = module()
+    settings, plan, manifest, definition, *_ = manifest_inputs
+    current = lock_hash()
+    assert current != definition.body["frozen_context"]["lock_hash"]
+    monkeypatch.setattr(m, "lock_hash", lambda: current)
+    monkeypatch.setattr(m, "_workflows", lambda *a: pytest.fail("constructed runtime"))
+    assert m.check_comparison(settings, plan, manifest)["reason"] == "comparison_execution_identity"
     assert not settings.data_dir.exists()
 
 

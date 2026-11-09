@@ -11,7 +11,7 @@ import pytest
 from pydantic import ValidationError
 
 from research_assistant.agent_state import InvestigationCheckpoint
-from research_assistant.code_identity import package_hash
+from research_assistant.code_identity import lock_hash, package_hash
 from research_assistant.config import Settings
 from research_assistant.contracts import RootLimits, canonical_json
 from research_assistant.finish_policies import (
@@ -187,7 +187,11 @@ def test_settings_normalization_and_current_freshness(scope, tmp_path, monkeypat
     assert single_settings_hash(relative) == single_settings_hash(absolute)
     current = SingleReadinessScope.model_validate(
         scope.model_dump()
-        | {"code_hash": package_hash(), "settings_hash": single_settings_hash(relative)}
+        | {
+            "code_hash": package_hash(),
+            "lock_hash": lock_hash(),
+            "settings_hash": single_settings_hash(relative),
+        }
     )
     assert require_current_scope(current, relative) == current
     with pytest.raises(ValueError, match="stale_readiness_scope"):
@@ -203,6 +207,7 @@ def test_each_current_identity_is_required(scope, field, tmp_path):
     settings = Settings(data_dir=tmp_path / "data")
     value = scope.model_dump() | {
         "code_hash": package_hash(),
+        "lock_hash": lock_hash(),
         "settings_hash": single_settings_hash(settings),
     }
     current = SingleReadinessScope.model_validate(value)
@@ -221,7 +226,11 @@ def test_current_settings_cannot_declare_a_different_model_under_fixed_recipe(
     settings = Settings.model_validate({"data_dir": tmp_path / "absent", field: value})
     different_model = SingleReadinessScope.model_validate(
         scope.model_dump()
-        | {"code_hash": package_hash(), "settings_hash": single_settings_hash(settings)}
+        | {
+            "code_hash": package_hash(),
+            "lock_hash": lock_hash(),
+            "settings_hash": single_settings_hash(settings),
+        }
     )
     with pytest.raises(ValueError, match="readiness_scope_settings"):
         require_current_scope(different_model, settings)
