@@ -214,6 +214,7 @@ class FixedWorkflow:
         *,
         limits: RootLimits | None = None,
         evaluation: EvaluationBinding | None = None,
+        on_admit: Callable[[TaskRecord], None] | None = None,
     ) -> TaskRecord:
         self._assert_code()
         request = validate_research_request(request)
@@ -244,7 +245,9 @@ class FixedWorkflow:
                 evaluation=evaluation,
             ),
         )
-        return self.store.create_task(task)
+        return self.store.create_task(
+            task, publish=(lambda: on_admit(task)) if on_admit is not None else None
+        )
 
     def directory(self, task_id: str) -> Path:
         return self.settings.data_dir / "runs" / text_sha256(task_id)

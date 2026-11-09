@@ -153,6 +153,8 @@ class ExplicitChoices(PersonalRecord):
 
     @model_validator(mode="after")
     def explicit_question(self) -> Self:
+        if "presentation" in self.model_fields_set and self.presentation is None:
+            raise ValueError("personal_presentation_required")
         if "question" in self.model_fields_set:
             if self.question is None:
                 raise ValueError("personal_question_required")

@@ -341,7 +341,18 @@ async def test_public_owner_pilot_limits_and_scope_creation_then_revocation(acti
     finally:
         asset.write_bytes(asset_bytes)
     assert {p for p in (a.c.settings.data_dir / "runs").glob("*")} == before
-    task = workflow.create_task(request, "local-user", limits=RootLimits(max_model_calls=9))
+    observed = []
+
+    def on_admit(candidate):
+        assert load_task_readiness(a.c.settings.data_dir, candidate).scope == a.s.scope
+        with pytest.raises(StorageError):
+            workflow.store.get_task(candidate.task_id, candidate.owner_id)
+        observed.append(candidate.task_id)
+
+    task = workflow.create_task(
+        request, "local-user", limits=RootLimits(max_model_calls=9), on_admit=on_admit
+    )
+    assert observed == [task.task_id]
     assert task.workflow_version == "single-scoped-v1"
     assert load_task_readiness(a.c.settings.data_dir, task).scope == a.s.scope
     with pytest.raises(StorageError):

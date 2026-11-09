@@ -98,7 +98,13 @@ class CoordinateService:
             self.settings, self.store, task, plan, validate_evidence=evidence.validate
         )
 
-    def create(self, submission: CoordinateSubmission, owner_id: str) -> TaskRecord:
+    def create(
+        self,
+        submission: CoordinateSubmission,
+        owner_id: str,
+        *,
+        on_admit: Callable[[TaskRecord], None] | None = None,
+    ) -> TaskRecord:
         runner, activation = self._execution()
         if runner.settings != self.settings or runner.synthesis_style != "synthesis-2048-v1":
             raise StorageError("coordinate_worker_policy_mismatch")
@@ -159,6 +165,8 @@ class CoordinateService:
                 canonical_json(plan).encode(),
                 immutable=True,
             )
+            if on_admit is not None:
+                on_admit(task)
 
         return self.store.create_task(task, publish=publish)
 

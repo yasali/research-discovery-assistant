@@ -1,5 +1,6 @@
 """Trusted prospective Fixed report binding; no public routing or experiment acceptance."""
 
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any, Literal
 
@@ -92,8 +93,11 @@ class SupportedFixedWorkflow(FixedWorkflow):
         *,
         limits: RootLimits | None = None,
         evaluation: EvaluationBinding | None = None,
+        on_admit: Callable[[TaskRecord], None] | None = None,
     ) -> TaskRecord:
         checked = self._limits(limits or RootLimits())
         # Validate the full selected binding before even reading the requested corpus.
         _ = self.binding
-        return super().create_task(request, owner_id, limits=checked, evaluation=evaluation)
+        return super().create_task(
+            request, owner_id, limits=checked, evaluation=evaluation, on_admit=on_admit
+        )

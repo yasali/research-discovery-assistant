@@ -269,3 +269,26 @@ async def test_recorded_host_source_rejection_survives_portable_verification(wor
     methods = next(w for w in trace["workers"] if w["slot"]["worker_id"] == "methods")
     assert methods["result"]["stop_code"] == "source_integrity"
     assert methods["result"]["finish"] is None
+
+
+def test_coordinate_host_callback_runs_after_plan_before_root_commit(workers, monkeypatch):
+    from research_assistant.coordinate_contracts import CoordinatePlan
+
+    s = workers
+    service = controls(s.runner.settings)
+    monkeypatch.setattr(service, "_execution", lambda: (s.runner, None))
+    seen = []
+
+    def on_admit(task):
+        plan = CoordinatePlan.model_validate_json(
+            (service.directory(task.task_id) / "plan.json").read_bytes()
+        )
+        assert plan.task_id == task.task_id and plan.root_request == task.request
+        with pytest.raises(StorageError):
+            service.store.get_task(task.task_id, task.owner_id)
+        seen.append(task.task_id)
+
+    task = service.create(s.plan.submission, s.plan.owner_id, on_admit=on_admit)
+    assert seen == [task.task_id]
+    assert service.task(task.task_id, task.owner_id) == task
+    assert not s.captured  # No research generation by admission.

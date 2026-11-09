@@ -1,5 +1,6 @@
 """Local mode routing; saved reads require neither inference permission nor model assets."""
 
+from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from typing import TYPE_CHECKING
 from uuid import uuid4
@@ -121,10 +122,13 @@ class ResearchWorkflow(FixedWorkflow):
         *,
         limits: RootLimits | None = None,
         evaluation: EvaluationBinding | None = None,
+        on_admit: Callable[[TaskRecord], None] | None = None,
     ) -> TaskRecord:
         request = validate_research_request(request)
         if request.mode == "fixed":
-            return super().create_task(request, owner_id, limits=limits, evaluation=evaluation)
+            return super().create_task(
+                request, owner_id, limits=limits, evaluation=evaluation, on_admit=on_admit
+            )
         self._assert_code()
         legacy = (
             self._investigation is not None
@@ -167,7 +171,9 @@ class ResearchWorkflow(FixedWorkflow):
             ),
         )
         if legacy:
-            return self.store.create_task(task)
+            return self.store.create_task(
+                task, publish=(lambda: on_admit(task)) if on_admit is not None else None
+            )
 
         def publish() -> None:
             # Recheck revocation inside the create transaction before publishing the declaration.
@@ -178,6 +184,8 @@ class ResearchWorkflow(FixedWorkflow):
                 publish_task_readiness(self.settings.data_dir, task, runner.task_readiness(task))
             except ValueError:
                 raise StorageError("single_mode_not_ready") from None
+            if on_admit is not None:
+                on_admit(task)
 
         return self.store.create_task(task, publish=publish)
 

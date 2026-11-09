@@ -1,0 +1,41 @@
+{
+  "checkpoint": "MEM-T003",
+  "date": "2026-11-09",
+  "tests_passed": 169,
+  "new_preview_admission_tests": 20,
+  "native_callback_coverage": [
+    "Fixed",
+    "ResearchWorkflow Fixed route",
+    "public scoped Single readiness publication",
+    "Coordinate plan publication"
+  ],
+  "ruff": "passed",
+  "format": "passed",
+  "mypy": "79 source files passed",
+  "native_schemas_unchanged": 13,
+  "actual_model_source_io": 0,
+  "qualification": "controlled actual-format fixtures only; no genuine activation granted",
+  "main_preservation": {
+    "source": "7005901c5fa92eb840683c1ecb4e1cb77e8fcada0950ddbee28add04608d23a4",
+    "lock": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "active_single": "554781457ac1286606a2fa6b8130bea500d9da67cd203c155fba7e87852752d8",
+    "state": "4af4ee64260b11f8d40a6ee234fa9138e7ac797022d70a64343c73f1c2793c0e"
+  },
+  "artifacts": {
+    "src/research_assistant/preferences.py": "bc71f83a8a3597843150cc9dcb0b40fd5e776d42dd19194dd90c0c31f81f2dda",
+    "src/research_assistant/personal_contracts.py": "f2331c6ece2db6d766e6f97e40c3c009207df1d4baf209a5694c673906ef535c",
+    "src/research_assistant/workflow.py": "75e67af71357c33137e3fbe0efd80f03ba59559973fdfb8d898d68a87224d475",
+    "src/research_assistant/execution.py": "41d16a226f12ae5df24d278f70a04e5b0893a3ed3700a8ff5337e9560e7d5ccc",
+    "src/research_assistant/supported_fixed.py": "85e5f7fa9001a1dcf80915356316500015bd9148a2acb24e252d2563d34d5ed6",
+    "src/research_assistant/coordinate_api.py": "cab72396b8dd5c4cfaa5af3ce16f9eb2e61f1f9415ca4fecf1bfd5278dcf3ab0",
+    "tests/contracts/test_preference_preview.py": "485b253feb83ef40d7a9df82b79cb0853a21ea1f76360addc77d711c6a570765",
+    "tests/integration/test_personal_admission.py": "57818a78da9ecc43eed15791c213aa199936dbbf77ccfca87249332c3deb7bee",
+    "tests/integration/test_coordinate_api.py": "30c43e638230fe1e7abec2b85b659bce5c655229bb4d18953ea13c9110dd07a4",
+    "tests/integration/test_public_single.py": "131c9cdbb194242808122ac7345ede59a08dccf9e63ec4d25719c77052632f89",
+    "experiments/personal-admission/20261109-v1/before-code.log": "e5231d3d0f556ca42e390de8396ae9d6d8445546b36edd1075efa8db3bb48452",
+    "experiments/personal-admission/20261109-v1/tests.log": "cff9a3f1f74b07ba5547e5de95427661113a0e05832904604303172dd99a42ac",
+    "experiments/personal-admission/20261109-v1/mypy.log": "ea13de917fec88bface9c85c6d3b4cf4a79eb7aec66c27c95d728a1ac3f68e0b",
+    "experiments/personal-admission/20261109-v1/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "experiments/personal-admission/20261109-v1/format.log": "d8df5caf4f439f3d1128ec8ae03da0f75107e49e402f36f2e2ee50a737d2c3ed"
+  }
+}
