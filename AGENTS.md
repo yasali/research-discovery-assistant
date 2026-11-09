@@ -1,11 +1,13 @@
 # Research Discovery Assistant
 
 Use the project guide, `.specify/memory/constitution.md` and active feature
-`specs/003-coordinate-research/`. Explicit user instructions take precedence.
+`specs/004-remember-improve/`. Explicit user instructions take precedence.
 
 - The user instructed completion of the whole guide on 8 November 2026 and continued on
-  9 November. Investigate has genuine current qualification/activation (T113/T114). Proceed
-  with Coordinate engineering in this isolated checkout; preserve the working main preview.
+  9 November. Main preview retains genuine Investigate qualification/activation (T113/T114).
+  Coordinate software checkpoint T007 is verified (2705 default-suite nodes plus installed-wheel checks).
+  Continue Remember/Improve engineering in this isolated checkout; preserve the working main preview.
+  Coordinate actual qualification remains open and waits for final package freeze; no stale proof is current.
   Scientific/source/learning, held-out and release acceptance remain separate.
 
 - The user explicitly approved moving engineering to Investigate on 27 October 2026.
