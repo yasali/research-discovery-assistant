@@ -1,0 +1,75 @@
+{
+  "checkpoint": "COO-T011",
+  "date": "2026-11-09",
+  "evidence_kind": "agent_run_software",
+  "code_hash": "49f2742480bfe94b17f7dece128746681aeb01dc79e9f09f9c511404fbcdf802",
+  "lock_hash": "5000f58dbf2bff2ebdbc81256d2b112e522dc51b6915d03972ad60e27dfe388d",
+  "python_checks": {
+    "passed": 133,
+    "seconds": 79.46
+  },
+  "ui_checks": 28,
+  "ruff": "passed",
+  "format_files": 521,
+  "mypy_files": 85,
+  "installed_passive": {
+    "installed_origin": "/private/tmp/rda-guide-installed-20261109-v1/lib/python3.12/site-packages/research_assistant/__init__.py",
+    "code_hash": "49f2742480bfe94b17f7dece128746681aeb01dc79e9f09f9c511404fbcdf802",
+    "lock_hash": "5000f58dbf2bff2ebdbc81256d2b112e522dc51b6915d03972ad60e27dfe388d",
+    "wheel_sha256": "648512007b71bcdba2b9c9dc5d1d565d120e0abf3a33f385ac4425db1b145304",
+    "source_identity_match": true,
+    "blocked_events": [],
+    "data_directory_created": false,
+    "commands": [
+      [
+        "doctor",
+        "--config"
+      ],
+      [
+        "coordinate",
+        "availability"
+      ],
+      [
+        "personal",
+        "preferences"
+      ],
+      [
+        "personal",
+        "feedback"
+      ]
+    ],
+    "python": "3.12.14 (main, Aug 14 2026, 15:24:41) [Clang 22.1.3 ]",
+    "versions": {
+      "langchain": "1.4.7",
+      "langgraph": "1.2.18",
+      "mcp": "2.3.0",
+      "pydantic": "2.14.1",
+      "fastapi": "0.162.0",
+      "tokenizers": "0.23.3"
+    },
+    "actual_model_run": false,
+    "human_or_scientific_acceptance": false
+  },
+  "actual_model_run": false,
+  "activation_performed": false,
+  "human_or_scientific_acceptance": false,
+  "logs": {
+    "experiments/coordinate-readiness/20261109-v1/format-final.log": "04955773f4e17d1ca9a7b959372994c3e787d2cfe578d4111620e165b516d078",
+    "experiments/coordinate-readiness/20261109-v1/verified-final.log": "bae9c18a6c25a3b9dc3c037ebade1f753e8a3525253c9ff2cc8e9c0ed50eeea3",
+    "experiments/coordinate-readiness/20261109-v1/ruff-development-final.log": "5790e3e7bf08f4aa63dc5b0815c17492d8412b298e434f338d3ca27f47a41719",
+    "experiments/coordinate-readiness/20261109-v1/mypy-development.log": "9ad320a85ca21c0eff33d60d04b500d1f61878a0511449d431cc57cbc0d0a44d",
+    "experiments/coordinate-readiness/20261109-v1/affected-second.log": "553b09156141029885aa88a6c35ce3b697ed7de33a268b22535edff0b2e77a93",
+    "experiments/coordinate-readiness/20261109-v1/first-code.log": "0ea07a9ae896b07646d7025878770eac36b2c77e26a0ac9aebe638d13d97eec5",
+    "experiments/coordinate-readiness/20261109-v1/ruff-verified.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "experiments/coordinate-readiness/20261109-v1/ruff-development.log": "bcc24d8e575e2e2d6e8a91ce3dca725bf2ab2d1ee627e2cfcbf6e47b4f30399d",
+    "experiments/coordinate-readiness/20261109-v1/verified.log": "1a9c8b243d72aff092594acb00a59cd48303fda064c5cb3552f21cbd14ba9bf7",
+    "experiments/coordinate-readiness/20261109-v1/affected-first.log": "54aa3e38864610fcc7bb04f9c65b021908cb92b2b6d93fe1339cde42a2caafe1",
+    "experiments/coordinate-readiness/20261109-v1/ruff-final.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "experiments/coordinate-readiness/20261109-v1/ui-development.log": "ba82ecf9ece611ab70dca6dd27e08f79801802f54b46c6243a65656efaabb986",
+    "experiments/coordinate-readiness/20261109-v1/mypy-final.log": "9ad320a85ca21c0eff33d60d04b500d1f61878a0511449d431cc57cbc0d0a44d",
+    "experiments/coordinate-readiness/20261109-v1/ui-verified.log": "0fb553b6651b88b765d50ae17ba63364f01c077c16221621698ca0b4385b799c",
+    "experiments/coordinate-readiness/20261109-v1/before-code.log": "3188e3b9a936b3be2eba51ec65cc49ff1a9e8c1e459b3c7947f19b0486e9d6d6",
+    "experiments/coordinate-readiness/20261109-v1/mypy-verified.log": "9ad320a85ca21c0eff33d60d04b500d1f61878a0511449d431cc57cbc0d0a44d",
+    "experiments/coordinate-readiness/20261109-v1/format-verified.log": "35dc53816f406506cb26aaedc8957b91b388726e6e0d199dbf2fe15f02e22dd7"
+  }
+}

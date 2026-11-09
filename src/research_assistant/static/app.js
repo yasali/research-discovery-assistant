@@ -16,6 +16,7 @@ let runBusy = false;
 let pollTimer;
 let singleEnabled = false;
 let coordinateEnabled = false;
+let coordinateWorkerCounts = [];
 let activeRunMode = new URL(window.location.href).searchParams.get("run_mode") === "coordinate" ? "coordinate" : "fixed";
 const taskPath = (id = activeTaskId, mode = activeRunMode) => `${mode === "coordinate" ? "/api/coordinate/tasks" : "/api/tasks"}/${encodeURIComponent(id)}`;
 const modeAvailable = (mode) => mode === "coordinate" ? coordinateEnabled : mode === "single" ? singleEnabled : true;
@@ -55,12 +56,20 @@ async function loadModes() {
   }
   try {
     const data = await jsonRequest("/api/coordinate/availability");
-    coordinateEnabled = data.enabled === true;
-  } catch (error) { coordinateEnabled = false; }
+    coordinateWorkerCounts = Array.isArray(data.worker_counts)
+      ? data.worker_counts.filter(n => [1, 2, 3].includes(n)) : [];
+    coordinateEnabled = data.enabled === true && coordinateWorkerCounts.length > 0;
+  } catch (error) { coordinateEnabled = false; coordinateWorkerCounts = []; }
+  for (const option of Array.from(byId("worker-count").children)) {
+    option.disabled = !coordinateWorkerCounts.includes(Number(option.value));
+  }
+  if (coordinateEnabled && !coordinateWorkerCounts.includes(Number(byId("worker-count").value))) {
+    byId("worker-count").value = String(coordinateWorkerCounts.includes(2) ? 2 : coordinateWorkerCounts[0]);
+  }
   byId("coordinate-option").disabled = !coordinateEnabled;
   byId("coordinate-option").textContent = coordinateEnabled ? "Coordinate" : "Coordinate · unavailable";
   byId("mode-info").textContent += coordinateEnabled
-    ? " Coordinate assigns one to three evidence workers within one task allowance."
+    ? ` Coordinate supports ${coordinateWorkerCounts.join(" or ")} evidence workers within one task allowance.`
     : " Coordinate is unavailable until its execution checks pass. Saved runs remain inspectable.";
   describeCollection();
 }

@@ -71,3 +71,20 @@ See [graph drills](evidence/coordinate/graph.md), [controls](evidence/coordinate
 [learning record](learning/coordinate.md) and [comparison handoff](coordinate-comparison.md).
 The shared SVG is reproduced by `diagrams/coordinate_architecture.py`; all connector segments are
 horizontal or vertical, and the complete rendered image, including publication, was inspected.
+
+## Prospective activation implementation
+
+The final-source preparation adds coordinate_readiness.py before actual qualification, avoiding a
+source-hash change after the evidence is collected. It defines strict declarations, prospective
+intents, native HTTP observations, complete case bundles and a separate immutable activation/pointer.
+Its passive reader and explicit data-only publisher require current native Single evidence, exact
+original internal roots/journals, live registered source bytes, complete cited worker packets and
+settled timely wire/HTTP accounting. Fixtures and reshaped flags cannot grant public execution.
+Missing or stale evidence leaves the gate closed. Every worker dispatch retains proof revocation
+and original root checks.
+
+Software supports1–3 workers; the separately planned actual declaration covers only1–2. These two
+probes can enable only those counts. A third worker remains unavailable for new public requests
+pending separate current evidence, while saved three-worker software records remain inspectable.
+No actual run or activation is part of preparing this verifier. See the
+[prospective contract](coordinate-readiness-design.md) and its dated software evidence.

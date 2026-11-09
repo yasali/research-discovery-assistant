@@ -14,11 +14,12 @@ class Element {
   set innerHTML(value) { throw Error('Unsafe HTML'); }
 }
 const all = node => [node, ...node.children.flatMap(all)];
-async function setup({ enabled = false, fail = false, saved = false } = {}) {
+async function setup({ enabled = false, fail = false, saved = false, counts = [1, 2, 3] } = {}) {
   const ids = new Map();
   const el = id => { if (!ids.has(id)) ids.set(id, new Element()); return ids.get(id); };
   el('mode').value = 'fixed'; el('question').value = 'Compare evaluation';
   el('corpus').value = 'corpus:1'; el('worker-count').value = '3';
+  for (const n of [1, 2, 3]) { const option = new Element(); option.value = String(n); el('worker-count').append(option); }
   const calls = [];
   const href = saved ? 'http://localhost/?run=task%3A1&run_mode=coordinate' : 'http://localhost/';
   const context = vm.createContext({
@@ -29,7 +30,7 @@ async function setup({ enabled = false, fail = false, saved = false } = {}) {
       calls.push({ url, options });
       let data;
       if (url === '/api/modes') data = { default: 'fixed', single: { enabled: true } };
-      else if (url === '/api/coordinate/availability') data = { enabled };
+      else if (url === '/api/coordinate/availability') data = { enabled, worker_counts: counts };
       else if (url === '/api/corpora') data = { corpora: [{ corpus_id: 'corpus:1', topic: 'Fixture', papers: 1, abstracts: 1, full_texts: 1, date: '2026-11-09' }] };
       else if (url === '/api/coordinate/tasks') data = { task_id: 'task:1' };
       else if (url.endsWith('/trace')) data = { schema_version: 'coordinate-trace-v1' };
@@ -86,4 +87,15 @@ test('trace, explicit recovery and cancellation keep the Coordinate route', asyn
   await el('cancel-run').events.get('click')();
   for (const suffix of ['/trace', '/resume', '/cancel']) assert(calls.some(c => c.url === '/api/coordinate/tasks/task%3A1' + suffix));
   assert.equal(calls.some(c => c.url.startsWith('/api/tasks/')), false);
+});
+
+test('only proven worker counts are available for new public requests', async () => {
+  const { el, calls } = await setup({ enabled: true, counts: [1, 2] });
+  assert.equal(el('worker-count').value, '2');
+  assert.equal(el('worker-count').children[2].disabled, true);
+  assert.equal(el('worker-count').children[1].disabled, false);
+  assert.match(el('mode-info').textContent, /1 or 2 evidence workers/);
+  el('mode').value = 'coordinate'; el('mode').events.get('change')();
+  await el('compare-button').events.get('click')();
+  assert.equal(JSON.parse(calls.find(c => c.url === '/api/coordinate/tasks').options.body).worker_count, 2);
 });

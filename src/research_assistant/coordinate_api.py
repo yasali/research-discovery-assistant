@@ -23,6 +23,7 @@ from research_assistant.contracts import (
     EvidenceItem,
     ExecutionContext,
     ResearchReport,
+    ResearchRequest,
     RootLimits,
     TaskRecord,
     canonical_json,
@@ -63,17 +64,44 @@ class CoordinateService:
         self.ledger = BudgetLedger(self.store)
 
     def availability(self) -> dict[str, object]:
-        # T009 replaces this gate only after separately declared current actual evidence.
-        # Fixtures, dictionaries and installed/imported frameworks cannot grant public mode.
+        from research_assistant.coordinate_readiness import load_coordinate_activation
+
+        enabled = False
+        try:
+            load_coordinate_activation(self.settings)
+            enabled = True
+        except StorageError:
+            pass
         return {
             "schema_version": "coordinate-availability-v1",
-            "enabled": False,
-            "reason": "coordinate_mode_not_ready",
-            "worker_counts": [1, 2, 3],
+            "enabled": enabled,
+            "reason": None if enabled else "coordinate_mode_not_ready",
+            "worker_counts": [1, 2] if enabled else [],
+            "implemented_worker_counts": [1, 2, 3],
         }
 
     def _execution(self) -> tuple[InvestigationRunner, SingleActivationProof | None]:
-        raise StorageError("coordinate_mode_not_ready")
+        from research_assistant.coordinate_readiness import (
+            load_coordinate_activation,
+            require_same_coordinate_activation,
+        )
+        from research_assistant.public_single import build_supported_runner
+        from research_assistant.single_activation import load_single_activation
+
+        proof = load_coordinate_activation(self.settings)
+        single = load_single_activation(self.settings)
+        if proof.declaration.single_proof_hash != single.identity_hash:
+            raise StorageError("coordinate_mode_not_ready")
+        runner = build_supported_runner(self.settings, single.scope, activation=single)
+        native_admission = runner._admission_check
+
+        def admission() -> None:
+            require_same_coordinate_activation(self.settings, proof)
+            if native_admission is not None:
+                native_admission()
+
+        runner._admission_check = admission
+        return runner, single
 
     def directory(self, task_id: str) -> Path:
         return self.settings.data_dir.resolve() / "runs" / text_sha256(task_id) / "coordinate"
@@ -105,6 +133,25 @@ class CoordinateService:
             self.settings, self.store, task, plan, validate_evidence=evidence.validate
         )
 
+    def _validate_native_submission(self, submission: CoordinateSubmission, owner_id: str) -> None:
+        """Trusted host policy; qualification operators use an explicit narrower host subclass."""
+        from research_assistant.public_single import validate_public_single
+
+        if submission.worker_count not in {1, 2}:
+            raise StorageError("coordinate_worker_count_not_ready")
+        validate_public_single(
+            self.settings,
+            self.store,
+            ResearchRequest(
+                question=submission.question,
+                corpus_id=submission.corpus_id,
+                filters=submission.filters,
+                mode="single",
+            ),
+            owner_id,
+            RootLimits(),
+        )
+
     def create(
         self,
         submission: CoordinateSubmission,
@@ -117,6 +164,8 @@ class CoordinateService:
             raise StorageError("coordinate_worker_policy_mismatch")
         if runner.transport is None and activation is None:
             raise StorageError("coordinate_native_activation_required")
+        if activation is not None:
+            self._validate_native_submission(submission, owner_id)
         runner.qualify()
         current_lock = lock_hash()
         if current_lock is None or (runner.code_hash, runner.lock_hash) != (
