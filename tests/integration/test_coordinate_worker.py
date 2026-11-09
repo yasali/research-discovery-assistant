@@ -291,3 +291,47 @@ def test_fixture_plan_cannot_dispatch_actual_provider(workers):
     with pytest.raises(RuntimeError, match="coordinate_evidence_kind_mismatch"):
         CoordinateSession(s.host, s.plan.assignments[0])
     assert not s.captured
+
+
+@pytest.mark.asyncio
+async def test_resume_rechecks_stored_source_before_any_new_dispatch(workers, monkeypatch):
+    from contextlib import asynccontextmanager
+
+    from contracts.test_agent_evidence import passages
+
+    from research_assistant.evidence import EvidenceError
+    from research_assistant.storage import StorageError
+
+    s = workers
+    a = s.plan.assignments[0]
+    passage = next(p for p in passages(s.service) if p.source_type == "full_text")
+    s.replies.extend([[call("read_passage", {"passage_id": passage.passage_id})], [finish()]])
+
+    class Crash(BaseException):
+        pass
+
+    class Interrupted(CoordinateSession):
+        turns = 0
+
+        @asynccontextmanager
+        async def model_turn(self):
+            self.turns += 1
+            if self.turns == 2:
+                raise Crash()
+            async with super().model_turn():
+                yield
+
+    worker = Interrupted(s.host, a)
+    with pytest.raises(Crash):
+        await worker.run()
+    snapshot = worker.worker_state.latest
+    assert snapshot is not None and not snapshot.terminal
+
+    def missing(*args, **kwargs):
+        raise StorageError("source_integrity")
+
+    monkeypatch.setattr(s.runner.store, "get_passage", missing)
+    with pytest.raises(EvidenceError, match="coordinate_source_changed"):
+        CoordinateSession(s.host, a, snapshot=snapshot)
+    assert len(s.captured) == 1
+    assert s.host.book.usage(s.plan.task_id, s.plan.owner_id).tool_attempts == 1

@@ -1,0 +1,32 @@
+{
+  "actual_model_qualification": false,
+  "affected_tests": 160,
+  "artifacts": {
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-evidence/20261109-v1/affected-tests.log": "e66dff5b6edbf0210c8781b0092a6743b03b160dcaca328a2b2be477a2731da1",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-evidence/20261109-v1/before-code.log": "adb12f2efcdfd9289a4311a068cd3b0e6d2d6d8828c9a91ae133d760d86411fb",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-evidence/20261109-v1/development-mypy.log": "d62c1272f3531779afa99f7504e855b8c998cb673ca2cf505b8da1f5c566911d",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-evidence/20261109-v1/expanded-tests.log": "a4bb3332f0b18c57561968ac7645c9539fc38711c6cf5806b39bbac3bf251bad",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-evidence/20261109-v1/first-code.log": "824ee8817307693054dab0a5fd3081b5541cc6004365755ff835fe314f8b8f48",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-evidence/20261109-v1/format.log": "cfd878fad4c72e6f274fbb23ef790c3444cac1eefeeb374fa96d6eb512f82234",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-evidence/20261109-v1/history-tests.log": "ac9bbbbeadaf27be52ef6a2ed71897885f289d8407fd8f371fdff37790e418ff",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-evidence/20261109-v1/mypy.log": "25499469eab292b707aaafb426bb37ffc20ebb6f29a73f5d9ab147221e899cc4",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-evidence/20261109-v1/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-evidence/20261109-v1/second-code.log": "2bf76a6939d931ee94e21d1930526d98d3389147d99f201a7c98e74ffd8ce2ad",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/experiments/coordinate-evidence/20261109-v1/third-code.log": "41ba4708deb984da41742c5bfb5f824ba0420868ad4f20c7d49e40c37ea262db",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/src/research_assistant/coordinate_evidence.py": "90b8ec46002bdd681ebafb384685759cfa2ec9b1afa8b41305a5c3217af26450",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/src/research_assistant/coordinate_worker.py": "5026655ac2adc54e58b131c39b8e754b6ab2b442998885b246207cb8c66be1ae",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/tests/contracts/test_coordinate_evidence.py": "bd4e779b8946150094aa0575c74232713ef25f5c4904665f86328bfad2b65474",
+    "/Users/Yasir.Ali/yasir_docs/research-discovery-assistant/experiments/guide-completion-worktree/tests/integration/test_coordinate_worker.py": "73a9e20710080b453442ac8afae63111cc3936dc7db6a6b7ef541d21b6ac1b32"
+  },
+  "checkpoint": "COO-T004",
+  "legacy_schema_fingerprints_unchanged": 8,
+  "main_app_or_proof_changed": false,
+  "new_evidence_cases": 11,
+  "recorded_on": "2026-11-09",
+  "standard_checks": {
+    "format": "462 files already formatted",
+    "mypy": "Success: no issues found in 73 source files",
+    "ruff": "All checks passed!"
+  },
+  "worker_cases": 12
+}

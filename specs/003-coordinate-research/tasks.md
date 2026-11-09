@@ -21,7 +21,7 @@ First bounded checkpoint: independent records plus legacy-schema compatibility, 
 
 ## Phase 4: Source validation and deterministic synthesis
 
-- [ ] T004 [US2] Consume the separately authenticated delegated verifier seam added during T003 restore safety in `src/research_assistant/agent_evidence.py` and implement source-safe validation/join in `src/research_assistant/coordinate_evidence.py`, with tests in `tests/contracts/test_coordinate_evidence.py`. Verify registered assignment→derived request→wire→namespaced original reservations; preserve existing default verifier. Keep validated model objects/qualifiers verbatim, dedup exact source identities, reject fabricated/swapped/conflicting support, record all producing origins and repeated actions, cap by whole claims with explicit omissions and missing-role gaps. Add no parent model call or scientific synthesis. [COO-006–009]
+- [x] T004 [US2] Consume the separately authenticated delegated verifier seam added during T003 restore safety in `src/research_assistant/agent_evidence.py` and implement source-safe validation/join in `src/research_assistant/coordinate_evidence.py`, with tests in `tests/contracts/test_coordinate_evidence.py`. Verify registered assignment→derived request→wire→namespaced original reservations; preserve existing default verifier. Keep validated model objects/qualifiers verbatim, dedup exact source identities, reject fabricated/swapped/conflicting support, record all producing origins and repeated actions, cap by whole claims with explicit omissions and missing-role gaps. Add no parent model call or scientific synthesis. [COO-006–009]
 
 ## Phase 5: Actual parent graph and recovery
 

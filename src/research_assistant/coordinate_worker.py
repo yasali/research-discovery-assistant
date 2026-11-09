@@ -11,7 +11,7 @@ from uuid import uuid4
 from langchain_core.messages import AnyMessage
 
 from research_assistant.adapters.model import ModelAdapter, ModelError
-from research_assistant.agent_evidence import InvestigationResult, _verify_trace_for_request
+from research_assistant.agent_evidence import InvestigationResult
 from research_assistant.agent_readiness import CounterQualification
 from research_assistant.agent_state import history_for_request
 from research_assistant.budgets import (
@@ -28,7 +28,6 @@ from research_assistant.contracts import (
     ModelIdentity,
     ResearchRequest,
     TaskRecord,
-    canonical_json,
     text_sha256,
 )
 from research_assistant.coordinate_contracts import (
@@ -189,20 +188,11 @@ class WorkerHost:
                 for r in self.book._reservations(connection, self.task.task_id)
                 if owns_operation(assignment, r.operation_id)
             )
-        self.state._snapshot(assignment, snapshot, records)
-        if any(
-            r.state != "settled"
-            or r.overrun
-            or r.created_at is None
-            or r.reconciled_at is None
-            or not self.task.created_at <= r.created_at <= r.reconciled_at < self.task.deadline_at
-            for r in records
-        ):
-            raise StorageError("coordinate_unsafe_worker_resume")
-        manifest = self.runner.store.get_manifest(self.task.request.corpus_id)
-        if text_sha256(canonical_json(manifest)) != self.plan.corpus_hash:
-            raise StorageError("coordinate_source_changed")
-        _verify_trace_for_request(snapshot.result, self.task, manifest, records, assignment.request)
+        from research_assistant.coordinate_evidence import CoordinateEvidence
+
+        CoordinateEvidence(
+            self.runner.settings, self.runner.store, self.task, self.plan
+        ).verify_snapshot(assignment, snapshot, records)
 
 
 class _WorkerTools(_Tools):
