@@ -13,7 +13,7 @@ First bounded checkpoint: independent records and strict compatibility before pe
 
 ## Phase 2: Foundational personal storage
 
-- [ ] T002 Test and implement explicit-write-only preference SQLite lifecycle in `src/research_assistant/preferences.py` and `tests/recovery/test_preferences.py`: absent reads create nothing, existing reads use read-only access, first explicit save provisions, owner-qualified parameterized queries, one active record/kind/owner, hash integrity, positive CAS versions and exact edit/delete/purge transactions. Test foreign/stale/symlink/corrupt/incompatible paths and concurrent independent connections; owner purge must preserve DB inode and unrelated preference/feedback/task data. [MEM-001–003/005/012/013]
+- [x] T002 Test and implement explicit-write-only preference SQLite lifecycle in `src/research_assistant/preferences.py` and `tests/recovery/test_preferences.py`: absent reads create nothing, existing reads use read-only access, first explicit save provisions, owner-qualified parameterized queries, one active record/kind/owner, hash integrity, positive CAS versions and exact edit/delete/purge transactions. Test foreign/stale/symlink/corrupt/incompatible paths and concurrent independent connections; owner purge must preserve DB inode and unrelated preference/feedback/task data. [MEM-001–003/005/012/013]
 
 ## Phase 3: US1 and US2 explicit preview and safe admission
 

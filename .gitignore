@@ -227,5 +227,6 @@ data/models/
 data/corpora/
 data/runs/
 data/qualifications/
+data/personal/
 data/*.sqlite3*
 experiments/

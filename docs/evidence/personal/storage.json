@@ -1,0 +1,35 @@
+{
+  "checkpoint": "MEM-T002",
+  "date": "2026-11-09",
+  "tests_passed": 63,
+  "storage_tests": 26,
+  "legacy_files_unchanged": 81,
+  "main_preview_changed": false,
+  "new_dependencies": 0,
+  "actual_model_source_io": 0,
+  "checks": [
+    "Ruff passed",
+    "488 files formatted",
+    "mypy 79 source files passed"
+  ],
+  "lifecycle": "passive absent and read-only existing reads; atomic complete-schema publication only on explicit save; owner/CAS BEGIN IMMEDIATE; purge preserves inode; rollback journal, secure_delete for writes",
+  "controlled_checks": [
+    "separate process and independent connection CAS",
+    "concurrent first saves",
+    "rollback on caller exception",
+    "foreign IDs and unrelated sentinels",
+    "hash/index/schema corruption refusal without repair",
+    "symlink/hardlink/unsafe companion refusal",
+    "audit denies mkdir/sqlite/socket/subprocess on imports and missing reads"
+  ],
+  "artifacts": {
+    "src/research_assistant/personal_storage.py": "32fc686300ab69d667049bc6f9e95a60c8ead0711d8dee830289382d552994bb",
+    "src/research_assistant/preferences.py": "f75545a48a167936a5933b6ed0af3d74f76840c6ded5b0c4f37f0432eedd622e",
+    "tests/recovery/test_preferences.py": "fffbf2286fbb08197bb62a154ec28e91d1c5eae8ced7afd1fabd9002ac883557",
+    "experiments/personal-storage/20261109-v1/before-code.log": "312ca6bfc2fb650eb2d136eb96e099b2ae2bfb4248718bc06a77f366ed1ea85a",
+    "experiments/personal-storage/20261109-v1/tests-final.log": "7986b1eddb2e9c6d1e3d1a5e2306561d82557ba32c855f97638ddf8e64e9e4d2",
+    "experiments/personal-storage/20261109-v1/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "experiments/personal-storage/20261109-v1/format.log": "3100dabf3a5fba08a0bedffdab6d08d87f6e541c77d0d33bccdff9377bf8a08e",
+    "experiments/personal-storage/20261109-v1/mypy.log": "ea13de917fec88bface9c85c6d3b4cf4a79eb7aec66c27c95d728a1ac3f68e0b"
+  }
+}
