@@ -1,0 +1,39 @@
+{
+  "declaration_hash": "2741732b29f7bc8cfc45c903dd19b0dc19165c3107bb9989d2cd99c60572e105",
+  "sequence_status": "failed",
+  "case_1_status": "failed",
+  "case_2_status": "unstarted",
+  "task_id": "task:88a4974fe20c459f8db33ff462cb1969",
+  "task_hash": "67e37cc35856df847d5f4c412510316573093a39240c7c61fe8121b5734a830c",
+  "snapshot_hash": "61262bf2b1fda17aae9d81802fdab2ee80668d75b2b9d34cfaf9129eb3c5eb7f",
+  "terminal_worker_response": true,
+  "core_trace_verified": true,
+  "source_resolution_verified": true,
+  "exact_supported_binding_on_all_calls": true,
+  "host_wire_policy_rejects_supported_binding": true,
+  "charge": {
+    "accounting": "reported_and_reserved",
+    "input_tokens": 5981,
+    "model_calls": 2,
+    "output_tokens": 349,
+    "tool_attempts": 1,
+    "unresolved": 0
+  },
+  "http_attempts": 10,
+  "http_200": 10,
+  "chat_attempts": 2,
+  "denials": [],
+  "all_original_reservations_settled_ok_before_deadline": true,
+  "original_case_published": false,
+  "coordinate_activated": false,
+  "single_proof_preserved": "01b52e69a0f347e6f541aac23498f11c1f84d8aafa315a94a6536cd3d6a2549f",
+  "main_hashes_unchanged": true,
+  "network_or_inference_calls": 0,
+  "audit_denied_events": [],
+  "human_semantic_acceptance": false,
+  "logs": {
+    "experiments/service-start-qualification/20261109-v1/coordinate-execute.log": "b73232189a758f374f76837fc996eae920b3a5c090eec010beba003a7e7a302a",
+    "experiments/service-start-qualification/20261109-v1/coordinate-stopped-audit.log": "f1ac106aa3e050299bfd148df6e8663ec2a1ebd3773a5fb457e1c2f8a8ffeb2f",
+    "experiments/service-start-qualification/20261109-v1/coordinate-stopped-audit.json": "f1ac106aa3e050299bfd148df6e8663ec2a1ebd3773a5fb457e1c2f8a8ffeb2f"
+  }
+}

@@ -85,3 +85,10 @@ passed. No activation, service startup or retry. T008/T009 remain open.
 [Actual stopped outcome](../../docs/evidence/closure/lock-restored-actual.md).
 
 - [x] T014 Under the user's explicit "sure" authorization to service startup and continued qualification, start the installed local Ollama service, verify the original runtime/model inventory without generation, and commit a fresh exact unchanged-recipe/current-source Single declaration with original bounds. Execute once and audit original owned journals/wires/deadlines, preserving both consumed failures. Only genuine success permits data-only Single activation and T008; first failure stops dependents with no automatic retry, repair, replacement, download or provider change. [COO-013/014; depends T012/T013; design: explicit service-start authorization]
+
+T014 passed the original counter5/research10/synthesis3/agent9 gates and data-only Single proof
+publication, as recorded in [service-start-single.md](../../docs/evidence/closure/service-start-single.md).
+T008's first actual case then failed at the host native-binding validator; case2 stayed unstarted.
+No Coordinate proof is published and the original root remains unchanged.
+
+- [ ] T015 Correct the proven native finish-binding mismatch per [coordinate-native-binding-correction.md](../../docs/coordinate-native-binding-correction.md). Observe failing controlled history-contract tests before implementation; require the exact supported Single binding on every actual call, retain fixture-only legacy absence, reject mixed/alternate bindings and retain all private-history/wire/SDK/root/source/reservation checks. Reconstruct the failed original trace query-only without retrospective acceptance or replay. Verify affected worker/evidence/graph/readiness/recovery, static and installed checks, preserving all original outcomes. Measure dispatch validation cost offline before another actual declaration. No inference in this task. [COO-002/006/013/014; Constitution I/III/V]
