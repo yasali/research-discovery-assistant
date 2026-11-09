@@ -74,4 +74,12 @@ The user requested finishing backend work before UI changes. The reviewed design
 optional direct dependency promotion and preserves the original exact-lock check and criteria.
 
 - [x] T012 Restore only pyproject.toml/uv.lock to a9fb493 after verifying the delta is exclusively the redundant root LangGraph edge. Verify offline locked consistency, all resolved package records/artifacts/dependencies, installed versions, unchanged package source hash, focused capability/readiness/Coordinate operator checks and rebuilt installed-wheel origin/passivity. Keep the previous2917-case evidence under its original lock. Preserve main/assets and all historical/consumed outcomes; record actual verification before a checkpoint commit. No model call in this task. [COO-002/013/014; Constitution V]
-- [ ] T013 After T012, commit a fresh exact current Single declaration using the unchanged operator and original recipe. Execute that separately designed lock-restoration sequence once, stop first unsuccessful gate, audit original receipts/wires/owned journals/deadlines and record unstarted dependents. Only genuine current success permits data-only Single activation and proceeding to T008/T009. No automatic retry/replacement, changed expectations, baseline rewrite or stale-proof reuse. [COO-013/014; depends T012]
+- [x] T013 After T012, commit a fresh exact current Single declaration using the unchanged operator and original recipe. Execute that separately designed lock-restoration sequence once, stop first unsuccessful gate, audit original receipts/wires/owned journals/deadlines and record unstarted dependents. Only genuine current success permits data-only Single activation and proceeding to T008/T009. No automatic retry/replacement, changed expectations, baseline rewrite or stale-proof reuse. [COO-013/014; depends T012]
+
+T012 verification:236 focused source/170 installed cases, offline exact lock and complete resolved
+record parity, unchanged package source, static/passivity checks; commit6adb984.
+T013 outcome: first metadata request refused connection to the local model server, before any
+generation; counter failed1/unstarted4, downstream phases and Coordinate unstarted. Original
+charged attempt and full-auditor refusal are preserved; independent query-only stopped audit
+passed. No activation, service startup or retry. T008/T009 remain open.
+[Actual stopped outcome](../../docs/evidence/closure/lock-restored-actual.md).

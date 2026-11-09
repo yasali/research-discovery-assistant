@@ -126,7 +126,10 @@ exact source hashes, denominators and limits: [Coordinate software](docs/evidenc
 [personal controls](docs/evidence/personal/controls.md) and [CLI closure](docs/evidence/closure/cli.md).
 The pre-memory Coordinate checkpoint verified 2705 default-suite nodes in source-identical segments;
 that historical number is not a final package-wide test result. The [final personal software checkpoint](docs/evidence/personal/software.md) verifies all2917
-current default tests in disjoint batches,159 installed cases and28 UI cases. Local checks are used; no GitHub Actions workflow is created.
+default tests in disjoint batches,159 installed cases and28 UI cases under its recorded lock.
+The later [dependency restoration](docs/evidence/closure/lock-restoration.md) preserves every
+resolved version/source and verifies236 focused source/170 installed tests under the restored lock.
+Local checks are used; no GitHub Actions workflow is created.
 
 The main preview retains genuine [Single qualification](docs/evidence/investigate/current-single-actual.md)
 and [activation](docs/evidence/investigate/current-single-activation.md). New source in the isolated
@@ -136,9 +139,11 @@ failed outcomes and unknown charges remain preserved. No old candidate is promot
 [Feature register](docs/feature-register.md), [roadmap](docs/implementation-roadmap.md),
 [architecture](docs/architecture.md), [personal learning](docs/learning/personal.md) and
 [Coordinate learning](docs/learning/coordinate.md) distinguish engineering from human learning and
-scientific acceptance. The current-source [qualification attempt](docs/evidence/closure/qualification-stopped.md)
-passed its counter5/5 but stopped at an exact-lock baseline mismatch before native research.
-Synthesis, agent and Coordinate probes remain unstarted; no new agent activation is claimed.
+scientific acceptance. The [earlier qualification attempt](docs/evidence/closure/qualification-stopped.md)
+stopped at an exact-lock baseline mismatch. That dependency mismatch is corrected; the separately
+declared [restored-lock attempt](docs/evidence/closure/lock-restored-actual.md) stopped before any
+generation because the local model service refused connection. Native research, synthesis, agent
+and Coordinate probes remain unstarted; no new agent activation is claimed.
 The active local Spec Kit selector is independent of branch naming. Documents
 were approved by the user; that approval does not imply source audits, learner mastery or research
 acceptance. Held-out tasks/labels, fair comparison, release and pushing remain separate gates.

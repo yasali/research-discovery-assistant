@@ -1,0 +1,92 @@
+{
+  "scope_hash": "018bcab7f23016a63ae532da29ff5b85d284bccc6b85a815cde115095d69cd6e",
+  "sequence_status": "failed",
+  "stopped_on": "counter_metadata_transport",
+  "error": "model_transport_error",
+  "metadata_http_attempts": 1,
+  "chat_http_attempts": 0,
+  "observed_model_generations": 0,
+  "counter_probes_passed": 0,
+  "counter_probes_failed": 1,
+  "counter_probes_unstarted": 4,
+  "charged_usage": {
+    "tool_attempts": 0,
+    "model_calls": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "unresolved": 0,
+    "accounting": "reported_and_reserved"
+  },
+  "journals": [
+    {
+      "task_id": "counter-task:15d70bd8f30946c9b0977f07de4d7a3b",
+      "owner_id": "local-agent-counter",
+      "created_at": "2026-11-09T20:32:38.726928+00:00",
+      "deadline_at": "2026-11-09T20:34:38.726928+00:00",
+      "status": "failed",
+      "usage": {
+        "tool_attempts": 0,
+        "model_calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "unresolved": 0,
+        "accounting": "reported_and_reserved"
+      },
+      "original_deadline_met": false,
+      "task_hash": "ad99287b30d8a330676fea48ad4d5a2fdd460e2f369fb53faf4feb9052f079e3",
+      "reservations_hash": "6af4224975af9b847c8acdbb7c9e8cca793b78dec8a54b2a31af3872aa3ebff2",
+      "latest_reconciliation": "2026-11-09T20:32:39.117084+00:00"
+    }
+  ],
+  "reservation": {
+    "task_id": "counter-task:15d70bd8f30946c9b0977f07de4d7a3b",
+    "operation_id": "counter:15d70bd8f30946c9b0977f07de4d7a3b:0",
+    "kind": "model",
+    "input_reserved": 7094,
+    "output_reserved": 128,
+    "actual_input": 0,
+    "actual_output": 0,
+    "state": "settled",
+    "outcome": "retryable_error",
+    "retry_of": null,
+    "attempt": 0,
+    "created_at": "2026-11-09T20:32:38.983312Z",
+    "reconciled_at": "2026-11-09T20:32:39.117084Z",
+    "model_identity": null,
+    "model_observed_at": null
+  },
+  "reservation_reconciled_before_original_deadline": true,
+  "full_counter_deadline_gate_passed": false,
+  "downstream_original_producers_absent": {
+    "native_research": true,
+    "native_synthesis": true,
+    "agent": true
+  },
+  "main_hashes_unchanged": true,
+  "central_database_unchanged": true,
+  "single_or_coordinate_activation_created": false,
+  "original_full_auditor_refusal": "trial_usage_unknown_or_overrun",
+  "complete_qualification": false,
+  "audit_network_or_inference_calls": 0,
+  "denied_events": [],
+  "sequence_sha256": "e4aac8cfdfeb07e19396e21e93e7f69dd862934a8df182ff5c62d8c34bde75f1",
+  "counter_sha256": "2cc74278b7f1b9cb9933fa9c3461fd36a2f10b6acc7859094b644d1a75e41f99",
+  "committed_declaration_checkpoint": "6adb984",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "code_hash": "fb68cd22fe4985a047952baf705fa176d9f37ab256ef212992915c53b8639709",
+  "endpoint_diagnostic": {
+    "method": "GET",
+    "url": "http://127.0.0.1:11434/api/version",
+    "curl_exit_code": 7,
+    "http_status": null,
+    "result": "connection refused",
+    "generation": false
+  },
+  "logs": {
+    "experiments/lock-restoration/20261109-v1/execute.log": "e46ed968abbd82eafa53f84a0c9cbe9cd7d9c435b23e4bf36fe26b99f45522db",
+    "experiments/lock-restoration/20261109-v1/audit.log": "583ed4199adad423bfdd89285a9552d055e7b42620893e5c5c5705e0448df2e1",
+    "experiments/lock-restoration/20261109-v1/audit_stopped.py": "1bf660efe15172c83945e08ad84dc14384871d1c6a220fa305cbafec0ee0eeeb",
+    "experiments/lock-restoration/20261109-v1/stopped-audit.log": "17514d2e0f5aeac8737cd01611c8be1cbcead66974f329814d1184e0c145884e",
+    "experiments/lock-restoration/20261109-v1/stopped-audit.json": "17514d2e0f5aeac8737cd01611c8be1cbcead66974f329814d1184e0c145884e"
+  }
+}
