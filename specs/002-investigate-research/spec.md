@@ -223,3 +223,11 @@ inspect saved predictions, outcomes and one restored/approved experimental setti
   the planning stage. No particular current library version or retry behavior is guessed here.
 - Human scientific review and learning explanations are external inputs. They may proceed alongside
   engineering, but remain gates for their own experiments, acceptance and learner-completion claims.
+
+## Guide interface closure — 9 November 2026
+
+- **INV-016**: Expose the guide §15 public CLI entry points additively, while preserving INV-004/007/
+  008/011 boundaries: a local host-bound read-only stdio MCP command over one original zero-model
+  root, and run dispatch/queued-task aliases that preserve original requests/ceilings/accounting.
+  No client-selected owner, acquisition, migration, evaluator-label access or unavailable-mode grant.
+  Real separate-process initialized-client verification and passive help/import checks are required.

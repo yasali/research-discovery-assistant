@@ -118,3 +118,10 @@ for exact dependency versions and repeat only when a new change/failure justifie
 No exception or extra application is proposed. A transport guard and server-owned tool admission
 are necessary because framework callbacks, checkpoints and high-level protocol calls do not by
 themselves enforce the existing authoritative ledger. Custom worker graphs remain out of scope.
+
+## Guide closure increment — 9 November 2026
+
+Follow [guide-closure-design](../../docs/guide-closure-design.md). Add a narrow public CLI wrapper
+around the existing frozen MCP server; retain the locked SDK2.3.0 and all private/direct/framework
+contracts. Existing-root run dispatch and coordinated aliases delegate to existing native services.
+No new schema/framework/dependency, scientific experiment or actual qualification is introduced.

@@ -46,3 +46,12 @@ worker through parent before two/three. Scope source/config/history edits sequen
 research/contract reads can run in parallel. Spec Kit planning research delegation has completed;
 no production implementation delegation is inferred. Final package/lock changes require fresh
 actual qualification before publication. No ordinary coding access to held-out evaluation data.
+
+## Final-source preparation — 9 November 2026
+
+The guide closure review identified a sequencing defect: adding coordinate_readiness.py after
+actual probes changes package_hash. The following preparation precedes final freeze and T008;
+T009 remains the genuine-evidence-only data publication checkpoint. This corrects implementation
+ordering, not criteria, permissions or an unsuccessful actual outcome.
+
+- [ ] T011 Prepare/test the strict prospective Coordinate declaration/proof/verifier and closed-by-default runtime integration in `coordinate_readiness.py` before final package freeze, per `docs/guide-closure-design.md`. Reuse current native Single activation, original one-/two-worker roots, exact source/model/settings/code/lock/wire/operator/journal bindings and typed actual evidence. Reject fixtures/reshaped passed flags, wrong owners/roots, stale/current-source drift and unknown/late/orphan outcomes. Implement data-only publication conditionally; no proof, model call or activation during this preparation. Freeze this source before T008; T009 performs publication only after genuine T008 success. Test source/installed/passive behavior and record the prospective contract before inference. [COO-012–014; plan: readiness module; Constitution III/V; depends T007 and guide CLI closure]
