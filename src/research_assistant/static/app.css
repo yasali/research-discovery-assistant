@@ -403,3 +403,20 @@ main {
 
 }
 
+.personal-panel { border-top:1px solid #d9e2dd; margin-top:22px; padding-top:18px; }
+.personal-panel h3 { margin:18px 0 8px; font-size:15px; }
+.personal-panel summary { font-size:14px; font-weight:600; }
+.personal-panel select, .personal-panel textarea, .personal-panel input[type="number"] { max-width:100%; }
+.personal-actions { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.preference-record, .feedback-record { border:1px solid #dce4df; border-radius:8px; padding:12px; margin:10px 0; overflow-wrap:anywhere; }
+.preference-record .check { align-items:flex-start; }
+.preset-value { white-space:pre-wrap; font:13px/1.6 system-ui,sans-serif; overflow-wrap:anywhere; margin:6px 0; }
+.personal-preview { background:#f2f6f2; border-radius:8px; padding:12px; margin-top:12px; overflow-wrap:anywhere; }
+.personal-preview p { margin:5px 0; font-size:13px; }
+.presentation-concise .claim p { margin:4px 0; line-height:1.5; }
+.presentation-concise .claim { margin-bottom:10px; }
+.presentation-concise .cited-passage pre { line-height:1.5; }
+.presentation-concise .gaps li { margin:4px 0; }
+.feedback-record textarea { width:100%; }
+
+.personal-panel .check span { min-width:0; overflow-wrap:anywhere; }

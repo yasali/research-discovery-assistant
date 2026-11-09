@@ -185,7 +185,14 @@ def retained_status[H: ArtifactHost](
                 "retention": notice.model_dump(mode="json"),
             }
             if task.workflow_version == "coordinate-v1":
-                result.update(worker_count=None, workers=[], provenance=None, claim_workers=[])
+                result.update(
+                    worker_count=None,
+                    workers=[],
+                    provenance=None,
+                    claim_workers=[],
+                    run_mode="coordinate",
+                    request_origin="retained_native_root",
+                )
             return result
 
     return wrapped
@@ -336,6 +343,16 @@ class ReportRetentionService:
 
     def get(self, task_id: str, owner_id: str) -> ReportRetention | None:
         return retention_record(self.data_dir, self.store.get_task(task_id, owner_id))
+
+    def public_admission(self, task: TaskRecord) -> None:
+        """Keep legacy/internal engineering admissions protected; never widen mode admission."""
+        if (
+            task.workflow_version not in {"fixed-v1", "single-scoped-v1", "coordinate-v1"}
+            or task.execution_context is None
+            or task.execution_context.evaluation is not None
+        ):
+            return
+        self.issue(task)
 
     def issue(self, task: TaskRecord) -> None:
         """Trusted public admission callback ONLY, before Store creates the original task row.

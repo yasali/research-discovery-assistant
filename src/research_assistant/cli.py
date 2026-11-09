@@ -93,7 +93,9 @@ def doctor(settings: Settings) -> dict[str, Any]:
             "langchain_integration": "bounded_agent_implemented",
             "single_agent": "implemented_public_execution_blocked",
             "coordinated": "langgraph_parent_implemented_public_execution_blocked",
-            "preferences": "not_implemented",
+            "preferences": "implemented_explicit_controls",
+            "personal_feedback": "implemented_unverified_development_only",
+            "report_retention": "implemented_guarded_owned_artifacts",
         },
     }
 
@@ -106,6 +108,9 @@ def parser() -> argparse.ArgumentParser:
     )
     result.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     commands = result.add_subparsers(dest="command", required=True)
+    from research_assistant.personal_cli import register
+
+    register(commands)
     diagnostic = commands.add_parser("doctor", help="Inspect local readiness without provisioning")
     diagnostic.add_argument("--config", type=Path, help="Explicit TOML settings file")
     diagnostic.add_argument(
@@ -310,6 +315,10 @@ def parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     arguments = parser().parse_args(argv)
+    if arguments.command == "personal":
+        from research_assistant.personal_cli import execute
+
+        return execute(arguments)
     if arguments.command == "collect":
         return _collect_command(arguments)
     if arguments.command == "inspect-bundle":
@@ -685,7 +694,13 @@ def _task_command(arguments: argparse.Namespace, settings: Settings) -> int:
                     ),
                 }
             )
-            task = runner.create_task(request, owner)
+            from research_assistant.retention import ReportRetentionService
+
+            task = runner.create_task(
+                request,
+                owner,
+                on_admit=ReportRetentionService(settings.data_dir, runner.store).public_admission,
+            )
             task_id = task.task_id
             report = asyncio.run(runner.execute(task_id, owner))
             print(report.model_dump_json())
@@ -829,6 +844,7 @@ def _coordinate_command(arguments: argparse.Namespace) -> int:
     from research_assistant.coordinate_api import CoordinateService
     from research_assistant.coordinate_contracts import CoordinateSubmission
     from research_assistant.evidence import EvidenceError
+    from research_assistant.retention import ReportRetentionService
     from research_assistant.storage import StorageError
 
     try:
@@ -845,6 +861,9 @@ def _coordinate_command(arguments: argparse.Namespace) -> int:
                     worker_count=arguments.workers,
                 ),
                 owner,
+                on_admit=ReportRetentionService(
+                    service.settings.data_dir, service.store
+                ).public_admission,
             )
             joined = asyncio.run(service.execute(task.task_id, owner))
             result = joined.model_dump(mode="json")

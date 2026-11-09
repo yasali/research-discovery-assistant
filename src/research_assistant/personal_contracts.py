@@ -462,3 +462,11 @@ class ReportRetention(PersonalRecord):
 
 class ReportDeletionInput(PersonalRecord):
     expected_root_hash: Sha256
+
+
+class PersonalEmptyAction(PersonalRecord):
+    pass
+
+
+class DraftExportInput(PersonalRecord):
+    version: PositiveVersion

@@ -39,7 +39,7 @@ explicit review/versioned development draft/export, with immutable originals and
 
 ## Phase 6: Explicit local product controls
 
-- [ ] T007 [US1] [US2] [US3] [US4] Implement `src/research_assistant/personal_api.py`, trusted public-admission companion wiring in `api.py`/`cli.py`/`coordinate_api.py`, and exact-value save/apply/edit/delete/purge/feedback/review/development-export/retention controls in `templates/index.html`, `static/app.js`, `static/app.css`. Test `tests/integration/test_personal_api.py` and `tests/ui/personal_controls.test.cjs`. Use same-origin JSON POST actions, shared jobs map, sparse presence tracking, visible origins, readiness-independent owned saved reads and lossless concise presentation. CLI sparse JSON drafts preserve native commands; no --owner, server output path, automatic save/review or unavailable-mode activation. [MEM-002–014]
+- [x] T007 [US1] [US2] [US3] [US4] Implement `src/research_assistant/personal_api.py`, trusted public-admission companion wiring in `api.py`/`cli.py`/`coordinate_api.py`, and exact-value save/apply/edit/delete/purge/feedback/review/development-export/retention controls in `templates/index.html`, `static/app.js`, `static/app.css`. Test `tests/integration/test_personal_api.py` and `tests/ui/personal_controls.test.cjs`. Use same-origin JSON POST actions, shared jobs map, sparse presence tracking, visible origins, readiness-independent owned saved reads and lossless concise presentation. CLI sparse JSON drafts preserve native commands; no --owner, server output path, automatic save/review or unavailable-mode activation. [MEM-002–014]
 
 ## Phase 7: Verification and final qualification handoff
 

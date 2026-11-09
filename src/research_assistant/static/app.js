@@ -429,18 +429,19 @@ async function refreshRun(taskId = activeTaskId, generation = runGeneration) {
   try {
     const data = await jsonRequest(taskPath(taskId));
     if (generation !== runGeneration) return;
-    activeRunMode = data.request.mode;
+    const runMode = data.run_mode || data.request.mode;
+    activeRunMode = runMode;
     byId("comparison").hidden = false;
     byId("inspect-trace").hidden = false;
     byId("run-question").textContent = data.request.question;
-    byId("run-mode").textContent = modeName(data.request.mode);
+    byId("run-mode").textContent = modeName(runMode);
     byId("run-badge").textContent = data.status.replaceAll("_", " ");
     const terminal = ["completed", "partial", "failed", "cancelled"].includes(data.status);
     runBusy = data.execution_active;
     byId("cancel-run").hidden = terminal;
     byId("resume-run").hidden = terminal || data.execution_active || !data.checkpoint_available;
-    byId("resume-run").disabled = !modeAvailable(data.request.mode);
-    byId("resume-run").title = !modeAvailable(data.request.mode) ? "This execution mode is currently unavailable." : "";
+    byId("resume-run").disabled = !modeAvailable(runMode);
+    byId("resume-run").title = !modeAvailable(runMode) ? "This execution mode is currently unavailable." : "";
     byId("cancel-run").disabled = false;
     byId("run-usage").textContent = `${data.usage.tool_attempts}/${data.limits.max_tool_attempts} tool attempts · ${data.usage.model_calls}/${data.limits.max_model_calls} model calls · ${data.usage.input_tokens}/${data.limits.max_input_tokens} input tokens · ${data.usage.output_tokens}/${data.limits.max_output_tokens} output tokens · ${data.usage.unresolved} unresolved reservations`;
     const statusMessages = { queued: "Waiting to start…", running: "Retrieving evidence from the frozen collection…", waiting_for_tool: "Searching archived papers and passages…", synthesizing: "Your local model is comparing the supplied evidence…", completed: "Comparison ready. Inspect the evidence before drawing conclusions.", partial: "Partial result: the available evidence or capacity did not support a complete comparison.", failed: "This run failed. Verified diagnostics are shown when available.", cancelled: "Cancelled. Late model findings will not be published. Usage remains recorded." };
@@ -454,15 +455,21 @@ async function refreshRun(taskId = activeTaskId, generation = runGeneration) {
       byId("export-run").href = `${taskPath(taskId)}/export`;
       byId("export-bundle").href = `${taskPath(taskId)}/export?format=bundle`;
       const origins = new Map((data.claim_workers || []).map(item => [JSON.stringify(item.claim), item.workers]));
-      renderReport(data.report, data.request.mode, origins);
-    }
+      renderReport(data.report, runMode, origins);
+    } else byId("run-report").replaceChildren();
     const coverage = byId("run-workers");
-    coverage.replaceChildren(); coverage.hidden = data.request.mode !== "coordinate";
-    if (data.request.mode === "coordinate") {
+    coverage.replaceChildren(); coverage.hidden = runMode !== "coordinate";
+    if (runMode === "coordinate") {
       coverage.append(element("h3", `Worker coverage · ${data.worker_count}`));
       for (const worker of data.workers || []) coverage.append(element("p", `${worker.worker_id}: ${worker.status === "completed" ? "finished" : worker.status.replaceAll("_", " ")}`, "hint"));
       if (data.provenance) coverage.append(element("p", `${data.provenance.overlapping_passages} overlapping passage uses · ${data.provenance.overlapping_paper_versions} overlapping paper versions · ${data.provenance.repeated_tool_actions} repeated tool actions. Shared sources are not independent confirmation.`, "hint"));
     }
+    if (data.retention && data.retention.status !== "retained") {
+      byId("inspect-trace").hidden = true;
+      byId("run-trace").hidden = true; byId("run-trace").textContent = "";
+      byId("run-status").textContent = "Report artifacts are deleted or deletion is pending. The historical request and original accounting remain.";
+    }
+    if (typeof refreshPersonalRun === "function") refreshPersonalRun(taskId, generation, data);
     describeCollection();
     if (data.execution_active) pollTimer = setTimeout(() => refreshRun(taskId, generation), 1000);
   } catch (error) {

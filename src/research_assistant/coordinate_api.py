@@ -44,7 +44,12 @@ from research_assistant.coordinate_state import CoordinateState
 from research_assistant.coordinate_worker import WorkerHost
 from research_assistant.export import _text, markdown_report
 from research_assistant.investigate import InvestigationRunner
-from research_assistant.retention import retained_read, retained_status, retention_record
+from research_assistant.retention import (
+    ReportRetentionService,
+    retained_read,
+    retained_status,
+    retention_record,
+)
 from research_assistant.single_activation import SingleActivationProof
 from research_assistant.single_readiness import single_settings_hash
 from research_assistant.storage import ACTIVE, StorageError, Store
@@ -292,6 +297,8 @@ class CoordinateService:
         if retention is not None and retention.status != "retained":
             return {
                 "task_id": task_id,
+                "run_mode": "coordinate",
+                "request_origin": "retained_native_root",
                 "status": task.status,
                 "request": task.request.model_dump(mode="json"),
                 "created_at": task.created_at.isoformat(),
@@ -389,6 +396,8 @@ def mount_coordinate_routes(
     *,
     owner: Callable[[], str],
 ) -> None:
+    retention = ReportRetentionService(service.settings.data_dir, service.store)
+
     async def execute(task_id: str, *, recover: bool = False) -> None:
         try:
             await service.execute(task_id, owner(), resume=recover)
@@ -416,7 +425,7 @@ def mount_coordinate_routes(
             return JSONResponse({"error": "invalid_request"}, status_code=422)
         if jobs:
             return JSONResponse({"error": "workspace_busy"}, status_code=409)
-        task = service.create(submission, owner())
+        task = service.create(submission, owner(), on_admit=retention.public_admission)
         schedule(task.task_id)
         return JSONResponse({"task_id": task.task_id, "status": task.status}, status_code=202)
 

@@ -6,6 +6,7 @@
   <title>Research Discovery Assistant</title>
   <link rel="stylesheet" href="/static/app.css">
   <script src="/static/app.js" defer></script>
+  <script src="/static/personal.js" defer></script>
 </head>
 <body>
   <header class="topbar"><a class="brand" href="/"><span class="mark">R</span><span>Research Discovery<span class="brand-sub">Your local evidence library</span></span></a><span class="local">● Local workspace</span></header>
@@ -26,7 +27,30 @@
         <p id="selection-info" class="hint" role="status" aria-live="polite">Select up to five search results, or compare the top keyword matches.</p>
         <button class="secondary" id="clear-selection" type="button" disabled>Clear paper selection</button>
         <p class="hint">Comparisons use your local model and evidence from this frozen collection. Fixed mode uses up to five papers; single mode chooses approved searches and reads.</p>
-      </form><div class="note"><strong>Availability is part of the answer.</strong><p>Metadata, abstracts and full text are labelled separately. Inspecting one passage does not mean the entire paper has been reviewed.</p></div></aside>
+      </form>
+      <details id="personal-controls" class="personal-panel">
+        <summary>Saved preferences</summary>
+        <p class="hint">Save exact values deliberately. Select defaults, inspect a preview, then run that preview. Searching and ordinary comparisons do not save or apply preferences.</p>
+        <div id="preference-list"></div>
+        <button id="preference-refresh" class="secondary" type="button">Refresh saved values</button>
+        <label for="preference-kind">Value to save</label><select id="preference-kind"><option value="topic">Topic</option><option value="publication_dates">Publication dates</option><option value="full_text_only">Stored full-text filter</option><option value="presentation">Presentation</option></select>
+        <div id="pref-topic-fields"><label for="pref-topic">Exact topic · up to 1,600 characters</label><textarea id="pref-topic" rows="3" maxlength="1600"></textarea></div>
+        <div id="pref-date-fields" class="years" hidden><div><label for="pref-year-from">From year · empty means Any</label><input id="pref-year-from" type="number" min="1000" max="9999"></div><div><label for="pref-year-to">To year · empty means Any</label><input id="pref-year-to" type="number" min="1000" max="9999"></div></div>
+        <div id="pref-text-fields" hidden><label class="check"><input id="pref-full-text" type="checkbox"> Require stored full text</label></div>
+        <div id="pref-style-fields" hidden><label for="pref-presentation">Presentation only</label><select id="pref-presentation"><option value="standard">Standard</option><option value="concise">Concise spacing · all evidence retained</option></select></div>
+        <div class="personal-actions"><button id="preference-save" class="secondary" type="button">Save displayed value</button><button id="preference-cancel-edit" class="secondary" type="button" hidden>Cancel edit</button></div>
+        <button id="preference-purge" class="secondary" type="button">Purge my saved preferences</button>
+        <p class="hint">Deleting a default does not rewrite historical requests, reports or feedback.</p>
+        <h3>Overrides for this preview</h3><p class="hint">Checked fields use the current question and filters above. An unchecked field may inherit a selected default. Editing a field checks its override.</p>
+        <label class="check"><input id="override-question" type="checkbox"> Use my current question</label>
+        <label class="check"><input id="override-year-from" type="checkbox"> Use current starting year · empty clears it</label>
+        <label class="check"><input id="override-year-to" type="checkbox"> Use current ending year · empty clears it</label>
+        <label class="check"><input id="override-full-text" type="checkbox"> Use current full-text choice · unchecked means false</label>
+        <label for="draft-presentation">Presentation for this draft</label><select id="draft-presentation"><option value="standard">Standard</option><option value="concise">Concise</option></select>
+        <label class="check"><input id="override-presentation" type="checkbox"> Use this presentation instead of a saved default</label>
+        <div class="personal-actions"><button id="personal-preview" class="secondary" type="button">Preview selected defaults</button><button id="personal-run" class="primary" type="button" disabled>Run this preview</button></div>
+        <div id="personal-preview-values" class="personal-preview" hidden></div><p id="personal-status" class="hint" role="status" aria-live="polite"></p>
+      </details><div class="note"><strong>Availability is part of the answer.</strong><p>Metadata, abstracts and full text are labelled separately. Inspecting one passage does not mean the entire paper has been reviewed.</p></div></aside>
       <section class="results" aria-labelledby="results-heading">
         <section id="comparison" class="comparison" hidden aria-labelledby="comparison-title">
           <div class="results-top"><h2 id="comparison-title">Evidence comparison</h2><span id="run-badge" class="badge"></span></div>
@@ -37,6 +61,20 @@
           <div id="run-workers" hidden></div>
           <div class="run-actions"><button id="cancel-run" class="secondary" type="button" hidden>Cancel run</button><button id="resume-run" class="secondary" type="button" hidden>Resume interrupted run</button><button id="refresh-run" class="secondary" type="button">Refresh status</button><button id="inspect-trace" class="secondary" type="button" hidden>Inspect trace</button><a id="export-run" class="secondary" hidden>Download Markdown</a><a id="export-bundle" class="secondary" hidden>Download run bundle</a></div>
           <pre id="run-trace" class="provenance" hidden></pre><div id="run-report"></div>
+          <section id="run-personal" class="personal-panel" hidden aria-label="Personal feedback and retention">
+            <label for="view-presentation">View spacing · original report stays unchanged</label><select id="view-presentation"><option value="standard">Standard</option><option value="concise">Concise · all conditions and evidence remain inspectable</option></select>
+            <p id="personal-context" class="hint"></p>
+            <details><summary>Historical request and report retention</summary><p id="personal-retention-notice" class="hint"></p><button id="personal-delete-artifacts" class="secondary" type="button" hidden>Delete this report's eligible artifacts</button><p id="personal-retention-status" role="status" class="hint"></p></details>
+            <details><summary>Unverified feedback and development drafts</summary>
+              <p class="hint">Flag a claim with its original source reference. Feedback starts unreviewed and unverified. Explicit local reviews can create development drafts; they do not establish scientific acceptance, train a model or rewrite a report.</p>
+              <button id="personal-load-claims" class="secondary" type="button">Load claims for feedback</button>
+              <label for="personal-feedback-claim">Material claim occurrence</label><select id="personal-feedback-claim"><option value="">Load the original report's claims first</option></select>
+              <div id="personal-feedback-sources"></div><label for="personal-feedback-note">Your exact note · up to 4,000 characters</label><textarea id="personal-feedback-note" rows="3" maxlength="4000"></textarea>
+              <button id="personal-feedback-send" class="secondary" type="button" disabled>Save unreviewed feedback</button>
+              <p id="personal-feedback-status" class="hint" role="status" aria-live="polite"></p>
+              <button id="personal-feedback-refresh" class="secondary" type="button">Load feedback and review history</button><div id="personal-feedback-history"></div>
+            </details>
+          </section>
         </section>
         <div class="results-top"><h2 id="results-heading">Reading list</h2><span id="result-count" class="hint"></span></div><p id="status" role="status" aria-live="polite">Choose a collection and ask a question to begin.</p><div id="papers"></div>
       </section>

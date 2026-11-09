@@ -293,6 +293,16 @@ class FeedbackService:
     def get(self, feedback_id: str, owner_id: str) -> FeedbackSubmission:
         return self.records.get(feedback_id, owner_id)
 
+    def inspect(self, feedback_id: str, owner_id: str) -> dict[str, object]:
+        with self.records.transaction() as db:
+            feedback = self.records._get(db, feedback_id, owner_id)
+            assert db is not None
+            return {
+                "feedback": feedback.model_dump(mode="json"),
+                "reviews": [r.model_dump(mode="json") for r in self.records._reviews(db, feedback)],
+                "drafts": [r.model_dump(mode="json") for r in self.records._drafts(db, feedback)],
+            }
+
     def reviews(self, feedback_id: str, owner_id: str) -> tuple[FeedbackReview, ...]:
         return self.records.reviews(feedback_id, owner_id)
 

@@ -26,6 +26,8 @@ from research_assistant.evaluation import EvaluationError, read_recorded_reviews
 from research_assistant.evidence import EvidenceError
 from research_assistant.execution import ResearchWorkflow, public_modes
 from research_assistant.export import markdown_report
+from research_assistant.personal_api import mount_personal_routes
+from research_assistant.retention import ReportRetentionService
 from research_assistant.retrieval import Retriever
 from research_assistant.storage import ACTIVE, StorageError, Store
 from research_assistant.workflow import FixedWorkflow
@@ -146,6 +148,10 @@ def create_app(
     if coordinate.settings != settings:
         raise ValueError("coordinate_settings_mismatch")
     mount_coordinate_routes(application, coordinate, jobs, owner=lambda: LOCAL_OWNER)
+    mount_personal_routes(
+        application, settings, runner, coordinate, jobs, owner=lambda: LOCAL_OWNER
+    )
+    retention = ReportRetentionService(settings.data_dir, runner.store)
     application.add_middleware(LocalRequests)
     application.add_middleware(BodyLimit)
     templates = Environment(
@@ -204,6 +210,11 @@ def create_app(
                     "deadline_exhausted",
                     "single_mode_not_ready",
                     "coordinate_mode_not_ready",
+                    "report_artifacts_deleted",
+                    "report_retention_protected",
+                    "report_retention_root_mismatch",
+                    "report_retention_pin_conflict",
+                    "report_retention_layout",
                 }
                 else 503
             )
@@ -225,7 +236,7 @@ def create_app(
         if jobs:
             return JSONResponse({"error": "workspace_busy"}, status_code=409)
         # No await between admission and schedule: one in-process local run at a time.
-        task = runner.create_task(query, LOCAL_OWNER)
+        task = runner.create_task(query, LOCAL_OWNER, on_admit=retention.public_admission)
         job = asyncio.create_task(execute(task.task_id), name=task.task_id)
         jobs[task.task_id] = job
         job.add_done_callback(lambda done: jobs.pop(task.task_id, None))

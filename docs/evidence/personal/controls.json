@@ -1,0 +1,57 @@
+{
+  "checkpoint": "MEM-T007",
+  "date": "2026-11-09",
+  "source_hash": "e059bbe31e8af0dd91ea91f7feb8fef56507e8ace17efbc2a867e304a24e576f",
+  "lock_hash": "5000f58dbf2bff2ebdbc81256d2b112e522dc51b6915d03972ad60e27dfe388d",
+  "python_selected_passed": 135,
+  "ui_passed": 27,
+  "legacy_schema_fingerprints_unchanged": 13,
+  "standard_checks": {
+    "ruff": "All checks passed!",
+    "format": "506 files already formatted",
+    "mypy": "Success: no issues found in 83 source files"
+  },
+  "actual_model_source_io": 0,
+  "qualification_or_human_acceptance": false,
+  "main_preview_changed": false,
+  "visual_qa": {
+    "environment": "isolated synthetic fixture on port8003; temporary server45844 and tab8 stopped/closed; main8002 preserved",
+    "observed": "Fixed default, unavailable modes, collapsed/expanded personal panels, original claim occurrences and source qualifiers, unreviewed report labels, no overlap in desktop full-page layout",
+    "mutations": "no UI save/review/delete/run; expansion and read-only claim load only",
+    "screenshot": "experiments/personal-controls/20261109-v1/personal-controls.png"
+  },
+  "corrections": [
+    "protected legacy single-v1 test engineering admissions retain native behavior through public callback adapter; no deletion eligibility or mode grant added",
+    "deleted/busy Coordinate metadata carries separate run_mode to preserve saved routing while original native request stays unchanged",
+    "browser malformed numeric inputs checked before conversion so they cannot silently become null clears",
+    "concise spacing only; source qualifiers/conditions/uncertainty/units/denominators/cites remain inspectable"
+  ],
+  "artifacts": {
+    "src/research_assistant/personal_api.py": "9fa8f6687b2ec00bcb440f445b1721376a94198bf192c392b15ab6e7a79f936d",
+    "src/research_assistant/personal_cli.py": "63ed09cd7d605ecf1683e3e396ecba81a57514a3ef8321091d4d8f8568cd374d",
+    "src/research_assistant/api.py": "b5c1e5a66a0bac44e90d6baaa8d440214658d12b98fe727d5356356657be2c15",
+    "src/research_assistant/cli.py": "1446e5c2160b142f28b9280bfbd9f46850f7339128577782e19f2222e4bc350d",
+    "src/research_assistant/coordinate_api.py": "50873998be846b29f97e8a8b4cf8df40a361ddeda34548f28ce9ec287627c05a",
+    "src/research_assistant/retention.py": "0942cce1c00d60aacfb228eb014104752b168865285e0e145ee83cc16e2fb9eb",
+    "src/research_assistant/feedback.py": "19cb3e92790518aed847308bff01af3b16005c40b0f474e90fa44b4e08b83711",
+    "src/research_assistant/personal_contracts.py": "d4643752ad6099a6bb681d3edd7fca7544226d6a941fc6121737ba26b51c1183",
+    "src/research_assistant/static/personal.js": "9ae131ed5986e1047bbbac758658f0739a032bc8c91039cea0e1d22818c93ff7",
+    "src/research_assistant/static/app.js": "55b8b9801e373b84e738f4b362ead294cc0b23c422a1b9a9c0cbcd0f87443726",
+    "src/research_assistant/static/app.css": "5f502ccc8e2c16457fb1cd142aba40e8f8767480ca84846492fdb8afcfd6c957",
+    "src/research_assistant/templates/index.html": "65a9e956ab9bc668f66eb11759808041376d20c52ec2cf59803db0d1c6eaf1bc",
+    "tests/integration/test_personal_api.py": "913fde4893631e1a63abab8708ff1c0b4043696381aae7fef1a535143d678c70",
+    "tests/integration/test_personal_cli.py": "9302a2125ae1e7602c21a311acb1ec3c254ad626fbe4d4cd0b917cac0374f7e8",
+    "tests/ui/personal_controls.test.cjs": "d4e1ddff2aa07c26744b7b38acc64787ef9bb880f98f23a15a8cb035653fe29e",
+    "experiments/personal-controls/20261109-v1/before-api.log": "a4b2a911baf96056864482f83d69657b8927acb4c34c6b02e6e4ccf562a21608",
+    "experiments/personal-controls/20261109-v1/before-cli.log": "550d7a48e5a86f31eea83eba65719211655c615f60ccb40dc2898049b05f7924",
+    "experiments/personal-controls/20261109-v1/before-ui.log": "728fd41045eab01fb91b3ff6abc8e549427fdc643f7f51659de9d824b9af9be9",
+    "experiments/personal-controls/20261109-v1/affected-tests.log": "f8bd87b6db6c32ab17aa1b94746065aca4caa6413a8150f600c7c9d991386c12",
+    "experiments/personal-controls/20261109-v1/python-verified.log": "d3fffe376168910d57246691f22a8ce51008fe527a97c6c7338f9b41a4870172",
+    "experiments/personal-controls/20261109-v1/ui-verified.log": "3f9c40c07f3cc6e3c4475fe52aa6e653b25755a97cb899c6dca7e508fc911d4b",
+    "experiments/personal-controls/20261109-v1/personal-controls.png": "1a416c245bf83c065d338a280eec6fa8fa8a9f9e358632ffea1b3156615e0115",
+    "experiments/personal-controls/20261109-v1/main-preserved.json": "926034b34602b82f70bff7c814fec117213b6a4aae8a42cbaa5fd06cc7aef331",
+    "experiments/personal-controls/20261109-v1/ruff-verified.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "experiments/personal-controls/20261109-v1/format-verified.log": "ba7e85d912b6d5519a506dac9aae1c15faa23e3bf83c85ec80ae51e60c61514f",
+    "experiments/personal-controls/20261109-v1/mypy-verified.log": "a766815ce9137d28823902e2a13996ac5e7021d76946b008d607ddbe5fe9163c"
+  }
+}
