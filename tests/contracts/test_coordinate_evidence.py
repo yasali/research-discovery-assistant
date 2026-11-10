@@ -29,6 +29,57 @@ def records(s):
         return s.host.book._reservations(connection, s.plan.task_id)
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize("kind", ["fixture", "actual_local_model"])
+async def test_private_wire_history_accepts_only_the_supported_native_binding(workers, kind):
+    """History subcontract only; fixture dictionaries cannot establish actual qualification."""
+    from research_assistant.single_readiness import public_single_recipe
+
+    s = workers
+    a = s.plan.assignments[0]
+    p = next(p for p in passages(s.service) if p.source_type == "full_text")
+    snapshot, _ = await packet(s, a, p)
+    snapshot = snapshot.model_copy(deep=True)
+    binding = public_single_recipe().binding.model_dump(mode="json")
+    for raw in snapshot.result.calls:
+        raw["synthesis_finish_binding"] = binding
+        raw["estimate"]["counter_profile_hash"] = binding["profile_hash"]
+    v = verifier(s)
+    v.plan = s.plan.model_copy(update={"evidence_kind": kind})
+    v._wire_histories(a, snapshot)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("mutation", ["absent", "mixed", "policy", "profile", "other_binding"])
+async def test_private_native_history_rejects_missing_mixed_or_alternate_policy(workers, mutation):
+    from research_assistant.single_readiness import public_single_recipe
+
+    s = workers
+    a = s.plan.assignments[0]
+    p = next(p for p in passages(s.service) if p.source_type == "full_text")
+    snapshot, _ = await packet(s, a, p)
+    snapshot = snapshot.model_copy(deep=True)
+    binding = public_single_recipe().binding.model_dump(mode="json")
+    for raw in snapshot.result.calls:
+        raw["synthesis_finish_binding"] = dict(binding)
+        raw["estimate"]["counter_profile_hash"] = binding["profile_hash"]
+    if mutation == "absent":
+        for raw in snapshot.result.calls:
+            raw.pop("synthesis_finish_binding")
+    elif mutation == "mixed":
+        snapshot.result.calls[-1].pop("synthesis_finish_binding")
+    elif mutation == "policy":
+        snapshot.result.calls[-1]["synthesis_finish_binding"]["policy"] = "findings-on-synthesis-v1"
+    elif mutation == "profile":
+        snapshot.result.calls[-1]["synthesis_finish_binding"]["profile_hash"] = "f" * 64
+    else:
+        snapshot.result.calls[-1]["finish_binding"] = {"unapproved": True}
+    v = verifier(s)
+    v.plan = s.plan.model_copy(update={"evidence_kind": "actual_local_model"})
+    with pytest.raises(ValueError):
+        v._wire_histories(a, snapshot)
+
+
 async def packet(s, a, passage=None):
     s.replies.extend(
         [[call("read_passage", {"passage_id": passage.passage_id})], [comparison(passage)]]

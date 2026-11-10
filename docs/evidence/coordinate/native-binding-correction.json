@@ -1,0 +1,120 @@
+{
+  "code_hash": "ce7ec2ec4cc55c848a4c0559176204542d69aa56c10d3ecfdcce04e1a58863a4",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "before": {
+    "failed": 3,
+    "passed": 4
+  },
+  "source_tests": {
+    "passed": 89,
+    "seconds": 95.23
+  },
+  "installed_tests": {
+    "passed": 89,
+    "seconds": 88.27
+  },
+  "installed": {
+    "installed_origin": "/private/tmp/rda-binding-corrected-installed/lib/python3.12/site-packages/research_assistant/__init__.py",
+    "code_hash": "ce7ec2ec4cc55c848a4c0559176204542d69aa56c10d3ecfdcce04e1a58863a4",
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "wheel_sha256": "243dcd6c185f599257e3933cface15012cd9d5792ad9e4196de9ca0a7dfc68fb",
+    "source_identity_match": true,
+    "blocked_events": [],
+    "data_directory_created": false,
+    "commands": [
+      [
+        "doctor",
+        "--config"
+      ],
+      [
+        "coordinate",
+        "availability"
+      ],
+      [
+        "personal",
+        "preferences"
+      ],
+      [
+        "personal",
+        "feedback"
+      ]
+    ],
+    "python": "3.12.14 (main, Aug 14 2026, 15:24:41) [Clang 22.1.3 ]",
+    "versions": {
+      "langchain": "1.4.7",
+      "langgraph": "1.2.18",
+      "mcp": "2.3.0",
+      "pydantic": "2.14.1",
+      "fastapi": "0.162.0",
+      "tokenizers": "0.23.3"
+    },
+    "actual_model_run": false,
+    "human_or_scientific_acceptance": false
+  },
+  "reconstruction": {
+    "corrected_code_hash": "ce7ec2ec4cc55c848a4c0559176204542d69aa56c10d3ecfdcce04e1a58863a4",
+    "historical_task_id": "task:88a4974fe20c459f8db33ff462cb1969",
+    "historical_code_hash": "fb68cd22fe4985a047952baf705fa176d9f37ab256ef212992915c53b8639709",
+    "historical_probe_stays_failed": true,
+    "derived_packet_status": "completed",
+    "derived_citations": 2,
+    "original_files_unchanged": true,
+    "generation_or_network_calls": 0,
+    "denied_events": [],
+    "current_qualification_granted": false,
+    "human_semantic_acceptance": false
+  },
+  "dispatch_cost": {
+    "seconds": {
+      "full_single_activation": 1.1566004999999677,
+      "same_activation_dispatch_fence": 0.06007804099999703,
+      "full_runner_qualification": 2.583045125000126,
+      "counter_qualification": 0.301516250000077,
+      "counter_asset_validation": 0.018753666000066005
+    },
+    "code_hash": "fb68cd22fe4985a047952baf705fa176d9f37ab256ef212992915c53b8639709",
+    "inference_calls": 0,
+    "denied_events": []
+  },
+  "token_cache_pilot": {
+    "seconds": {
+      "cached_cold_qualification": 2.223279957999921,
+      "cached_warm_qualification": 2.0734871249999287
+    },
+    "cache": {
+      "hits": 68,
+      "misses": 18,
+      "maxsize": 64,
+      "currsize": 18
+    },
+    "qualification_result_unchanged": true,
+    "qualification_checks_not_cached": true,
+    "inference_calls": 0,
+    "denied_events": []
+  },
+  "schema_cache_pilot": {
+    "seconds": {
+      "schema_cached_cold_qualification": 1.0511677080000936,
+      "schema_cached_warm_qualification": 1.0538532499999747
+    },
+    "cache": {
+      "hits": 868,
+      "misses": 2,
+      "maxsize": 3,
+      "currsize": 2
+    },
+    "same_qualification_result": true,
+    "all_qualification_checks_preserved": true,
+    "inference_calls": 0,
+    "denied_events": []
+  },
+  "logs": {
+    "experiments/service-start-qualification/20261109-v1/binding-before.log": "900c7152a29e35b8682eb2b30f65352591ee6ac6261054d514ffde2b2a5e4682",
+    "experiments/service-start-qualification/20261109-v1/binding-after.log": "c85272f0ba0610f6b0e57b194c0723c6e70d3a00896386da9ec30e714e02c1c0",
+    "experiments/service-start-qualification/20261109-v1/binding-before-valid-fixtures.log": "4c30b055c0ce4cc14eee8f82ad7cb66ae3d8543ee3792b0b21fac01c5354ae03",
+    "experiments/service-start-qualification/20261109-v1/binding-regression.log": "9c4a42d72255fab36cabc250614d2cd41ded1f4121c42a339ea21016316b8b62",
+    "experiments/service-start-qualification/20261109-v1/binding-offline-reconstruction.log": "f510192b08b6b6eef33b95d3b406425858195972d9d7f78bde0f31d7c9bf6c2d",
+    "experiments/native-binding-correction/20261110-v1/installed-tests.log": "f6c69a0f17f397d4ca111b7d564d517a0a0831a2d2270becc8cb49597949206b",
+    "experiments/native-binding-correction/20261110-v1/qualification-profile.txt": "2760c7ee5ec0277fd7b5644bbfc422bec367a51f5486831536b8514b8888bbf9"
+  }
+}

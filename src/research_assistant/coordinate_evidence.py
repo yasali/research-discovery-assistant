@@ -185,12 +185,19 @@ class CoordinateEvidence:
 
     def _wire_histories(self, assignment: WorkerAssignment, snapshot: WorkerSnapshot) -> None:
         from research_assistant.investigate import FINAL, SYSTEM
+        from research_assistant.single_readiness import public_single_recipe
 
         result = snapshot.result
         context = self.task.execution_context
         if context is None:
             raise ValueError("missing execution context")
+        supported_binding = public_single_recipe().binding.model_dump(mode="json")
         for index, raw in enumerate(result.calls):
+            binding = raw.get("synthesis_finish_binding")
+            if binding != supported_binding and (
+                binding is not None or self.plan.evidence_kind != "fixture"
+            ):
+                raise ValueError("delegated unsupported native finish binding")
             prior = result.calls[:index]
             ids = {d["id"] for c in prior for d in c.get("decision") or ()}
             prefix = result.model_copy(
@@ -249,7 +256,6 @@ class CoordinateEvidence:
                     for k in (
                         "description_variant",
                         "finish_binding",
-                        "synthesis_finish_binding",
                         "conditional_description_binding",
                     )
                 )
