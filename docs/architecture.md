@@ -4,8 +4,9 @@ The implemented input-to-result flow has three modes. Fixed remains the default.
 bounded LangChain create_agent loop. Coordinate adds an explicit LangGraph StateGraph/Send parent
 around one to three instances of that loop. New agent execution requires current package/lock/model/
 settings/source-bound proofs; saved owner-scoped inspection remains available after revocation.
-The unchanged main preview retains its qualified Single implementation, while this isolated new
-package awaits final qualification.
+The main checkout's earlier qualification remains unchanged. This isolated package has current
+Single activation; Coordinate remains closed after its two-worker source-evidence check failed.
+See the [current actual outcome](evidence/coordinate/final-actual.md).
 
 ![Coordinate input-to-result flow with explicit admission, committed-packet reuse, original root ownership, worker/source validation and deterministic publication](diagrams/coordinate_architecture.svg)
 

@@ -2,14 +2,15 @@
 
 Coordinate uses an actual LangGraph parent and the existing LangChain create_agent worker loop.
 The engine, recovery, source verification and local controls are implemented. Public execution is
-closed until separately declared current actual qualification and activation. The unchanged main
-preview retains its earlier supported Single proof; this isolated checkout requires fresh proofs.
+closed until separately declared current actual qualification and activation. The main checkout's
+earlier Single proof remains unchanged; this isolated checkout has a new final-source Single proof.
 Fixed remains the default.
 
 ![Coordinate flow: public gate, LangGraph planning, committed-packet reuse, bounded LangChain workers, source verification and deterministic publication](diagrams/coordinate_architecture.svg)
 
-The dashed public-admission branch is pending qualification. The downstream engine is exercised
-with controlled transport; the diagram does not assert actual model quality or public activation.
+The dashed public-admission branch is pending qualification. Software checks and declared actual
+runs exercise the engine; the [current actual outcome](evidence/coordinate/final-actual.md) passed
+one worker and failed the two-worker source gate. The diagram asserts no public activation.
 The same original root owns every worker operation:12 tools,10 model calls,20000 input tokens,
 4000 output tokens and120 seconds. The model context wire remains24000; physical capacity is not
 permission to expand it. Worker action caps are stricter shares, while token planning reads the

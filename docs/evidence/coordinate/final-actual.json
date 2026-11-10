@@ -1,0 +1,98 @@
+{
+  "declaration_hash": "1a57ae53051c83f73c4097d8b2354b2d6b66efedb36f1c02f3fa8919003fa4d5",
+  "sequence_status": "failed",
+  "cases": [
+    {
+      "case": 1,
+      "status": "passed",
+      "task_id": "task:8027e74a65564414b0a2196cc0340854",
+      "case_hash": "5a7491e3853d1991141a05f8e8376cee62437d79aa4f6000083990430e5985ef",
+      "task_status": "partial",
+      "created_at": "2026-11-10T09:28:50.828174+00:00",
+      "deadline_at": "2026-11-10T09:30:50.828174+00:00",
+      "finished_at": "2026-11-10T09:29:26.402989+00:00",
+      "original_deadline_met": true,
+      "usage": {
+        "tool_attempts": 1,
+        "model_calls": 2,
+        "input_tokens": 5981,
+        "output_tokens": 349,
+        "unresolved": 0,
+        "accounting": "reported_and_reserved"
+      },
+      "http_attempts": 10,
+      "http_200": 10,
+      "workers": [
+        {
+          "role": "overview",
+          "status": "completed",
+          "failure_code": null,
+          "citations": 2,
+          "model_tool_names": [
+            "search_passages"
+          ]
+        }
+      ],
+      "retained_citations": 2
+    },
+    {
+      "case": 2,
+      "status": "failed_no_retained_citations",
+      "task_id": "task:0a09490e5d9144d191eeee452a65c90c",
+      "case_hash": "4cd502163ba8f1b802cd6edad33f6cf245c10ba63b62e5da3f20a16eb3ac4793",
+      "task_status": "partial",
+      "created_at": "2026-11-10T09:29:28.003874+00:00",
+      "deadline_at": "2026-11-10T09:31:28.003874+00:00",
+      "finished_at": "2026-11-10T09:30:29.053927+00:00",
+      "original_deadline_met": true,
+      "usage": {
+        "tool_attempts": 2,
+        "model_calls": 4,
+        "input_tokens": 11177,
+        "output_tokens": 513,
+        "unresolved": 0,
+        "accounting": "reported_and_reserved"
+      },
+      "http_attempts": 20,
+      "http_200": 20,
+      "workers": [
+        {
+          "role": "methods",
+          "status": "completed",
+          "failure_code": null,
+          "citations": 0,
+          "model_tool_names": [
+            "search_papers"
+          ]
+        },
+        {
+          "role": "results",
+          "status": "failed",
+          "failure_code": "evidence_level_mismatch",
+          "citations": 0,
+          "model_tool_names": [
+            "search_passages"
+          ]
+        }
+      ],
+      "retained_citations": 0
+    }
+  ],
+  "single_proof_hash": "689e852bc79f24df6664a850953ec283491db83abb237e51aa821ddd29d568d5",
+  "coordinate_published": false,
+  "full_sequence_auditor_refusal": "coordinate_sequence_not_passed",
+  "audit_network_or_inference_calls": 0,
+  "denied_events": [],
+  "main_hashes_unchanged": true,
+  "human_semantic_acceptance": false,
+  "model_quality_or_coordinate_acceptance": false,
+  "declaration_commit": "d229d1e",
+  "code_hash": "0212db0f7081c3605b3f88db1308c3986dadc3b67498f8c716aed5b56986bb27",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "logs": {
+    "experiments/final-native-qualification/20261110-v1/coordinate-prepare.log": "f4d1e3779cf92e25ca6f32d1072255fec7a274af941a59279ce36985da2b7bb4",
+    "experiments/final-native-qualification/20261110-v1/coordinate-execute.log": "8d2260da1af242355da0d2effc6b6985f7c0a4c737409b87977bf9350db51454",
+    "experiments/final-native-qualification/20261110-v1/coordinate-audit.log": "104f1651c5a12b4c645bfdbaba5921ec848b93f85e09ed3e3c54b7b357df9075",
+    "experiments/final-native-qualification/20261110-v1/coordinate-audit.json": "104f1651c5a12b4c645bfdbaba5921ec848b93f85e09ed3e3c54b7b357df9075"
+  }
+}

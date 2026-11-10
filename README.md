@@ -124,26 +124,25 @@ node --test tests/ui/*.test.cjs
 Actual-model/live-source tests are marked and excluded by default. Dated evidence records report
 exact source hashes, denominators and limits: [Coordinate software](docs/evidence/coordinate/software.md),
 [personal controls](docs/evidence/personal/controls.md) and [CLI closure](docs/evidence/closure/cli.md).
-The pre-memory Coordinate checkpoint verified 2705 default-suite nodes in source-identical segments;
-that historical number is not a final package-wide test result. The [final personal software checkpoint](docs/evidence/personal/software.md) verifies all2917
-default tests in disjoint batches,159 installed cases and28 UI cases under its recorded lock.
-The later [dependency restoration](docs/evidence/closure/lock-restoration.md) preserves every
-resolved version/source and verifies236 focused source/170 installed tests under the restored lock.
+The [final software checkpoint](docs/evidence/closure/static-schema-final.md) verifies current
+coverage of2930 default cases,255 installed cases and28 UI cases. Its record preserves the initial
+two test-setup failures and complete corrected-file reruns, with source/lock and case inventories.
+Earlier [personal verification](docs/evidence/personal/software.md) and
+[dependency restoration](docs/evidence/closure/lock-restoration.md) retain their original scopes.
 Local checks are used; no GitHub Actions workflow is created.
 
-The main preview retains genuine [Single qualification](docs/evidence/investigate/current-single-actual.md)
-and [activation](docs/evidence/investigate/current-single-activation.md). New source in the isolated
-whole-guide checkout requires fresh qualification before its own agent modes can open. All prior
-failed outcomes and unknown charges remain preserved. No old candidate is promoted retrospectively.
+The main checkout's earlier Single proof remains unchanged. This isolated checkout now has genuine
+[final-source Single qualification and activation](docs/evidence/closure/final-single.md), available
+at http://127.0.0.1:8003/. All prior failed outcomes and charges remain preserved.
 
 [Feature register](docs/feature-register.md), [roadmap](docs/implementation-roadmap.md),
 [architecture](docs/architecture.md), [personal learning](docs/learning/personal.md) and
 [Coordinate learning](docs/learning/coordinate.md) distinguish engineering from human learning and
-scientific acceptance. The [earlier qualification attempt](docs/evidence/closure/qualification-stopped.md)
-stopped at an exact-lock baseline mismatch. That dependency mismatch is corrected; the separately
-declared [restored-lock attempt](docs/evidence/closure/lock-restored-actual.md) stopped before any
-generation because the local model service refused connection. Native research, synthesis, agent
-and Coordinate probes remain unstarted; no new agent activation is claimed.
+scientific acceptance. The [final Coordinate sequence](docs/evidence/coordinate/final-actual.md)
+passed its one-worker case and failed its two-worker source-evidence gate. Coordinate remains
+disabled: an empty methods search and a results evidence-level mismatch cannot be promoted into
+qualification. T008/T009 remain open. Earlier lock/service/binding failures remain recorded under
+their original scopes; no failed case is retried or retrospectively accepted.
 The active local Spec Kit selector is independent of branch naming. Documents
 were approved by the user; that approval does not imply source audits, learner mastery or research
 acceptance. Held-out tasks/labels, fair comparison, release and pushing remain separate gates.
