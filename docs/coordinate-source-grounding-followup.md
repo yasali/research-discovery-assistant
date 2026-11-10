@@ -63,3 +63,10 @@ prior7981. Rendered inputs also decrease by one token each. No guard or allowanc
 model call occurs during sizing. The actual operator still makes its original dynamic admission
 decision from known root usage. [Exact preflight](evidence/coordinate/source-grounding-inputs.json).
 Only the committed compact declaration is eligible for one-/two-worker actual execution.
+
+## Actual outcome
+
+Both compact cases passed the unchanged original gates. Data-only publication activated counts1/2;
+CLI/API/UI and owner isolation were verified without a public research submission. Both reports
+remain partial with explicit gaps. See [measured evidence](evidence/coordinate/source-grounding-actual.md).
+The long draft stays unstarted; all earlier failures and limitations remain preserved.

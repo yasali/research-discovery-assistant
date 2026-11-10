@@ -138,11 +138,14 @@ at http://127.0.0.1:8003/. All prior failed outcomes and charges remain preserve
 [Feature register](docs/feature-register.md), [roadmap](docs/implementation-roadmap.md),
 [architecture](docs/architecture.md), [personal learning](docs/learning/personal.md) and
 [Coordinate learning](docs/learning/coordinate.md) distinguish engineering from human learning and
-scientific acceptance. The [final Coordinate sequence](docs/evidence/coordinate/final-actual.md)
-passed its one-worker case and failed its two-worker source-evidence gate. Coordinate remains
-disabled: an empty methods search and a results evidence-level mismatch cannot be promoted into
-qualification. T008/T009 remain open. Earlier lock/service/binding failures remain recorded under
-their original scopes; no failed case is retried or retrospectively accepted.
+scientific acceptance. The separately declared
+[source-grounding follow-up](docs/evidence/coordinate/source-grounding-actual.md) passed the original
+one-/two-worker gates and activated Coordinate for those counts. T008/T009/T018 are complete.
+Three workers remain unavailable pending separate actual evidence. The
+[earlier failed question](docs/evidence/coordinate/final-actual.md), including empty methods retrieval
+and a results evidence-level mismatch, remains a known model limitation; source-targeted success
+does not establish general autonomous retrieval reliability. Earlier lock/service/binding failures
+remain recorded under their original scopes; no failed case is retrospectively accepted.
 The active local Spec Kit selector is independent of branch naming. Documents
 were approved by the user; that approval does not imply source audits, learner mastery or research
 acceptance. Held-out tasks/labels, fair comparison, release and pushing remain separate gates.

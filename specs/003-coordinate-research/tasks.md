@@ -34,8 +34,8 @@ First bounded checkpoint: independent records plus legacy-schema compatibility, 
 ## Phase 7: Verification and actual evidence
 
 - [x] T007 Verify all relevant and full local checks, actual installed-wheel identity/passivity and dependency inventory; document current architecture/graph in `docs/coordinate.md` and software evidence in `docs/evidence/coordinate/software.md`. Preserve all prior source/lock/assets/proofs/failed outcomes and archived main readiness. Record software independently of model quality/human learning. [COO-001–014/COO-SC-001–004]
-- [ ] T008 After completed package freeze and current Single qualification, prepare/test/commit a separate exact current one-/two-worker actual declaration/operator before inference. Execute at most those original-root probes once, stop first unsuccessful gate and independently verify original owned journals/deadlines/cited packets, charges and unstarted cases in `docs/evidence/coordinate/actual.md`. No automatic replacement, repair, comparison or public-owner smoke. [COO-013/014/COO-SC-005; depends T007]
-- [ ] T009 Only on genuine current T008 evidence, implement/verify separate data-only Coordinate proof publication in `src/research_assistant/coordinate_readiness.py`; verify CLI/API/UI availability, owner isolation and old/new proof bytes. Fixtures/dictionaries/imports cannot grant actual mode. Keep Fixed default and independent research/human/release gates open. [COO-012–014; depends T008]
+- [x] T008 After completed package freeze and current Single qualification, prepare/test/commit a separate exact current one-/two-worker actual declaration/operator before inference. Execute at most those original-root probes once, stop first unsuccessful gate and independently verify original owned journals/deadlines/cited packets, charges and unstarted cases in `docs/evidence/coordinate/actual.md`. No automatic replacement, repair, comparison or public-owner smoke. [COO-013/014/COO-SC-005; depends T007]
+- [x] T009 Only on genuine current T008 evidence, implement/verify separate data-only Coordinate proof publication in `src/research_assistant/coordinate_readiness.py`; verify CLI/API/UI availability, owner isolation and old/new proof bytes. Fixtures/dictionaries/imports cannot grant actual mode. Keep Fixed default and independent research/human/release gates open. [COO-012–014; depends T008]
 - [x] T010 Record guide graph/ownership/last-unit/recovery learning exercises and fair-comparison handoff in `docs/learning/coordinate.md` and `docs/coordinate-comparison.md`, leaving actual human prediction/execution/explanation/semantic fields pending unless supplied. Do not treat worker duplication as independent support or claim superiority from software checks. [COO-008/014/COO-SC-005]
 
 ## Dependencies and implementation strategy
@@ -104,4 +104,21 @@ result or Coordinate activation. T008/T009 remain unchecked. The consumed sequen
 or promoted; source-selection/grounding improvement requires a separately bounded experiment.
 [Final actual audit](../../docs/evidence/coordinate/final-actual.md).
 
-- [ ] T018 Under the user's explicit new "finish" instruction after the failed two-worker result, execute the bounded [source-grounding follow-up](../../docs/coordinate-source-grounding-followup.md). Record the single query-only source-adequacy check, freeze/commit one exact source-targeted question/declaration on unchanged0212db0f… code/current Single proof, execute one-/two-worker cases once with original criteria and ceilings, stop first unsuccessful gate, and independently audit original live journals/cited packets/levels/SDK/HTTP/deadlines. Preserve the prior failed question and its known retrieval/level limitations; no general quality claim, retries, expectation change, source/model acquisition or provider switch. Genuine success alone permits T009 data-only publication and final CLI/API/UI verification. [COO-002/004/006/007/013/014; depends T017; source-adequacy contract reviewed before inference]
+- [x] T018 Under the user's explicit new "finish" instruction after the failed two-worker result, execute the bounded [source-grounding follow-up](../../docs/coordinate-source-grounding-followup.md). Record the single query-only source-adequacy check, freeze/commit one exact source-targeted question/declaration on unchanged0212db0f… code/current Single proof, execute one-/two-worker cases once with original criteria and ceilings, stop first unsuccessful gate, and independently audit original live journals/cited packets/levels/SDK/HTTP/deadlines. Preserve the prior failed question and its known retrieval/level limitations; no general quality claim, retries, expectation change, source/model acquisition or provider switch. Genuine success alone permits T009 data-only publication and final CLI/API/UI verification. [COO-002/004/006/007/013/014; depends T017; source-adequacy contract reviewed before inference]
+
+## Final engineering checkpoint — 10 November 2026
+
+The explicitly authorized source-grounding follow-upa4b983d7… passed both unchanged original
+one-/two-worker qualification gates on frozen source0212db0f… and lock9a3b277…. Both reports
+remain partial with explicit gaps and a deduplicated source, not scientific completion. Original
+owned journals, exact source levels/cited packets/native bindings/HTTP, settled usage and120-second
+deadlines verified. Data-only proofa5334692… activates only1/2 workers. CLI/API and the browser
+confirm availability; count3 stays disabled. Internal task/trace reads return404 to the public owner.
+Main hashes, historical proof bytes and failed logs remain unchanged. No public research smoke,
+new inference during audit/publication, acquisition, push or release occurred.
+
+T008/T009/T018 are complete against [actual evidence](../../docs/evidence/coordinate/source-grounding-actual.md),
+with [current software verification](../../docs/evidence/closure/static-schema-final.md) unchanged.
+The earlier consumed1a57ae53… failure and unstarted long draft remain preserved. Source-targeted
+success does not establish general autonomous retrieval reliability, human/scientific/held-out
+acceptance, fair-comparison superiority or release readiness. Engineering is ready for UI changes.
