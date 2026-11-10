@@ -2,6 +2,7 @@
 
 import json
 from collections.abc import Sequence
+from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Any, Literal, Self
 
@@ -54,17 +55,23 @@ class _RequiredGapsV1(_FindingsV1):
 
 def finish_schema(view: FinishView = "full") -> dict[str, Any]:
     """Return an independent fixed schema; no file, model or provider access."""
-    if view == "full":
-        return ModelComparison.model_json_schema()
-    if view not in ("findings-v1", "findings-required-gaps-v1"):
+    if view not in ("full", "findings-v1", "findings-required-gaps-v1"):
         raise ValueError("unsupported_finish_view")
+    schema: dict[str, Any] = json.loads(_fixed_finish_schema_json(view))
+    return schema
+
+
+@lru_cache(maxsize=3)
+def _fixed_finish_schema_json(view: FinishView) -> str:
+    if view == "full":
+        return _json(ModelComparison.model_json_schema())
     model = _RequiredGapsV1 if view == "findings-required-gaps-v1" else _FindingsV1
     schema = model.model_json_schema()
     schema["title"] = "ModelComparison"
     schema["description"] = (
         "Bounded research findings and explicit gaps; original source validation still applies."
     )
-    return schema
+    return _json(schema)
 
 
 def validate_finish_arguments(

@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from functools import lru_cache
 from importlib.metadata import version
 from pathlib import Path
 from typing import Any, Literal
@@ -43,6 +44,21 @@ def _json(value: object) -> str:
 
 
 def agent_tool_definitions(
+    *, description_variant: DescriptionVariantRecord | None = None, finish_view: FinishView = "full"
+) -> list[dict[str, Any]]:
+    if description_variant is None:
+        tools: list[dict[str, Any]] = json.loads(_fixed_tool_definitions_json(finish_view))
+        return tools
+    return _tool_definitions(description_variant=description_variant, finish_view=finish_view)
+
+
+@lru_cache(maxsize=3)
+def _fixed_tool_definitions_json(finish_view: FinishView) -> str:
+    # Only immutable code-defined schemas; callers always receive independent decoded views.
+    return _json(_tool_definitions(finish_view=finish_view))
+
+
+def _tool_definitions(
     *, description_variant: DescriptionVariantRecord | None = None, finish_view: FinishView = "full"
 ) -> list[dict[str, Any]]:
     from langchain_core.utils.function_calling import convert_to_openai_tool

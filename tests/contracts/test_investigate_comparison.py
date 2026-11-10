@@ -246,11 +246,11 @@ def test_complete_fixture_records_cannot_bypass_actual_agent_gate(manifest_input
 
 
 def test_current_lock_cannot_reuse_frozen_historical_comparison(manifest_inputs, monkeypatch):
-    from research_assistant.code_identity import lock_hash
-
     m = module()
     settings, plan, manifest, definition, *_ = manifest_inputs
-    current = lock_hash()
+    # Isolate changed-lock rejection from the checkout's dependency metadata. The project
+    # may legitimately restore the historical lock; this test still supplies a different one.
+    current = "f" * 64 if definition.body["frozen_context"]["lock_hash"] != "f" * 64 else "e" * 64
     assert current != definition.body["frozen_context"]["lock_hash"]
     monkeypatch.setattr(m, "lock_hash", lambda: current)
     monkeypatch.setattr(m, "_workflows", lambda *a: pytest.fail("constructed runtime"))

@@ -115,8 +115,7 @@ class SynthesisCounterProfile(Record):
             self.tool_schema_sha256 != text_sha256(_json(agent_tool_definitions()))
             or self.synthesis_tool_schema_sha256
             != text_sha256(_json(synthesis_tool_definitions(self.policy)))
-            or self.framework_schema_sha256
-            != text_sha256(_json(ModelComparison.model_json_schema()))
+            or self.framework_schema_sha256 != text_sha256(_json(finish_schema("full")))
             or self.synthesis_schema_sha256
             != text_sha256(_json(finish_schema(self.synthesis_view)))
         ):

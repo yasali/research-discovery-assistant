@@ -21,8 +21,9 @@ from research_assistant.personal_contracts import (
 from research_assistant.preferences import PersonalError, PreferenceStore, read_context
 
 
-def mutate(path, preference_id, operation, go, started, results):
+def mutate(path, preference_id, operation, ready, go, started, results):
     store = PreferenceStore(path)
+    ready.set()
     assert go.wait(10)
     started.set()
     try:
@@ -57,11 +58,21 @@ def selected(store):
 
 def child(store, value, operation):
     ctx = multiprocessing.get_context("spawn")
-    go, started, results = ctx.Event(), ctx.Event(), ctx.Queue()
+    ready, go, started, results = ctx.Event(), ctx.Event(), ctx.Event(), ctx.Queue()
     process = ctx.Process(
-        target=mutate, args=(store.path, value.preference_id, operation, go, started, results)
+        target=mutate,
+        args=(store.path, value.preference_id, operation, ready, go, started, results),
     )
     process.start()
+    # Arm the child before entering admission. Interpreter/import startup is separate from
+    # the unchanged ten-second mutation/deadlock bounds and the lock-order assertions.
+    if not ready.wait(30):
+        if process.is_alive():
+            process.terminate()
+        process.join()
+        results.close()
+        results.join_thread()
+        pytest.fail("personal mutation process did not start")
     return process, go, started, results
 
 
