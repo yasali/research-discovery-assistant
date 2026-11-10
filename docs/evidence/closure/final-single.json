@@ -1,0 +1,96 @@
+{
+  "publication": {
+    "proof_hash": "689e852bc79f24df6664a850953ec283491db83abb237e51aa821ddd29d568d5",
+    "scope_hash": "17053de1e0ee37ced7b9e1ee76db22adeb3ef8e44429dce608b0a078adb76f57",
+    "code_hash": "0212db0f7081c3605b3f88db1308c3986dadc3b67498f8c716aed5b56986bb27",
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "inference_calls": 0,
+    "query_only_journals": true,
+    "denied_events": [],
+    "chat_attempts": 20,
+    "http_attempts": 100,
+    "all_http_200": true
+  },
+  "audit": {
+    "scope_hash": "17053de1e0ee37ced7b9e1ee76db22adeb3ef8e44429dce608b0a078adb76f57",
+    "status": "passed",
+    "passed": true,
+    "phases": [
+      {
+        "name": "counter",
+        "status": "passed",
+        "usage": {
+          "accounting": "reported_and_reserved",
+          "input_tokens": 14849,
+          "model_calls": 5,
+          "output_tokens": 70,
+          "tool_attempts": 0,
+          "unresolved": 0
+        },
+        "journal_roots": 1,
+        "criteria": null
+      },
+      {
+        "name": "native_research",
+        "status": "passed",
+        "usage": {
+          "input_tokens": 37492,
+          "model_calls": 10,
+          "output_tokens": 393,
+          "tool_attempts": 9,
+          "unresolved": 0
+        },
+        "journal_roots": 10,
+        "criteria": null
+      },
+      {
+        "name": "native_synthesis",
+        "status": "passed",
+        "usage": {
+          "input_tokens": 3230,
+          "model_calls": 3,
+          "output_tokens": 192,
+          "tool_attempts": 2,
+          "unresolved": 0
+        },
+        "journal_roots": 3,
+        "criteria": null
+      },
+      {
+        "name": "agent",
+        "status": "passed",
+        "usage": {
+          "accounting": "reported_and_reserved",
+          "input_tokens": 5887,
+          "model_calls": 2,
+          "output_tokens": 343,
+          "tool_attempts": 1,
+          "unresolved": 0
+        },
+        "journal_roots": 1,
+        "criteria": {
+          "bundle_verified": true,
+          "cited_model_report": true,
+          "known_usage": true,
+          "model_dispatch": true,
+          "model_selected_research": true,
+          "native_finish": true,
+          "no_report_error": true,
+          "partial_scope": true,
+          "supplied_passages": true
+        }
+      }
+    ],
+    "chat_attempts": 20,
+    "activation_authorized": false
+  },
+  "prior_scopes_unchanged": true,
+  "human_semantic_acceptance": false,
+  "declaration_commit": "7141e90",
+  "logs": {
+    "experiments/final-native-qualification/20261110-v1/single-execute.log": "bbfacf0ff1b44ef3880e5e3384471b5010353934a2e9f897f0a30d5e278eea9d",
+    "experiments/final-native-qualification/20261110-v1/single-audit-publication.log": "e33852cdbce6d0c7cede239a4689dd7c32462e2c790683357aca8e5c0e25e603",
+    "experiments/final-native-qualification/20261110-v1/single-audit.json": "f898bee62b965ce498faacd1e235aa88356574fa2635b4fbf6e02b4db50268b2",
+    "experiments/final-native-qualification/20261110-v1/single-publication.json": "e33852cdbce6d0c7cede239a4689dd7c32462e2c790683357aca8e5c0e25e603"
+  }
+}
