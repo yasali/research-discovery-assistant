@@ -27,7 +27,7 @@ passage through the approved tool before their claims can be retained.
 
 ## Bounded contract
 
-Freeze exactly one question in configs/guide-source-grounding-coordinate-run.json before
+Freeze exactly one executed question in configs/guide-source-grounding-compact-coordinate-run.json before
 inference, identical for one/two workers except worker_count. Use the unchanged tested operator
 and current genuine Single proof. Commit the declaration and this design before generation.
 Execute case1 once, then only on success case2 once. Original per-root12 tools/10 models/20000
@@ -47,3 +47,19 @@ migration belongs to this follow-up; source0212db0f… and the2930/255/28 softwa
 Consistency review: COO-002/004/006/007/013/014 and Constitution I–V are unchanged. This is a new
 explicitly requested source-adequacy follow-up, not an exception to the failed run's once-only
 contract. Historical assignments/bundles retain their original byte interpretation.
+
+## Input-budget preflight, before inference
+
+The initial749-character declaration144d6472… was prepared but never executed: no consumed
+sequence marker, phase intent, task or model request exists. Counter-only preparation showed the
+need to retain shared synthesis headroom. It remains preserved as unstarted. A183-character
+question retains the same substantive registered passage, read_passage action, exact full_text
+level, role-specific finding, conditions/gaps and prohibition on invented values. The existing
+host assignment already supplies each role's focus and partial-finish instruction.
+
+Offline reconstruction matches the original first-turn wire and estimates the compact question
+with the unchanged counter: methods7973 versus prior7975 input reservation; results7979 versus
+prior7981. Rendered inputs also decrease by one token each. No guard or allowance changes; no
+model call occurs during sizing. The actual operator still makes its original dynamic admission
+decision from known root usage. [Exact preflight](evidence/coordinate/source-grounding-inputs.json).
+Only the committed compact declaration is eligible for one-/two-worker actual execution.

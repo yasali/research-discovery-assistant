@@ -1,0 +1,30 @@
+{
+  "question_characters": 183,
+  "initial_worker_frames": [
+    {
+      "role": "methods",
+      "prior_estimated_input": 7975,
+      "new_estimated_input": 7973,
+      "prior_rendered_tokens": 4205,
+      "new_rendered_tokens": 4204,
+      "synthesis_guard": 8000
+    },
+    {
+      "role": "results",
+      "prior_estimated_input": 7981,
+      "new_estimated_input": 7979,
+      "prior_rendered_tokens": 4208,
+      "new_rendered_tokens": 4207,
+      "synthesis_guard": 8000
+    }
+  ],
+  "counter_only_no_generation": true,
+  "input_footprint_not_increased": true,
+  "budgets_unchanged": true,
+  "declaration_hash": "a4b983d7056df16191573e2e2902df31f68bef4f39330c39beb18d663b6f65e0",
+  "prior_unstarted_declaration_hash": "144d647274202d8aa914943082cf3d97c119f03b82f757683ea3c4e40003b5eb",
+  "prior_sequence_consumed": false,
+  "model_calls_during_preparation": 0,
+  "code_hash": "0212db0f7081c3605b3f88db1308c3986dadc3b67498f8c716aed5b56986bb27",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7"
+}
