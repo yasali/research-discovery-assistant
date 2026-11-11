@@ -1,9 +1,9 @@
-# Feature Specification: Compact research workspace preview
+# Feature Specification: Compact research workspace
 
 **Feature Branch**: `codex/finish-guide`
 **Created**: 2026-11-11
-**Status**: Scoped preview; agent requirements review complete
-**Input**: Continue with UI changes after the completed backend checkpoint.
+**Status**: Production integration and bounded qualification complete; see production-actual.md
+**Input**: Continue with UI changes, followed by explicit “then finish it” production integration.
 
 ## User Scenarios & Testing
 

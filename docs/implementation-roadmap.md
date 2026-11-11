@@ -11,8 +11,8 @@ implying human/scientific/held-out or release acceptance.
 | Investigate / INV | Real LangChain adapters/create_agent, native tools, real MCP stdio, scoped readiness, recovery, evidence and controls; public guide CLI parity; final-source Single qualification and activation passed | Scientific/human and fair-comparison acceptance remain separate |
 | Coordinate / COO | Real StateGraph/Send parent,1–3 bounded workers, private state, shared counters, source-safe deterministic join, failure/cancel/recovery drills, CLI/API/UI and proof verifier; actual1/2-worker qualification and activation passed | Count3 needs separate actual evidence; broader retrieval/semantic quality remains separate |
 | Remember/Improve / MEM | Separate exact preferences and feedback stores, explicit preview/apply/edit/delete/purge, source-bound feedback/review/development exports, guarded retention, CLI/API/UI; final software/installed/passivity checks complete | Human/scientific acceptance remains separate from completed engineering |
-| Final guide handoff | Engineering task checkpoints verified and recorded; learning records and fair-comparison handoff distinguish software evidence from human answers | UI changes can proceed; scientific/human/held-out/comparison/release gates remain separate |
-| UI workspace /005 | [Standalone compact preview](evidence/ui/workspace-preview.md) verified on desktop/mobile; working qualified package preserved | Production layout integration is separate and changes the package fingerprint; fresh actual qualification is required |
+| Final guide handoff | Engineering task checkpoints verified and recorded; learning records and fair-comparison handoff distinguish software evidence from human answers | Engineering ready for user testing; scientific/human/held-out/comparison/release gates remain separate |
+| UI workspace /005 | Compact layout integrated into the real app; [software](evidence/ui/production-software.md), installed and [actual qualification](evidence/ui/production-actual.md) verified on frozen final source | Complete engineering handoff at8003; broader research/human/held-out/release gates remain separate |
 
 Implementation order is dependency-bound: close guide interfaces → prepare all proof/runtime source
 → freeze package/lock → full local and installed verification → current Single actual qualification
@@ -21,9 +21,9 @@ Declarations/operators are tested and committed before inference. A first unsucc
 actual gate stops later cases, which remain explicitly unstarted; no replacement root, automatic
 repair, model/provider switch or larger allocation follows.
 
-Current software is [verified](evidence/closure/static-schema-final.md), and final-source
-[Single is activated](evidence/closure/final-single.md). The separately declared
-[source-grounding follow-up](evidence/coordinate/source-grounding-actual.md) passed original
+The UI is integrated and [currently verified](evidence/ui/production-software.md);
+[Single and Coordinate are activated on its final source](evidence/ui/production-actual.md).
+The separately declared unchanged source-grounding question passed original
 one-/two-worker qualification and data-only activation. T008/T009/T018 are complete; CLI/API/UI
 confirm the bounded availability and owner isolation. The
 [earlier failed broader question](evidence/coordinate/final-actual.md) remains consumed and failed;

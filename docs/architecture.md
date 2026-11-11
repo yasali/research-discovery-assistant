@@ -7,7 +7,7 @@ settings/source-bound proofs; saved owner-scoped inspection remains available af
 The main checkout's earlier qualification remains unchanged. This isolated package has current
 Single activation and Coordinate activation for one/two workers after a separately declared
 source-targeted qualification. Three workers require separate actual evidence. See the
-[current actual outcome](evidence/coordinate/source-grounding-actual.md); the earlier broader
+[current actual outcome](evidence/ui/production-actual.md); the earlier broader
 question's retrieval/level failure remains preserved as a known limitation.
 
 ![Coordinate input-to-result flow with explicit admission, committed-packet reuse, original root ownership, worker/source validation and deterministic publication](diagrams/coordinate_architecture.svg)

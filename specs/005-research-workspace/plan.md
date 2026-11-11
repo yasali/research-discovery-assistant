@@ -1,4 +1,4 @@
-# Plan: Compact research workspace preview
+# Plan: Compact research workspace
 
 11 November2026; existing isolated codex/finish-guide checkout. First bounded checkpoint is the
 reviewable preview, not a replacement research runtime. No dependency or framework addition.

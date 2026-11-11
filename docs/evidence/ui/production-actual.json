@@ -87,6 +87,169 @@
     }
   },
   "coordinate_declaration_hash": "8cff65ca4518f5d33aae062fb44376f2b64ce32d64a5461630104f63fd647e62",
-  "coordinate_prospective": true,
-  "same_source_targeted_submissions": true
+  "coordinate_prospective": false,
+  "same_source_targeted_submissions": true,
+  "coordinate": {
+    "audit": {
+      "declaration_hash": "8cff65ca4518f5d33aae062fb44376f2b64ce32d64a5461630104f63fd647e62",
+      "code_hash": "d7d1509b1c2d5fadf8addcdf94516812bc63bd38c40de8d064bbb28d034ed16e",
+      "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+      "single_proof_hash": "a62130481137ab84f49d02af755ad8ba273fab5a3d12e08216d58333c536d6ce",
+      "cases": [
+        {
+          "case": 1,
+          "case_hash": "032bfe9284c728f119cb9f1ec1ffc1dbb82a4c467a2def29800df1163c054598",
+          "task_id": "task:15f25b3112eb45f299d605335b1a8d5a",
+          "worker_count": 1,
+          "status": "partial",
+          "created_at": "2026-11-11T19:28:16.705283+00:00",
+          "deadline_at": "2026-11-11T19:30:16.705283+00:00",
+          "finished_at": "2026-11-11T19:28:54.119150+00:00",
+          "original_deadline_met": true,
+          "citations": 1,
+          "usage": {
+            "tool_attempts": 1,
+            "model_calls": 2,
+            "input_tokens": 5670,
+            "output_tokens": 313,
+            "unresolved": 0,
+            "accounting": "reported_and_reserved"
+          },
+          "http_attempts": 10,
+          "http_200": 10
+        },
+        {
+          "case": 2,
+          "case_hash": "42aa9fbd162866156bee38b28f0e58c8e35949c8558e80813764bdd698613957",
+          "task_id": "task:cc5556d5855f41a4b7332ffe356067be",
+          "worker_count": 2,
+          "status": "partial",
+          "created_at": "2026-11-11T19:28:56.062558+00:00",
+          "deadline_at": "2026-11-11T19:30:56.062558+00:00",
+          "finished_at": "2026-11-11T19:30:15.287176+00:00",
+          "original_deadline_met": true,
+          "citations": 1,
+          "usage": {
+            "tool_attempts": 2,
+            "model_calls": 4,
+            "input_tokens": 11354,
+            "output_tokens": 676,
+            "unresolved": 0,
+            "accounting": "reported_and_reserved"
+          },
+          "http_attempts": 20,
+          "http_200": 20
+        }
+      ],
+      "inference_calls": 0,
+      "query_only_journals": true,
+      "denied_events": []
+    },
+    "publication": {
+      "proof_hash": "be26b2c5dcbdff311e0dadc112a656a99526c449c6d9c38feba44dd214651f2b",
+      "declaration_hash": "8cff65ca4518f5d33aae062fb44376f2b64ce32d64a5461630104f63fd647e62",
+      "proven_worker_counts": [
+        1,
+        2
+      ],
+      "code_hash": "d7d1509b1c2d5fadf8addcdf94516812bc63bd38c40de8d064bbb28d034ed16e",
+      "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+      "inference_calls": 0,
+      "query_only_journals": true,
+      "denied_events": []
+    }
+  },
+  "final_product": {
+    "modes": {
+      "default": "fixed",
+      "fixed": {
+        "enabled": true
+      },
+      "single": {
+        "enabled": true
+      }
+    },
+    "coordinate": {
+      "schema_version": "coordinate-availability-v1",
+      "enabled": true,
+      "reason": null,
+      "worker_counts": [
+        1,
+        2
+      ],
+      "implemented_worker_counts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "internal_owner_task_http_status": 404,
+    "internal_owner_trace_http_status": 404,
+    "main_hashes_unchanged": true,
+    "historical_single_and_coordinate_proof_bytes_unchanged": true,
+    "current_package_hash": "d7d1509b1c2d5fadf8addcdf94516812bc63bd38c40de8d064bbb28d034ed16e",
+    "current_lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "browser": {
+      "desktop": {
+        "actionsBottom": 708.447265625,
+        "height": 720,
+        "scrollWidth": 1280,
+        "width": 1280
+      },
+      "mobile": {
+        "height": 844,
+        "scrollWidth": 390,
+        "width": 390
+      },
+      "coordinate_selectable": true,
+      "worker_count": 2,
+      "third_worker_disabled": true,
+      "single_option_enabled": true,
+      "viewport_reset": true,
+      "new_public_model_runs": 0
+    },
+    "server_port": 8003,
+    "server_pid": 33115,
+    "public_model_smoke_runs": 0,
+    "cli_modes": {
+      "default": "fixed",
+      "fixed": {
+        "enabled": true
+      },
+      "single": {
+        "enabled": true
+      }
+    },
+    "cli_coordinate": {
+      "enabled": true,
+      "implemented_worker_counts": [
+        1,
+        2,
+        3
+      ],
+      "reason": null,
+      "schema_version": "coordinate-availability-v1",
+      "worker_counts": [
+        1,
+        2
+      ]
+    }
+  },
+  "original_artifacts_sha256": {
+    "experiments/ui-production/20261111-v1/single-execute.log": "0b95ac712994f413c1e17452c634d29c86f807be5fe1d412bd616df3ef1bbba7",
+    "experiments/ui-production/20261111-v1/single-audit.json": "910169aaae0b52c1e7eb1fc0c97dd14fdbc59d574486ddd6dfa082a6178ed14d",
+    "experiments/ui-production/20261111-v1/single-publication.json": "ca9fdb1e4df4d63af4dbcf8f70063af8810042c61a0cd10d7dbce38649613e97",
+    "experiments/ui-production/20261111-v1/single-audit-publication.log": "47c55be1d58404c4c080bca87b17dd50c09653554844318c6afb01b09fbc9812",
+    "experiments/ui-production/20261111-v1/coordinate-execute.log": "a0de9b2e3ed382834cbcd7fbeabd67c1903835c15f2c67e2f5853206fb0b7fee",
+    "experiments/ui-production/20261111-v1/coordinate-audit.json": "1c31f88d5d20a0ff15859d24f20d248eca16db8f366238c3dad53807480fb234",
+    "experiments/ui-production/20261111-v1/coordinate-publication.json": "2190e40fa6d03867d514be0334a9adbc61114dcc05765be0f433951255987847",
+    "experiments/ui-production/20261111-v1/coordinate-audit-publication.log": "cfdfcceec8b456ebf6d6947faf0928147e537723adce6c2e39cd4875d354c00c",
+    "experiments/ui-production/20261111-v1/final-product.json": "7f5be63cda1995e9442fa69de1b7c913714dc6cdf4e9f2c0c70d789bc77f7bf2",
+    "experiments/ui-production/20261111-v1/final-browser.json": "244530c13cc9b34de513835e9c4bc6996d2e7c9451df68b4a20063aaa3c9b7bd",
+    "experiments/ui-production/20261111-v1/final-app.png": "f73363f5d5b958630c1d0f726af79094822f0fd61aefda88a6a7d069383552ec",
+    "experiments/ui-production/20261111-v1/final-mobile-coordinate.png": "fbef4e977e66a624edc5960a45d3e97d1620fc252f524b6fad52473da3d98d6c",
+    "experiments/ui-production/20261111-v1/final-cli-modes.json": "16bffc3c85c2da1dabc5ebb494d1b27d47bc1440144fa7fdc1221d547c272793",
+    "experiments/ui-production/20261111-v1/final-cli-coordinate.json": "42fda3c46db206934114c5a4ab80216f3e6b68dde9588630900c35f1888deb6e"
+  },
+  "preserved_historical_artifact_hashes_verified": 15
 }

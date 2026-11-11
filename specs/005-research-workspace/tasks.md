@@ -1,4 +1,4 @@
-# Tasks: Compact research workspace preview
+# Tasks: Compact research workspace
 
 First bounded contract: deliver an interactive, explicitly labelled standalone preview with
 browser evidence while preserving the qualified working app. No inference or runtime changes.
@@ -25,10 +25,10 @@ Preview only; no production UI integration or research-quality acceptance claime
 - [x] T007 Commit a fresh exact Single declaration/operator binding/DB preimage on frozen source;
   execute its original four phases once, audit owned journals and conditionally publish genuine
   current proof; preserve all historical bytes and stop first failure. Depends T006.
-- [ ] T008 Only after current Single success, commit a fresh exact unchanged-question Coordinate1/2
+- [x] T008 Only after current Single success, commit a fresh exact unchanged-question Coordinate1/2
   declaration, execute once, independently audit unchanged original criteria and conditionally
   publish data-only activation. No model/source/profile/budget change or replay. Depends T007.
-- [ ] T009 Verify final8003 app on frozen code: real integrated layout, all proven mode controls,
+- [x] T009 Verify final8003 app on frozen code: real integrated layout, all proven mode controls,
   owner isolation, saved controls and retained evidence. Record current scope/limits and commit
   final handoff. No push/release or research-quality claim. Depends T008.
 
@@ -37,3 +37,9 @@ Frozen source d7d1509b…; actual Single/Coordinate qualification remains pendin
 
 T007 passed all original phases and independent audit/publication on source d7d1509b…;
 Single proof a6213048… active. T008 remains prospective under its fresh unchanged-question declaration.
+
+Final production integration complete11 November2026. Original one/two-worker gates passed;
+Coordinate proof be26b2c5… active on unchanged d7d1509b… package/current Single a6213048….
+Restarted8003 and verified actual UI/API, source/selection/preferences, owner isolation and desktop/
+mobile geometry. [Final evidence](../../docs/evidence/ui/production-actual.md). All engineering tasks
+complete; general research quality, scientific/human/held-out/comparison/release gates stay separate.

@@ -3,14 +3,16 @@
 Use the project guide, `.specify/memory/constitution.md` and active feature
 `specs/005-research-workspace/`. Explicit user instructions take precedence.
 
-- Backend engineering was completed in beaf23f on10 November2026. This isolated checkout has
-  current Single and Coordinate1/2-worker qualification on frozen package0212db0f…; main remains
-  preserved. Current software evidence records2930 default/255 installed/28 UI cases with its limits.
-  The user's11 November continuation begins UI work. The first005 checkpoint is an explicit
-  standalone preview outside the package, preserving working agent availability. Production UI
-  promotion changes the package fingerprint and requires a separately bounded verification and
-  fresh actual qualification; never weaken identity gates or reuse a stale proof. Scientific/source/
-  learning, held-out, fair comparison, count3 qualification and release remain separate.
+- Backend engineering and production UI integration are complete. The user's explicit
+  11 November “then finish it” instruction authorized the final integration/qualification.
+  Source d7d1509b…/unchanged lock9a3b277… has current Single proofa6213048… and Coordinate1/2
+  proofbe26b2c5…; see docs/evidence/ui/production-actual.md. The task-owned8003 server serves
+  this integrated app. Main remains preserved.005 tasks are complete; the old8004 standalone
+  preview is historical. Any further packaged code/UI change needs separately bounded verification
+  and fresh actual qualification before activation; never weaken identities or reuse stale proof.
+  Current targeted evidence is176 source/176 installed/28 Node cases; the older2930-case default
+  backend evidence keeps its original scope. Scientific/source/learning, held-out, fair comparison,
+  count3 qualification and release acceptance remain separate. No automatic new model probes.
 
 - The user explicitly approved moving engineering to Investigate on 27 October 2026.
   Keep Discover supported as the default fixed mode, with its scientific/source/learning gates

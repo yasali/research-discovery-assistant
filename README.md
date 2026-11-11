@@ -131,27 +131,23 @@ Earlier [personal verification](docs/evidence/personal/software.md) and
 [dependency restoration](docs/evidence/closure/lock-restoration.md) retain their original scopes.
 Local checks are used; no GitHub Actions workflow is created.
 
-The main checkout's earlier Single proof remains unchanged. This isolated checkout now has genuine
-[final-source Single qualification and activation](docs/evidence/closure/final-single.md), available
-at http://127.0.0.1:8003/. All prior failed outcomes and charges remain preserved.
-
-A [compact workspace preview](docs/ui/research-workspace-preview/index.html) is available separately
-at http://127.0.0.1:8004/. It demonstrates question/mode/actions, expandable filters and example
-prompts without research or saved data. [Desktop/mobile evidence](docs/evidence/ui/workspace-preview.md)
-records this UI checkpoint. The packaged app and its qualification remain unchanged; production
-promotion requires a separate source-changing verification/qualification checkpoint.
+The completed app, including the integrated compact UI, runs at http://127.0.0.1:8003/.
+[Current qualification and handoff](docs/evidence/ui/production-actual.md) verifies Single and
+Coordinate1/2-worker activation on the final UI package. Fixed remains the default; count3 needs
+separate actual evidence. Real search, source inspection, selection and personal preview were
+checked on desktop/mobile. The [current UI software record](docs/evidence/ui/production-software.md)
+reports176 targeted source/176 installed/28 Node cases and exact limits. The main checkout and
+historical proofs remain preserved. The earlier [standalone UI preview](docs/ui/research-workspace-preview/index.html)
+is a historical design artifact; the working8003 app now contains the actual interface.
 
 [Feature register](docs/feature-register.md), [roadmap](docs/implementation-roadmap.md),
 [architecture](docs/architecture.md), [personal learning](docs/learning/personal.md) and
 [Coordinate learning](docs/learning/coordinate.md) distinguish engineering from human learning and
-scientific acceptance. The separately declared
-[source-grounding follow-up](docs/evidence/coordinate/source-grounding-actual.md) passed the original
-one-/two-worker gates and activated Coordinate for those counts. T008/T009/T018 are complete.
-Three workers remain unavailable pending separate actual evidence. The
-[earlier failed question](docs/evidence/coordinate/final-actual.md), including empty methods retrieval
-and a results evidence-level mismatch, remains a known model limitation; source-targeted success
-does not establish general autonomous retrieval reliability. Earlier lock/service/binding failures
-remain recorded under their original scopes; no failed case is retrospectively accepted.
+scientific acceptance. All005 engineering tasks are complete. The
+[earlier failed broader question](docs/evidence/coordinate/final-actual.md) and its empty retrieval/
+evidence-level mismatch remain known model limitations; source-targeted qualification does not
+establish general autonomous retrieval reliability. Historical lock/service/binding failures and
+all charges remain recorded under their original scopes; no failed case was retrospectively accepted.
 The active local Spec Kit selector is independent of branch naming. Documents
 were approved by the user; that approval does not imply source audits, learner mastery or research
 acceptance. Held-out tasks/labels, fair comparison, release and pushing remain separate gates.
