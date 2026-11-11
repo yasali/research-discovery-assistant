@@ -1,31 +1,57 @@
 # Research Discovery Assistant
 
-Find papers in a frozen local collection and compare them using inspectable source passages.
-Fixed comparison remains the default. The bounded LangChain Single agent, explicit LangGraph
-Coordinate parent/workers, saved preferences, feedback and guarded report retention are implemented.
-New agent execution requires current source-bound qualification proofs; installed libraries and
-software tests do not grant model or scientific acceptance.
+Ask a research question, find papers in your local library, and compare the evidence with
+inspectable source passages. The interface follows a simple **Ask → Find → Compare** flow.
+
+![Research Discovery Assistant showing the blue workspace, question controls and actual paper results](docs/images/research-workspace.jpg)
+
+*Current application: real search results from the frozen machine-learning reproducibility and
+evaluation library. Source availability is labelled separately from evidence used in a comparison.*
+
+## Try it
+
+Open [the running local app](http://127.0.0.1:8003/) and enter:
+
+> How do these studies evaluate machine-learning reproducibility, and what limitations do they report?
+
+1. Click **Find papers** to search the local collection. Searching does not call a model.
+2. Use **Read sources** to inspect passages, then check **Use in comparison** for relevant papers.
+3. Click **Compare evidence** to generate a cited comparison. Read its gaps and limitations too.
+
+The **How to compare** menu offers:
+
+| Interface choice | What it does |
+| --- | --- |
+| **Guided comparison · recommended** | The default Fixed workflow searches and compares up to five papers. |
+| **Research assistant** | The Single agent chooses approved searches and passage reads. |
+| **Research team** | Coordinate assigns different aspects to assistants sharing one task allowance. Current local qualification enables one or two assistants. |
+
+Available modes come from current source-bound qualification. A fresh checkout does not include
+local papers, model files, run records or qualification proofs; follow the
+[setup runbook](docs/runbook.md) for explicit preparation.
+Research results still require source and scientific review.
 
 Development follows the [project guide](Research_Discovery_Assistant_Implementation_and_Learning_Guide.md),
-[constitution](.specify/memory/constitution.md) and four feature specifications:
+[constitution](.specify/memory/constitution.md) and feature specifications:
 [Discover](specs/001-discover-research/spec.md), [Investigate](specs/002-investigate-research/spec.md),
-[Coordinate](specs/003-coordinate-research/spec.md) and
-[Remember/Improve](specs/004-remember-improve/spec.md).
+[Coordinate](specs/003-coordinate-research/spec.md),
+[Remember/Improve](specs/004-remember-improve/spec.md) and
+[Research workspace](specs/005-research-workspace/spec.md).
 
 ## Run locally
 
-Use Python 3.12 and the committed uv.lock. The public executable is research-discovery-assistant;
-the Python import package remains research_assistant.
+Use Python 3.12 and the committed `uv.lock`. Run these commands from this checkout. The public
+executable is `research-discovery-assistant`; the Python import package remains `research_assistant`.
 
 ```sh
 uv sync --locked
 uv run research-discovery-assistant doctor --json
 uv run research-discovery-assistant modes --json
 uv run research-discovery-assistant coordinate availability
-uv run research-discovery-assistant serve --port 8002
+uv run research-discovery-assistant serve --port 8003
 ```
 
-Open [the local interface](http://127.0.0.1:8002). Search and saved report inspection use the frozen
+Open [the local interface](http://127.0.0.1:8003). Search and saved report inspection use the frozen
 registered corpus. Search does not invoke a model. The development pilot has 50 metadata records,
 42 abstracts, 713 passages and five permission-recorded full texts; scientific relevance and semantic
 review remain separately recorded. No command implicitly downloads model/tokenizer assets.
@@ -56,8 +82,8 @@ uv run research-discovery-assistant coordinate export --task COORDINATE_TASK_ID 
 `coordinate` and `coordinated` are CLI aliases for the same dedicated Coordinate envelope. --task
 executes only an owned queued original root; it cannot change the request, limits, deadline or spent
 usage. Single/Coordinate creation and recovery require their current proofs and original source
-scope. Public worker counts follow actual qualification; software supports 1–3, while the prospective
-actual declaration covers1–2. Saved records remain inspectable when execution is unavailable.
+scope. Public worker counts follow actual qualification: the current declaration qualifies1–2;
+software support for3 does not enable it. Saved records remain inspectable when execution is unavailable.
 
 Every mode reserves before dispatch against one root: 12 tool attempts, 10 model calls,20000 input
 and 4000 output tokens, 120 seconds. A tool has 10 seconds. Workers receive stricter action caps and
@@ -124,8 +150,8 @@ node --test tests/ui/*.test.cjs
 Actual-model/live-source tests are marked and excluded by default. Dated evidence records report
 exact source hashes, denominators and limits: [Coordinate software](docs/evidence/coordinate/software.md),
 [personal controls](docs/evidence/personal/controls.md) and [CLI closure](docs/evidence/closure/cli.md).
-The [final software checkpoint](docs/evidence/closure/static-schema-final.md) verifies current
-coverage of2930 default cases,255 installed cases and28 UI cases. Its record preserves the initial
+The [earlier backend software checkpoint](docs/evidence/closure/static-schema-final.md) records
+coverage of2930 default cases,255 installed cases and28 UI cases under its original source scope. Its record preserves the initial
 two test-setup failures and complete corrected-file reruns, with source/lock and case inventories.
 Earlier [personal verification](docs/evidence/personal/software.md) and
 [dependency restoration](docs/evidence/closure/lock-restoration.md) retain their original scopes.
@@ -137,8 +163,8 @@ runs at http://127.0.0.1:8003/.
 Coordinate1/2-worker activation on the final UI package. Fixed remains the default; count3 needs
 separate actual evidence. Real search, source inspection, selection and personal preview were
 checked on desktop/mobile. The [current UI software record](docs/evidence/ui/theme-software.md)
-reports178 targeted source/178 installed/28 Node cases, including asset-version/icon regressions and exact limits. The main checkout and
-historical proofs remain preserved. The earlier [standalone UI preview](docs/ui/research-workspace-preview/index.html)
+reports178 targeted source/178 installed/28 Node cases, including asset-version/icon regressions
+and exact limits. The main checkout and historical proofs remain preserved. The earlier [standalone UI preview](docs/ui/research-workspace-preview/index.html)
 is a historical design artifact; the working8003 app now contains the actual interface.
 
 [Feature register](docs/feature-register.md), [roadmap](docs/implementation-roadmap.md),

@@ -68,3 +68,12 @@ New-theme completion: both original team cases passed, with independently audite
 6f937b09… on sourcec19666d5…/Single6f12a568…. Final API/browser prove plain-labelled available
 modes, bounded icons, styled real results and responsive controls;88 prior control IDs, main
 hashes and historical proof bytes preserved. [Final evidence](../../docs/evidence/ui/theme-actual.md).
+
+## README handoff — user instruction11 November2026
+
+- [x] T015 Add the verified current UI screenshot as a portable tracked JPEG, document the plain
+  three-step trial/sample query and friendly mode mapping, align launch instructions with8003 and
+  distinguish current versus earlier test scopes. Verify relative links/image format and byte
+  identity to the existing qualified screenshot, unchanged package/lock and whitespace before
+  committing. No application change, inference, acquisition or new qualification was required.
+  Actual verification: experiments/readme/20261111-v1/verification.json.
