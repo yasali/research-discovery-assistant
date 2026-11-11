@@ -3,13 +3,21 @@
 Use the project guide, `.specify/memory/constitution.md` and active feature
 `specs/005-research-workspace/`. Explicit user instructions take precedence.
 
+- The user explicitly requested all completed work on local main on11 November2026.
+  Main was fast-forwarded froma9fb493 to cdd0ddb, preserving all41 checkpoint commits. Earlier
+  statements that main was preserved describe pre-integration evidence. The qualified8003
+  runtime/data/proofs remain in experiments/guide-completion-worktree. Main now has the same
+  package/lock bytes, but its older local proofs are not current for this package: do not copy
+  or promote worktree proofs across settings/data scopes. No runtime/source/model/evaluation
+  data was moved and no new inference, push or release was authorized by this Git integration.
+
 - The user explicitly requested a distinct new theme and easier wording on11 November2026.
   The blue/white sans-serif UI, Ask→Find→Compare flow, accessible paper actions, bounded SVGs
   and content-versioned CSS/scripts are integrated and verified. Sourcec19666d5…/lock9a3b277…
   has current Single proof6f12a568… and Coordinate1/2 proof6f937b09…; see
   docs/evidence/ui/theme-actual.md.8003 serves the current app;005 tasks are complete.
   Current checks:178 source/178 installed/28 Node cases, including2 meaningful asset/icon
-  regressions. Older full-suite/evidence scopes stay historical; main is preserved. Any further
+  regressions. Older full-suite/evidence scopes stay historical. Any further
   packaged change needs separately bounded verification/fresh qualification; never weaken
   identities, reuse stale proof or run automatic new probes. Scientific/source/learning,
   held-out, comparison, count3 qualification and release remain separate. No push/release.

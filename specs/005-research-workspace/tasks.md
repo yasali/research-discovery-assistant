@@ -77,3 +77,12 @@ hashes and historical proof bytes preserved. [Final evidence](../../docs/evidenc
   identity to the existing qualified screenshot, unchanged package/lock and whitespace before
   committing. No application change, inference, acquisition or new qualification was required.
   Actual verification: experiments/readme/20261111-v1/verification.json.
+
+## Local main integration — user instruction11 November2026
+
+- [x] T016 Fast-forward clean local main froma9fb493 to cdd0ddb, preserving all41 completed
+  checkpoint commits; verify identical qualified package/lock and unchanged original main DB/
+  configuration/lock bytes. Align the local feature selector and document that qualified8003
+  runtime/data/proofs remain in the worktree and are not transferable to main's local data scope.
+  No runtime asset movement, model call, dependency change, push or release. Commit this handoff
+  on main and verify both working trees.

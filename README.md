@@ -40,6 +40,11 @@ Development follows the [project guide](Research_Discovery_Assistant_Implementat
 
 ## Run locally
 
+The completed source, UI and documentation are on local `main`. The existing qualified app at
+port8003 currently runs from `experiments/guide-completion-worktree` with its own local data and
+proofs. Git integration does not move those ignored assets or transfer qualification to another
+checkout; each checkout uses its own configured data and current proof checks.
+
 Use Python 3.12 and the committed `uv.lock`. Run these commands from this checkout. The public
 executable is `research-discovery-assistant`; the Python import package remains `research_assistant`.
 
@@ -164,7 +169,7 @@ Coordinate1/2-worker activation on the final UI package. Fixed remains the defau
 separate actual evidence. Real search, source inspection, selection and personal preview were
 checked on desktop/mobile. The [current UI software record](docs/evidence/ui/theme-software.md)
 reports178 targeted source/178 installed/28 Node cases, including asset-version/icon regressions
-and exact limits. The main checkout and historical proofs remain preserved. The earlier [standalone UI preview](docs/ui/research-workspace-preview/index.html)
+and exact limits. Historical proofs remain preserved; the completed code is now on local `main`. The earlier [standalone UI preview](docs/ui/research-workspace-preview/index.html)
 is a historical design artifact; the working8003 app now contains the actual interface.
 
 [Feature register](docs/feature-register.md), [roadmap](docs/implementation-roadmap.md),
