@@ -22,7 +22,7 @@ Preview only; no production UI integration or research-quality acceptance claime
   preserve all original IDs, APIs and personal/research controls. First bounded code checkpoint.
 - [x] T006 Verify actual desktop/mobile search and evidence plus existing UI/API contracts, static
   checks and installed source/lock/passivity. Freeze the final frontend package. Depends T005.
-- [ ] T007 Commit a fresh exact Single declaration/operator binding/DB preimage on frozen source;
+- [x] T007 Commit a fresh exact Single declaration/operator binding/DB preimage on frozen source;
   execute its original four phases once, audit owned journals and conditionally publish genuine
   current proof; preserve all historical bytes and stop first failure. Depends T006.
 - [ ] T008 Only after current Single success, commit a fresh exact unchanged-question Coordinate1/2
@@ -34,3 +34,6 @@ Preview only; no production UI integration or research-quality acceptance claime
 
 T005/T006 actual evidence: [production software](../../docs/evidence/ui/production-software.md).
 Frozen source d7d1509b…; actual Single/Coordinate qualification remains pending T007/T008.
+
+T007 passed all original phases and independent audit/publication on source d7d1509b…;
+Single proof a6213048… active. T008 remains prospective under its fresh unchanged-question declaration.

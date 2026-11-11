@@ -1,0 +1,92 @@
+{
+  "single": {
+    "publication": {
+      "proof_hash": "a62130481137ab84f49d02af755ad8ba273fab5a3d12e08216d58333c536d6ce",
+      "scope_hash": "f0e6e0e8433c428953e32d2ff2d9364a8b94572cce5c009be179ef05e5c57e8a",
+      "code_hash": "d7d1509b1c2d5fadf8addcdf94516812bc63bd38c40de8d064bbb28d034ed16e",
+      "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+      "inference_calls": 0,
+      "query_only_journals": true,
+      "denied_events": [],
+      "chat_attempts": 20,
+      "http_attempts": 100,
+      "all_http_200": true
+    },
+    "audit": {
+      "scope_hash": "f0e6e0e8433c428953e32d2ff2d9364a8b94572cce5c009be179ef05e5c57e8a",
+      "status": "passed",
+      "passed": true,
+      "phases": [
+        {
+          "name": "counter",
+          "status": "passed",
+          "usage": {
+            "accounting": "reported_and_reserved",
+            "input_tokens": 14849,
+            "model_calls": 5,
+            "output_tokens": 70,
+            "tool_attempts": 0,
+            "unresolved": 0
+          },
+          "journal_roots": 1,
+          "criteria": null
+        },
+        {
+          "name": "native_research",
+          "status": "passed",
+          "usage": {
+            "input_tokens": 37492,
+            "model_calls": 10,
+            "output_tokens": 393,
+            "tool_attempts": 9,
+            "unresolved": 0
+          },
+          "journal_roots": 10,
+          "criteria": null
+        },
+        {
+          "name": "native_synthesis",
+          "status": "passed",
+          "usage": {
+            "input_tokens": 3230,
+            "model_calls": 3,
+            "output_tokens": 192,
+            "tool_attempts": 2,
+            "unresolved": 0
+          },
+          "journal_roots": 3,
+          "criteria": null
+        },
+        {
+          "name": "agent",
+          "status": "passed",
+          "usage": {
+            "accounting": "reported_and_reserved",
+            "input_tokens": 5887,
+            "model_calls": 2,
+            "output_tokens": 343,
+            "tool_attempts": 1,
+            "unresolved": 0
+          },
+          "journal_roots": 1,
+          "criteria": {
+            "bundle_verified": true,
+            "cited_model_report": true,
+            "known_usage": true,
+            "model_dispatch": true,
+            "model_selected_research": true,
+            "native_finish": true,
+            "no_report_error": true,
+            "partial_scope": true,
+            "supplied_passages": true
+          }
+        }
+      ],
+      "chat_attempts": 20,
+      "activation_authorized": false
+    }
+  },
+  "coordinate_declaration_hash": "8cff65ca4518f5d33aae062fb44376f2b64ce32d64a5461630104f63fd647e62",
+  "coordinate_prospective": true,
+  "same_source_targeted_submissions": true
+}
