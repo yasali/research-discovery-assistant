@@ -69,3 +69,19 @@ Keep the current green/editorial visual direction unless the user supplies a pre
 bounded checkpoint is a standalone layout preview alongside the qualified backend. Promoting a
 chosen layout into the packaged app is a separate source-changing checkpoint, requiring renewed
 qualification; this preview cannot reuse old evidence to authorize altered runtime code.
+
+## Production integration — explicit11 November completion instruction
+
+The user requested “then finish it” after being told the preview was not integrated. The remaining
+scope is the working application, not another mockup. UI-011: integrate compact controls, examples
+and expandable scope into the existing app, retaining every existing request/DOM/control boundary.
+UI-012: real search, paper selection, evidence, run status/trace/export/cancel/recovery and personal
+preferences/feedback/retention remain available. UI-013: source-derived counts and mode availability
+come from the current APIs, never preview constants. UI-014: changing packaged assets invalidates
+old actual proofs; collect fresh once-only declared Single then Coordinate1/2 evidence with unchanged
+criteria/model/corpus/budgets before activation. Preserve historical proofs/failures and main assets.
+UI-015: examples only fill the question; filters retain their exact existing submission semantics.
+Production acceptance: actual desktop/mobile browser searches and evidence inspection succeed;
+existing UI/API tests pass, fresh actual qualification activates only proven counts, and the final
+8003 app contains the integrated layout with no preview-only action interception. Human/scientific/
+held-out/fair-comparison/release acceptance remains separate. No new provider/model or acquisition.

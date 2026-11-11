@@ -37,3 +37,25 @@ API availability unchanged. Run JavaScript syntax and git diff checks. No defaul
 rerun is warranted for standalone files outside the package. Any production promotion must keep
 all existing DOM contracts/flows and collect fresh actual source-bound qualification; it is not
 part of this standalone preview checkpoint.
+
+## Production integration design
+
+User explicitly requested completion on11 November. Preserve all existing IDs, form/request fields,
+listeners, personal controls and API routes. Reorder the template only: question, collection, mode/
+worker selector, expandable year/full-text filters, action row, optional selection/help. Retain
+fixed default and API-fed mode availability/counts. Add an honest empty-state with three example
+buttons. A small workspace script fills the existing question and dispatches its input event
+without submit/save. Existing app script hides initial suggestions only after valid search/run
+start and restores them on corpus change. No backend, token/schema/operator or authority changes.
+CSS adopts the preview spacing and keeps report tables/source text/personal controls responsive.
+
+Verify all existing Node UI checks, relevant Python API/contract tests and standard static checks.
+Since only packaged frontend files change, backend test modules whose source remains byte-identical
+retain their prior full-suite evidence; record current targeted cases separately. Build/check an
+installed wheel with identical source/lock and passive imports. Freeze package before actual work.
+Create/commit a fresh CurrentPlan with a safe DB preimage and unchanged original phases. Execute
+once, stop first failed gate, independently audit original journals and publish only genuine
+current Single evidence. Then declare/commit exact unchanged source-targeted Coordinate1/2 question
+on the new proof, execute once, audit and conditionally publish. No auto-retry or replacement.
+Restart only the8003 isolated preview on frozen code; verify actual browser/API and owner isolation.
+Do not modify8002/main, original proofs or any baseline/expectation to achieve activation.

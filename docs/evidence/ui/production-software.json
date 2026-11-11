@@ -1,0 +1,213 @@
+{
+  "freeze": {
+    "code_hash": "d7d1509b1c2d5fadf8addcdf94516812bc63bd38c40de8d064bbb28d034ed16e",
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "preserved_dom_ids": 82,
+    "new_dom_ids": [
+      "example-limitations",
+      "example-methods",
+      "example-reproducibility",
+      "scope-summary",
+      "workspace-mode-info",
+      "workspace-start"
+    ],
+    "wheel_sha256": "a1e38e217527173a7836dfbce02cb8d92834f7940cfced7b4ab57d5a8d186fef"
+  },
+  "installed_passive": {
+    "installed_origin": "/private/tmp/rda-ui-production-installed/lib/python3.12/site-packages/research_assistant/__init__.py",
+    "code_hash": "d7d1509b1c2d5fadf8addcdf94516812bc63bd38c40de8d064bbb28d034ed16e",
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "blocked_events": [],
+    "data_directory_created": false,
+    "outputs": [
+      {
+        "command": [
+          "doctor",
+          "--json"
+        ],
+        "output": {
+          "capabilities": {
+            "bioc_parser": "implemented",
+            "budget_ledger": "implemented",
+            "citation_validation": "implemented",
+            "coordinated": "langgraph_parent_current_proof_required",
+            "diagnostics": "available",
+            "evidence_packing": "implemented",
+            "fixed_comparison": "implemented",
+            "langchain_integration": "bounded_agent_implemented",
+            "metadata_collection": "implemented",
+            "personal_feedback": "implemented_unverified_development_only",
+            "preferences": "implemented_explicit_controls",
+            "record_validation": "implemented",
+            "report_retention": "implemented_guarded_owned_artifacts",
+            "search": "implemented",
+            "single_agent": "implemented_current_proof_required",
+            "storage_services": "implemented"
+          },
+          "corpus": {
+            "state": "missing"
+          },
+          "dependencies": {
+            "alembic": "1.20.1",
+            "defusedxml": "0.7.1",
+            "fastapi": "0.162.0",
+            "httpx": "0.28.1",
+            "jinja2": "3.1.6",
+            "langchain": "1.4.7",
+            "langchain-core": "1.7.0",
+            "langchain-ollama": "1.1.0",
+            "langgraph": "1.2.18",
+            "ollama": "0.6.3",
+            "pydantic": "2.14.1",
+            "sqlalchemy": "2.1.6",
+            "tokenizers": "0.23.3",
+            "uvicorn": "0.54.0"
+          },
+          "model": {
+            "compatibility": "not_checked",
+            "configured_tag": "qwen3:4b-instruct-2507-q4_K_M",
+            "runtime_version": null,
+            "state": "not_checked"
+          },
+          "python": {
+            "supported": true,
+            "version": "3.12.14"
+          },
+          "schema_version": 1,
+          "sqlite_version": "3.53.1",
+          "status": "not_ready",
+          "storage": {
+            "schema": "not_checked",
+            "state": "missing"
+          },
+          "version": "0.1.0"
+        }
+      },
+      {
+        "command": [
+          "coordinate",
+          "availability"
+        ],
+        "output": {
+          "enabled": false,
+          "implemented_worker_counts": [
+            1,
+            2,
+            3
+          ],
+          "reason": "coordinate_mode_not_ready",
+          "schema_version": "coordinate-availability-v1",
+          "worker_counts": []
+        }
+      },
+      {
+        "command": [
+          "personal",
+          "preferences",
+          "list"
+        ],
+        "output": {
+          "preferences": [],
+          "storage_present": false
+        }
+      }
+    ]
+  },
+  "browser": {
+    "desktop": {
+      "actionsBottom": 694.443359375,
+      "height": 720,
+      "scrollWidth": 1280,
+      "unlabelledFields": [],
+      "width": 1280
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390
+    },
+    "real_search_results": 10,
+    "real_full_text_filtered_results": 5,
+    "source_inspection_passages": 20,
+    "paper_selection_and_clear": true,
+    "preference_preview": true,
+    "preference_save": false,
+    "public_model_runs": 0,
+    "viewport_zoom_note": "Existing page zoom retained; effective CSS viewports were measured."
+  },
+  "preflight": {
+    "freeze": {
+      "code_hash": "d7d1509b1c2d5fadf8addcdf94516812bc63bd38c40de8d064bbb28d034ed16e",
+      "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+      "preserved_dom_ids": 82,
+      "new_dom_ids": [
+        "example-limitations",
+        "example-methods",
+        "example-reproducibility",
+        "scope-summary",
+        "workspace-mode-info",
+        "workspace-start"
+      ],
+      "wheel_sha256": "a1e38e217527173a7836dfbce02cb8d92834f7940cfced7b4ab57d5a8d186fef"
+    },
+    "single_preflight": {
+      "scope_hash": "f0e6e0e8433c428953e32d2ff2d9364a8b94572cce5c009be179ef05e5c57e8a",
+      "dispatch_authorized": false,
+      "activation_authorized": false,
+      "code_hash": "d7d1509b1c2d5fadf8addcdf94516812bc63bd38c40de8d064bbb28d034ed16e",
+      "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7"
+    },
+    "previous_single_proof": "689e852bc79f24df6664a850953ec283491db83abb237e51aa821ddd29d568d5",
+    "previous_coordinate_proof": "a5334692601465d67ed2402adcc1e21de1ebfee82a8d85b1c10f6e969febbae0",
+    "main_preservation": {
+      "uv.lock": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+      "pyproject.toml": "7ffd586b1a79281bd0f436f80f95df523572c49e338f58419497227f9ca87984",
+      "data/state.sqlite3": "4af4ee64260b11f8d40a6ee234fa9138e7ac797022d70a64343c73f1c2793c0e"
+    }
+  },
+  "software": {
+    "targeted_source_cases": 176,
+    "targeted_installed_cases": 176,
+    "existing_node_ui_cases": 28,
+    "ruff": "passed",
+    "format": "551 files",
+    "mypy": "85 sources",
+    "full_default_suite_rerun": false,
+    "prior_backend_full_suite": "docs/evidence/closure/static-schema-final.md"
+  },
+  "setup_limits": [
+    "Initial console-entry commands were unavailable; the same installed tools passed through uv run python -m.",
+    "The initial installed pytest invocation inherited source pythonpath and is not counted; corrected final run overrides pythonpath to tests/unit and uses the isolated installed origin.",
+    "Passive checker CLI syntax was corrected before success. Cold third-party urllib3 import attempted an IPv6 capability socket; the audit denied and recorded it. Successful application passivity audit primes that locked dependency first; cold zero-socket pass is not claimed."
+  ],
+  "tracked_diff": [
+    "src/research_assistant/static/app.css",
+    "src/research_assistant/static/app.js",
+    "src/research_assistant/templates/index.html"
+  ],
+  "artifacts_sha256": {
+    "experiments/ui-production/20261111-v1/installed.log": "ce2b3271e3d74ab3163da0627db8bba53983c0631429ec6385e6c1ed9e24b992",
+    "experiments/ui-production/20261111-v1/browser-checks.json": "8d1a17f9e868d8cbe02ecbd183b56974d5fe3073b3f7df961449c8e8eb0e1301",
+    "experiments/ui-production/20261111-v1/installed-final.xml": "308671064cc4eae9e4a641a75d11f047404f488830d9b76cb6684dae2394a0b3",
+    "experiments/ui-production/20261111-v1/format.log": "dae974f6ceb0e9020fa20d0db8cfddaebe6d85164923358cd088e9db57b848e7",
+    "experiments/ui-production/20261111-v1/verify_installed_passive.py": "e171d29a490e8ef65a46aac5910ec114a39fe736a3bac16767dc06df0c61851a",
+    "experiments/ui-production/20261111-v1/ui-tests.log": "e6067c5c904a19bc69bfbbca0500ac9c3cc4e4d0c5f64c1283adde831e7245d5",
+    "experiments/ui-production/20261111-v1/installed-corrected.xml": "6891cf1bfb654d526b1c4eb61bec1e04c6a7f709a8c5f949c6015f0edd01e3fe",
+    "experiments/ui-production/20261111-v1/targeted.log": "95100d4e1b3b33aac532c1425f8eb49c62aa74ce3724aa53d292f50958ae9b15",
+    "experiments/ui-production/20261111-v1/mobile-results.png": "03ae9b188e104bebf439b0abce4c4fdb49c8dc2907bdd03c682bc94e80c96817",
+    "experiments/ui-production/20261111-v1/passive-diagnostic.json": "fa70dab3c87afdcea8c3693e87ce61921405d73c0707fc8d75c3b91a6389acf8",
+    "experiments/ui-production/20261111-v1/mypy.log": "9ad320a85ca21c0eff33d60d04b500d1f61878a0511449d431cc57cbc0d0a44d",
+    "experiments/ui-production/20261111-v1/installed-corrected.log": "7855b6f0e17bf2f3fb42692cd131ce668822dd20315001f33ec76ed81853909c",
+    "experiments/ui-production/20261111-v1/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "experiments/ui-production/20261111-v1/desktop-prequalification.png": "3b2b03500314473ed133bf9bea344cff72eac314f87a5382e031bde742e690e2",
+    "experiments/ui-production/20261111-v1/targeted.xml": "791a43bbb0cc257e4171e55fbd69a503696499f8504abdd4970e24fad7a1208a",
+    "experiments/ui-production/20261111-v1/mobile.png": "2e9623a1b181c5350901db57e9bc56510906edac9c533cb8ac3967547432a6df",
+    "experiments/ui-production/20261111-v1/installed.xml": "2f231d5acad4c4e09b5bbcdd6a1d171b0e9085b294a6684bc2c06ed01eea6911",
+    "experiments/ui-production/20261111-v1/preflight.json": "3a23830f2ce2336d8a4f62a062e4ddfdd886f80604ab9fffe5dea18941755f5e",
+    "experiments/ui-production/20261111-v1/installed-final.log": "56882c8ead0d56d1e27f17dbf8775cf6bfab6f050f80faca292a741fc1a97e7b",
+    "experiments/ui-production/20261111-v1/passive-settings.toml": "b00744bfa4410262638c0300d11222b42a48e0b09834d3cc92a6be4617384fed",
+    "experiments/ui-production/20261111-v1/freeze.json": "addc549cb9a3a7f995961def87bd9155275e1aad09c763a7ccffc5f27b8ae125",
+    "experiments/ui-production/20261111-v1/installed-passive.json": "5aae3a2b75c8e9e3b98029d7359d344cb87346364c7e765750d6ebf44f6b3121",
+    "experiments/ui-production/20261111-v1/build.log": "8ee76ff8d8e8b3b1d79ffb9a27aa92a1044e905b6ec3782a370222109ff4f3c2"
+  }
+}

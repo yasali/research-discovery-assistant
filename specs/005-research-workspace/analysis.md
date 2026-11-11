@@ -8,3 +8,9 @@ app link remains the path to those real operations. Keeping preview files outsid
 avoids an unsupported active-proof reuse. No critical/high constitutional inconsistency remains.
 Preference question is optional; green/editorial continuity is the documented default, not claimed
 user approval. Human usability/source/learning acceptance is not inferred from agent checks.
+
+Production extension reviewed before code: UI-011/012/015 map T005/T006; UI-013 maps API-fed
+controls/T006; UI-014 maps T007/T008. T009 is final integrated browser/identity handoff. Existing
+checklist markers still describe the original agent spec review; this additional review does not
+claim human design or source acceptance. No authority/dependency/schema change or constitutional
+exception. Original qualification limits and stop-on-failure gates are binding.

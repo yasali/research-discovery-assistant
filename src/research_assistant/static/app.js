@@ -156,6 +156,7 @@ byId("search-form").addEventListener("submit", async (event) => {
     return;
   }
   const generation = ++viewGeneration;
+  const start = byId("workspace-start"); if (start) start.hidden = true;
   clearPaperSelection(true);
   ++evidenceGeneration;
   byId("evidence").hidden = true;
@@ -239,6 +240,7 @@ byId("corpus").addEventListener("change", () => {
   byId("result-count").textContent = "";
   byId("evidence").hidden = true;
   byId("status").textContent = "Ask a question to search this collection.";
+  const start = byId("workspace-start"); if (start) start.hidden = false;
   describeCollection();
 });
 byId("close-evidence").addEventListener("click", () => {
@@ -498,6 +500,7 @@ byId("compare-button").addEventListener("click", async () => {
     byId("run-status").textContent = `${modeName(request.mode)} is currently unavailable. Choose Fixed comparison to start a new run.`;
     return;
   }
+  const start = byId("workspace-start"); if (start) start.hidden = true;
   clearTimeout(pollTimer);
   const generation = ++runGeneration;
   activeTaskId = null; activeRunMode = request.mode;
@@ -564,4 +567,7 @@ byId("resume-run").addEventListener("click", async () => {
   }
 });
 const savedRun = new URL(window.location.href).searchParams.get("run");
-if (savedRun && savedRun.length <= 256) { activeTaskId = savedRun; refreshRun(); }
+if (savedRun && savedRun.length <= 256) {
+  const start = byId("workspace-start"); if (start) start.hidden = true;
+  activeTaskId = savedRun; refreshRun();
+}
