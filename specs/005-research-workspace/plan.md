@@ -59,3 +59,17 @@ current Single evidence. Then declare/commit exact unchanged source-targeted Coo
 on the new proof, execute once, audit and conditionally publish. No auto-retry or replacement.
 Restart only the8003 isolated preview on frozen code; verify actual browser/API and owner isolation.
 Do not modify8002/main, original proofs or any baseline/expectation to achieve activation.
+
+## Distinct theme / cache consistency revision
+
+First bounded checkpoint: add a failing delivered-asset identity/icon-size contract, then replace
+the accumulated CSS cascade with one blue/white sans-serif system. Reorganize the hero into a
+three-step instruction strip; question panel stays first, optional filters/preferences/details
+remain collapsed. Style all generated paper/report/source/personal classes, compact duplicate
+checkbox copy while preserving full accessible paper names, and retain every API/request ID/value.
+Use native code/SVG icons with explicit width/height; no imagery or new dependency is necessary.
+Content SHA-256 prefixes in all four template asset URLs bind CSS/JS to matching new markup.
+UI test scenarios must include actual search, source inspection, mobile and a reload after earlier
+assets were loaded. No model work until final freeze and committed once-only declarations.
+Repeat current API/Node/static/installed checks, then unchanged Single and source-targeted
+Coordinate1/2 qualification; preserve every historical proof/failure and stop first failed gate.

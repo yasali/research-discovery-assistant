@@ -4,31 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research Discovery Assistant</title>
-  <link rel="stylesheet" href="/static/app.css">
-  <script src="/static/app.js" defer></script>
-  <script src="/static/personal.js" defer></script>
-  <script src="/static/workspace.js" defer></script>
+  <link rel="stylesheet" href="/static/app.css?v=f63e57ed6024">
+  <script src="/static/app.js?v=f2e0adbba59d" defer></script>
+  <script src="/static/personal.js?v=9ae131ed5986" defer></script>
+  <script src="/static/workspace.js?v=42fee8755dab" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#question">Skip to your question</a>
-  <header class="topbar"><a class="brand" href="/"><span class="mark">R</span><span>Research Discovery<span class="brand-sub">Your local evidence library</span></span></a><span class="local">● Local workspace</span></header>
+  <header class="topbar"><a class="brand" href="/"><span class="mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 26 26" fill="none"><rect x="5" y="3" width="15" height="19" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M9 8h7M9 12h7M9 16h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span>Research Discovery<span class="brand-sub">Your research workspace</span></span></a><span class="local">Local library</span></header>
   <main>
-    <section class="intro"><p class="eyebrow">DISCOVER · INSPECT · UNDERSTAND</p><h1>Explore the evidence.</h1><p class="lede">Start with a question. Keep the sources and the gaps in view.</p></section>
+    <section class="intro"><div><p class="eyebrow">RESEARCH, MADE CLEAR</p><h1>From question to evidence.</h1><p class="lede">Find papers, compare what they say, and see where the evidence ends.</p></div><ol class="workflow-guide" aria-label="How to use this workspace"><li><span>1</span><div><strong>Ask</strong><small>Start with a question</small></div></li><li><span>2</span><div><strong>Find</strong><small>Choose relevant papers</small></div></li><li><span>3</span><div><strong>Compare</strong><small>Check the sources</small></div></li></ol></section>
     <div class="workspace">
-      <aside class="controls"><h2>Your research question</h2><form id="search-form">
-        <label for="question">What would you like to explore?</label><textarea id="question" maxlength="2000" rows="3" required placeholder="How do these studies evaluate machine-learning reproducibility?"></textarea>
-        <label for="corpus">Collection</label><select id="corpus" required><option value="">Loading collections…</option></select>
+      <aside class="controls"><h2>What are you researching?</h2><form id="search-form">
+        <label for="question">Your question</label><textarea id="question" maxlength="2000" rows="3" required placeholder="e.g. How do these studies test whether their results are reproducible?"></textarea>
+        <label for="corpus">Search within</label><select id="corpus" required><option value="">Loading collections…</option></select>
         <p id="collection-info" class="hint"></p>
-        <div class="mode-row"><div class="mode-choice"><label for="mode">Comparison mode</label><select id="mode" aria-describedby="mode-info"><option value="fixed" selected>Fixed comparison</option><option id="single-option" value="single" disabled>Single agent · unavailable</option><option id="coordinate-option" value="coordinate" disabled>Coordinate · unavailable</option></select></div>
-        <div id="worker-controls" hidden><label for="worker-count">Evidence workers</label><select id="worker-count"><option value="1">1 · overview</option><option value="2" selected>2 · methods and results</option><option value="3">3 · methods, results and limitations</option></select><p class="hint">Workers share one task allowance. Shared sources count once; coverage may be partial.</p></div></div>
-        <p id="workspace-mode-info" class="hint">A fixed search plan compares up to five papers.</p>
-        <details class="scope-filters"><summary>Filters <span id="scope-summary">Any year · All sources</span></summary><div class="years"><div><label for="year-from">From year</label><input id="year-from" type="number" min="1000" max="9999" placeholder="Any"></div><div><label for="year-to">To year</label><input id="year-to" type="number" min="1000" max="9999" placeholder="Any"></div></div>
-        <label class="check"><input id="full-text" type="checkbox"> Stored full text only</label></details>
+        <div class="mode-row"><div class="mode-choice"><label for="mode">How to compare</label><select id="mode" aria-describedby="mode-info"><option value="fixed" selected>Guided comparison · recommended</option><option id="single-option" value="single" disabled>Research assistant · unavailable</option><option id="coordinate-option" value="coordinate" disabled>Research team · unavailable</option></select></div>
+        <div id="worker-controls" hidden><label for="worker-count">Team size</label><select id="worker-count"><option value="1">1 assistant</option><option value="2" selected>2 assistants</option><option value="3">3 · unavailable</option></select><p class="hint">Workers share one task allowance. Shared sources count once; coverage may be partial.</p></div></div>
+        <p id="workspace-mode-info" class="hint">Start with a guided comparison of up to five papers.</p>
+        <details class="scope-filters"><summary>Refine your search <span id="scope-summary">Any year · All sources</span></summary><div class="years"><div><label for="year-from">From year</label><input id="year-from" type="number" min="1000" max="9999" placeholder="Any"></div><div><label for="year-to">To year</label><input id="year-to" type="number" min="1000" max="9999" placeholder="Any"></div></div>
+        <label class="check"><input id="full-text" type="checkbox"> Only papers with full text in the library</label></details>
         <div class="workspace-actions"><button class="primary" id="search-button" type="submit">Find papers <span aria-hidden="true">→</span></button>
         <button class="secondary compare-button" id="compare-button" type="button">Compare evidence</button></div>
         <p id="selection-info" class="hint" role="status" aria-live="polite">Select up to five search results, or compare the top keyword matches.</p>
         <button class="secondary" id="clear-selection" type="button" disabled>Clear paper selection</button>
-        <details class="mode-details"><summary>Mode details &amp; limits</summary><p id="mode-info" class="hint" role="status">Fixed comparison is available. Checking single-agent availability…</p>
+        <details class="mode-details"><summary>How comparison works</summary><p id="mode-info" class="hint" role="status">Fixed comparison is available. Checking single-agent availability…</p>
         <p class="hint">Comparisons use your local model and evidence from this frozen collection. Fixed mode uses up to five papers; single mode chooses approved searches and reads.</p></details>
       </form>
       <details id="personal-controls" class="personal-panel">
@@ -53,7 +53,7 @@
         <label class="check"><input id="override-presentation" type="checkbox"> Use this presentation instead of a saved default</label>
         <div class="personal-actions"><button id="personal-preview" class="secondary" type="button">Preview selected defaults</button><button id="personal-run" class="primary" type="button" disabled>Run this preview</button></div>
         <div id="personal-preview-values" class="personal-preview" hidden></div><p id="personal-status" class="hint" role="status" aria-live="polite"></p>
-      </details><div class="note"><strong>Availability is part of the answer.</strong><p>Metadata, abstracts and full text are labelled separately. Inspecting one passage does not mean the entire paper has been reviewed.</p></div></aside>
+      </details><div class="note"><strong>Know what you’re reading.</strong><p>Paper details, abstracts, and full text are different sources. Reading a passage does not mean the whole paper has been reviewed.</p></div></aside>
       <section class="results" aria-labelledby="results-heading">
         <section id="comparison" class="comparison" hidden aria-labelledby="comparison-title">
           <div class="results-top"><h2 id="comparison-title">Evidence comparison</h2><span id="run-badge" class="badge"></span></div>
@@ -79,20 +79,20 @@
             </details>
           </section>
         </section>
-        <div class="results-top"><h2 id="results-heading">Reading list</h2><span id="result-count" class="hint"></span></div><p id="status" role="status" aria-live="polite">Choose a collection and ask a question to begin.</p><div id="workspace-start" class="workspace-start">
-          <div class="book-symbol" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M32 17c-7-5-15-5-23-2v34c8-3 16-3 23 2 7-5 15-5 23-2V15c-8-3-16-3-23 2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M32 18v32M16 23c4-1 7 0 10 1M16 30c4-1 7 0 10 1M38 24c3-1 6-2 10-1M38 31c3-1 6-2 10-1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
-          <p class="eyebrow">A GOOD QUESTION IS A START</p><h3>Your reading list starts here.</h3><p>Find relevant papers, inspect what is available,<br>then compare the evidence they actually provide.</p>
-          <div class="question-suggestions"><p>Try a question from this collection</p>
+        <div class="results-top"><h2 id="results-heading">Research papers</h2><span id="result-count" class="hint"></span></div><p id="status" role="status" aria-live="polite">Search your library to find papers for your question.</p><div id="workspace-start" class="workspace-start">
+          <div class="empty-search-icon" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="8" y="5" width="21" height="27" rx="4" stroke="currentColor" stroke-width="1.6"/><path d="M13 12h11M13 17h7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="26" cy="26" r="7" fill="white" stroke="currentColor" stroke-width="1.6"/><path d="m31 31 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <h3>A clear answer starts with good sources.</h3><p>Ask a question on the left, then choose <strong>Find papers</strong>.<br>Select the papers you want to compare.</p>
+          <div class="question-suggestions"><p>Or start with one of these questions</p>
             <button id="example-reproducibility" class="question-suggestion" type="button"><span><strong>Reproducibility</strong><span>How do these studies evaluate it?</span></span><span aria-hidden="true">↗</span></button>
             <button id="example-methods" class="question-suggestion" type="button"><span><strong>Evaluation methods</strong><span>How are training and testing data separated?</span></span><span aria-hidden="true">↗</span></button>
             <button id="example-limitations" class="question-suggestion" type="button"><span><strong>Reported limitations</strong><span>Where are the gaps in the evidence?</span></span><span aria-hidden="true">↗</span></button>
           </div>
-          <div class="source-key"><strong>Know what supports an answer.</strong><div class="badge-row"><span class="badge">Metadata</span><span class="badge abstract">Abstract</span><span class="badge full_text">Stored full text</span></div><p>Availability is separate from passages actually read. Development snapshots require relevance and source review.</p></div>
+          <div class="source-key"><strong>Every source is labelled</strong><div class="badge-row"><span class="badge">Metadata</span><span class="badge abstract">Abstract</span><span class="badge full_text">Stored full text</span></div><p>These labels show what is available. Each comparison identifies the passages actually used and any gaps.</p></div>
         </div><div id="papers"></div>
       </section>
     </div>
     <section id="evidence" class="evidence" hidden aria-labelledby="evidence-title"><div class="results-top"><h2 id="evidence-title">Source evidence</h2><button id="close-evidence" class="secondary" type="button">Close</button></div><p id="evidence-status" role="status"></p><div id="passages"></div></section>
-    <footer>Frozen local collections · Development snapshots require relevance and source review</footer>
+    <footer>Your local research library · Always review the sources behind an answer</footer>
   </main>
 </body>
 </html>

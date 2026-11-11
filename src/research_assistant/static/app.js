@@ -45,7 +45,7 @@ async function loadModes() {
     const data = await jsonRequest("/api/modes");
     singleEnabled = data.single?.enabled === true;
     byId("single-option").disabled = !singleEnabled;
-    byId("single-option").textContent = singleEnabled ? "Single agent" : "Single agent · unavailable";
+    byId("single-option").textContent = singleEnabled ? "Research assistant" : "Research assistant · unavailable";
     byId("mode-info").textContent = singleEnabled
       ? "Choose a fixed comparison or let a single agent choose approved searches and reads."
       : "Single agent is unavailable while its model execution checks remain unresolved. Saved runs can still be inspected. Fixed comparison remains available.";
@@ -67,7 +67,7 @@ async function loadModes() {
     byId("worker-count").value = String(coordinateWorkerCounts.includes(2) ? 2 : coordinateWorkerCounts[0]);
   }
   byId("coordinate-option").disabled = !coordinateEnabled;
-  byId("coordinate-option").textContent = coordinateEnabled ? "Coordinate" : "Coordinate · unavailable";
+  byId("coordinate-option").textContent = coordinateEnabled ? "Research team" : "Research team · unavailable";
   byId("mode-info").textContent += coordinateEnabled
     ? ` Coordinate supports ${coordinateWorkerCounts.join(" or ")} evidence workers within one task allowance.`
     : " Coordinate is unavailable until its execution checks pass. Saved runs remain inspectable.";
@@ -125,14 +125,15 @@ function showPaper(hit, corpusId = byId("corpus").value, selectable = false) {
   const availability = { stored: "Full text stored", unavailable: "Full text unavailable", unusable: "Full text unusable" };
   badges.append(element("span", availability[paper.full_text_status], `badge ${paper.full_text_status === "stored" ? "full_text" : ""}`));
   card.append(badges, element("p", hit.reason, "reason"));
-  const button = element("button", "Inspect evidence", "secondary");
+  const button = element("button", "Read sources", "secondary");
   button.type = "button";
   button.addEventListener("click", () => showEvidence(paper, corpusId));
   card.append(button);
   if (selectable) {
     const label = element("label", undefined, "check");
     const checkbox = element("input"); checkbox.type = "checkbox";
-    label.append(checkbox, element("span", `Select ${paper.title} for comparison`));
+    checkbox.setAttribute("aria-label", `Select ${paper.title} for comparison`);
+    label.append(checkbox, element("span", "Use in comparison"));
     paperSelectionControls.set(paper.paper_id, checkbox);
     checkbox.addEventListener("change", () => {
       if (!runBusy && byId("mode").value === "fixed" && corpusId === byId("corpus").value

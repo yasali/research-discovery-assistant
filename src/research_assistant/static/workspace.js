@@ -17,9 +17,9 @@
   }
   const describeMode = () => {
     const descriptions = {
-      fixed: "A fixed search plan compares up to five papers.",
-      single: "One agent chooses approved searches and reads within a task allowance.",
-      coordinate: "Workers share one task allowance; coverage may be partial. Shared sources count once."
+      fixed: "Start with a guided comparison of up to five papers.",
+      single: "An assistant chooses which papers and passages to read.",
+      coordinate: "Team results can have gaps. Shared sources count once."
     };
     field("workspace-mode-info").textContent = descriptions[field("mode").value];
   };

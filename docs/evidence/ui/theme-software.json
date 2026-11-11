@@ -1,0 +1,183 @@
+{
+  "freeze": {
+    "code_hash": "c19666d5da4c2204355901817af21d5a7707c7ce9abda2e0208a57eea6449702",
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "wheel_sha256": "9c3c3512abe2c3b113ff1c37b695dfe96a8cc0301267a1faac6bcc15d4970b23"
+  },
+  "source_cases": 178,
+  "installed_cases": 178,
+  "node_ui_cases": 28,
+  "regression_cases_included": 2,
+  "regressions_before": "2 failed",
+  "regressions_after": "2 passed",
+  "ruff": "passed",
+  "format": "554 files",
+  "mypy": "85 sources",
+  "browser": {
+    "desktop": {
+      "actionsBottom": 712.548828125,
+      "assetUrls": [
+        "/static/app.css?v=f63e57ed6024",
+        "/static/app.js?v=f2e0adbba59d",
+        "/static/personal.js?v=9ae131ed5986",
+        "/static/workspace.js?v=42fee8755dab"
+      ],
+      "height": 720,
+      "iconSizes": [
+        {
+          "height": 25.99609375,
+          "width": 25.99609375
+        },
+        {
+          "height": 40,
+          "width": 40
+        }
+      ],
+      "scrollWidth": 1280,
+      "width": 1280
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390
+    },
+    "actual_search_results": 10,
+    "empty_state_hidden_after_search": true,
+    "actual_source_passages": 20,
+    "preference_preview": true,
+    "selection_and_clear": true,
+    "intrinsic_icons_bounded": true,
+    "normal_reload_used_versioned_assets": true,
+    "public_model_calls": 0,
+    "preference_writes": 0,
+    "viewport_reset": true
+  },
+  "installed_passivity": {
+    "installed_origin": "/private/tmp/rda-ui-theme-installed/lib/python3.12/site-packages/research_assistant/__init__.py",
+    "code_hash": "c19666d5da4c2204355901817af21d5a7707c7ce9abda2e0208a57eea6449702",
+    "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+    "blocked_events": [],
+    "data_directory_created": false,
+    "outputs": [
+      {
+        "command": [
+          "doctor",
+          "--json"
+        ],
+        "output": {
+          "capabilities": {
+            "bioc_parser": "implemented",
+            "budget_ledger": "implemented",
+            "citation_validation": "implemented",
+            "coordinated": "langgraph_parent_current_proof_required",
+            "diagnostics": "available",
+            "evidence_packing": "implemented",
+            "fixed_comparison": "implemented",
+            "langchain_integration": "bounded_agent_implemented",
+            "metadata_collection": "implemented",
+            "personal_feedback": "implemented_unverified_development_only",
+            "preferences": "implemented_explicit_controls",
+            "record_validation": "implemented",
+            "report_retention": "implemented_guarded_owned_artifacts",
+            "search": "implemented",
+            "single_agent": "implemented_current_proof_required",
+            "storage_services": "implemented"
+          },
+          "corpus": {
+            "state": "missing"
+          },
+          "dependencies": {
+            "alembic": "1.20.1",
+            "defusedxml": "0.7.1",
+            "fastapi": "0.162.0",
+            "httpx": "0.28.1",
+            "jinja2": "3.1.6",
+            "langchain": "1.4.7",
+            "langchain-core": "1.7.0",
+            "langchain-ollama": "1.1.0",
+            "langgraph": "1.2.18",
+            "ollama": "0.6.3",
+            "pydantic": "2.14.1",
+            "sqlalchemy": "2.1.6",
+            "tokenizers": "0.23.3",
+            "uvicorn": "0.54.0"
+          },
+          "model": {
+            "compatibility": "not_checked",
+            "configured_tag": "qwen3:4b-instruct-2507-q4_K_M",
+            "runtime_version": null,
+            "state": "not_checked"
+          },
+          "python": {
+            "supported": true,
+            "version": "3.12.14"
+          },
+          "schema_version": 1,
+          "sqlite_version": "3.53.1",
+          "status": "not_ready",
+          "storage": {
+            "schema": "not_checked",
+            "state": "missing"
+          },
+          "version": "0.1.0"
+        }
+      },
+      {
+        "command": [
+          "coordinate",
+          "availability"
+        ],
+        "output": {
+          "enabled": false,
+          "implemented_worker_counts": [
+            1,
+            2,
+            3
+          ],
+          "reason": "coordinate_mode_not_ready",
+          "schema_version": "coordinate-availability-v1",
+          "worker_counts": []
+        }
+      },
+      {
+        "command": [
+          "personal",
+          "preferences",
+          "list"
+        ],
+        "output": {
+          "preferences": [],
+          "storage_present": false
+        }
+      }
+    ]
+  },
+  "passivity_scope": "Locked third-party urllib3 capability import is primed before application socket/process/SQLite/mkdir audit, as in the preceding checkpoint; cold zero-socket third-party imports are not claimed.",
+  "full_default_suite_rerun": false,
+  "old_full_backend_evidence": "docs/evidence/closure/static-schema-final.md",
+  "scope_hash": "c774ff6aecccc20bdd1a01dcb3db0401a059e122706c75234a24aec47801188c",
+  "artifacts_sha256": {
+    "experiments/ui-theme/20261111-v1/browser-checks.json": "b486f3a2ab82d57b6fdb34078c58d7db25d49e3841f8e73fc30be6c5b629b2b7",
+    "experiments/ui-theme/20261111-v1/mobile-initial.png": "8646bad4defa0e92b53532ef15f4c8426e875cc178631ef26f4f30be1cf6579d",
+    "experiments/ui-theme/20261111-v1/format.log": "e7d7b93e17b0fd7179f1e099120c25fb1bd8a3437d0a04ddaae4c7b34afff4a7",
+    "experiments/ui-theme/20261111-v1/desktop-results.png": "1d62aa453e002ea746432a19724d8b15228c7e311484228a7edeaecc9dae0da6",
+    "experiments/ui-theme/20261111-v1/verify_installed_passive.py": "e171d29a490e8ef65a46aac5910ec114a39fe736a3bac16767dc06df0c61851a",
+    "experiments/ui-theme/20261111-v1/ui-tests.log": "996efb1379bd11cdcd35a3c466654f0f4efd7034e18abaa15c2c1fb49caef65d",
+    "experiments/ui-theme/20261111-v1/source-tests.log": "b17ef45ddc81159fbcbf573630121ab34d7ef906923ad4f63f3a342c61ed2aa3",
+    "experiments/ui-theme/20261111-v1/mobile-results.png": "858cbf48ec0844455d3c6eed1624de24b423ad76553d41cb3363478d204ca218",
+    "experiments/ui-theme/20261111-v1/desktop-initial.png": "41f8bffe9938c963b411c9e0e34576bd87ba3c32082f3f1a3ba154fef51b9cc7",
+    "experiments/ui-theme/20261111-v1/source-panel.png": "9bdadf5cd6cea94b0039de40e1c7fe25d991ff0e44a6714e675ed2c3d483eef2",
+    "experiments/ui-theme/20261111-v1/regression-after.log": "cd1b9f16b1054b9ce79591aa6b83e2c61a55c24b440c16589366dfb8f9027bb4",
+    "experiments/ui-theme/20261111-v1/installed-tests.log": "efc07d2171e410d9322e7c558802a6672d15df36f33efbea04f36e32f9ba3343",
+    "experiments/ui-theme/20261111-v1/mypy.log": "9ad320a85ca21c0eff33d60d04b500d1f61878a0511449d431cc57cbc0d0a44d",
+    "experiments/ui-theme/20261111-v1/ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "experiments/ui-theme/20261111-v1/regression-before.log": "63abd8011a2c561c7becb97e8d119bf2b4a1b19838a3a7cea7b83ff98cf3feb0",
+    "experiments/ui-theme/20261111-v1/installed.xml": "c22cf2169feea15f1b2abad0e1941be4fc732c9f8dbc39adf68b20998b40171f",
+    "experiments/ui-theme/20261111-v1/source.xml": "4c400da3336bcaf338d8fae81d0c7a0fe451cfe2d1586988d385a8419a004b15",
+    "experiments/ui-theme/20261111-v1/preflight.json": "d41b2259b8a127a44d60773147f3f8d0271af24f5846b533e7868ba83545aece",
+    "experiments/ui-theme/20261111-v1/passive-settings.toml": "27233bfea63d53bacc360db4cb10fe9642f33b18cdcf49f0064a1d18b07769af",
+    "experiments/ui-theme/20261111-v1/freeze.json": "702643fe6f9792b7c9337cca6bad0d46790b28f2ef5df9b58cb2f5c5ad6772a0",
+    "experiments/ui-theme/20261111-v1/installed-passive.json": "cba79f715534327d24d7f161816f6bfcfa115427c94c90c613e67f7401c24000",
+    "experiments/ui-theme/20261111-v1/build.log": "97395e5678096d477cc0623e9f88c9a1ca8fd4c29233a82eec7cedf43fa6beea"
+  }
+}

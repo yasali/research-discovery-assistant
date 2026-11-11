@@ -85,3 +85,16 @@ Production acceptance: actual desktop/mobile browser searches and evidence inspe
 existing UI/API tests pass, fresh actual qualification activates only proven counts, and the final
 8003 app contains the integrated layout with no preview-only action interception. Human/scientific/
 held-out/fair-comparison/release acceptance remains separate. No new provider/model or acquisition.
+
+## Distinct theme and plain-language revision — user instruction11 November2026
+
+The user rejected the reused green/editorial appearance, supplied screenshots with oversized SVG
+and unstyled suggestions, and asked for an easy-to-understand interface. Replace the visual system
+with a distinct blue/white sans-serif research workspace. UI-016: question→find papers→compare
+evidence is visible in plain language; hide optional details behind disclosures. UI-017: coherent
+styles cover initial, results, evidence and report/personal screens on desktop/mobile, with clear
+source levels and gaps. UI-018: each packaged stylesheet/script URL carries its own current content
+identity so a new template cannot reuse an older browser-cached asset. Every inline icon has bounded
+intrinsic dimensions, including without CSS. UI-019: keep exact native mode/request values and
+all original controls; make choices understandable through friendly labels and short descriptions.
+Preserve historical evidence and requalify the final package under unchanged actual gates.

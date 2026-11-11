@@ -14,3 +14,9 @@ controls/T006; UI-014 maps T007/T008. T009 is final integrated browser/identity 
 checklist markers still describe the original agent spec review; this additional review does not
 claim human design or source acceptance. No authority/dependency/schema change or constitutional
 exception. Original qualification limits and stop-on-failure gates are binding.
+
+Revision reviewed before implementation: UI-016/017/019 map T010/T011; UI-018 maps the new
+delivered-asset regression contract and cache-versioned HTML. Source labels/gaps and original
+mode values remain authoritative. No research acceptance criterion, model, budget, dependency
+or source asset changes. User explicitly replaced the green/editorial default; no further theme
+approval is required. This revision supersedes only presentation assumptions, not prior evidence.
