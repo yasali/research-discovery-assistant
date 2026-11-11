@@ -135,6 +135,12 @@ The main checkout's earlier Single proof remains unchanged. This isolated checko
 [final-source Single qualification and activation](docs/evidence/closure/final-single.md), available
 at http://127.0.0.1:8003/. All prior failed outcomes and charges remain preserved.
 
+A [compact workspace preview](docs/ui/research-workspace-preview/index.html) is available separately
+at http://127.0.0.1:8004/. It demonstrates question/mode/actions, expandable filters and example
+prompts without research or saved data. [Desktop/mobile evidence](docs/evidence/ui/workspace-preview.md)
+records this UI checkpoint. The packaged app and its qualification remain unchanged; production
+promotion requires a separate source-changing verification/qualification checkpoint.
+
 [Feature register](docs/feature-register.md), [roadmap](docs/implementation-roadmap.md),
 [architecture](docs/architecture.md), [personal learning](docs/learning/personal.md) and
 [Coordinate learning](docs/learning/coordinate.md) distinguish engineering from human learning and

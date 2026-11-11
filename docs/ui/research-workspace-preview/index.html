@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Research workspace · Layout preview</title>
+  <link rel="stylesheet" href="workspace.css">
+  <script src="workspace.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#question">Skip to your question</a>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">R</span><span>Research Discovery<span class="brand-sub">Your local evidence library</span></span></a>
+    <div class="topbar-actions"><span class="preview-tag">Layout preview</span><a class="app-link" href="http://127.0.0.1:8003/">Open working app <span aria-hidden="true">↗</span></a></div>
+  </header>
+  <main>
+    <section class="page-heading" aria-labelledby="page-title">
+      <div><p class="eyebrow">DISCOVER · INSPECT · UNDERSTAND</p><h1 id="page-title">Explore the evidence.</h1><p class="lede">Start with a question. Keep the sources and the gaps in view.</p></div>
+      <div class="collection-stamp"><span class="status-dot" aria-hidden="true"></span><div><strong>Frozen local collection</strong><span>Development snapshot · 26 Oct 2026</span></div></div>
+    </section>
+    <div class="workspace">
+      <aside class="question-column" aria-label="Research controls">
+        <section class="question-panel panel" aria-labelledby="question-title">
+          <div class="panel-heading"><h2 id="question-title">Your research question</h2><span class="step-marker" aria-hidden="true">01</span></div>
+          <form id="question-form" novalidate>
+            <label for="question">What would you like to explore?</label>
+            <textarea id="question" maxlength="2000" rows="3" placeholder="How do these studies evaluate machine-learning reproducibility?" required aria-describedby="form-error"></textarea>
+            <label for="collection">Collection</label>
+            <select id="collection"><option>ML reproducibility &amp; evaluation</option></select>
+            <p class="collection-count">50 papers <span>·</span> 42 abstracts <span>·</span> 5 full texts</p>
+            <div class="mode-row">
+              <div><label for="mode">Comparison mode</label><select id="mode" aria-describedby="mode-description"><option value="fixed">Fixed comparison</option><option value="single">Single agent</option><option value="coordinate">Coordinate</option></select></div>
+              <div id="worker-controls" hidden><label for="workers">Evidence workers</label><select id="workers"><option value="1">1 · overview</option><option value="2" selected>2 · methods / results</option><option value="3" disabled>3 · unavailable</option></select></div>
+            </div>
+            <p id="mode-description" class="mode-description">A fixed search plan compares up to five papers.</p>
+            <details class="filters" id="filters">
+              <summary><span>Filters</span><span id="filter-summary">Any year · All sources</span></summary>
+              <div class="filter-fields"><div class="date-row"><div><label for="year-from">From year</label><input id="year-from" type="number" min="1000" max="9999" placeholder="Any" inputmode="numeric"></div><div><label for="year-to">To year</label><input id="year-to" type="number" min="1000" max="9999" placeholder="Any" inputmode="numeric"></div></div><label class="checkbox"><input id="full-text" type="checkbox"><span>Stored full text only</span></label></div>
+            </details>
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+            <div class="form-actions"><button class="button primary" type="submit">Find papers <span aria-hidden="true">→</span></button><button class="button secondary" type="button" id="compare">Compare evidence</button></div>
+            <p class="preview-caption">Preview only · no research runs or saved values</p>
+          </form>
+        </section>
+        <a class="preference-link" href="http://127.0.0.1:8003/#personal-controls"><span><strong>Saved preferences</strong><span>Manage exact defaults in the working app</span></span><span aria-hidden="true">↗</span></a>
+      </aside>
+      <section class="reading-panel panel" aria-labelledby="reading-title">
+        <div class="reading-heading"><div><span class="eyebrow">YOUR WORKSPACE</span><h2 id="reading-title">Reading list</h2></div><span class="count-label">No papers yet</span></div>
+        <div id="empty-state" class="empty-state">
+          <div class="book-symbol" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M32 17c-7-5-15-5-23-2v34c8-3 16-3 23 2 7-5 15-5 23-2V15c-8-3-16-3-23 2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M32 18v32M16 23c4-1 7 0 10 1M16 30c4-1 7 0 10 1M38 24c3-1 6-2 10-1M38 31c3-1 6-2 10-1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+          <p class="empty-eyebrow">A GOOD QUESTION IS A START</p>
+          <h3>Your reading list starts here.</h3><p class="empty-copy">Find relevant papers, inspect what is available,<br class="desktop-break"> then compare the evidence they actually provide.</p>
+          <div class="suggestions"><p>Try a question from this collection</p>
+            <button type="button" class="suggestion" data-question="How do these studies evaluate machine-learning reproducibility?"><span><strong>Reproducibility</strong><span>How do these studies evaluate it?</span></span><span aria-hidden="true">↗</span></button>
+            <button type="button" class="suggestion" data-question="How do these studies separate training data from testing data?"><span><strong>Evaluation methods</strong><span>How are training and testing data separated?</span></span><span aria-hidden="true">↗</span></button>
+            <button type="button" class="suggestion" data-question="What limitations do these studies report about their evaluation?"><span><strong>Reported limitations</strong><span>Where are the gaps in the evidence?</span></span><span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+        <section id="action-preview" class="action-preview" hidden aria-labelledby="preview-title" aria-live="polite">
+          <span class="preview-tag">Layout preview</span><h3 id="preview-title" tabindex="-1">Your prepared search</h3><p id="preview-question" class="preview-question"></p><dl id="preview-values"></dl><p class="preview-notice">This is a preview of the controls. No papers were searched, no model was called, and nothing was saved.</p><a class="button primary open-app" href="http://127.0.0.1:8003/">Research in the working app <span aria-hidden="true">↗</span></a><button type="button" class="text-button" id="back-to-suggestions">Back to suggestions</button>
+        </section>
+        <footer class="evidence-key"><p>Know what supports an answer.</p><div class="source-labels"><span class="source-label">Metadata</span><span class="source-label abstract">Abstract</span><span class="source-label full-text">Stored full text</span></div><p>Availability is separate from passages actually read. This collection still requires relevance and source review.</p></footer>
+      </section>
+    </div>
+    <p class="page-note">Local collection, bounded research. This preview changes no research settings or qualification records.</p>
+  </main>
+</body>
+</html>

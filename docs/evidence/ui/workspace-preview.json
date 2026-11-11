@@ -1,0 +1,101 @@
+{
+  "date": "2026-11-11",
+  "package_hash": "0212db0f7081c3605b3f88db1308c3986dadc3b67498f8c716aed5b56986bb27",
+  "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+  "proof_bytes_match_unchanged_identities": [
+    "data/qualifications/public-single/689e852bc79f24df6664a850953ec283491db83abb237e51aa821ddd29d568d5.json",
+    "data/qualifications/public-coordinate/a5334692601465d67ed2402adcc1e21de1ebfee82a8d85b1c10f6e969febbae0.json"
+  ],
+  "passive_api": {
+    "/api/modes": {
+      "default": "fixed",
+      "fixed": {
+        "enabled": true
+      },
+      "single": {
+        "enabled": true
+      }
+    },
+    "/api/coordinate/availability": {
+      "schema_version": "coordinate-availability-v1",
+      "enabled": true,
+      "reason": null,
+      "worker_counts": [
+        1,
+        2
+      ],
+      "implemented_worker_counts": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "preview_assets": {
+    "docs/ui/research-workspace-preview/index.html": "153b5319e80bc33c4dbdfbb3dcc1557d8a54e63e5e3f68d84e335d0da5894c42",
+    "docs/ui/research-workspace-preview/workspace.css": "b3ea3e118f2d34ce1ab97ae1f0573a424bbf3201509f31f4dd56f1e10a6faa78",
+    "docs/ui/research-workspace-preview/workspace.js": "15cec26073029901aeff5b18d9e9ee2e3130dc32b025b6a8e51bebe5f48bda65"
+  },
+  "preview_network_client": false,
+  "preview_persistence": false,
+  "research_or_model_calls": 0,
+  "verification_note": "Initial Python loopback read was sandbox-denied; passive GETs were collected with curl and validated here.",
+  "browser": {
+    "desktop": {
+      "controls": [
+        {
+          "bottom": 373.6953125,
+          "name": "question",
+          "top": 283.6953125
+        },
+        {
+          "bottom": 551.6953125,
+          "name": "mode",
+          "top": 507.6953125
+        },
+        {
+          "bottom": 692.6953125,
+          "name": "form-actions",
+          "top": 648.6953125
+        }
+      ],
+      "height": 720,
+      "scrollWidth": 1280,
+      "unlabelledFields": [],
+      "width": 1280
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390
+    },
+    "checks": {
+      "initial_fixed": true,
+      "empty_question_error_and_focus": true,
+      "example_fills_question_only": true,
+      "single_mode_description": true,
+      "coordinate_one_and_two_choices": true,
+      "third_worker_disabled": true,
+      "invalid_date_range_blocked": true,
+      "filter_values_retained_after_collapse": true,
+      "keyboard_disclosure_enter": true,
+      "coordinate_comparison_summary": true,
+      "keyword_search_summary_separate_from_mode": true,
+      "mobile_coordinate_summary": true,
+      "refresh_resets_draft": true,
+      "viewport_reset": true
+    },
+    "research_submissions": 0,
+    "preference_writes": 0
+  },
+  "local_artifacts_sha256": {
+    "experiments/ui-workspace/20261111-v1/browser-checks.json": "cd55e59b5c0367856bb8d46d5d9bd90d80588a32b48013fbbd04eee663c45d99",
+    "experiments/ui-workspace/20261111-v1/comparison-preview.png": "64a097adeeebdaeef163f4973fd22dbcf43c77c998d54bacca65d0a1dedf8a22",
+    "experiments/ui-workspace/20261111-v1/coordinate-availability.json": "03a6cf5335ff3fe45e8780571e75fc4902fdda6f785c0afba4e34eada03cdad0",
+    "experiments/ui-workspace/20261111-v1/desktop.png": "71efe5cfc202eeefb5b8a77764312e97135148a14c81ddbf98f1f0a0b971dad1",
+    "experiments/ui-workspace/20261111-v1/mobile-comparison.png": "89a63ec5b2f12e04dcef3c498c6c8268fb61a7fe2dcb82820a0f6fc22b51bee3",
+    "experiments/ui-workspace/20261111-v1/mobile.png": "cc7e7a2ac945a8fbdfa788863a28e1cc5659c3489f0869fb4760d21e5a9e0694",
+    "experiments/ui-workspace/20261111-v1/modes.json": "3fceee45bfe9e726402daf9e82b4620bdd1761e82d228dc0ca47c5241e14b033",
+    "experiments/ui-workspace/20261111-v1/preservation.json": "dbb4d88d9b8e48970c6b1c9da919666e042b34e4896aece46b39d2ad7fae093a"
+  }
+}

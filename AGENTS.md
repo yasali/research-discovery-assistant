@@ -1,14 +1,16 @@
 # Research Discovery Assistant
 
 Use the project guide, `.specify/memory/constitution.md` and active feature
-`specs/004-remember-improve/`. Explicit user instructions take precedence.
+`specs/005-research-workspace/`. Explicit user instructions take precedence.
 
-- The user instructed completion of the whole guide on 8 November 2026 and continued on
-  9 November. Main preview retains genuine Investigate qualification/activation (T113/T114).
-  Coordinate software checkpoint T007 is verified (2705 default-suite nodes plus installed-wheel checks).
-  Continue Remember/Improve engineering in this isolated checkout; preserve the working main preview.
-  Coordinate actual qualification remains open and waits for final package freeze; no stale proof is current.
-  Scientific/source/learning, held-out and release acceptance remain separate.
+- Backend engineering was completed in beaf23f on10 November2026. This isolated checkout has
+  current Single and Coordinate1/2-worker qualification on frozen package0212db0f…; main remains
+  preserved. Current software evidence records2930 default/255 installed/28 UI cases with its limits.
+  The user's11 November continuation begins UI work. The first005 checkpoint is an explicit
+  standalone preview outside the package, preserving working agent availability. Production UI
+  promotion changes the package fingerprint and requires a separately bounded verification and
+  fresh actual qualification; never weaken identity gates or reuse a stale proof. Scientific/source/
+  learning, held-out, fair comparison, count3 qualification and release remain separate.
 
 - The user explicitly approved moving engineering to Investigate on 27 October 2026.
   Keep Discover supported as the default fixed mode, with its scientific/source/learning gates

@@ -12,6 +12,7 @@ implying human/scientific/held-out or release acceptance.
 | Coordinate / COO | Real StateGraph/Send parent,1–3 bounded workers, private state, shared counters, source-safe deterministic join, failure/cancel/recovery drills, CLI/API/UI and proof verifier; actual1/2-worker qualification and activation passed | Count3 needs separate actual evidence; broader retrieval/semantic quality remains separate |
 | Remember/Improve / MEM | Separate exact preferences and feedback stores, explicit preview/apply/edit/delete/purge, source-bound feedback/review/development exports, guarded retention, CLI/API/UI; final software/installed/passivity checks complete | Human/scientific acceptance remains separate from completed engineering |
 | Final guide handoff | Engineering task checkpoints verified and recorded; learning records and fair-comparison handoff distinguish software evidence from human answers | UI changes can proceed; scientific/human/held-out/comparison/release gates remain separate |
+| UI workspace /005 | [Standalone compact preview](evidence/ui/workspace-preview.md) verified on desktop/mobile; working qualified package preserved | Production layout integration is separate and changes the package fingerprint; fresh actual qualification is required |
 
 Implementation order is dependency-bound: close guide interfaces → prepare all proof/runtime source
 → freeze package/lock → full local and installed verification → current Single actual qualification
