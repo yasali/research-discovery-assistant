@@ -53,9 +53,9 @@ complete; general research quality, scientific/human/held-out/comparison/release
   meaningful regression and existing UI/API/static/installed checks; freeze final package.
 - [x] T012 Commit/execute a fresh unchanged-recipe Single declaration once; independently audit
   original evidence and conditionally publish current proof. Stop first unsuccessful gate.
-- [ ] T013 On Single success, commit/execute exact unchanged source-targeted Coordinate1/2 once;
+- [x] T013 On Single success, commit/execute exact unchanged source-targeted Coordinate1/2 once;
   independently audit and conditionally publish with original criteria and limits.
-- [ ] T014 Verify final app/caching/availability and owner isolation; record actual screenshots,
+- [x] T014 Verify final app/caching/availability and owner isolation; record actual screenshots,
   preserved history and checkpoint commit. No generic quality/human/release claim.
 
 T010/T011 verified against [new-theme evidence](../../docs/evidence/ui/theme-software.md).
@@ -63,3 +63,8 @@ Source c19666d5… frozen; T012/T013 are fresh once-only declarations, not previ
 
 T012 original four phases and audit passed; new-theme Single proof6f12a568… active.
 T013 remains prospective under separately committed identical-question declaration.
+
+New-theme completion: both original team cases passed, with independently audited current proof
+6f937b09… on sourcec19666d5…/Single6f12a568…. Final API/browser prove plain-labelled available
+modes, bounded icons, styled real results and responsive controls;88 prior control IDs, main
+hashes and historical proof bytes preserved. [Final evidence](../../docs/evidence/ui/theme-actual.md).

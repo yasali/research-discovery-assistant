@@ -2,7 +2,7 @@
 
 **Feature Branch**: `codex/finish-guide`
 **Created**: 2026-11-11
-**Status**: Production integration and bounded qualification complete; see production-actual.md
+**Status**: Distinct theme, plain-language/cache revision and bounded qualification complete; see docs/evidence/ui/theme-actual.md
 **Input**: Continue with UI changes, followed by explicit “then finish it” production integration.
 
 ## User Scenarios & Testing

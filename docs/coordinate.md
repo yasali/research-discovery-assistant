@@ -9,7 +9,7 @@ Fixed remains the default.
 ![Coordinate flow: public gate, LangGraph planning, committed-packet reuse, bounded LangChain workers, source verification and deterministic publication](diagrams/coordinate_architecture.svg)
 
 The dashed public-admission branch represents the proof gate. Its current proof enables1/2
-workers, as recorded in the [source-grounding actual outcome](evidence/ui/production-actual.md).
+workers, as recorded in the [source-grounding actual outcome](evidence/ui/theme-actual.md).
 The earlier broader question's retrieval/level failure remains preserved; bounded source-targeted
 success does not establish general autonomous retrieval reliability.
 The same original root owns every worker operation:12 tools,10 model calls,20000 input tokens,

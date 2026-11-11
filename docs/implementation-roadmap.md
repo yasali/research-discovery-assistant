@@ -12,7 +12,7 @@ implying human/scientific/held-out or release acceptance.
 | Coordinate / COO | Real StateGraph/Send parent,1–3 bounded workers, private state, shared counters, source-safe deterministic join, failure/cancel/recovery drills, CLI/API/UI and proof verifier; actual1/2-worker qualification and activation passed | Count3 needs separate actual evidence; broader retrieval/semantic quality remains separate |
 | Remember/Improve / MEM | Separate exact preferences and feedback stores, explicit preview/apply/edit/delete/purge, source-bound feedback/review/development exports, guarded retention, CLI/API/UI; final software/installed/passivity checks complete | Human/scientific acceptance remains separate from completed engineering |
 | Final guide handoff | Engineering task checkpoints verified and recorded; learning records and fair-comparison handoff distinguish software evidence from human answers | Engineering ready for user testing; scientific/human/held-out/comparison/release gates remain separate |
-| UI workspace /005 | Compact layout integrated into the real app; [software](evidence/ui/production-software.md), installed and [actual qualification](evidence/ui/production-actual.md) verified on frozen final source | Complete engineering handoff at8003; broader research/human/held-out/release gates remain separate |
+| UI workspace /005 | Distinct blue/white theme and plain-language workflow integrated into the real app; [software](evidence/ui/theme-software.md), installed and [actual qualification](evidence/ui/theme-actual.md) verified on frozen final source | Complete engineering handoff at8003; broader research/human/held-out/release gates remain separate |
 
 Implementation order is dependency-bound: close guide interfaces → prepare all proof/runtime source
 → freeze package/lock → full local and installed verification → current Single actual qualification
@@ -21,8 +21,8 @@ Declarations/operators are tested and committed before inference. A first unsucc
 actual gate stops later cases, which remain explicitly unstarted; no replacement root, automatic
 repair, model/provider switch or larger allocation follows.
 
-The UI is integrated and [currently verified](evidence/ui/production-software.md);
-[Single and Coordinate are activated on its final source](evidence/ui/production-actual.md).
+The UI is integrated and [currently verified](evidence/ui/theme-software.md);
+[Single and Coordinate are activated on its final source](evidence/ui/theme-actual.md).
 The separately declared unchanged source-grounding question passed original
 one-/two-worker qualification and data-only activation. T008/T009/T018 are complete; CLI/API/UI
 confirm the bounded availability and owner isolation. The

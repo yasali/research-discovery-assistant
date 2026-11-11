@@ -88,5 +88,156 @@
   },
   "coordinate_declaration_hash": "f8938f47b0f2b89f81823c438d8760dcdb29767a256f9ec0c84b5d8b908e072a",
   "same_source_targeted_question": true,
-  "coordinate_prospective": true
+  "coordinate_prospective": false,
+  "coordinate": {
+    "audit": {
+      "declaration_hash": "f8938f47b0f2b89f81823c438d8760dcdb29767a256f9ec0c84b5d8b908e072a",
+      "code_hash": "c19666d5da4c2204355901817af21d5a7707c7ce9abda2e0208a57eea6449702",
+      "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+      "single_proof_hash": "6f12a568bc1b2d415df9b8fb1016963dd836c75ede674ba226be9d3ac6bcc36e",
+      "cases": [
+        {
+          "case": 1,
+          "case_hash": "37c9e5a363ae184b6207cd174f27d912e7818436fd10b89be842f6ab87286845",
+          "task_id": "task:31aed6690baf4c6cb60fa98389c91b6c",
+          "worker_count": 1,
+          "status": "partial",
+          "created_at": "2026-11-11T19:59:13.897675+00:00",
+          "deadline_at": "2026-11-11T20:01:13.897675+00:00",
+          "finished_at": "2026-11-11T19:59:47.980684+00:00",
+          "original_deadline_met": true,
+          "citations": 1,
+          "usage": {
+            "tool_attempts": 1,
+            "model_calls": 2,
+            "input_tokens": 5670,
+            "output_tokens": 313,
+            "unresolved": 0,
+            "accounting": "reported_and_reserved"
+          },
+          "http_attempts": 10,
+          "http_200": 10
+        },
+        {
+          "case": 2,
+          "case_hash": "37baa131104ea688d8428f346174e87c97eb62919c8c0e88b4a9576f7fdeaf70",
+          "task_id": "task:1b308d909a4141ec85fe6ceb68963161",
+          "worker_count": 2,
+          "status": "partial",
+          "created_at": "2026-11-11T19:59:49.588825+00:00",
+          "deadline_at": "2026-11-11T20:01:49.588825+00:00",
+          "finished_at": "2026-11-11T20:00:54.142395+00:00",
+          "original_deadline_met": true,
+          "citations": 1,
+          "usage": {
+            "tool_attempts": 2,
+            "model_calls": 4,
+            "input_tokens": 11354,
+            "output_tokens": 676,
+            "unresolved": 0,
+            "accounting": "reported_and_reserved"
+          },
+          "http_attempts": 20,
+          "http_200": 20
+        }
+      ],
+      "inference_calls": 0,
+      "query_only_journals": true,
+      "denied_events": []
+    },
+    "publication": {
+      "proof_hash": "6f937b09ce54c71419f964fe6e844b27324d922cec9c3ca279c5334125b53b5d",
+      "declaration_hash": "f8938f47b0f2b89f81823c438d8760dcdb29767a256f9ec0c84b5d8b908e072a",
+      "proven_worker_counts": [
+        1,
+        2
+      ],
+      "code_hash": "c19666d5da4c2204355901817af21d5a7707c7ce9abda2e0208a57eea6449702",
+      "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+      "inference_calls": 0,
+      "query_only_journals": true,
+      "denied_events": []
+    }
+  },
+  "final_product": {
+    "modes": {
+      "default": "fixed",
+      "fixed": {
+        "enabled": true
+      },
+      "single": {
+        "enabled": true
+      }
+    },
+    "team": {
+      "schema_version": "coordinate-availability-v1",
+      "enabled": true,
+      "reason": null,
+      "worker_counts": [
+        1,
+        2
+      ],
+      "implemented_worker_counts": [
+        1,
+        2,
+        3
+      ]
+    },
+    "internal_owner_task_http_status": 404,
+    "internal_owner_trace_http_status": 404,
+    "main_hashes_unchanged": true,
+    "historical_proof_bytes_unchanged": true,
+    "control_preservation": {
+      "preserved_control_ids": 88,
+      "all_ids_unique": true,
+      "source_changed_paths": [
+        "src/research_assistant/static/app.css",
+        "src/research_assistant/static/app.js",
+        "src/research_assistant/static/workspace.js",
+        "src/research_assistant/templates/index.html"
+      ]
+    },
+    "browser": {
+      "desktop": {
+        "actionsBottom": 712.548828125,
+        "height": 720,
+        "scrollWidth": 1280,
+        "width": 1280
+      },
+      "mobile": {
+        "height": 844,
+        "scrollWidth": 390,
+        "width": 390
+      },
+      "plain_mode_labels": true,
+      "assistant_enabled": true,
+      "team_enabled": true,
+      "worker_counts": [
+        1,
+        2
+      ],
+      "third_worker_disabled": true,
+      "normal_reload_matches_assets": true,
+      "results_visible_empty_state_hidden": true,
+      "viewport_reset": true,
+      "public_model_smoke_runs": 0
+    },
+    "public_model_smoke_runs": 0,
+    "server": "http://127.0.0.1:8003/"
+  },
+  "original_artifacts_sha256": {
+    "experiments/ui-theme/20261111-v1/single-execute.log": "c91eb3cf34ce1bffcf617b7effa55d20dc85b31d10d217852c1adc390c011fa1",
+    "experiments/ui-theme/20261111-v1/single-audit.json": "04ee33364e7ede84738b3d7cdd87e49351872fe4674afc14509006a0ca763358",
+    "experiments/ui-theme/20261111-v1/single-publication.json": "54c30f482eab048a34acd677718f279c78594cb4b1efe7f7e977f38abca31cee",
+    "experiments/ui-theme/20261111-v1/single-audit-publication.log": "71b88619beea2f0a1de14132f21d3464d0d64c6ac6dc939bbd7b329bbd52c98d",
+    "experiments/ui-theme/20261111-v1/coordinate-execute.log": "1e22fd280ccb94901a3e4f0f7ff2ba9fb0e3ea40a72bfc8f7a1e67b332f73633",
+    "experiments/ui-theme/20261111-v1/coordinate-audit.json": "81182443776a4c61943cc2202b49fbda1b5197242043f2b0ef98ffde588654a9",
+    "experiments/ui-theme/20261111-v1/coordinate-publication.json": "f50421a44266279a47d37c25acf9a2e5eac9cb98119143463dae9f14308c2a87",
+    "experiments/ui-theme/20261111-v1/coordinate-audit-publication.log": "23f007af07e9758cbf0f947bac5a7b6220f408fbbe7218c9bca69d40258144db",
+    "experiments/ui-theme/20261111-v1/final-product.json": "816e00f2d27902f0ea35fdca8ce7d11eb14cb411991a5eb934b93f6084af93e2",
+    "experiments/ui-theme/20261111-v1/final-browser.json": "34d5332760dcb9e026184174af57f44e91154dc4bcae2b5510e17e5f69629e1a",
+    "experiments/ui-theme/20261111-v1/final-results.png": "c29eabbcdd19dc49e27ae528f0b254ce6d18654647773daf52e97b19011e9d23",
+    "experiments/ui-theme/20261111-v1/final-team-desktop.png": "3170d6174b365e9551e0e67ed81e85a6fa41959e655c77dd13c4d45df1914aad",
+    "experiments/ui-theme/20261111-v1/final-team-mobile.png": "31e62bc35fb045e6252b5591b148c2e2adca9060e1ec238547e319031a308b5a"
+  }
 }

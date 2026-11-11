@@ -3,16 +3,16 @@
 Use the project guide, `.specify/memory/constitution.md` and active feature
 `specs/005-research-workspace/`. Explicit user instructions take precedence.
 
-- Backend engineering and production UI integration are complete. The user's explicit
-  11 November “then finish it” instruction authorized the final integration/qualification.
-  Source d7d1509b…/unchanged lock9a3b277… has current Single proofa6213048… and Coordinate1/2
-  proofbe26b2c5…; see docs/evidence/ui/production-actual.md. The task-owned8003 server serves
-  this integrated app. Main remains preserved.005 tasks are complete; the old8004 standalone
-  preview is historical. Any further packaged code/UI change needs separately bounded verification
-  and fresh actual qualification before activation; never weaken identities or reuse stale proof.
-  Current targeted evidence is176 source/176 installed/28 Node cases; the older2930-case default
-  backend evidence keeps its original scope. Scientific/source/learning, held-out, fair comparison,
-  count3 qualification and release acceptance remain separate. No automatic new model probes.
+- The user explicitly requested a distinct new theme and easier wording on11 November2026.
+  The blue/white sans-serif UI, Ask→Find→Compare flow, accessible paper actions, bounded SVGs
+  and content-versioned CSS/scripts are integrated and verified. Sourcec19666d5…/lock9a3b277…
+  has current Single proof6f12a568… and Coordinate1/2 proof6f937b09…; see
+  docs/evidence/ui/theme-actual.md.8003 serves the current app;005 tasks are complete.
+  Current checks:178 source/178 installed/28 Node cases, including2 meaningful asset/icon
+  regressions. Older full-suite/evidence scopes stay historical; main is preserved. Any further
+  packaged change needs separately bounded verification/fresh qualification; never weaken
+  identities, reuse stale proof or run automatic new probes. Scientific/source/learning,
+  held-out, comparison, count3 qualification and release remain separate. No push/release.
 
 - The user explicitly approved moving engineering to Investigate on 27 October 2026.
   Keep Discover supported as the default fixed mode, with its scientific/source/learning gates

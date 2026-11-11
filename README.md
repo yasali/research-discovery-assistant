@@ -131,12 +131,13 @@ Earlier [personal verification](docs/evidence/personal/software.md) and
 [dependency restoration](docs/evidence/closure/lock-restoration.md) retain their original scopes.
 Local checks are used; no GitHub Actions workflow is created.
 
-The completed app, including the integrated compact UI, runs at http://127.0.0.1:8003/.
-[Current qualification and handoff](docs/evidence/ui/production-actual.md) verifies Single and
+The completed app, with a distinct blue/white interface and a plain Ask→Find→Compare flow,
+runs at http://127.0.0.1:8003/.
+[Current theme qualification and handoff](docs/evidence/ui/theme-actual.md) verifies Single and
 Coordinate1/2-worker activation on the final UI package. Fixed remains the default; count3 needs
 separate actual evidence. Real search, source inspection, selection and personal preview were
-checked on desktop/mobile. The [current UI software record](docs/evidence/ui/production-software.md)
-reports176 targeted source/176 installed/28 Node cases and exact limits. The main checkout and
+checked on desktop/mobile. The [current UI software record](docs/evidence/ui/theme-software.md)
+reports178 targeted source/178 installed/28 Node cases, including asset-version/icon regressions and exact limits. The main checkout and
 historical proofs remain preserved. The earlier [standalone UI preview](docs/ui/research-workspace-preview/index.html)
 is a historical design artifact; the working8003 app now contains the actual interface.
 
