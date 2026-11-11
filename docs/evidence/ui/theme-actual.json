@@ -1,0 +1,92 @@
+{
+  "single": {
+    "audit": {
+      "scope_hash": "c774ff6aecccc20bdd1a01dcb3db0401a059e122706c75234a24aec47801188c",
+      "status": "passed",
+      "passed": true,
+      "phases": [
+        {
+          "name": "counter",
+          "status": "passed",
+          "usage": {
+            "accounting": "reported_and_reserved",
+            "input_tokens": 14849,
+            "model_calls": 5,
+            "output_tokens": 70,
+            "tool_attempts": 0,
+            "unresolved": 0
+          },
+          "journal_roots": 1,
+          "criteria": null
+        },
+        {
+          "name": "native_research",
+          "status": "passed",
+          "usage": {
+            "input_tokens": 37492,
+            "model_calls": 10,
+            "output_tokens": 393,
+            "tool_attempts": 9,
+            "unresolved": 0
+          },
+          "journal_roots": 10,
+          "criteria": null
+        },
+        {
+          "name": "native_synthesis",
+          "status": "passed",
+          "usage": {
+            "input_tokens": 3230,
+            "model_calls": 3,
+            "output_tokens": 192,
+            "tool_attempts": 2,
+            "unresolved": 0
+          },
+          "journal_roots": 3,
+          "criteria": null
+        },
+        {
+          "name": "agent",
+          "status": "passed",
+          "usage": {
+            "accounting": "reported_and_reserved",
+            "input_tokens": 5887,
+            "model_calls": 2,
+            "output_tokens": 343,
+            "tool_attempts": 1,
+            "unresolved": 0
+          },
+          "journal_roots": 1,
+          "criteria": {
+            "bundle_verified": true,
+            "cited_model_report": true,
+            "known_usage": true,
+            "model_dispatch": true,
+            "model_selected_research": true,
+            "native_finish": true,
+            "no_report_error": true,
+            "partial_scope": true,
+            "supplied_passages": true
+          }
+        }
+      ],
+      "chat_attempts": 20,
+      "activation_authorized": false
+    },
+    "publication": {
+      "proof_hash": "6f12a568bc1b2d415df9b8fb1016963dd836c75ede674ba226be9d3ac6bcc36e",
+      "scope_hash": "c774ff6aecccc20bdd1a01dcb3db0401a059e122706c75234a24aec47801188c",
+      "code_hash": "c19666d5da4c2204355901817af21d5a7707c7ce9abda2e0208a57eea6449702",
+      "lock_hash": "9a3b277e736983f66e5eb78067dcc7895585f92e4211b3ba9ba82bedefac4cc7",
+      "inference_calls": 0,
+      "query_only_journals": true,
+      "denied_events": [],
+      "chat_attempts": 20,
+      "http_attempts": 100,
+      "all_http_200": true
+    }
+  },
+  "coordinate_declaration_hash": "f8938f47b0f2b89f81823c438d8760dcdb29767a256f9ec0c84b5d8b908e072a",
+  "same_source_targeted_question": true,
+  "coordinate_prospective": true
+}

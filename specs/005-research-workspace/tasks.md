@@ -51,7 +51,7 @@ complete; general research quality, scientific/human/held-out/comparison/release
   and content-versioned CSS/scripts. Preserve existing control/request semantics.
 - [x] T011 Verify the actual initial/results/source/personal desktop/mobile UI, cache consistency,
   meaningful regression and existing UI/API/static/installed checks; freeze final package.
-- [ ] T012 Commit/execute a fresh unchanged-recipe Single declaration once; independently audit
+- [x] T012 Commit/execute a fresh unchanged-recipe Single declaration once; independently audit
   original evidence and conditionally publish current proof. Stop first unsuccessful gate.
 - [ ] T013 On Single success, commit/execute exact unchanged source-targeted Coordinate1/2 once;
   independently audit and conditionally publish with original criteria and limits.
@@ -60,3 +60,6 @@ complete; general research quality, scientific/human/held-out/comparison/release
 
 T010/T011 verified against [new-theme evidence](../../docs/evidence/ui/theme-software.md).
 Source c19666d5… frozen; T012/T013 are fresh once-only declarations, not previous proof reuse.
+
+T012 original four phases and audit passed; new-theme Single proof6f12a568… active.
+T013 remains prospective under separately committed identical-question declaration.
